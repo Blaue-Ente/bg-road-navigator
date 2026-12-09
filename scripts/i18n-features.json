@@ -3268,5 +3268,11 @@
   "Quietest between {from}:00 and {to}:00 - about {minutes} min",
   "{from}:00 ile {to}:00 arası en sakin - yaklaşık {minutes} dk",
   "Cel mai liniștit între {from}:00 și {to}:00 - circa {minutes} min"
+ ],
+ "home.waitEstimateNote": [
+  "Чакането е оценка, провери на място",
+  "Waits are estimates, check on site",
+  "Bekleme süreleri tahmindir, yerinde kontrol edin",
+  "Așteptările sunt estimări, verificați la fața locului"
  ]
 }

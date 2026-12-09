@@ -90,6 +90,14 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
               {m.home.waitNow}
             </p>
             <BorderWaitBadge waitMinutes={border.wait_time_cars} compact />
+            {border.data_source === "nakordoni" && border.last_updated ? (
+              <p className="mt-0.5 text-[10px] text-[var(--waze-text-muted)]">
+                {new Date(border.last_updated).toLocaleTimeString(locale, {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </p>
+            ) : null}
           </Link>
         ))}
         {incidentCount > 0 && (
@@ -113,6 +121,19 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
         )}
         <span aria-hidden className="w-4 shrink-0" />
       </div>
+      {topBorders.some((border) => border.data_source === "nakordoni") ? (
+        <p className="pointer-events-auto mt-0.5 text-[10px] text-[var(--waze-text-muted)]">
+          {m.home.waitEstimateNote} ·{" "}
+          <a
+            href="https://nakordoni.eu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--waze-accent-text)]"
+          >
+            Data by nakordoni.eu
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

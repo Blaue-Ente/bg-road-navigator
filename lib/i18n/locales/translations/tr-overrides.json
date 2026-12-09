@@ -1,7 +1,8 @@
 {
   "home": {
     "title": "Harita ve sınır kapıları",
-    "waitNow": "Şimdiki bekleme"
+    "waitNow": "Şimdiki bekleme",
+    "waitEstimateNote": "Bekleme süreleri tahmindir, yerinde kontrol edin"
   },
   "planning": {
     "departYourTime": "{datetime} — sizin saatiniz ({zone})",

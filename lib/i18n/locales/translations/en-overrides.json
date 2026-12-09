@@ -1,7 +1,8 @@
 {
   "home": {
     "title": "Map and borders",
-    "waitNow": "Wait now"
+    "waitNow": "Wait now",
+    "waitEstimateNote": "Waits are estimates, check on site"
   },
   "planning": {
     "departYourTime": "{datetime} — your clock ({zone})",
