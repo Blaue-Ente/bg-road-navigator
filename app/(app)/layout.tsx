@@ -36,9 +36,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             }
           >
             {!isMap && <TopBar user={user} />}
-            {!isMap && !isReading && <LocaleOffer placement="app" />}
             {children}
           </main>
+          {!isMap && !isReading && (
+            // Floats above the bottom bar instead of pushing the page down
+            // when it appears after hydration (no layout shift).
+            <div className="pointer-events-none fixed inset-x-0 z-20 bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] px-3 md:bottom-4 md:left-0 md:right-auto md:w-[380px]">
+              <LocaleOffer placement="app" />
+            </div>
+          )}
           <BottomNav />
           <PlanDetailSheet />
           <HistoryRecorder />
