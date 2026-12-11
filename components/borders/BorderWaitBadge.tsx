@@ -36,7 +36,7 @@ export function BorderWaitBadge({
           </span>
         ) : null}
         <span
-          className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold ring-1 ${getStyles(waitMinutes)}`}
+          className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ring-1 ${getStyles(waitMinutes)}`}
         >
           {waitMinutes} {m.units.min}
         </span>
@@ -52,7 +52,7 @@ export function BorderWaitBadge({
         </span>
       ) : null}
       <div
-        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold ring-1 ${getStyles(waitMinutes)}`}
+        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold tabular-nums ring-1 ${getStyles(waitMinutes)}`}
       >
         {label && <span className="font-medium opacity-80">{label}</span>}
         <span>

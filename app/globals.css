@@ -52,10 +52,35 @@ html[data-theme="dark"] {
   --color-waze-accent-dark: var(--waze-accent-dark);
   --color-waze-muted: var(--waze-text-muted);
   --font-sans: var(--font-sans);
+  /* Motion tokens (Emil Kowalski's set): enter/exit, on-screen moves, sheets. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* No pull-to-refresh or bounce of the whole app; inner lists use overscroll-contain. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+/* Under 16px iPhone zooms the page into a focused field. Plain CSS (not in a
+   Tailwind layer), so it wins over text-sm on the element. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -107,15 +132,21 @@ html[data-theme="dark"] .signin-apple {
   color: #ffffff;
   font-weight: 600;
   border-radius: var(--waze-radius-pill);
-  transition: background 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
-.waze-btn-primary:hover {
-  background: var(--waze-accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  .waze-btn-primary:hover {
+    background: var(--waze-accent-dark);
+  }
 }
 
-.waze-btn-primary:active {
-  transform: scale(0.98);
+.waze-btn-primary:active,
+.waze-btn-secondary:active,
+.waze-chip:active {
+  transform: scale(0.97);
 }
 
 .waze-btn-secondary {
@@ -124,11 +155,15 @@ html[data-theme="dark"] .signin-apple {
   border: 1px solid var(--waze-border);
   border-radius: var(--waze-radius-pill);
   font-weight: 500;
-  transition: background 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
-.waze-btn-secondary:hover {
-  background: var(--waze-surface);
+@media (hover: hover) and (pointer: fine) {
+  .waze-btn-secondary:hover {
+    background: var(--waze-surface);
+  }
 }
 
 .waze-chip {
@@ -138,7 +173,11 @@ html[data-theme="dark"] .signin-apple {
   color: var(--waze-text-secondary);
   font-size: 0.75rem;
   padding: 0.375rem 0.875rem;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
 .waze-chip-active {
@@ -221,7 +260,7 @@ html[data-theme="dark"] .signin-apple {
 @keyframes trip-loading-pop {
   from {
     opacity: 0;
-    transform: scale(0.6) rotate(-12deg);
+    transform: scale(0.9) rotate(-6deg);
   }
   to {
     opacity: 1;
@@ -230,11 +269,24 @@ html[data-theme="dark"] .signin-apple {
 }
 
 .trip-loading-icon {
-  animation: trip-loading-pop 0.35s ease-out;
+  animation: trip-loading-pop 0.3s var(--ease-out);
 }
 
+/* Reduced motion: fewer and gentler, not zero. Keep colour and opacity, drop
+   movement and pulsing. */
 @media (prefers-reduced-motion: reduce) {
-  .trip-loading-icon {
+  .trip-loading-icon,
+  .animate-pulse {
     animation: none;
+  }
+
+  .waze-btn-primary:active,
+  .waze-btn-secondary:active,
+  .waze-chip:active {
+    transform: none;
+  }
+
+  .active\:scale-95:active {
+    scale: none;
   }
 }

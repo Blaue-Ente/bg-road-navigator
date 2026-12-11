@@ -53,7 +53,9 @@ export function BorderAlternatives({
                 </p>
               )}
             </div>
-            <BorderWaitBadge waitMinutes={crossing.wait_time_cars} compact />
+            <div className="shrink-0">
+              <BorderWaitBadge waitMinutes={crossing.wait_time_cars} compact />
+            </div>
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LogIn } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon } from "@/components/icons/NavIcons";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
@@ -62,7 +63,10 @@ export function TopBar({ user }: TopBarProps) {
           {title}
         </p>
 
-        <LocaleSwitcher className="shrink-0" />
+        <LocaleSwitcher
+          className="shrink-0"
+          selectClassName="w-[7.5rem] sm:w-auto sm:min-w-[9.5rem]"
+        />
 
         {pathname !== "/login" && (
           <Link
@@ -86,9 +90,11 @@ export function TopBar({ user }: TopBarProps) {
           <Link
             href="/login"
             data-tap="sign-in"
-            className="inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium text-[var(--waze-accent-text)]"
+            aria-label={m.nav.signIn}
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-sm font-medium text-[var(--waze-accent-text)] sm:px-3"
           >
-            {m.nav.signIn}
+            <LogIn className="h-5 w-5 sm:hidden" aria-hidden />
+            <span className="max-sm:sr-only">{m.nav.signIn}</span>
           </Link>
         )}
       </div>

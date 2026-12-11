@@ -61,7 +61,7 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
     >
       <div
         ref={chipRowRef}
-        className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+        className="flex gap-2 overflow-x-auto pb-1 tabular-nums [scrollbar-width:thin]"
         style={
           chipRowOverflows
             ? {
