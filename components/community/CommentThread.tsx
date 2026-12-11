@@ -87,7 +87,7 @@ export function CommentThread({ pinId }: { pinId: string }) {
               className="rounded-xl bg-[var(--waze-surface-elevated)] p-3"
             >
               <p className="text-sm text-[var(--waze-text)]">{comment.body}</p>
-              <p className="mt-1 text-[10px] text-[var(--waze-text-muted)]">
+              <p className="mt-1 text-xs text-[var(--waze-text-muted)]">
                 {new Date(comment.created_at).toLocaleString("bg-BG")}
               </p>
             </li>

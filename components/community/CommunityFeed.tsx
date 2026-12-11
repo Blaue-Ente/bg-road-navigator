@@ -158,7 +158,7 @@ export function CommunityFeed({
             )}
 
             {pin.is_verified && (
-              <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-[var(--waze-ok)]">
+              <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--waze-ok)]">
                 <Check className="h-3 w-3" strokeWidth={2} />{m.community.msg627b93069d}</span>
             )}
           </WazeCard>

@@ -86,12 +86,12 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
                 name_i18n: border.name_i18n,
               })}
             </p>
-            <p className="mb-0.5 text-[10px] text-[var(--waze-text-muted)]">
+            <p className="mb-0.5 text-xs text-[var(--waze-text-muted)]">
               {m.home.waitNow}
             </p>
             <BorderWaitBadge waitMinutes={border.wait_time_cars} compact />
             {border.data_source === "nakordoni" && border.last_updated ? (
-              <p className="mt-0.5 text-[10px] text-[var(--waze-text-muted)]">
+              <p className="mt-0.5 text-xs text-[var(--waze-text-muted)]">
                 {new Date(border.last_updated).toLocaleTimeString(locale, {
                   hour: "2-digit",
                   minute: "2-digit",

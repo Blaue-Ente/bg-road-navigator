@@ -94,12 +94,12 @@ export function UserServicesPanel() {
                 <p className="text-sm font-medium text-[var(--waze-text)]">
                   {item.title}
                 </p>
-                <p className="text-[11px] text-[var(--waze-text-muted)]">
+                <p className="text-xs text-[var(--waze-text-muted)]">
                   {configured ? item.whenOn : item.whenOff}
                 </p>
               </div>
               <span
-                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
                   configured
                     ? "bg-emerald-500/15 text-[var(--waze-ok)]"
                     : "bg-[var(--waze-surface)] text-[var(--waze-text-muted)]"

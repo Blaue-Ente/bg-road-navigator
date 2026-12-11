@@ -58,7 +58,7 @@ export function BorderWaitBlock({ chosen }: { chosen: BorderChoice }) {
       )}
       <p className="text-xs text-[var(--waze-text-muted)]">{m.sheet.estimate}</p>
       {view.attribution ? (
-        <p className="mt-2 text-[11px] text-[var(--waze-text)]">
+        <p className="mt-2 text-xs text-[var(--waze-text)]">
           <a
             href={view.attribution.href}
             title="Border queues, forecasts & statistics"

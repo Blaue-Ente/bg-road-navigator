@@ -81,7 +81,7 @@ export function PlanChecklist({
                     <span>
                       <span className="font-medium">{item.title}</span>
                       {item.charge_kind && (
-                        <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
+                        <span className="mt-0.5 block text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
                           {item.charge_kind === "distance_toll"
                             ? m.planner.checklist.distanceToll
                             : m.planner.checklist.vignette}

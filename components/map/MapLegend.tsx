@@ -39,7 +39,7 @@ const HAZARD_COLOR: Record<RoadHazardKind, string> = {
 
 function LegendGroupHeading({ children }: { children: string }) {
   return (
-    <p className="mt-2 first:mt-0 text-[11px] font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
+    <p className="mt-2 first:mt-0 text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
       {children}
     </p>
   );
@@ -207,13 +207,13 @@ export function MapLegend() {
                 </span>
               </div>
             ))}
-            <p className="text-[11px] leading-snug text-[var(--waze-text-muted)]">
+            <p className="text-xs leading-snug text-[var(--waze-text-muted)]">
               {m.trafficKind.size}
             </p>
           </>
         )}
 
-        <p className="mt-1 text-[11px] leading-snug text-[var(--waze-text-muted)]">
+        <p className="mt-1 text-xs leading-snug text-[var(--waze-text-muted)]">
           {m.map.bilingualHint}
         </p>
       </div>

@@ -8,6 +8,9 @@ export interface UseBorderStatusOptions {
   corridorId?: string;
   borderIds?: string[];
   enabled?: boolean;
+  /** The list the server already rendered, so the page shows it at once. */
+  initialData?: BorderStatus[];
+  initialDataUpdatedAt?: number;
 }
 
 function buildBorderUrl(options: UseBorderStatusOptions): string {
@@ -22,7 +25,15 @@ function buildBorderUrl(options: UseBorderStatusOptions): string {
 }
 
 export function useBorderStatus(options: UseBorderStatusOptions = {}) {
-  const { crossingId, region, corridorId, borderIds, enabled = true } = options;
+  const {
+    crossingId,
+    region,
+    corridorId,
+    borderIds,
+    enabled = true,
+    initialData,
+    initialDataUpdatedAt,
+  } = options;
 
   return useQuery({
     queryKey: ["border-status", crossingId, region, corridorId, borderIds],
@@ -38,5 +49,7 @@ export function useBorderStatus(options: UseBorderStatusOptions = {}) {
     staleTime: 1000 * 60 * 5,
     refetchInterval: 1000 * 60 * 5,
     enabled,
+    initialData,
+    initialDataUpdatedAt,
   });
 }

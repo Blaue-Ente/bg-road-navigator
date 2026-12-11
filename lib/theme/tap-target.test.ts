@@ -44,7 +44,7 @@ const TAP_CHECKS: Array<{ file: string; tap: string; label: string }> = [
     label: "Rest quick action",
   },
   {
-    file: "app/(app)/borders/page.tsx",
+    file: "components/borders/BordersPageClient.tsx",
     tap: "borders-tab",
     label: "Border tabs",
   },

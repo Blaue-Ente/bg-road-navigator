@@ -62,12 +62,12 @@ export function ServicesStatusPanel() {
               <p className="text-sm font-medium text-[var(--waze-text)]">
                 {service.label}
               </p>
-              <p className="text-[11px] text-[var(--waze-text-muted)]">
+              <p className="text-xs text-[var(--waze-text-muted)]">
                 {priorityLabel[service.priority]} · {service.unlocks_bg}
               </p>
             </div>
             <span
-              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+              className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
                 service.configured
                   ? "bg-emerald-500/15 text-[var(--waze-ok)]"
                   : "bg-amber-500/15 text-[var(--waze-warning)]"

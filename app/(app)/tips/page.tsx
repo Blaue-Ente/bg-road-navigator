@@ -221,7 +221,7 @@ export default function TipsPage() {
                   {categoryLabel(locale, tip.category)}
                 </span>
                 {tip.priority === "high" && (
-                  <span className="text-[10px] font-semibold text-[var(--waze-danger)]">
+                  <span className="text-xs font-semibold text-[var(--waze-danger)]">
                     {m.tipsPage.msg343e2ece52}
                   </span>
                 )}
