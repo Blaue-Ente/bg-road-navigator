@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { reversePlace } from "@/lib/api-clients/geocoding";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 /** Matches the search route so a cold Photon reverse can finish. */
 export const maxDuration = 20;
@@ -16,6 +17,8 @@ function readCoord(
 }
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "places-reverse", 30);
+  if (limited) return limited;
   const lat = readCoord(request.nextUrl.searchParams.get("lat"), -90, 90);
   const lng = readCoord(
     request.nextUrl.searchParams.get("lng") ??

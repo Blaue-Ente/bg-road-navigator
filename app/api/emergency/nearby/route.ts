@@ -3,8 +3,11 @@ import { fetchNearbyEmergencyPlaces } from "@/lib/api-clients/overpass";
 import { haversineKm } from "@/lib/geo/haversine";
 import { catalog, LOCALE_COOKIE, parseLocale } from "@/lib/i18n/locale";
 import { EuropePointSchema } from "@/lib/server/geo-schema";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "emergency", 20);
+  if (limited) return limited;
   const parsed = EuropePointSchema.safeParse({
     lng: Number(request.nextUrl.searchParams.get("lng")),
     lat: Number(request.nextUrl.searchParams.get("lat")),

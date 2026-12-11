@@ -5,8 +5,11 @@ import { apiError } from "@/lib/api/api-errors";
 import { EuropePointSchema } from "@/lib/server/geo-schema";
 import { getWeatherByPoints } from "@/lib/api-clients/open-meteo";
 import { nearbyPassNames } from "@/lib/utils/route-weather-points";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "weather", 30);
+  if (limited) return limited;
   try {
     const pointsParam = request.nextUrl.searchParams.get("points");
 

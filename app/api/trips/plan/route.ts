@@ -4,6 +4,7 @@ import { fetchNvidiaTripPlan } from "@/lib/api-clients/nvidia";
 import { requestLocale } from "@/lib/i18n/request-locale";
 import { buildTripPlan } from "@/lib/utils/trip-stop-planner";
 import type { Route } from "@/types/route.types";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 const GeoPointSchema = z.object({
   lng: z.number().finite().min(-25).max(45),
@@ -58,6 +59,8 @@ const PlanRequestSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const limited = limitOr429(request, "trips-plan", 6);
+  if (limited) return limited;
   try {
     const parsed = PlanRequestSchema.safeParse(await request.json());
     if (!parsed.success) {

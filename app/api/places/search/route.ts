@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { searchPlaces } from "@/lib/api-clients/geocoding";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 /** Cold Photon may use 12s, plus a short structured lookup. */
 export const maxDuration = 20;
@@ -21,6 +22,8 @@ function optionalCoord(
 }
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "places-search", 60);
+  if (limited) return limited;
   const parsed = QuerySchema.safeParse({
     q: request.nextUrl.searchParams.get("q") ?? "",
   });

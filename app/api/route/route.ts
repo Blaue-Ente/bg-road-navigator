@@ -9,6 +9,7 @@ import {
 import { nearestBgBorder } from "@/lib/geo/border-on-route";
 import { parseLocale, type Locale } from "@/lib/i18n/locale";
 import type { RoutePoint } from "@/types/route.types";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 const EuropePointSchema = z.object({
   id: z.string().min(1).max(240),
@@ -31,6 +32,8 @@ const RouteBodySchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const limited = limitOr429(request, "route", 30);
+  if (limited) return limited;
   try {
     const body = await request.json();
     const parsed = RouteBodySchema.safeParse(body);

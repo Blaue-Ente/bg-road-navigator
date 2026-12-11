@@ -99,3 +99,31 @@ export function limitForPath(pathname: string): {
 export function resetRateLimitForTests() {
   buckets.clear();
 }
+
+/**
+ * One line at the top of a public route: null when the caller may go on,
+ * otherwise a 429 answer. Keeps paid and quota-limited providers (TomTom,
+ * HERE, NVIDIA, the geocoder) from being drained by one client.
+ */
+export function limitOr429(
+  request: { headers: Headers },
+  name: string,
+  perMinute: number
+): Response | null {
+  const result = rateLimit(
+    `${name}:${clientIpFromHeaders(request.headers)}`,
+    perMinute,
+    60_000
+  );
+  if (result.ok) return null;
+  return Response.json(
+    { error: "RATE_LIMITED" },
+    {
+      status: 429,
+      headers: {
+        "Retry-After": String(Math.max(1, Math.ceil((result.resetAt - Date.now()) / 1000))),
+        "Cache-Control": "no-store",
+      },
+    }
+  );
+}

@@ -7,6 +7,7 @@ import {
 } from "@/lib/api-clients/here-traffic";
 import { getTomTomIncidents, tomtomKey } from "@/lib/api-clients/tomtom";
 import { EuropeBboxSchema } from "@/lib/server/geo-schema";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 const MAX_INCIDENTS = 400;
 const SEVERITY_RANK = { critical: 0, major: 1, moderate: 2, minor: 3 } as const;
@@ -18,6 +19,8 @@ const TrafficQuerySchema = z.object({
 });
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "traffic", 60);
+  if (limited) return limited;
   try {
     const searchParams = request.nextUrl.searchParams;
     const parsed = TrafficQuerySchema.safeParse({
