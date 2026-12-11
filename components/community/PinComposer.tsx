@@ -120,12 +120,11 @@ export function PinComposer({ requireMapTap = false }: PinComposerProps) {
     <>
       <button
         type="button"
-        className="pointer-events-auto fixed inset-0 z-[55] bg-black/40"
+        className="motion-backdrop pointer-events-auto fixed inset-0 z-[55] bg-black/40"
         onClick={() => cancelDrop()}
         aria-label={m.community.msg0b9f7c6d05}
       />
-      <div className="pointer-events-auto fixed bottom-0 left-0 right-0 z-[60] max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-4 md:left-4 md:right-auto md:w-[360px] md:rounded-3xl md:pb-5">
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--waze-border)] md:hidden" />
+      <div className="motion-sheet pointer-events-auto fixed bottom-0 left-0 right-0 z-[60] max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-4 md:left-4 md:right-auto md:w-[360px] md:rounded-3xl md:pb-5">
         <div className="mb-1 flex items-start justify-between gap-2">
           <h2 className="text-lg font-bold text-[var(--waze-text)]">{m.community.msg3707faa7c5}</h2>
           <button

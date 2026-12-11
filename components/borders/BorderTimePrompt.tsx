@@ -68,7 +68,7 @@ function Card({ pending }: { pending: Measurement }) {
   };
 
   const shell =
-    "pointer-events-auto fixed inset-x-3 z-[85] mx-auto w-[min(26rem,calc(100%-1.5rem))] rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 text-sm text-[var(--waze-text)] shadow-lg bottom-[calc(1rem+env(safe-area-inset-bottom,0px))]";
+    "motion-pop pointer-events-auto fixed inset-x-3 z-[85] mx-auto w-[min(26rem,calc(100%-1.5rem))] rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 text-sm text-[var(--waze-text)] shadow-lg bottom-[calc(1rem+env(safe-area-inset-bottom,0px))]";
 
   if (phase === "done") {
     return (

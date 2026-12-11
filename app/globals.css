@@ -250,10 +250,136 @@ html[data-theme="dark"] .signin-apple {
     background: white !important;
     color: black !important;
     box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   .plan-no-print {
     display: none !important;
+  }
+}
+
+/* ---- Overlay motion (Emil Kowalski's values). Enter with @starting-style, exit
+   with [data-state="closed"] while usePresence keeps the element mounted. Exit
+   is faster than enter; a closing overlay takes no clicks. ---- */
+.motion-backdrop {
+  transition: opacity 250ms var(--ease-out);
+}
+@starting-style {
+  .motion-backdrop {
+    opacity: 0;
+  }
+}
+.motion-backdrop[data-state="closed"] {
+  opacity: 0;
+  transition-duration: 200ms;
+  pointer-events: none;
+}
+
+/* Bottom sheet on phones (iOS sheet curve). */
+.motion-sheet {
+  transition:
+    transform 400ms var(--ease-drawer),
+    opacity 200ms var(--ease-out);
+}
+@starting-style {
+  .motion-sheet {
+    transform: translateY(100%);
+  }
+}
+.motion-sheet[data-state="closed"] {
+  transform: translateY(100%);
+  transition-duration: 250ms;
+  pointer-events: none;
+}
+
+/* The menu: bottom sheet on phones, drawer from the left on wide screens. */
+.motion-menu {
+  transition: transform 400ms var(--ease-drawer);
+}
+@starting-style {
+  .motion-menu {
+    transform: translateY(100%);
+  }
+}
+.motion-menu[data-state="closed"] {
+  transform: translateY(100%);
+  transition-duration: 250ms;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  @starting-style {
+    .motion-menu {
+      transform: translateX(-100%);
+    }
+  }
+  .motion-menu[data-state="closed"] {
+    transform: translateX(-100%);
+  }
+}
+
+/* Plan sheet: full screen on phones (slides up), side panel on wide screens. */
+.motion-panel {
+  transition:
+    transform 400ms var(--ease-drawer),
+    opacity 250ms var(--ease-out);
+}
+@starting-style {
+  .motion-panel {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 768px) {
+  @starting-style {
+    .motion-panel {
+      transform: translateX(2rem);
+      opacity: 0;
+    }
+  }
+}
+
+/* Popovers and small dialogs: grow from their trigger, never from scale(0). */
+.motion-pop {
+  transform-origin: var(--motion-origin, center);
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+@starting-style {
+  .motion-pop {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+.motion-pop[data-state="closed"] {
+  transform: scale(0.96);
+  opacity: 0;
+  transition-duration: 150ms;
+  pointer-events: none;
+}
+
+/* Reduced motion: overlays fade instead of sliding or growing. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-sheet,
+  .motion-menu,
+  .motion-panel,
+  .motion-pop {
+    transition: opacity 200ms ease;
+  }
+  @starting-style {
+    .motion-sheet,
+    .motion-menu,
+    .motion-panel,
+    .motion-pop {
+      transform: none;
+      opacity: 0;
+    }
+  }
+  .motion-sheet[data-state="closed"],
+  .motion-menu[data-state="closed"],
+  .motion-pop[data-state="closed"] {
+    transform: none;
+    opacity: 0;
   }
 }
 

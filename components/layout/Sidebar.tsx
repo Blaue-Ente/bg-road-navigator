@@ -23,6 +23,7 @@ import { useMessages } from "@/components/i18n/LocaleProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useMenu } from "@/components/layout/MenuContext";
 import { useOperatorMode } from "@/lib/hooks/useOperatorMode";
+import { usePresence } from "@/lib/hooks/usePresence";
 
 export function Sidebar() {
   const { open, closeMenu } = useMenu();
@@ -59,14 +60,17 @@ export function Sidebar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, closeMenu]);
 
-  if (!open) return null;
+  const presence = usePresence(open, 250);
+  if (!presence.mounted) return null;
 
   return (
     <>
       <button
         type="button"
-        className="fixed inset-0 z-50 bg-black/50"
+        data-state={presence.state}
+        className="motion-backdrop fixed inset-0 z-50 bg-black/50"
         onClick={closeMenu}
+        tabIndex={open ? 0 : -1}
         aria-label={m.nav.close}
       />
       <aside
@@ -74,9 +78,10 @@ export function Sidebar() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="app-menu-title"
-        className="fixed z-50 overflow-y-auto border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 shadow-2xl max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85svh] max-md:rounded-t-3xl max-md:border-t max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:inset-y-0 md:left-0 md:w-[380px] md:border-r"
+        data-state={presence.state}
+        inert={!open}
+        className="motion-menu fixed z-50 overflow-y-auto border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 shadow-2xl max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85svh] max-md:rounded-t-3xl max-md:border-t max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:inset-y-0 md:left-0 md:w-[380px] md:border-r"
       >
-        <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-[var(--waze-border)] md:hidden" />
         <div className="mb-4 flex items-center justify-between">
           <h2
             id="app-menu-title"
