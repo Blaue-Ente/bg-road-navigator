@@ -35,7 +35,12 @@ describe("headings (PR 24)", () => {
 
     for (const absolutePath of pages) {
       const relative = absolutePath.slice(root.length + 1);
-      const source = readFileSync(absolutePath, "utf8");
+      const pageSource = readFileSync(absolutePath, "utf8");
+      // A server page may hand its whole body to one client component.
+      const clientImport = pageSource.match(/from "@\/(components\/[\w/]+PageClient)"/);
+      const source = clientImport
+        ? pageSource + readSource(`${clientImport[1]}.tsx`)
+        : pageSource;
       const h1Count = (source.match(/<h1[\s>]/g) ?? []).length;
       const pageHeaderCount = (source.match(/<PageHeader/g) ?? []).length;
       const headingSlots = h1Count + pageHeaderCount;

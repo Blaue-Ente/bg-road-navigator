@@ -31,7 +31,7 @@ export function BorderWaitBadge({
     return (
       <span className="inline-flex flex-col items-start gap-0.5">
         {caption ? (
-          <span className="text-[10px] font-medium text-[var(--waze-text-muted)]">
+          <span className="text-xs font-medium text-[var(--waze-text-muted)]">
             {caption}
           </span>
         ) : null}
@@ -47,7 +47,7 @@ export function BorderWaitBadge({
   return (
     <div className="inline-flex flex-col items-end gap-0.5">
       {caption ? (
-        <span className="text-[10px] font-medium text-[var(--waze-text-muted)]">
+        <span className="text-xs font-medium text-[var(--waze-text-muted)]">
           {caption}
         </span>
       ) : null}

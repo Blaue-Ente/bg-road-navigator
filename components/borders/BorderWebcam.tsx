@@ -116,7 +116,7 @@ export function BorderWebcam({
         <p className="text-xs text-[var(--waze-text-secondary)]">{m.borders.msg9989398777}</p>
       )}
       {feed?.attribution && (
-        <p className="text-[10px] text-[var(--waze-text-secondary)]">
+        <p className="text-xs text-[var(--waze-text-secondary)]">
           {stripHtml(feed.attribution)}
         </p>
       )}

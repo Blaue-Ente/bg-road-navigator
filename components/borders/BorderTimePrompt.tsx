@@ -139,7 +139,7 @@ function Card({ pending }: { pending: Measurement }) {
           {m.borderTime.later}
         </button>
       </div>
-      <p className="mt-2 text-[11px] text-[var(--waze-text-muted)]">{m.borderTime.privacy}</p>
+      <p className="mt-2 text-xs text-[var(--waze-text-muted)]">{m.borderTime.privacy}</p>
     </div>
   );
 }

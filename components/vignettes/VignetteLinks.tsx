@@ -63,7 +63,7 @@ export function VignetteLinks({
                   </span>
                   {displayName}
                 </p>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
                   {link.kind === "distance_toll" ? m.plan.msg725f5ff905 : m.plan.msg6497aa6c4f}
                 </p>
                 {displayNotes && !compact && (

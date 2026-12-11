@@ -41,11 +41,11 @@ export function BorderAlternatives({
                   name_i18n: crossing.name_i18n,
                 })}
                 {recommended && (
-                  <span className="ml-2 text-[10px] font-semibold uppercase text-[var(--waze-ok)]">{m.borders.msg48e3fbe2b0}</span>
+                  <span className="ml-2 text-xs font-semibold uppercase text-[var(--waze-ok)]">{m.borders.msg48e3fbe2b0}</span>
                 )}
               </p>
               {wait_delta_min > 0 && (
-                <p className="text-[11px] text-[var(--waze-text-muted)]">
+                <p className="text-xs text-[var(--waze-text-muted)]">
                   {formatTemplate(m.bordersUi.waitLessThanCurrent, {
                     minutes: String(wait_delta_min),
                     minUnit: m.units.min,

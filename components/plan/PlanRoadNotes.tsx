@@ -60,7 +60,7 @@ export function PlanRoadNotes({ plan }: { plan: TripPlannerResult }) {
             {hazardPopupBody(hazard, locale)}
           </p>
           {until ? (
-            <p className="mt-1 text-[11px] text-[var(--waze-text-muted)]">
+            <p className="mt-1 text-xs text-[var(--waze-text-muted)]">
               {m.sheet.hazardsUntil} {until}
             </p>
           ) : null}

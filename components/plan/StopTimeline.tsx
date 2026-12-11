@@ -148,7 +148,7 @@ export function StopTimeline({
                           {stop.flags.map((flag) => (
                             <li
                               key={flag.flag}
-                              className="rounded-full bg-[var(--waze-accent-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--waze-accent-text)]"
+                              className="rounded-full bg-[var(--waze-accent-muted)] px-2 py-0.5 text-xs font-medium text-[var(--waze-accent-text)]"
                             >
                               {flagLabel(flag.flag, m)}
                             </li>

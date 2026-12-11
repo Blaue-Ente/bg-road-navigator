@@ -484,7 +484,7 @@ function DetailBody({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-[var(--waze-surface-elevated)] px-2 py-1.5">
-      <dt className="text-[11px] text-[var(--waze-text-muted)]">{label}</dt>
+      <dt className="text-xs text-[var(--waze-text-muted)]">{label}</dt>
       <dd className="font-semibold text-[var(--waze-text)]">{value}</dd>
     </div>
   );
@@ -641,7 +641,7 @@ function PlanFuelAveragesSection({ plan }: { plan: TripPlannerResult }) {
                     {row.label_bg}
                   </p>
                   {row.price_eur_per_l != null && row.week_label_bg && (
-                    <p className="text-[11px] text-[var(--waze-text-muted)]">
+                    <p className="text-xs text-[var(--waze-text-muted)]">
                       {m.sheet.fuelWeek} {row.week_label_bg} ·{" "}
                       {row.source_label_bg}
                     </p>
