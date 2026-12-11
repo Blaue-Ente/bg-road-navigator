@@ -18,6 +18,7 @@ import type {
   FuelApiResponse,
   FuelStation,
 } from "@/types/fuel.types";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 const FuelQuerySchema = z.object({
   w: z.coerce.number().optional(),
@@ -65,6 +66,8 @@ function stationsConfigured(): boolean {
 }
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "fuel", 30);
+  if (limited) return limited;
   try {
     const searchParams = request.nextUrl.searchParams;
     const parsed = FuelQuerySchema.safeParse({

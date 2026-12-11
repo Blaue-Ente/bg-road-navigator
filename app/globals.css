@@ -52,10 +52,35 @@ html[data-theme="dark"] {
   --color-waze-accent-dark: var(--waze-accent-dark);
   --color-waze-muted: var(--waze-text-muted);
   --font-sans: var(--font-sans);
+  /* Motion tokens (Emil Kowalski's set): enter/exit, on-screen moves, sheets. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* No pull-to-refresh or bounce of the whole app; inner lists use overscroll-contain. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+/* Under 16px iPhone zooms the page into a focused field. Plain CSS (not in a
+   Tailwind layer), so it wins over text-sm on the element. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -107,15 +132,21 @@ html[data-theme="dark"] .signin-apple {
   color: #ffffff;
   font-weight: 600;
   border-radius: var(--waze-radius-pill);
-  transition: background 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
-.waze-btn-primary:hover {
-  background: var(--waze-accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  .waze-btn-primary:hover {
+    background: var(--waze-accent-dark);
+  }
 }
 
-.waze-btn-primary:active {
-  transform: scale(0.98);
+.waze-btn-primary:active,
+.waze-btn-secondary:active,
+.waze-chip:active {
+  transform: scale(0.97);
 }
 
 .waze-btn-secondary {
@@ -124,11 +155,15 @@ html[data-theme="dark"] .signin-apple {
   border: 1px solid var(--waze-border);
   border-radius: var(--waze-radius-pill);
   font-weight: 500;
-  transition: background 0.15s ease;
+  transition:
+    background 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
-.waze-btn-secondary:hover {
-  background: var(--waze-surface);
+@media (hover: hover) and (pointer: fine) {
+  .waze-btn-secondary:hover {
+    background: var(--waze-surface);
+  }
 }
 
 .waze-chip {
@@ -138,7 +173,11 @@ html[data-theme="dark"] .signin-apple {
   color: var(--waze-text-secondary);
   font-size: 0.75rem;
   padding: 0.375rem 0.875rem;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 160ms var(--ease-out);
 }
 
 .waze-chip-active {
@@ -211,6 +250,8 @@ html[data-theme="dark"] .signin-apple {
     background: white !important;
     color: black !important;
     box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   .plan-no-print {
@@ -218,10 +259,134 @@ html[data-theme="dark"] .signin-apple {
   }
 }
 
+/* ---- Overlay motion (Emil Kowalski's values). Enter with @starting-style, exit
+   with [data-state="closed"] while usePresence keeps the element mounted. Exit
+   is faster than enter; a closing overlay takes no clicks. ---- */
+.motion-backdrop {
+  transition: opacity 250ms var(--ease-out);
+}
+@starting-style {
+  .motion-backdrop {
+    opacity: 0;
+  }
+}
+.motion-backdrop[data-state="closed"] {
+  opacity: 0;
+  transition-duration: 200ms;
+  pointer-events: none;
+}
+
+/* Bottom sheet on phones (iOS sheet curve). */
+.motion-sheet {
+  transition:
+    transform 400ms var(--ease-drawer),
+    opacity 200ms var(--ease-out);
+}
+@starting-style {
+  .motion-sheet {
+    transform: translateY(100%);
+  }
+}
+.motion-sheet[data-state="closed"] {
+  transform: translateY(100%);
+  transition-duration: 250ms;
+  pointer-events: none;
+}
+
+/* The menu: bottom sheet on phones, drawer from the left on wide screens. */
+.motion-menu {
+  transition: transform 400ms var(--ease-drawer);
+}
+@starting-style {
+  .motion-menu {
+    transform: translateY(100%);
+  }
+}
+.motion-menu[data-state="closed"] {
+  transform: translateY(100%);
+  transition-duration: 250ms;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  @starting-style {
+    .motion-menu {
+      transform: translateX(-100%);
+    }
+  }
+  .motion-menu[data-state="closed"] {
+    transform: translateX(-100%);
+  }
+}
+
+/* Plan sheet: full screen on phones (slides up), side panel on wide screens. */
+.motion-panel {
+  transition:
+    transform 400ms var(--ease-drawer),
+    opacity 250ms var(--ease-out);
+}
+@starting-style {
+  .motion-panel {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 768px) {
+  @starting-style {
+    .motion-panel {
+      transform: translateX(2rem);
+      opacity: 0;
+    }
+  }
+}
+
+/* Popovers and small dialogs: grow from their trigger, never from scale(0). */
+.motion-pop {
+  transform-origin: var(--motion-origin, center);
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+@starting-style {
+  .motion-pop {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+.motion-pop[data-state="closed"] {
+  transform: scale(0.96);
+  opacity: 0;
+  transition-duration: 150ms;
+  pointer-events: none;
+}
+
+/* Reduced motion: overlays fade instead of sliding or growing. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-sheet,
+  .motion-menu,
+  .motion-panel,
+  .motion-pop {
+    transition: opacity 200ms ease;
+  }
+  @starting-style {
+    .motion-sheet,
+    .motion-menu,
+    .motion-panel,
+    .motion-pop {
+      transform: none;
+      opacity: 0;
+    }
+  }
+  .motion-sheet[data-state="closed"],
+  .motion-menu[data-state="closed"],
+  .motion-pop[data-state="closed"] {
+    transform: none;
+    opacity: 0;
+  }
+}
+
 @keyframes trip-loading-pop {
   from {
     opacity: 0;
-    transform: scale(0.6) rotate(-12deg);
+    transform: scale(0.9) rotate(-6deg);
   }
   to {
     opacity: 1;
@@ -230,11 +395,24 @@ html[data-theme="dark"] .signin-apple {
 }
 
 .trip-loading-icon {
-  animation: trip-loading-pop 0.35s ease-out;
+  animation: trip-loading-pop 0.3s var(--ease-out);
 }
 
+/* Reduced motion: fewer and gentler, not zero. Keep colour and opacity, drop
+   movement and pulsing. */
 @media (prefers-reduced-motion: reduce) {
-  .trip-loading-icon {
+  .trip-loading-icon,
+  .animate-pulse {
     animation: none;
+  }
+
+  .waze-btn-primary:active,
+  .waze-btn-secondary:active,
+  .waze-chip:active {
+    transform: none;
+  }
+
+  .active\:scale-95:active {
+    scale: none;
   }
 }

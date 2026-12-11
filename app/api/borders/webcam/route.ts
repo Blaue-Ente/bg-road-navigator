@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getBorderWebcam } from "@/lib/api-clients/border-webcams";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 const WebcamQuerySchema = z.object({
   crossing_id: z.string().optional(),
 });
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "webcam", 30);
+  if (limited) return limited;
   try {
     const crossingId = request.nextUrl.searchParams.get("crossing_id");
     const parsed = WebcamQuerySchema.safeParse({ crossing_id: crossingId });

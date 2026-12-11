@@ -27,6 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export default async function RootLayout({
@@ -43,7 +44,6 @@ export default async function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
-        <meta name="theme-color" content="#F3F5F8" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
           name="apple-mobile-web-app-status-bar-style"
@@ -52,7 +52,7 @@ export default async function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var r=localStorage.getItem('bg-road-theme');var s='light';if(r){var t=JSON.parse(r);if(t&&t.state&&(t.state.scheme==='light'||t.state.scheme==='dark'))s=t.state.scheme;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){s='dark';}document.documentElement.dataset.theme=s;document.documentElement.style.colorScheme=s;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',s==='dark'?'#0b0f14':'#f3f5f8');}catch(e){}})();",
+              "(function(){try{var r=localStorage.getItem('bg-road-theme');var s='light';if(r){var t=JSON.parse(r);if(t&&t.state&&(t.state.scheme==='light'||t.state.scheme==='dark'))s=t.state.scheme;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){s='dark';}document.documentElement.dataset.theme=s;document.documentElement.style.colorScheme=s;document.querySelectorAll('meta[name=\"theme-color\"]').forEach(function(m){m.setAttribute('content',s==='dark'?'#0b0f14':'#f3f5f8');});}catch(e){}})();",
           }}
         />
         <script

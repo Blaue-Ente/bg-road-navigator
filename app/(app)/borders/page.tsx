@@ -175,9 +175,11 @@ function BorderPageContent() {
                     {pinnedIds.includes(border.crossing_id) ? m.borderPins.unpin : m.borderPins.pin}
                   </button>
                 </div>
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <BorderCard border={border} />
-                  <div className="flex flex-col items-end gap-1">
+                <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0 sm:flex-1">
+                    <BorderCard border={border} />
+                  </div>
+                  <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
                     <p className="text-[10px] text-[var(--waze-text-muted)]">{m.home.waitNow}</p>
                     <BorderWaitBadge
                       waitMinutes={border.wait_time_cars}
@@ -318,7 +320,7 @@ function BorderPageContent() {
               {m.borderPins.pinnedTitle}
             </h2>
             <p className="mb-2 text-xs text-[var(--waze-text-muted)]">{m.borderPins.pinnedHint}</p>
-            <div className="grid gap-4">{split.pinned.map(renderBorder)}</div>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4">{split.pinned.map(renderBorder)}</div>
           </section>
         )}
         {pinNote && (
@@ -410,7 +412,7 @@ function BorderPageContent() {
         {split.pinned.length > 0 && (
           <h2 className="mb-2 text-sm font-semibold text-[var(--waze-text)]">{m.borderPins.others}</h2>
         )}
-        <div className="grid gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
           {displayedBorders.length === 0 ? (
             <p className="text-center text-sm text-[var(--waze-text-secondary)]">{m.bordersPage.msg263c0ce6e0}</p>
           ) : shownRest.length === 0 ? (

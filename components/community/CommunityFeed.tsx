@@ -169,12 +169,11 @@ export function CommunityFeed({
         <>
           <button
             type="button"
-            className="fixed inset-0 z-40 bg-black/50"
+            className="motion-backdrop fixed inset-0 z-40 bg-black/50"
             onClick={() => setSelectedPin(null)}
             aria-label={m.nav.close}
           />
-          <div className="fixed bottom-0 left-0 right-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-3xl border-t border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-8">
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--waze-text-muted)]/40" />
+          <div className="motion-sheet fixed bottom-0 left-0 right-0 z-50 max-h-[80svh] overflow-y-auto rounded-t-3xl border-t border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-[var(--waze-text)]">
                 {selectedPin.title}

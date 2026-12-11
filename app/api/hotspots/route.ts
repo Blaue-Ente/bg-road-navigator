@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hotspotsInBbox, loadHotspotFile } from "@/lib/hotspots/load";
 import { attributionsFor } from "@/lib/hotspots/sources";
+import { limitOr429 } from "@/lib/server/rate-limit";
 
 export async function GET(request: NextRequest) {
+  const limited = limitOr429(request, "hotspots", 60);
+  if (limited) return limited;
   const file = loadHotspotFile();
   const credits = attributionsFor(
     file.hotspots.map((hotspot) => hotspot.source_id)

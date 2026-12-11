@@ -59,3 +59,28 @@ export function filterLicensedPpids(
     return isLicensedCheckpointOrigin(byPpid.get(ppid));
   });
 }
+
+/**
+ * Terms 6.2 (and Nakordoni's answer on ticket #433): every checkpoint id kept in
+ * code is checked against the directory at least every 30 days, and an id that
+ * is no longer listed is not used. The id is checked in the directory of the
+ * neighbouring market (the side that is not Bulgaria, 12), which lists the
+ * Bulgarian crossings to it. With no directory for that market the id is kept,
+ * so a failed directory fetch never switches crossings off.
+ */
+export function dropMissingFromDirectory(
+  ppids: string[],
+  directories: Map<number, Set<string>>,
+  sidesOf: (ppid: string) => { origin: number; destination: number } | null
+): { kept: string[]; dropped: string[] } {
+  const kept: string[] = [];
+  const dropped: string[] = [];
+  for (const ppid of ppids) {
+    const sides = sidesOf(ppid);
+    const neighbour = sides ? (sides.origin === 12 ? sides.destination : sides.origin) : null;
+    const list = neighbour != null ? directories.get(neighbour) : undefined;
+    if (!list || list.size === 0 || list.has(ppid)) kept.push(ppid);
+    else dropped.push(ppid);
+  }
+  return { kept, dropped };
+}

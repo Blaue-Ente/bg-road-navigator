@@ -393,7 +393,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     <section
       aria-label={m.trip.title}
       data-trip-dashboard
-      className="pointer-events-auto fixed inset-x-3 z-30 max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]"
+      className="pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]"
     >
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--waze-accent-text)]">

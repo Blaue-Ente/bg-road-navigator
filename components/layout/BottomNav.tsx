@@ -58,7 +58,7 @@ export function BottomNav() {
               aria-current={isActive ? "page" : undefined}
             >
               <item.Icon size={20} />
-              <span className="text-xs font-medium leading-none">
+              <span className="max-w-full text-center text-xs font-medium leading-tight [overflow-wrap:anywhere]">
                 {item.label}
               </span>
             </Link>
@@ -77,7 +77,7 @@ export function BottomNav() {
           aria-controls="app-menu"
         >
           <MoreIcon size={20} />
-          <span className="text-xs font-medium leading-none">{m.nav.more}</span>
+          <span className="max-w-full text-center text-xs font-medium leading-tight [overflow-wrap:anywhere]">{m.nav.more}</span>
         </button>
       </div>
     </nav>

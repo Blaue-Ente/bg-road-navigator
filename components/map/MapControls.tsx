@@ -12,6 +12,7 @@ import {
 import { LocateIcon, PlusIcon, MinusIcon } from "@/components/icons/NavIcons";
 import { LayerPanel } from "@/components/map/LayerPanel";
 import { useMapStore } from "@/lib/stores/map.store";
+import { usePresence } from "@/lib/hooks/usePresence";
 
 export interface MapControlsProps {
   map: Map | null;
@@ -86,6 +87,8 @@ export function MapControls({ map }: MapControlsProps) {
     setLayersPanelOpen(!layersOpen);
   }, [layersOpen, setLayersPanelOpen]);
 
+  const layersPresence = usePresence(layersOpen, 150);
+
   return (
     <>
       {layersOpen ? (
@@ -127,10 +130,12 @@ export function MapControls({ map }: MapControlsProps) {
           </span>
         </ControlButton>
 
-        {layersOpen ? (
+        {layersPresence.mounted ? (
           <div
             data-tap="layers-panel-desktop"
-            className="relative z-[50] hidden w-[min(18rem,calc(100vw-1.5rem))] md:block"
+            data-state={layersPresence.state}
+            inert={!layersOpen}
+            className="motion-pop relative z-[50] hidden w-[min(18rem,calc(100vw-1.5rem))] [--motion-origin:top_right] md:block"
             style={{
               maxHeight:
                 "min(70vh, calc(100dvh - 9rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)))",
@@ -151,10 +156,12 @@ export function MapControls({ map }: MapControlsProps) {
         )}
       </div>
 
-      {layersOpen ? (
+      {layersPresence.mounted ? (
         <div
           data-tap="layers-panel-mobile"
-          className="pointer-events-auto fixed right-3 z-[50] max-md:block md:hidden"
+          data-state={layersPresence.state}
+          inert={!layersOpen}
+          className="motion-pop pointer-events-auto fixed right-3 z-[50] [--motion-origin:top_right] max-md:block md:hidden"
           style={{
             top: "calc(5.75rem + env(safe-area-inset-top, 0px))",
             maxHeight:

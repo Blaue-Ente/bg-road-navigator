@@ -36,10 +36,10 @@ export function RouteBottomSheet({ route, className = "" }: RouteBottomSheetProp
       data-overlay-slot="bottom-sheet"
       className={`pointer-events-none w-full max-w-[min(22rem,calc(100vw-1.5rem))] md:max-w-[21rem] ${className}`.trim()}
     >
-      <div className="pointer-events-auto overflow-hidden rounded-2xl waze-panel transition-all">
+      <div className="pointer-events-auto overflow-hidden rounded-2xl waze-panel">
         <div className="flex w-full items-start gap-3 px-4 py-3">
           <div
-            className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--waze-accent-muted)]"
+            className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--waze-accent-muted)] tabular-nums"
             aria-hidden
           >
             <span className="text-lg font-bold leading-none text-[var(--waze-accent-text)]">

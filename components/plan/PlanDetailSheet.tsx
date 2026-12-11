@@ -156,7 +156,7 @@ export function PlanDetailSheet() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="plan-sheet-title"
-        className="plan-sheet pointer-events-auto absolute inset-0 flex flex-col overflow-y-auto bg-[var(--waze-bg)] shadow-2xl md:inset-y-3 md:right-3 md:left-auto md:w-[min(44rem,calc(100vw-24rem))] md:rounded-3xl md:border md:border-[var(--waze-border)]"
+        className="plan-sheet motion-panel pointer-events-auto absolute inset-0 flex flex-col overflow-y-auto bg-[var(--waze-bg)] shadow-2xl md:inset-y-3 md:right-3 md:left-auto md:w-[min(44rem,calc(100vw-24rem))] md:rounded-3xl md:border md:border-[var(--waze-border)]"
       >
         <div className="sticky top-0 z-10 border-b border-[var(--waze-border)] bg-[var(--waze-surface)] px-4 py-3">
           <div className="flex items-start justify-between gap-3">

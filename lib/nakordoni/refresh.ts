@@ -20,6 +20,7 @@ import {
   BORDER_V4_PAIRS,
   corridorCheckpoints,
   DIRECTORY_COUNTRIES,
+  dropMissingFromDirectory,
   filterLicensedPpids,
 } from "@/lib/nakordoni/corridor";
 import {
@@ -27,6 +28,7 @@ import {
   parseDirectoryOrigins,
   parseMultiQueues,
 } from "@/lib/nakordoni/parse";
+import { checkpointSides } from "@/lib/nakordoni/markets";
 import {
   applyCacheAge,
   buildCorridorRefreshJobs,
@@ -193,7 +195,15 @@ async function licensedPpids(
   const origins = directories.flatMap((row) =>
     parseDirectoryOrigins(row.payload)
   );
-  return filterLicensedPpids(base, origins);
+  const byCountry = new Map<number, Set<string>>();
+  for (const row of directories) {
+    const country = Number(row.key.slice("directory:".length));
+    if (!Number.isFinite(country)) continue;
+    const ids = parseDirectoryOrigins(row.payload).map((item) => item.ppid);
+    if (ids.length > 0) byCountry.set(country, new Set(ids));
+  }
+  const listed = dropMissingFromDirectory(base, byCountry, checkpointSides).kept;
+  return filterLicensedPpids(listed, origins);
 }
 
 async function fetchOne(

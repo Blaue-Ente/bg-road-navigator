@@ -7,7 +7,13 @@ import {
   useSetLocale,
 } from "@/components/i18n/LocaleProvider";
 
-export function LocaleSwitcher({ className = "" }: { className?: string }) {
+export function LocaleSwitcher({
+  className = "",
+  selectClassName = "min-w-[9.5rem]",
+}: {
+  className?: string;
+  selectClassName?: string;
+}) {
   const locale = useLocale();
   const setLocale = useSetLocale();
   const m = useMessages();
@@ -26,7 +32,7 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
             setLocale(next as Locale);
           }
         }}
-        className="min-h-11 min-w-[9.5rem] rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 py-2 text-sm text-[var(--waze-text)]"
+        className={`min-h-11 ${selectClassName} rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 py-2 text-sm text-[var(--waze-text)]`}
       >
         {LOCALES.map((code) => (
           <option key={code} value={code}>

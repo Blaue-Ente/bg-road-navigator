@@ -100,7 +100,6 @@ export function MapExperience() {
     mapInstance.flyTo({
       center: [flyRequest.lng, flyRequest.lat],
       zoom: flyRequest.zoom,
-      essential: true,
     });
   }, [mapInstance, flyRequest]);
 
