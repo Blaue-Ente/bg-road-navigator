@@ -916,7 +916,10 @@
     "languageLabel": "Dil",
     "themeDarkShort": "Koyu",
     "themeLabel": "Tema",
-    "themeLightShort": "Açık"
+    "themeLightShort": "Açık",
+    "about": "Priberi.me hakkında",
+    "aboutText": "Rota planlama, sınırlar, vinyetler, yakıt ve sürücü bildirimleri tek yerde.",
+    "contact": "Bize ulaşın"
   },
   "mapControls": {
     "onlyThis": "Sadece bu",
@@ -1005,5 +1008,9 @@
     "ogStays": "Mola ve konaklama",
     "ogVignettes": "Vinyet ve otoyol ücreti",
     "ogWeather": "Yol boyunca hava durumu"
+  },
+  "brand": {
+    "home": "Priberi.me – haritaya dön",
+    "tagline": "Avrupa'daki Bulgarlar için yol arkadaşı"
   }
 }

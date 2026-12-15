@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { unitsFrom } from "@/lib/i18n/units";
 import { formatDuration } from "@/lib/utils/route-planner";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { PinDropButton } from "@/components/community/PinDropButton";
 import { PinComposer } from "@/components/community/PinComposer";
 import { MenuIcon, SearchIcon } from "@/components/icons/NavIcons";
@@ -70,6 +71,13 @@ export default function MapPage() {
         </div>
 
         <LocaleOffer placement="map" />
+
+        {!activeRoute && (
+          <p className="pointer-events-none mt-2 ml-14 w-fit max-w-[calc(100%-3.5rem)] rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] py-1 pr-3 pl-1 shadow-sm">
+            <BrandMark size={22} nameClassName="text-sm" />
+            <span className="sr-only"> – {m.brand.tagline}</span>
+          </p>
+        )}
 
         {activeRoute && (
           <p className="pointer-events-none mt-2 ml-14 w-fit max-w-[calc(100%-3.5rem)] truncate rounded-full bg-[var(--waze-surface)] px-3 py-1 text-xs text-[var(--waze-text-secondary)] shadow-sm">

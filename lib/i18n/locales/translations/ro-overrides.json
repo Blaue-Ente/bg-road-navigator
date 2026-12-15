@@ -919,7 +919,10 @@
     "languageLabel": "Limbă",
     "themeDarkShort": "Întunecată",
     "themeLabel": "Temă",
-    "themeLightShort": "Luminoasă"
+    "themeLightShort": "Luminoasă",
+    "about": "Despre Priberi.me",
+    "aboutText": "Planificarea rutei, frontiere, viniete, carburant și semnalări de la șoferi, într-un singur loc.",
+    "contact": "Contactează-ne"
   },
   "mapControls": {
     "onlyThis": "Doar asta",
@@ -1008,5 +1011,9 @@
     "ogStays": "Pauze și cazare",
     "ogVignettes": "Viniete și taxe",
     "ogWeather": "Vremea pe drum"
+  },
+  "brand": {
+    "home": "Priberi.me – înapoi la hartă",
+    "tagline": "Asistent de drum pentru bulgarii din Europa"
   }
 }

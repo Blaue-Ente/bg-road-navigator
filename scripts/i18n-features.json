@@ -3484,5 +3484,35 @@
   "Who provides Priberi.me: name, address and contact.",
   "Priberi.me'yi kim sağlıyor: ad, adres ve iletişim.",
   "Cine oferă Priberi.me: nume, adresă și contact."
+ ],
+ "brand.tagline": [
+  "Пътен помощник за българи в Европа",
+  "Road companion for Bulgarians in Europe",
+  "Avrupa'daki Bulgarlar için yol arkadaşı",
+  "Asistent de drum pentru bulgarii din Europa"
+ ],
+ "brand.home": [
+  "Priberi.me – към картата",
+  "Priberi.me – back to the map",
+  "Priberi.me – haritaya dön",
+  "Priberi.me – înapoi la hartă"
+ ],
+ "settings.about": [
+  "За Priberi.me",
+  "About Priberi.me",
+  "Priberi.me hakkında",
+  "Despre Priberi.me"
+ ],
+ "settings.aboutText": [
+  "Планиране на пътя, граници, винетки, гориво и сигнали от шофьори – на едно място.",
+  "Route planning, borders, vignettes, fuel and driver reports in one place.",
+  "Rota planlama, sınırlar, vinyetler, yakıt ve sürücü bildirimleri tek yerde.",
+  "Planificarea rutei, frontiere, viniete, carburant și semnalări de la șoferi, într-un singur loc."
+ ],
+ "settings.contact": [
+  "Връзка с нас",
+  "Contact us",
+  "Bize ulaşın",
+  "Contactează-ne"
  ]
 }
