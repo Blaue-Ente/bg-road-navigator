@@ -97,6 +97,7 @@ export default function TipsPage() {
             type="button"
             data-tap="tips-country-chip"
             onClick={() => setCountry("all")}
+            aria-pressed={country === "all"}
             className={`inline-flex min-h-11 items-center waze-chip ${country === "all" ? "waze-chip-active" : ""}`}
           >
             {m.tipsPage.allCountries}
@@ -107,6 +108,7 @@ export default function TipsPage() {
               key={code}
               data-tap="tips-country-chip"
               onClick={() => setCountry(code)}
+              aria-pressed={country === code}
               className={`inline-flex min-h-11 items-center waze-chip ${country === code ? "waze-chip-active" : ""}`}
             >
               {countryName(code, locale)}
@@ -154,11 +156,15 @@ export default function TipsPage() {
           </WazeCard>
         )}
 
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-muted)]">
+          {m.tipsPage.topicsTitle}
+        </p>
         <div className="mb-6 flex flex-wrap gap-2">
           <button
             type="button"
             data-tap="tips-category-chip"
             onClick={() => setFilter("all")}
+            aria-pressed={filter === "all"}
             className={`inline-flex min-h-11 items-center waze-chip ${filter === "all" ? "waze-chip-active" : ""}`}
           >{m.tipsPage.msg109b6e8542}</button>
           {CATEGORIES.map((cat) => (
@@ -167,6 +173,7 @@ export default function TipsPage() {
               key={cat}
               data-tap="tips-category-chip"
               onClick={() => setFilter(cat)}
+              aria-pressed={filter === cat}
               className={`inline-flex min-h-11 items-center waze-chip ${filter === cat ? "waze-chip-active" : ""}`}
             >
               {categoryLabel(locale, cat)}

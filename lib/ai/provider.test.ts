@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiConfig, chatText, extraBodyFromEnv, openRouterConfig } from "@/lib/ai/provider";
+import { aiConfig, aiSetup, chatText, extraBodyFromEnv, openRouterConfig } from "@/lib/ai/provider";
 
 const config = { url: "https://ai.example/v1/chat", key: "secret-key", model: "m" };
 const reply = (status: number, body: unknown) =>
@@ -108,5 +108,45 @@ describe("aiConfig", () => {
       aiConfig(env({ AI_PROVIDER: "openrouter", OPENROUTER_API_KEY: "k", AI_MODEL: "x/y:free" }))?.model
     ).toBe("x/y:free");
     expect(aiConfig(env({ AI_PROVIDER: "openrouter" }))).toBeNull();
+  });
+  it("treats a blank setting as unset", () => {
+    expect(aiConfig(env({ AI_API_KEY: " ", NVIDIA_API_KEY: "n", AI_BASE_URL: "", AI_MODEL: "" }))).toEqual({
+      url: "https://integrate.api.nvidia.com/v1/chat/completions",
+      key: "n",
+      model: "mistralai/mistral-large-4-1t-a52b",
+    });
+  });
+});
+
+describe("aiSetup", () => {
+  const env = (value: Record<string, string>) => value as unknown as NodeJS.ProcessEnv;
+  it("names NVIDIA by default, also when nothing is set", () => {
+    expect(aiSetup(env({}))).toEqual({ texts: "nvidia", separateNvidia: false });
+    expect(aiSetup(env({ NVIDIA_API_KEY: "n" }))).toEqual({ texts: "nvidia", separateNvidia: false });
+  });
+
+  it("names OpenRouter when the texts run there, and NVIDIA as well while its key is set", () => {
+    expect(
+      aiSetup(env({ AI_PROVIDER: "openrouter", OPENROUTER_API_KEY: "k", NVIDIA_API_KEY: "n" }))
+    ).toEqual({ texts: "openrouter", separateNvidia: true });
+    expect(aiSetup(env({ AI_PROVIDER: "openrouter", OPENROUTER_API_KEY: "k" }))).toEqual({
+      texts: "openrouter",
+      separateNvidia: false,
+    });
+    // Switched to OpenRouter without its key: the texts are off, the car lookup stays on NVIDIA.
+    expect(aiSetup(env({ AI_PROVIDER: "openrouter", NVIDIA_API_KEY: "n" }))).toEqual({
+      texts: "nvidia",
+      separateNvidia: false,
+    });
+  });
+
+  it("calls any other address the operator's own provider", () => {
+    expect(
+      aiSetup(env({ AI_API_KEY: "a", AI_BASE_URL: "https://llm.example.com/v1/chat/completions" }))
+    ).toEqual({ texts: "other", separateNvidia: false });
+    expect(aiSetup(env({ AI_API_KEY: "a", AI_BASE_URL: "not a url" })).texts).toBe("other");
+    expect(
+      aiSetup(env({ AI_API_KEY: "a", AI_BASE_URL: "https://integrate.api.nvidia.com/v1/chat/completions" })).texts
+    ).toBe("nvidia");
   });
 });

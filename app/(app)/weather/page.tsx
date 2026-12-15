@@ -66,7 +66,7 @@ export default function WeatherPage() {
   return (
     <div className="waze-page">
       <div
-        className={`mx-auto ${activeRoute ? "max-w-4xl" : "max-w-2xl text-center"}`}
+        className={`mx-auto ${activeRoute ? "max-w-4xl" : "max-w-2xl"}`}
       >
         <PageHeader
           title={m.weatherPage.msg74a4274aa2}
@@ -74,7 +74,7 @@ export default function WeatherPage() {
         />
 
         {!activeRoute ? (
-          <WazeCard className="py-8">
+          <WazeCard className="py-8 text-center">
             <p className="text-[var(--waze-text-secondary)]">
               {m.weatherPage.msg696d34d97f}
             </p>

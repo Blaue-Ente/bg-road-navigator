@@ -1,0 +1,137 @@
+import type { Metadata } from "next";
+import { productName } from "@/lib/constants/brand";
+import { catalog, type Locale } from "@/lib/i18n/locale";
+import type { MessageCatalog } from "@/lib/i18n/locales/bg";
+
+/** Open Graph locale per app language. */
+export const OG_LOCALE: Record<Locale, string> = {
+  bg: "bg_BG",
+  en: "en_GB",
+  tr: "tr_TR",
+  ro: "ro_RO",
+};
+
+export type PageKey =
+  | "borders"
+  | "route"
+  | "fuel"
+  | "vignettes"
+  | "emergency"
+  | "community"
+  | "weather"
+  | "hotels"
+  | "tips"
+  | "privacy"
+  | "terms"
+  | "settings"
+  | "profile"
+  | "setup"
+  | "planAi"
+  | "login"
+  | "register";
+
+interface PageText {
+  title: string;
+  description?: string;
+}
+
+interface PageSpec {
+  /** Canonical path; private pages have none. */
+  path?: string;
+  /** Private pages (account, device settings) stay out of search results. */
+  noindex?: boolean;
+  text: (m: MessageCatalog) => PageText;
+}
+
+/** Titles and descriptions reuse each page's own heading and subtitle. */
+export const PAGE_SPECS: Record<PageKey, PageSpec> = {
+  borders: {
+    path: "/borders",
+    text: (m) => ({ title: m.bordersPage.msgf071ab10f5, description: m.bordersPage.msgdf64f77529 }),
+  },
+  route: {
+    path: "/route",
+    text: (m) => ({ title: m.planning.title, description: m.planning.subtitle }),
+  },
+  fuel: {
+    path: "/fuel",
+    text: (m) => ({ title: m.fuelPage.title, description: m.seo.fuelDescription }),
+  },
+  vignettes: {
+    path: "/vignettes",
+    text: (m) => ({ title: m.vignettesPage.msg4980c1700f, description: m.vignettesPage.msg61bc1e4109 }),
+  },
+  emergency: {
+    path: "/emergency",
+    text: (m) => ({ title: m.emergencyPage.msg4ef1670a33, description: m.emergencyPage.msgc24fe9a6dc }),
+  },
+  community: {
+    path: "/community",
+    text: (m) => ({ title: m.nav.community, description: m.communityPage.msgef654c97bc }),
+  },
+  weather: {
+    path: "/weather",
+    text: (m) => ({ title: m.weatherPage.msg74a4274aa2, description: m.seo.weatherDescription }),
+  },
+  hotels: {
+    path: "/hotels",
+    text: (m) => ({ title: m.hotelsPage.msg06e21a5dc4, description: m.hotelsPage.msgc83074c070 }),
+  },
+  tips: {
+    path: "/tips",
+    text: (m) => ({ title: m.tipsPage.msgcb7f53d0f7, description: m.tipsPage.msg383b242ccf }),
+  },
+  privacy: {
+    path: "/privacy",
+    text: (m) => ({ title: m.legal.privacyTitle, description: m.legal.privacyDescription }),
+  },
+  terms: {
+    path: "/terms",
+    text: (m) => ({ title: m.legal.termsTitle, description: m.legal.termsDescription }),
+  },
+  settings: {
+    noindex: true,
+    text: (m) => ({ title: m.settings.title, description: m.settings.subtitle }),
+  },
+  profile: {
+    noindex: true,
+    text: (m) => ({ title: m.profilePage.msga5d9b9afd3, description: m.profilePage.msgb494b3b3d6 }),
+  },
+  setup: {
+    noindex: true,
+    text: (m) => ({ title: m.nav.services }),
+  },
+  planAi: {
+    noindex: true,
+    text: (m) => ({ title: m.aiPlan.title }),
+  },
+  login: {
+    noindex: true,
+    text: (m) => ({ title: m.login.title, description: m.seo.loginDescription }),
+  },
+  register: {
+    noindex: true,
+    text: (m) => ({ title: m.login.register, description: m.seo.loginDescription }),
+  },
+};
+
+/**
+ * Title, description and canonical path for one page. The root layout adds the
+ * "· product" suffix, the shared Open Graph fields and the share image; social
+ * titles and descriptions follow these (Next fills them from the document).
+ */
+export function pageMetadata(key: PageKey, locale: Locale): Metadata {
+  const spec = PAGE_SPECS[key];
+  const { title, description } = spec.text(catalog(locale));
+  return {
+    title,
+    ...(description ? { description } : {}),
+    ...(spec.path ? { alternates: { canonical: spec.path } } : {}),
+    ...(spec.noindex ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
+/** The document title the root layout uses when a page names none (the map). */
+export function homeTitle(locale: Locale): string {
+  return `${productName(locale)} — ${catalog(locale).brand.tagline}`;
+}

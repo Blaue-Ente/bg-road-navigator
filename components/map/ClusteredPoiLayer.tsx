@@ -10,6 +10,7 @@ import {
   poiIconId,
   type PoiIcon,
 } from "@/lib/map/poi-icons";
+import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 
 export interface ClusterPoi {
   id: string;
@@ -147,7 +148,11 @@ export function ClusteredPoiLayer({
       filter: ["has", "point_count"],
       layout: {
         "text-field": ["get", "point_count_abbreviated"],
+        "text-font": MAP_LABEL_FONT,
         "text-size": 12,
+        // Every cluster keeps its number, even where it touches a town name.
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
       },
       paint: { "text-color": "#0b0f14" },
     });
@@ -187,7 +192,7 @@ export function ClusteredPoiLayer({
       layout: {
         "text-field": ["get", "glyph"],
         "text-size": 11,
-        "text-font": ["Noto Sans Bold"],
+        "text-font": MAP_LABEL_FONT,
       },
       paint: { "text-color": "#ffffff" },
     });

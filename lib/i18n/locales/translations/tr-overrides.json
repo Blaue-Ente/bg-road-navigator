@@ -64,7 +64,8 @@
     "factVignette": "Resmî yol ücreti sitesi",
     "factWinter": "Kış: {summary}",
     "factsTitle": "{country} kısaca",
-    "generalTitle": "Genel ipuçları"
+    "generalTitle": "Genel ipuçları",
+    "topicsTitle": "Konular"
   },
   "planner": {
     "stops": {
@@ -412,7 +413,11 @@
     "subtitleNearPlace": "Seçilen bölge civarında benzin ve şarj",
     "loadError": "Yakıt ve şarj istasyonu verileri yüklenemedi.",
     "msg3435c7cdc4": "Yakıt ve şarj istasyonu verileri yüklenemedi.",
-    "title": "Yakıt ve şarj istasyonları"
+    "title": "Yakıt ve şarj istasyonları",
+    "askLocation": "Sofya bölgesi gösteriliyor. Yakınınızdaki istasyonları görmek için konum izni verin.",
+    "nearMe": "Yakınımda",
+    "subtitleNearYou": "Yakınınızdaki benzin istasyonları ve şarj noktaları",
+    "subtitleSofia": "Sofya çevresindeki benzin istasyonları ve şarj noktaları"
   },
   "fuelEstimate": {
     "costLine": "{amount} {unit} · ≈ {cost}"
@@ -907,12 +912,17 @@
     "subtitle": "Tema, dil, konum, bildirimler ve hangi verileri sakladığımız.",
     "themeDark": "Koyu tema",
     "themeLight": "Açık tema",
-    "title": "Ayarlar"
+    "title": "Ayarlar",
+    "languageLabel": "Dil",
+    "themeDarkShort": "Koyu",
+    "themeLabel": "Tema",
+    "themeLightShort": "Açık"
   },
   "mapControls": {
     "onlyThis": "Sadece bu",
     "allKinds": "Tümü",
-    "moreOptions": "Daha fazla seçenek"
+    "moreOptions": "Daha fazla seçenek",
+    "dismiss": "Mesajı gizle"
   },
   "aiPlan": {
     "back": "Plana dön",
@@ -953,7 +963,7 @@
     "busyLight": "Rahat (15 dk'ya kadar)",
     "busyMedium": "Orta (15–45 dk)",
     "clear": "Filtreleri temizle",
-    "country": "Ülke 1",
+    "country": "Ülke",
     "max": "En fazla 3 sabit kapı. Başka birini sabitlemek için birini kaldırın.",
     "noMatch": "Bu filtrelere uyan kapı yok.",
     "others": "Diğer kapılar",
@@ -966,5 +976,31 @@
     "unpin": "Sabitlemeyi kaldır",
     "anyNeighbour": "Hepsi",
     "neighbour": "Komşusu"
+  },
+  "legal": {
+    "accept": "Devam ederek {terms} ve {privacy} kabul etmiş olursunuz.",
+    "acceptPrivacy": "gizlilik politikasını",
+    "acceptTerms": "kullanım koşullarını",
+    "englishOnly": "Bu metin şimdilik yalnızca İngilizce olarak sunulmaktadır.",
+    "operatorMissing": "İşletmecinin adı, adresi ve e-postası henüz girilmedi (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+    "privacy": "Gizlilik",
+    "privacyDescription": "BG Road Navigator hangi verileri neden topluyor, ne kadar saklıyor ve bunları nasıl indirip silebilirsiniz.",
+    "privacyTitle": "Gizlilik politikası",
+    "readPrivacy": "Gizlilik politikasını okuyun",
+    "terms": "Kullanım koşulları",
+    "termsDescription": "BG Road Navigator kullanım koşulları: ücretsiz hizmet, yaklaşık veriler ve sürücü bildirimleri için kurallar.",
+    "termsTitle": "Kullanım koşulları",
+    "updated": "Son güncelleme: {date}"
+  },
+  "seo": {
+    "fuelDescription": "Rotanız boyunca ve yakınınızdaki akaryakıt ve şarj istasyonları; bilinen yerlerde fiyatlar ve ülke ortalamaları.",
+    "homeDescription": "Avrupa'daki Bulgarlar için ücretsiz yol yardımcısı: canlı sınır kuyrukları, molalı ve konaklamalı yol planı, vinyetler, yakıt, hava durumu ve sürücü bildirimleri.",
+    "loginDescription": "Favori yerleri, rotaları ve kontrol listelerini saklamak ve yol bildirimi göndermek için giriş yapın.",
+    "weatherDescription": "Geçeceğiniz saate göre yol boyunca hava tahmini: yağmur, kar, rüzgâr ve riskli geçitler.",
+    "ogBorders": "Canlı sınır bekleme",
+    "ogFuel": "Yakıt ve şarj",
+    "ogStays": "Mola ve konaklama",
+    "ogVignettes": "Vinyet ve otoyol ücreti",
+    "ogWeather": "Yol boyunca hava durumu"
   }
 }

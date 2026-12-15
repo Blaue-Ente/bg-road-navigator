@@ -28,6 +28,7 @@ export default function ProfilePage() {
   const locale = useLocale();
   const session = useUserStore((s) => s.session);
   const profile = useUserStore((s) => s.profile);
+  const sessionLoading = useUserStore((s) => s.isLoading);
   const router = useRouter();
   const { enabled: isOperator, enable: enableOperator } = useOperatorMode();
   const [tapCount, setTapCount] = useState(0);
@@ -51,8 +52,6 @@ export default function ProfilePage() {
           title={m.profilePage.msga5d9b9afd3}
           subtitle={m.profilePage.msgb494b3b3d6}
         />
-
-        <LocationSettings />
 
         <RequireAuth reason={m.profilePage.msg80b1a91f81}>
           <WazeCard>
@@ -81,6 +80,7 @@ export default function ProfilePage() {
           <UserServicesPanel />
           <SavedRoutesPanel />
           <SavedPlacesPanel />
+          <LocationSettings />
 
           <p className="pb-2 text-center text-xs text-[var(--waze-text-muted)]">
             <Link
@@ -98,6 +98,9 @@ export default function ProfilePage() {
             </button>
           </p>
         </RequireAuth>
+
+        {/* A guest sees the sign-in card first, then the location settings. */}
+        {!session && !sessionLoading ? <LocationSettings /> : null}
       </div>
     </div>
   );

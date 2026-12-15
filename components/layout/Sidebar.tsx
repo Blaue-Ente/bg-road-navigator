@@ -142,6 +142,24 @@ export function Sidebar() {
           )}
           <ThemeToggle />
         </nav>
+
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-1 border-t border-[var(--waze-border)] pt-3 text-xs text-[var(--waze-text-muted)]">
+          <Link
+            href="/privacy"
+            onClick={closeMenu}
+            className="inline-flex min-h-11 items-center px-2 hover:text-[var(--waze-text)]"
+          >
+            {m.legal.privacy}
+          </Link>
+          <span aria-hidden>·</span>
+          <Link
+            href="/terms"
+            onClick={closeMenu}
+            className="inline-flex min-h-11 items-center px-2 hover:text-[var(--waze-text)]"
+          >
+            {m.legal.terms}
+          </Link>
+        </p>
       </aside>
     </>
   );

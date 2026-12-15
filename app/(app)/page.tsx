@@ -32,7 +32,7 @@ export default function MapPage() {
     <>
       <h1 className="sr-only">{m.home.title}</h1>
       <div
-        className="pointer-events-none absolute top-0 left-0 z-30 w-full px-3 md:w-[380px]"
+        className="pointer-events-none absolute top-0 left-0 z-30 w-full px-3 md:w-[420px]"
         style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
       >
         <div className="flex items-center gap-2">
@@ -47,8 +47,10 @@ export default function MapPage() {
             <MenuIcon size={20} />
           </button>
 
+          {/* The compact pill leaves the search room for its text (the full
+              select squeezed it to one letter on wide screens). */}
           <div className="pointer-events-auto hidden shrink-0 sm:block">
-            <LocaleSwitcher />
+            <LocaleSwitcher compact className="h-12 bg-[var(--waze-surface)] shadow-sm" />
           </div>
 
           <Link
@@ -56,7 +58,7 @@ export default function MapPage() {
             className="pointer-events-auto relative block h-12 min-w-0 flex-1 rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] shadow-sm sm:min-w-0"
           >
             <SearchIcon className="absolute top-3.5 left-3 text-[var(--waze-accent-text)]" />
-            <p className="m-0 h-12 truncate pr-24 pl-11 text-base font-medium leading-[48px] text-[var(--waze-text)]">
+            <p className="m-0 h-12 truncate pr-[5.5rem] pl-11 text-base font-medium leading-[48px] text-[var(--waze-text)]">
               {activeRoute
                 ? `${activeRoute.origin.label} → ${activeRoute.destination.label}`
                 : m.home.whereTo}

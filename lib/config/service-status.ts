@@ -2,11 +2,17 @@
  * Server-side service readiness flags (booleans only — never leak secrets).
  */
 
+import { aiConfig, aiSetup } from "@/lib/ai/provider";
 import { ociGeoEnvState } from "@/lib/api-clients/oci-geo";
 import { hereKey } from "@/lib/api-clients/here-traffic";
 import { routeStackConfig } from "@/lib/api-clients/routestack";
 import { tripadvisorKey } from "@/lib/api-clients/tripadvisor";
 import { isDatabaseConfigured } from "@/lib/db";
+import {
+  OPERATOR_ENV,
+  operatorComplete,
+  operatorDetails,
+} from "@/lib/legal/operator";
 import { readPoiConfig } from "@/lib/poi/config";
 
 export type ServiceId =
@@ -29,7 +35,8 @@ export type ServiceId =
   | "oci_poi"
   | "cron_warm"
   | "fuelo"
-  | "app_url";
+  | "app_url"
+  | "operator";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -50,6 +57,49 @@ function hasEnv(name: string): boolean {
 }
 
 /** Ordered catalog for setup UI + status API. */
+/**
+ * The AI texts: NVIDIA by default, or the provider the server is switched to
+ * (AI_PROVIDER=openrouter, or AI_BASE_URL), so the setup page shows the one in use.
+ */
+function aiStatusItem(): ServiceStatusItem {
+  const env = process.env;
+  const texts = aiSetup(env).texts;
+  const configured = Boolean(aiConfig(env));
+  if (texts === "openrouter") {
+    return {
+      id: "nvidia",
+      label: "AI texts (OpenRouter)",
+      unlocks_bg: "AI план за пътуване (иначе евристика)",
+      configured,
+      cost: "paid",
+      priority: "optional",
+      signup_url: "https://openrouter.ai/",
+      env_vars: ["AI_PROVIDER", "OPENROUTER_API_KEY", "AI_MODEL"],
+    };
+  }
+  if (texts === "other") {
+    return {
+      id: "nvidia",
+      label: "AI texts (own provider)",
+      unlocks_bg: "AI план за пътуване (иначе евристика)",
+      configured,
+      cost: "paid",
+      priority: "optional",
+      env_vars: ["AI_BASE_URL", "AI_API_KEY", "AI_MODEL"],
+    };
+  }
+  return {
+    id: "nvidia",
+    label: "NVIDIA NIM",
+    unlocks_bg: "AI план за пътуване (иначе евристика)",
+    configured,
+    cost: "freemium",
+    priority: "optional",
+    signup_url: "https://build.nvidia.com/",
+    env_vars: ["NVIDIA_API_KEY"],
+  };
+}
+
 export function getServiceStatusCatalog(): ServiceStatusItem[] {
   return [
     {
@@ -147,16 +197,7 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
       signup_url: "https://creativecommons.tankerkoenig.de/",
       env_vars: ["TANKERKOENIG_API_KEY"],
     },
-    {
-      id: "nvidia",
-      label: "NVIDIA NIM",
-      unlocks_bg: "AI план за пътуване (иначе евристика)",
-      configured: hasEnv("NVIDIA_API_KEY"),
-      cost: "freemium",
-      priority: "optional",
-      signup_url: "https://build.nvidia.com/",
-      env_vars: ["NVIDIA_API_KEY"],
-    },
+    aiStatusItem(),
     {
       id: "google",
       label: "Google sign-in",
@@ -190,6 +231,15 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
       cost: "public",
       priority: "recommended",
       env_vars: ["NEXT_PUBLIC_APP_URL"],
+    },
+    {
+      id: "operator",
+      label: "Operator details",
+      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност и Общите условия (/privacy, /terms). Без тях там пише „(предстои)“",
+      configured: operatorComplete(operatorDetails()),
+      cost: "public",
+      priority: "recommended",
+      env_vars: [...OPERATOR_ENV],
     },
     {
       id: "map_style_custom",

@@ -77,7 +77,8 @@ describe("trip pdf", () => {
     });
     const doc = await PDFDocument.load(await buildTripPdf(long, fonts));
     expect(doc.getPageCount()).toBeGreaterThan(2);
-  });
+    // Embeds the font into many pages: about 4 s alone and over 5 s on a busy machine.
+  }, 20_000);
 
   it("wraps text to the width and breaks a word that is too long", () => {
     const measure = (value: string) => value.length * 5;

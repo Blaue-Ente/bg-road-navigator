@@ -39,7 +39,7 @@ export function LocaleOffer({ placement }: { placement: LocaleOfferPlacement }) 
       ? "pointer-events-auto mt-2 flex min-h-11 max-w-full items-center gap-0 rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] pl-2 pr-1 py-1 text-sm shadow-sm max-md:max-w-[calc(100vw-4.75rem)] max-md:flex-nowrap"
       : placement === "auth"
         ? "mb-4 flex min-h-11 w-full items-center gap-1 rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-2 py-1 text-sm"
-        : "flex min-h-11 w-full items-center gap-1 border-b border-[var(--waze-border)] bg-[var(--waze-surface)] px-2 py-1 text-sm";
+        : "motion-pop pointer-events-auto flex min-h-11 w-full items-center gap-1 rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] px-2 py-1 text-sm shadow-lg [--motion-origin:bottom_center]";
 
   const pickLocale = (next: Locale) => {
     setLocale(next);

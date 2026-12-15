@@ -1,6 +1,7 @@
 "use client";
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
+import { AuthBrand, LegalConsent } from "@/components/auth/AuthChrome";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -52,6 +53,7 @@ export function RegisterForm({
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--waze-bg)] p-4">
       <div className="waze-panel w-full max-w-md p-6 text-[var(--waze-text)]">
+        <AuthBrand />
         <h1 className="mb-2 text-center text-2xl font-bold text-[var(--waze-accent-text)]">{m.login.register}</h1>
         <p className="mb-6 text-center text-sm text-[var(--waze-text-muted)]">{m.auth.msg36938c2e8c}</p>
         <SocialSignIn providers={providers} />
@@ -104,11 +106,12 @@ export function RegisterForm({
           <button
             type="submit"
             disabled={loading}
-            className="waze-btn-primary w-full py-2.5 disabled:opacity-50"
+            className="min-h-11 w-full waze-btn-primary py-2.5 disabled:opacity-50"
           >
             {loading ? m.auth.msg65ffff5a3d : m.auth.msgef8878e064}
           </button>
         </form>
+        <LegalConsent />
         <p className="mt-4 text-center text-sm text-[var(--waze-text-muted)]">
           {m.auth.hasAccount}{" "}
           <Link

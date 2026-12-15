@@ -3,16 +3,19 @@
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { catalog } from "@/lib/i18n/locale";
 
-import { useCallback, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { Map } from "maplibre-gl";
 import {
   useGeolocation,
   locateStatusMessageCode,
 } from "@/lib/hooks/useGeolocation";
-import { LocateIcon, PlusIcon, MinusIcon } from "@/components/icons/NavIcons";
+import { CloseIcon, LocateIcon, PlusIcon, MinusIcon } from "@/components/icons/NavIcons";
 import { LayerPanel } from "@/components/map/LayerPanel";
 import { useMapStore } from "@/lib/stores/map.store";
 import { usePresence } from "@/lib/hooks/usePresence";
+
+/** How long a location problem stays on the map before it hides itself. */
+const MESSAGE_MS = 8_000;
 
 export interface MapControlsProps {
   map: Map | null;
@@ -63,6 +66,18 @@ export function MapControls({ map }: MapControlsProps) {
   const setLayersPanelOpen = useMapStore((s) => s.setLayersPanelOpen);
   const geoCode = locateStatusMessageCode(locateStatus);
   const message = geoCode ? catalog(locale).location.geo[geoCode] : null;
+  // A problem (denied, no GPS, timeout) shows for a while, then gets out of
+  // the way; pressing the locate button again shows it again.
+  const [attempt, setAttempt] = useState(0);
+  const [hiddenKey, setHiddenKey] = useState<string | null>(null);
+  const messageKey = geoCode && geoCode !== "locating" ? `${geoCode}:${attempt}` : null;
+  const showMessage = Boolean(message) && (geoCode === "locating" || messageKey !== hiddenKey);
+
+  useEffect(() => {
+    if (!messageKey) return;
+    const timer = window.setTimeout(() => setHiddenKey(messageKey), MESSAGE_MS);
+    return () => window.clearTimeout(timer);
+  }, [messageKey]);
 
   const zoomIn = useCallback(() => {
     if (map) map.zoomIn();
@@ -74,6 +89,7 @@ export function MapControls({ map }: MapControlsProps) {
 
   const locate = useCallback(async () => {
     if (!map) return;
+    setAttempt((value) => value + 1);
     const position = await getCurrentLocation();
     if (position) {
       map.flyTo({
@@ -145,15 +161,23 @@ export function MapControls({ map }: MapControlsProps) {
           </div>
         ) : null}
 
-        {message && (
-          <p
-            className="mt-1 max-w-[11rem] rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] px-2 py-1 text-xs leading-snug text-[var(--waze-text-secondary)]"
-            role="status"
-            aria-live="polite"
-          >
-            {message}
-          </p>
-        )}
+        <div role="status" aria-live="polite" className="contents">
+          {showMessage ? (
+            <p className="motion-pop mt-1 flex max-w-[13rem] items-start gap-1 rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] py-1 pr-1 pl-2.5 text-xs leading-snug text-[var(--waze-text-secondary)] shadow-sm [--motion-origin:top_right]">
+              <span className="py-1.5">{message}</span>
+              {messageKey ? (
+                <button
+                  type="button"
+                  onClick={() => setHiddenKey(messageKey)}
+                  className="-my-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--waze-text-muted)] hover:text-[var(--waze-text)]"
+                  aria-label={m.mapControls.dismiss}
+                >
+                  <CloseIcon size={14} />
+                </button>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {layersPresence.mounted ? (

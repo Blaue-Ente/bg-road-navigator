@@ -37,9 +37,15 @@ function HotelsPageContent() {
   const searchParams = useSearchParams();
   const corridorFromUrl = searchParams.get("corridor");
   const userLocation = useMapStore((s) => s.userLocation);
-  const areas = corridorFromUrl
+  const listed = corridorFromUrl
     ? getRestAreasForCorridor(corridorFromUrl)
     : EUROPEAN_REST_AREAS;
+  // With a known position the nearest stops come first.
+  const areas = userLocation
+    ? [...listed].sort(
+        (a, b) => haversineKm(userLocation, a.coords) - haversineKm(userLocation, b.coords)
+      )
+    : listed;
   const isFiltered = Boolean(corridorFromUrl);
 
   return (
@@ -62,22 +68,15 @@ function HotelsPageContent() {
             <p className="text-center text-[var(--waze-text-muted)]">{m.hotelsPage.msgf7be326529}</p>
           ) : (
             areas.map((area) => (
-              <div key={area.id}>
-                <RestAreaCard
-                  name={restAreaName(locale, area)}
-                  location={`${restAreaLocation(locale, area)} · ${restAreaCountry(locale, area)}`}
-                  facilities={area.facilities}
-                  distanceKm={
-                    userLocation ? haversineKm(userLocation, area.coords) : 0
-                  }
-                  coords={area.coords}
-                />
-                {restAreaNotes(locale, area) && (
-                  <p className="mt-1 px-1 text-xs text-[var(--waze-text-muted)]">
-                    {restAreaNotes(locale, area)}
-                  </p>
-                )}
-              </div>
+              <RestAreaCard
+                key={area.id}
+                name={restAreaName(locale, area)}
+                location={`${restAreaLocation(locale, area)} · ${restAreaCountry(locale, area)}`}
+                facilities={area.facilities}
+                distanceKm={userLocation ? haversineKm(userLocation, area.coords) : null}
+                coords={area.coords}
+                note={restAreaNotes(locale, area)}
+              />
             ))
           )}
         </div>

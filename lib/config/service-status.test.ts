@@ -27,6 +27,38 @@ describe("service status catalog", () => {
     }
   });
 
+  it("marks the operator details set only when name, address and e-mail are all there", () => {
+    const operator = () =>
+      getServiceStatusCatalog().find((service) => service.id === "operator");
+    vi.stubEnv("OPERATOR_NAME", "Test Ltd");
+    vi.stubEnv("OPERATOR_ADDRESS", "1 Test Street, Sofia");
+    vi.stubEnv("OPERATOR_EMAIL", "");
+    expect(operator()?.configured).toBe(false);
+    expect(operator()?.priority).toBe("recommended");
+    vi.stubEnv("OPERATOR_EMAIL", "privacy@example.com");
+    expect(operator()?.configured).toBe(true);
+    vi.unstubAllEnvs();
+  });
+
+  it("shows the AI provider in use, never its key", () => {
+    const ai = () => getServiceStatusCatalog().find((service) => service.id === "nvidia");
+    vi.stubEnv("AI_PROVIDER", "");
+    vi.stubEnv("AI_API_KEY", "");
+    vi.stubEnv("AI_BASE_URL", "");
+    vi.stubEnv("OPENROUTER_API_KEY", "");
+    vi.stubEnv("NVIDIA_API_KEY", "");
+    expect(ai()).toMatchObject({ label: "NVIDIA NIM", configured: false });
+    vi.stubEnv("NVIDIA_API_KEY", "nvapi-secret-value");
+    expect(ai()).toMatchObject({ label: "NVIDIA NIM", configured: true });
+    vi.stubEnv("AI_PROVIDER", "openrouter");
+    vi.stubEnv("OPENROUTER_API_KEY", "sk-or-secret-value");
+    expect(ai()).toMatchObject({ label: "AI texts (OpenRouter)", configured: true });
+    const blob = JSON.stringify(buildConfigStatus());
+    expect(blob).not.toContain("sk-or-secret-value");
+    expect(blob).not.toContain("nvapi-secret-value");
+    vi.unstubAllEnvs();
+  });
+
   it("marks OCI geo ready only when both vars are set, and never echoes the key", () => {
     vi.stubEnv("OCI_GEO_BASE_URL", "https://geo.example");
     vi.stubEnv("OCI_GEO_API_KEY", "super-secret-key-value");

@@ -1,7 +1,6 @@
 "use client";
 
 import { drawPoiIcon, poiIconId } from "@/lib/map/poi-icons";
-import { useMessages } from "@/components/i18n/LocaleProvider";
 
 import { useEffect } from "react";
 import maplibregl from "maplibre-gl";
@@ -11,6 +10,7 @@ import { attentionTitle, hotspotDetail } from "@/lib/hotspots/present";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { Hotspot } from "@/lib/hotspots/types";
 import { isMapReady } from "@/lib/map/is-map-ready";
+import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 import { useMapStore } from "@/lib/stores/map.store";
 
 /** Pin colour per rank: high, medium, other. */
@@ -22,9 +22,32 @@ const HOTSPOT_COLORS = [
 
 const SOURCE = "attention-hotspots";
 const LAYER = "attention-hotspots";
+const CLUSTERS = "attention-hotspots-clusters";
+const CLUSTER_COUNT = "attention-hotspots-count";
+
+/** Hundreds of warning signs at country zoom hide the map; below this they join into numbered circles. */
+const CLUSTER_MAX_ZOOM = 10;
+
+/**
+ * A circle's rank from the share of serious places in it. "Any fatal place"
+ * made almost every Bulgarian circle red (a third of the places there had a
+ * death), so a circle turns red only when at least 40% of it does.
+ */
+const CLUSTER_SHARE = 0.4;
+const CLUSTER_RANK = [
+  "case",
+  [">=", ["/", ["get", "high"], ["get", "point_count"]], CLUSTER_SHARE],
+  "high",
+  [
+    ">=",
+    ["/", ["+", ["get", "high"], ["get", "medium"]], ["get", "point_count"]],
+    CLUSTER_SHARE,
+  ],
+  "medium",
+  "low",
+] as maplibregl.ExpressionSpecification;
 
 export function HotspotLayer({ map }: { map: Map | null }) {
-  const m = useMessages();
   const locale = useLocale();
   const enabled = useMapStore((state) => state.layers.hotspots);
 
@@ -64,7 +87,18 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         existing.setData(data);
         return;
       }
-      map.addSource(SOURCE, { type: "geojson", data });
+      map.addSource(SOURCE, {
+        type: "geojson",
+        data,
+        cluster: true,
+        clusterMaxZoom: CLUSTER_MAX_ZOOM,
+        clusterRadius: 44,
+        // How many serious places each circle holds, for its colour.
+        clusterProperties: {
+          high: ["+", ["case", ["==", ["get", "rank"], "high"], 1, 0]],
+          medium: ["+", ["case", ["==", ["get", "rank"], "medium"], 1, 0]],
+        },
+      });
       for (const [, color] of HOTSPOT_COLORS) {
         const id = poiIconId("alert", color);
         if (map.hasImage(id)) continue;
@@ -72,9 +106,49 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         if (image) map.addImage(id, image, { pixelRatio: 2 });
       }
       map.addLayer({
+        id: CLUSTERS,
+        type: "circle",
+        source: SOURCE,
+        filter: ["has", "point_count"],
+        paint: {
+          "circle-color": [
+            "match",
+            CLUSTER_RANK,
+            "high",
+            HOTSPOT_COLORS[0][1],
+            "medium",
+            HOTSPOT_COLORS[1][1],
+            HOTSPOT_COLORS[2][1],
+          ],
+          "circle-radius": ["step", ["get", "point_count"], 12, 10, 15, 50, 19],
+          "circle-opacity": 0.88,
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-opacity": 0.9,
+        },
+      });
+      map.addLayer({
+        id: CLUSTER_COUNT,
+        type: "symbol",
+        source: SOURCE,
+        filter: ["has", "point_count"],
+        layout: {
+          "text-field": ["get", "point_count_abbreviated"],
+          "text-font": MAP_LABEL_FONT,
+          "text-size": 11,
+          "text-allow-overlap": true,
+          "text-ignore-placement": true,
+        },
+        paint: {
+          // White reads on the dark red; the orange and yellow need dark text.
+          "text-color": ["match", CLUSTER_RANK, "high", "#ffffff", "#0b0f14"],
+        },
+      });
+      map.addLayer({
         id: LAYER,
         type: "symbol",
         source: SOURCE,
+        filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": [
             "match",
@@ -124,6 +198,25 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         .addTo(map);
     };
 
+    const onClusterClick = (
+      event: maplibregl.MapMouseEvent & {
+        features?: maplibregl.GeoJSONFeature[];
+      }
+    ) => {
+      const feature = event.features?.[0];
+      const clusterId = feature?.properties?.cluster_id;
+      const source = map.getSource(SOURCE) as
+        maplibregl.GeoJSONSource | undefined;
+      if (typeof clusterId !== "number" || !source) return;
+      void source
+        .getClusterExpansionZoom(clusterId)
+        .then((zoom) => {
+          if (!isMapReady(map)) return;
+          map.easeTo({ center: event.lngLat, zoom });
+        })
+        .catch(() => undefined);
+    };
+
     const onEnter = () => {
       map.getCanvas().style.cursor = "pointer";
     };
@@ -135,18 +228,26 @@ export function HotspotLayer({ map }: { map: Map | null }) {
     else map.once("load", load);
     map.on("moveend", load);
     map.on("click", LAYER, onClick);
-    map.on("mouseenter", LAYER, onEnter);
-    map.on("mouseleave", LAYER, onLeave);
+    map.on("click", CLUSTERS, onClusterClick);
+    for (const id of [LAYER, CLUSTERS]) {
+      map.on("mouseenter", id, onEnter);
+      map.on("mouseleave", id, onLeave);
+    }
 
     return () => {
       cancelled = true;
       popup.remove();
       map.off("moveend", load);
       map.off("click", LAYER, onClick);
-      map.off("mouseenter", LAYER, onEnter);
-      map.off("mouseleave", LAYER, onLeave);
+      map.off("click", CLUSTERS, onClusterClick);
+      for (const id of [LAYER, CLUSTERS]) {
+        map.off("mouseenter", id, onEnter);
+        map.off("mouseleave", id, onLeave);
+      }
       if (isMapReady(map)) {
-        if (map.getLayer(LAYER)) map.removeLayer(LAYER);
+        for (const id of [LAYER, CLUSTER_COUNT, CLUSTERS]) {
+          if (map.getLayer(id)) map.removeLayer(id);
+        }
         if (map.getSource(SOURCE)) map.removeSource(SOURCE);
       }
     };

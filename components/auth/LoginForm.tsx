@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SocialSignIn } from "@/components/auth/SocialSignIn";
-import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
+import { AuthBrand, LegalConsent } from "@/components/auth/AuthChrome";
 import { LocaleOffer } from "@/components/i18n/LocaleOffer";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { authClient } from "@/lib/auth-client";
@@ -48,10 +48,8 @@ export function LoginForm({ providers }: { providers: SocialProviderId[] }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--waze-bg)] p-4">
       <div className="waze-panel w-full max-w-md p-6 text-[var(--waze-text)]">
+        <AuthBrand />
         <LocaleOffer placement="auth" />
-        <div className="mb-4 flex justify-center">
-          <LocaleSwitcher />
-        </div>
         <h1 className="mb-2 text-center text-2xl font-bold text-[var(--waze-accent-text)]">
           {m.login.title}
         </h1>
@@ -100,6 +98,7 @@ export function LoginForm({ providers }: { providers: SocialProviderId[] }) {
             {loading ? m.login.submitting : m.login.submit}
           </button>
         </form>
+        <LegalConsent />
         <p className="mt-4 text-center text-sm text-[var(--waze-text-muted)]">
           {m.login.noAccount}{" "}
           <Link

@@ -242,7 +242,11 @@ export function MapExperience() {
       {onHome && (
         <>
           <TrafficFlowLayer map={mapInstance} />
-          <TrafficLayer map={mapInstance} incidents={traffic?.incidents} />
+          <TrafficLayer
+            map={mapInstance}
+            // Zoomed out past the limit the query is off but keeps its last answer; hide it.
+            incidents={trafficBbox ? traffic?.incidents : undefined}
+          />
           <CommunityPins
             map={mapInstance}
             pins={communityData?.pins ?? localPins}

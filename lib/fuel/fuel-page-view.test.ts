@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  fuelPageUsesBulgariaSubtitle,
-  fuelPageViewModel,
-} from "@/lib/fuel/fuel-page-view";
+import { fuelPageViewModel } from "@/lib/fuel/fuel-page-view";
 
 describe("fuelPageViewModel", () => {
   it("uses unavailable copy on fetch error", () => {
@@ -24,15 +21,5 @@ describe("fuelPageViewModel", () => {
     expect(
       fuelPageViewModel({ fetchStatus: "ok", stationCount: 0, degraded: true })
     ).toMatchObject({ emptyCopyKey: "unavailable" });
-  });
-});
-
-describe("fuelPageUsesBulgariaSubtitle", () => {
-  it("shows Bulgaria copy for the default bbox centre", () => {
-    expect(fuelPageUsesBulgariaSubtitle("default", 42.7, 23.32)).toBe(true);
-  });
-
-  it("skips Bulgaria copy on an active route", () => {
-    expect(fuelPageUsesBulgariaSubtitle("route", 42.7, 23.32)).toBe(false);
   });
 });

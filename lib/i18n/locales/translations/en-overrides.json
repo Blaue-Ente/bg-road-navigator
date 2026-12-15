@@ -62,7 +62,8 @@
     "factVignette": "Official road-charge site",
     "factWinter": "Winter: {summary}",
     "factsTitle": "{country} at a glance",
-    "generalTitle": "General tips"
+    "generalTitle": "General tips",
+    "topicsTitle": "Topics"
   },
   "planner": {
     "stops": {
@@ -425,7 +426,11 @@
     "subtitleNearPlace": "Petrol and EV chargers near the selected area",
     "loadError": "Fuel and charging station data could not be loaded.",
     "msg3435c7cdc4": "Fuel and charging station data could not be loaded.",
-    "title": "Fuel and charging stations"
+    "title": "Fuel and charging stations",
+    "askLocation": "Showing the Sofia area. Allow location to see the stations near you.",
+    "nearMe": "Near me",
+    "subtitleNearYou": "Filling stations and chargers near you",
+    "subtitleSofia": "Filling stations and chargers around Sofia"
   },
   "fuelEstimate": {
     "costLine": "{amount} {unit} · ≈ {cost}"
@@ -905,12 +910,17 @@
     "subtitle": "Theme, language, location, notifications and what data we keep.",
     "themeDark": "Dark theme",
     "themeLight": "Light theme",
-    "title": "Settings"
+    "title": "Settings",
+    "languageLabel": "Language",
+    "themeDarkShort": "Dark",
+    "themeLabel": "Theme",
+    "themeLightShort": "Light"
   },
   "mapControls": {
     "onlyThis": "Only this",
     "allKinds": "All",
-    "moreOptions": "More options"
+    "moreOptions": "More options",
+    "dismiss": "Hide the message"
   },
   "aiPlan": {
     "back": "Back to the plan",
@@ -951,7 +961,7 @@
     "busyLight": "Light (up to 15 min)",
     "busyMedium": "Medium (15–45 min)",
     "clear": "Clear filters",
-    "country": "Country 1",
+    "country": "Country",
     "max": "At most 3 pinned crossings. Unpin one to pin another.",
     "noMatch": "No crossings match these filters.",
     "others": "Other crossings",
@@ -964,5 +974,31 @@
     "unpin": "Unpin",
     "anyNeighbour": "Any",
     "neighbour": "Borders with"
+  },
+  "legal": {
+    "accept": "By continuing you accept the {terms} and the {privacy}.",
+    "acceptPrivacy": "privacy policy",
+    "acceptTerms": "terms of use",
+    "englishOnly": "This text is in English.",
+    "operatorMissing": "The operator's name, address and email are not filled in yet (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+    "privacy": "Privacy",
+    "privacyDescription": "What data BG Road Navigator collects, why, how long we keep it and how to download or delete it.",
+    "privacyTitle": "Privacy policy",
+    "readPrivacy": "Read the privacy policy",
+    "terms": "Terms of use",
+    "termsDescription": "The terms of use of BG Road Navigator: a free service, indicative data and rules for drivers' reports.",
+    "termsTitle": "Terms of use",
+    "updated": "Last updated: {date}"
+  },
+  "seo": {
+    "fuelDescription": "Filling stations and chargers along your route and near you, with prices where known and country averages.",
+    "homeDescription": "A free road companion for Bulgarians in Europe: live border queues, a trip plan with breaks and overnight stops, vignettes, fuel, weather and reports from drivers.",
+    "loginDescription": "Log in to keep favourite places, routes and checklists, and to post road reports.",
+    "weatherDescription": "The forecast along your road for the hour you will pass: rain, snow, wind and risky passes.",
+    "ogBorders": "Live border waits",
+    "ogFuel": "Fuel and chargers",
+    "ogStays": "Breaks and overnight stays",
+    "ogVignettes": "Vignettes and tolls",
+    "ogWeather": "Weather along the way"
   }
 }

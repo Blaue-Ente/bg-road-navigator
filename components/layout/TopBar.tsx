@@ -37,6 +37,8 @@ export function TopBar({ user }: TopBarProps) {
     "/settings": m.nav.settings,
     "/plan/ai": m.aiPlan.title,
     "/vignettes": m.nav.vignettes,
+    "/privacy": m.legal.privacy,
+    "/terms": m.legal.terms,
     "/setup": operatorSetup ? m.nav.setup : m.nav.services,
   };
 
@@ -63,10 +65,8 @@ export function TopBar({ user }: TopBarProps) {
           {title}
         </p>
 
-        <LocaleSwitcher
-          className="shrink-0"
-          selectClassName="w-[7.5rem] sm:w-auto sm:min-w-[9.5rem]"
-        />
+        <LocaleSwitcher compact className="sm:hidden" />
+        <LocaleSwitcher className="shrink-0 max-sm:hidden" />
 
         {pathname !== "/login" && (
           <Link

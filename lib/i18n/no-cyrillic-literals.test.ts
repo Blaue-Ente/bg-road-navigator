@@ -9,9 +9,12 @@ const ROOT = path.resolve(__dirname, "../..");
  * Files that may still hold Cyrillic until a follow-up migration slice.
  * TripProximity.test.tsx: fixture copy, not production UI.
  * CountryFlag.tsx: ISO-derived labels.
+ * global-error.tsx: replaces the root layout, so there is no locale provider;
+ * Bulgarian with English beside it.
  */
 const ALLOWLIST = new Set([
   "components/location/TripProximity.test.tsx",
+  "app/global-error.tsx",
 ]);
 
 function collectTsx(dir: string, acc: string[] = []): string[] {

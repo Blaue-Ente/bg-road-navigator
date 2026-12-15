@@ -3150,10 +3150,10 @@
   "Alte puncte"
  ],
  "borderPins.country": [
-  "Държава 1",
-  "Country 1",
-  "Ülke 1",
-  "Țara 1"
+  "Държава",
+  "Country",
+  "Ülke",
+  "Țara"
  ],
  "borderPins.allCountries": [
   "Всички държави",
@@ -3274,5 +3274,197 @@
   "Waits are estimates, check on site",
   "Bekleme süreleri tahmindir, yerinde kontrol edin",
   "Așteptările sunt estimări, verificați la fața locului"
+ ],
+ "seo.homeDescription": [
+  "Безплатен пътен помощник за българите в Европа: опашки по границите на живо, план на пътя с почивки и нощувки, винетки, гориво, времето и сигнали от шофьори.",
+  "A free road companion for Bulgarians in Europe: live border queues, a trip plan with breaks and overnight stops, vignettes, fuel, weather and reports from drivers.",
+  "Avrupa'daki Bulgarlar için ücretsiz yol yardımcısı: canlı sınır kuyrukları, molalı ve konaklamalı yol planı, vinyetler, yakıt, hava durumu ve sürücü bildirimleri.",
+  "Partener de drum gratuit pentru bulgarii din Europa: cozi la frontieră în timp real, plan de călătorie cu pauze și cazări, roviniete, combustibil, vreme și semnale de la șoferi."
+ ],
+ "seo.fuelDescription": [
+  "Бензиностанции и зарядни станции по маршрута и около вас, с цени, където ги има, и средни цени по държави.",
+  "Filling stations and chargers along your route and near you, with prices where known and country averages.",
+  "Rotanız boyunca ve yakınınızdaki akaryakıt ve şarj istasyonları; bilinen yerlerde fiyatlar ve ülke ortalamaları.",
+  "Benzinării și stații de încărcare pe traseu și în apropiere, cu prețuri unde se cunosc și medii pe țări."
+ ],
+ "seo.weatherDescription": [
+  "Прогноза за времето по пътя за часа, в който ще минете: дъжд, сняг, вятър и опасни проходи.",
+  "The forecast along your road for the hour you will pass: rain, snow, wind and risky passes.",
+  "Geçeceğiniz saate göre yol boyunca hava tahmini: yağmur, kar, rüzgâr ve riskli geçitler.",
+  "Prognoza pe drum pentru ora la care treceți: ploaie, ninsoare, vânt și trecători riscante."
+ ],
+ "seo.loginDescription": [
+  "Влезте, за да пазите любими места, маршрути, чек листове и да пускате сигнали за пътя.",
+  "Log in to keep favourite places, routes and checklists, and to post road reports.",
+  "Favori yerleri, rotaları ve kontrol listelerini saklamak ve yol bildirimi göndermek için giriş yapın.",
+  "Autentificați-vă pentru a păstra locuri favorite, rute și liste de verificare și pentru a trimite semnale."
+ ],
+ "legal.privacy": [
+  "Поверителност",
+  "Privacy",
+  "Gizlilik",
+  "Confidențialitate"
+ ],
+ "legal.terms": [
+  "Условия за ползване",
+  "Terms of use",
+  "Kullanım koşulları",
+  "Termeni de utilizare"
+ ],
+ "legal.privacyTitle": [
+  "Политика за поверителност",
+  "Privacy policy",
+  "Gizlilik politikası",
+  "Politica de confidențialitate"
+ ],
+ "legal.termsTitle": [
+  "Общи условия за ползване",
+  "Terms of use",
+  "Kullanım koşulları",
+  "Termeni de utilizare"
+ ],
+ "legal.privacyDescription": [
+  "Какви данни събира БГ Навигатор, защо, колко време ги пазим и как да ги изтеглите или изтриете.",
+  "What data BG Road Navigator collects, why, how long we keep it and how to download or delete it.",
+  "BG Road Navigator hangi verileri neden topluyor, ne kadar saklıyor ve bunları nasıl indirip silebilirsiniz.",
+  "Ce date colectează BG Road Navigator, de ce, cât timp le păstrăm și cum le puteți descărca sau șterge."
+ ],
+ "legal.termsDescription": [
+  "Условията за ползване на БГ Навигатор: безплатна услуга, ориентировъчни данни и правила за сигналите от шофьори.",
+  "The terms of use of BG Road Navigator: a free service, indicative data and rules for drivers' reports.",
+  "BG Road Navigator kullanım koşulları: ücretsiz hizmet, yaklaşık veriler ve sürücü bildirimleri için kurallar.",
+  "Termenii de utilizare BG Road Navigator: serviciu gratuit, date orientative și reguli pentru semnalele șoferilor."
+ ],
+ "legal.updated": [
+  "Последна промяна: {date}",
+  "Last updated: {date}",
+  "Son güncelleme: {date}",
+  "Ultima actualizare: {date}"
+ ],
+ "legal.englishOnly": [
+  "Текстът е на български.",
+  "This text is in English.",
+  "Bu metin şimdilik yalnızca İngilizce olarak sunulmaktadır.",
+  "Deocamdată acest text este disponibil doar în limba engleză."
+ ],
+ "legal.operatorMissing": [
+  "Името, адресът и имейлът на оператора още не са попълнени (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+  "The operator's name, address and email are not filled in yet (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+  "İşletmecinin adı, adresi ve e-postası henüz girilmedi (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+  "Numele, adresa și e-mailul operatorului nu sunt încă completate (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL)."
+ ],
+ "legal.accept": [
+  "Като продължите, приемате {terms} и {privacy}.",
+  "By continuing you accept the {terms} and the {privacy}.",
+  "Devam ederek {terms} ve {privacy} kabul etmiş olursunuz.",
+  "Continuând, acceptați {terms} și {privacy}."
+ ],
+ "legal.acceptTerms": [
+  "Общите условия",
+  "terms of use",
+  "kullanım koşullarını",
+  "termenii de utilizare"
+ ],
+ "legal.acceptPrivacy": [
+  "Политиката за поверителност",
+  "privacy policy",
+  "gizlilik politikasını",
+  "politica de confidențialitate"
+ ],
+ "legal.readPrivacy": [
+  "Прочетете политиката за поверителност",
+  "Read the privacy policy",
+  "Gizlilik politikasını okuyun",
+  "Citiți politica de confidențialitate"
+ ],
+ "tipsPage.topicsTitle": [
+  "Теми",
+  "Topics",
+  "Konular",
+  "Subiecte"
+ ],
+ "settings.themeLabel": [
+  "Тема",
+  "Theme",
+  "Tema",
+  "Temă"
+ ],
+ "settings.themeLightShort": [
+  "Светла",
+  "Light",
+  "Açık",
+  "Luminoasă"
+ ],
+ "settings.themeDarkShort": [
+  "Тъмна",
+  "Dark",
+  "Koyu",
+  "Întunecată"
+ ],
+ "settings.languageLabel": [
+  "Език",
+  "Language",
+  "Dil",
+  "Limbă"
+ ],
+ "mapControls.dismiss": [
+  "Скрий съобщението",
+  "Hide the message",
+  "Mesajı gizle",
+  "Ascunde mesajul"
+ ],
+ "fuelPage.subtitleSofia": [
+  "Бензиностанции и зарядни около София",
+  "Filling stations and chargers around Sofia",
+  "Sofya çevresindeki benzin istasyonları ve şarj noktaları",
+  "Benzinării și stații de încărcare în jurul Sofiei"
+ ],
+ "fuelPage.subtitleNearYou": [
+  "Бензиностанции и зарядни около вас",
+  "Filling stations and chargers near you",
+  "Yakınınızdaki benzin istasyonları ve şarj noktaları",
+  "Benzinării și stații de încărcare lângă dvs."
+ ],
+ "fuelPage.askLocation": [
+  "Показваме района на София. Разрешете местоположението, за да видите станциите около вас.",
+  "Showing the Sofia area. Allow location to see the stations near you.",
+  "Sofya bölgesi gösteriliyor. Yakınınızdaki istasyonları görmek için konum izni verin.",
+  "Afișăm zona Sofiei. Permiteți localizarea pentru a vedea stațiile din apropiere."
+ ],
+ "fuelPage.nearMe": [
+  "Около мен",
+  "Near me",
+  "Yakınımda",
+  "Lângă mine"
+ ],
+ "seo.ogBorders": [
+  "Граници на живо",
+  "Live border waits",
+  "Canlı sınır bekleme",
+  "Vămi în timp real"
+ ],
+ "seo.ogVignettes": [
+  "Винетки и тол",
+  "Vignettes and tolls",
+  "Vinyet ve otoyol ücreti",
+  "Viniete și taxe"
+ ],
+ "seo.ogFuel": [
+  "Гориво и зарядни",
+  "Fuel and chargers",
+  "Yakıt ve şarj",
+  "Carburant și încărcare"
+ ],
+ "seo.ogStays": [
+  "Почивки и нощувки",
+  "Breaks and overnight stays",
+  "Mola ve konaklama",
+  "Pauze și cazare"
+ ],
+ "seo.ogWeather": [
+  "Времето по пътя",
+  "Weather along the way",
+  "Yol boyunca hava durumu",
+  "Vremea pe drum"
  ]
 }

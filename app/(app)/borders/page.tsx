@@ -1,15 +1,21 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { BordersPageClient, type InitialBorderList } from "@/components/borders/BordersPageClient";
 import { loadBorderList } from "@/lib/borders/load-border-list";
 import { LOCALE_COOKIE, parseLocale } from "@/lib/i18n/locale";
 import { withTimeout } from "@/lib/server/with-timeout";
+import { metadataFor } from "@/lib/site/page-meta.server";
 import type { BorderStatus } from "@/types/border.types";
 
 /** Longer than this and the page streams without the list; the browser fetches it. */
 const SERVER_LIST_WAIT_MS = 4_000;
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
+
+export function generateMetadata(): Promise<Metadata> {
+  return metadataFor("borders");
+}
 
 export default function BordersPage({ searchParams }: { searchParams: SearchParams }) {
   return (

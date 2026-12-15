@@ -49,12 +49,56 @@ export function aiConfig(env: NodeJS.ProcessEnv = process.env): AiConfig | null 
   if (env.AI_PROVIDER?.trim().toLowerCase() === "openrouter") {
     return openRouterConfig(env.AI_MODEL?.trim() || OPENROUTER_DEFAULT_MODEL, env);
   }
-  const key = (env.AI_API_KEY ?? env.NVIDIA_API_KEY ?? "").trim();
+  // A blank value counts as unset, so an empty AI_API_KEY never hides NVIDIA_API_KEY.
+  const key = firstSet(env.AI_API_KEY, env.NVIDIA_API_KEY);
   if (!key) return null;
   return {
-    url: (env.AI_BASE_URL ?? env.NVIDIA_API_URL ?? DEFAULT_URL).trim(),
+    url: firstSet(env.AI_BASE_URL, env.NVIDIA_API_URL) || DEFAULT_URL,
     key,
-    model: (env.AI_MODEL ?? env.NVIDIA_MODEL ?? DEFAULT_MODEL).trim(),
+    model: firstSet(env.AI_MODEL, env.NVIDIA_MODEL) || DEFAULT_MODEL,
+  };
+}
+
+function firstSet(...values: (string | undefined)[]): string {
+  for (const value of values) {
+    const text = value?.trim();
+    if (text) return text;
+  }
+  return "";
+}
+
+/** Which service writes the AI texts, told apart by the configured address. */
+export type AiTextProvider = "nvidia" | "openrouter" | "other";
+
+/**
+ * Where AI requests go, for the privacy policy and the setup page. Built from
+ * the host names only, never a key or a model name.
+ */
+export interface AiSetup {
+  /** The AI plan, the interesting places and the trip notes (NVIDIA when nothing is set: nothing is sent then). */
+  texts: AiTextProvider;
+  /** The car consumption estimate always asks NVIDIA; true when that is a second provider. */
+  separateNvidia: boolean;
+}
+
+function providerOfUrl(url: string): AiTextProvider {
+  let host: string;
+  try {
+    host = new URL(url).hostname.toLowerCase();
+  } catch {
+    return "other";
+  }
+  if (host === "openrouter.ai" || host.endsWith(".openrouter.ai")) return "openrouter";
+  if (host === "nvidia.com" || host.endsWith(".nvidia.com")) return "nvidia";
+  return "other";
+}
+
+export function aiSetup(env: NodeJS.ProcessEnv = process.env): AiSetup {
+  const config = aiConfig(env);
+  const texts = config ? providerOfUrl(config.url) : "nvidia";
+  return {
+    texts,
+    separateNvidia: texts !== "nvidia" && Boolean(env.NVIDIA_API_KEY?.trim()),
   };
 }
 
