@@ -1,5 +1,6 @@
 import {
   CHILD_FACTOR,
+  DANUBE_BRIDGE_TOLLS,
   COFFEE_DEFAULT_EUR,
   COFFEE_EUR,
   DISTANCE_TOLL_EUR_PER_KM,
@@ -28,7 +29,7 @@ export type CostLineId =
 /** One line of the estimate. `detail` holds plain numbers and codes; the page words them. */
 export interface CostLine {
   id: CostLineId;
-  /** Null when the amount is not known (for example a Danube bridge fee). */
+  /** Null when the amount is not known. */
   eur: number | null;
   low: number | null;
   high: number | null;
@@ -68,11 +69,12 @@ export interface CostInput {
   departAt: Date;
   returnAt: Date | null;
   borderId: string | null;
+  /** Which way the outward trip crosses the Danube; null when unknown (taken as BG → RO). */
+  bridgeDirection?: "BG_RO" | "RO_BG" | null;
 }
 
 const DAY_MS = 86_400_000;
 const MIN_COUNTRY_KM = 3;
-const DANUBE_BRIDGES = new Set(["danube-bridge-vidin", "danube-bridge-ruse"]);
 
 const round = (value: number, digits = 0) => {
   const factor = 10 ** digits;
@@ -188,14 +190,26 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
     });
   }
 
-  // A Danube bridge: the fee is not confirmed, so it is named but not counted.
-  if (input.borderId && DANUBE_BRIDGES.has(input.borderId)) {
+  // A Danube bridge toll, by direction (the way back crosses the other way).
+  const bridge = input.borderId ? DANUBE_BRIDGE_TOLLS[input.borderId] : undefined;
+  if (bridge) {
+    const out = input.bridgeDirection ?? "BG_RO";
+    const back = out === "BG_RO" ? "RO_BG" : "BG_RO";
+    const outEur = bridge[out];
+    const backEur = roundTrip ? bridge[back] : 0;
+    const total = round(outEur + backEur, 2);
     lines.push({
       id: "bridge",
-      eur: null,
-      low: null,
-      high: null,
-      detail: { crossings: ways, border: input.borderId },
+      eur: total,
+      low: total,
+      high: total,
+      detail: {
+        crossings: ways,
+        border: input.borderId,
+        out_eur: outEur,
+        back_eur: roundTrip ? backEur : null,
+        direction: out,
+      },
     });
   }
 

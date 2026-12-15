@@ -124,3 +124,15 @@ export const FALLBACK_EUR_PER_L = 1.9;
 
 /** A child eats and drinks less than an adult. */
 export const CHILD_FACTOR = 0.6;
+
+/**
+ * Danube bridge tolls for a passenger car (up to 3.5 t, 8+1 seats), euro per
+ * crossing, by direction. Read on 2026-12-15 from the October 2026 reports:
+ * Romania stopped charging Giurgiu → Ruse on 1 October 2026; Bulgaria (the
+ * Customs Agency) still charges 2 € Ruse → Giurgiu. Vidin – Calafat stays
+ * tolled both ways, 6 € on the Bulgarian side and about 30 lei on the Romanian.
+ */
+export const DANUBE_BRIDGE_TOLLS: Record<string, { BG_RO: number; RO_BG: number }> = {
+  "danube-bridge-ruse": { BG_RO: 2, RO_BG: 0 },
+  "danube-bridge-vidin": { BG_RO: 6, RO_BG: eur(30 / RON_PER_EUR) },
+};

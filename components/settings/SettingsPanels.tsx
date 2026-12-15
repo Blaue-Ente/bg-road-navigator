@@ -350,6 +350,9 @@ export function AboutCard() {
       <p className="mt-2 text-sm font-medium text-[var(--waze-text)]">{m.brand.tagline}</p>
       <Hint>{m.settings.aboutText}</Hint>
       <div className="mt-3 flex flex-wrap gap-2">
+        <Link href="/about" className={buttonClass}>
+          {m.about.navLabel}
+        </Link>
         <Link href="/impressum" className={buttonClass}>
           {m.settings.contact}
         </Link>

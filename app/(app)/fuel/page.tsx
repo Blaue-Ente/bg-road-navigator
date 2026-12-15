@@ -108,7 +108,7 @@ function FuelPageContent() {
   );
 
   if (isLoading) {
-    return <PageSkeleton label={m.fuelPage.loading} />;
+    return <PageSkeleton label={m.fuelPage.loading} title={m.fuelPage.title} />;
   }
 
   if (isError || !data) {
@@ -297,9 +297,11 @@ export default function FuelPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-full items-center justify-center text-[var(--waze-accent-text)]">
-          {m.fuelPage.suspense}
-        </div>
+        <PageSkeleton
+          label={m.fuelPage.suspense}
+          title={m.fuelPage.title}
+          subtitle={m.seo.fuelDescription}
+        />
       }
     >
       <FuelPageContent />

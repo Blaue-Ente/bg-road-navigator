@@ -54,7 +54,7 @@ describe("headings (PR 24)", () => {
   it("home page includes an sr-only h1 title", () => {
     const home = readSource("app/(app)/page.tsx");
     expect(home).toMatch(/<h1[^>]*className="sr-only"/);
-    expect(home).toContain("m.home.title");
+    expect(home).toContain("m.seo.homeHeading");
   });
 
   it("MapLegend groups incidents and supports triangle markers", () => {

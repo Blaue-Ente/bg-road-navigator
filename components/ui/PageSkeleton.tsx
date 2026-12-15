@@ -1,8 +1,21 @@
 "use client";
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
+import { PageHeader } from "@/components/ui/PageHeader";
 
-export function PageSkeleton({ label }: { label?: string }) {
+/**
+ * Loading placeholder. With a title the page heading is real text (one h1 in
+ * the first HTML, so search engines see what the page is while it loads).
+ */
+export function PageSkeleton({
+  label,
+  title,
+  subtitle,
+}: {
+  label?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   const m = useMessages();
   const aria = label ?? m.ui.defaultLoading;
   return (
@@ -13,8 +26,14 @@ export function PageSkeleton({ label }: { label?: string }) {
       aria-label={aria}
     >
       <div className="mx-auto max-w-2xl space-y-3">
-        <div className="h-8 w-2/3 animate-pulse rounded-xl bg-[var(--waze-surface-elevated)]" />
-        <div className="h-4 w-1/2 animate-pulse rounded-xl bg-[var(--waze-surface)]" />
+        {title ? (
+          <PageHeader title={title} subtitle={subtitle} />
+        ) : (
+          <>
+            <div className="h-8 w-2/3 animate-pulse rounded-xl bg-[var(--waze-surface-elevated)]" />
+            <div className="h-4 w-1/2 animate-pulse rounded-xl bg-[var(--waze-surface)]" />
+          </>
+        )}
         <div className="h-32 animate-pulse rounded-2xl bg-[var(--waze-surface)]" />
         <div className="h-32 animate-pulse rounded-2xl bg-[var(--waze-surface)]" />
       </div>

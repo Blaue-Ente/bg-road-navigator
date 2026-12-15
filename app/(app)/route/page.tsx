@@ -317,7 +317,14 @@ export default function RoutePage() {
     ? estimateRestStops(activeRoute.duration_min)
     : 0;
 
-  if (!ready) return <PageSkeleton label={m.planning.title} />;
+  if (!ready)
+    return (
+      <PageSkeleton
+        label={m.planning.title}
+        title={m.planning.title}
+        subtitle={m.planning.subtitle}
+      />
+    );
 
   return (
     <div className="waze-page">

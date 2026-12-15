@@ -24,6 +24,7 @@ export type PageKey =
   | "privacy"
   | "terms"
   | "impressum"
+  | "about"
   | "settings"
   | "profile"
   | "setup"
@@ -48,11 +49,11 @@ interface PageSpec {
 export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   borders: {
     path: "/borders",
-    text: (m) => ({ title: m.bordersPage.msgf071ab10f5, description: m.bordersPage.msgdf64f77529 }),
+    text: (m) => ({ title: m.seo.bordersTitle, description: m.seo.bordersDescription }),
   },
   route: {
     path: "/route",
-    text: (m) => ({ title: m.planning.title, description: m.planning.subtitle }),
+    text: (m) => ({ title: m.seo.routeTitle, description: m.seo.routeDescription }),
   },
   fuel: {
     path: "/fuel",
@@ -60,15 +61,15 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   },
   vignettes: {
     path: "/vignettes",
-    text: (m) => ({ title: m.vignettesPage.msg4980c1700f, description: m.vignettesPage.msg61bc1e4109 }),
+    text: (m) => ({ title: m.seo.vignettesTitle, description: m.seo.vignettesDescription }),
   },
   emergency: {
     path: "/emergency",
-    text: (m) => ({ title: m.emergencyPage.msg4ef1670a33, description: m.emergencyPage.msgc24fe9a6dc }),
+    text: (m) => ({ title: m.seo.emergencyTitle, description: m.seo.emergencyDescription }),
   },
   community: {
     path: "/community",
-    text: (m) => ({ title: m.nav.community, description: m.communityPage.msgef654c97bc }),
+    text: (m) => ({ title: m.seo.communityTitle, description: m.seo.communityDescription }),
   },
   weather: {
     path: "/weather",
@@ -76,11 +77,11 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   },
   hotels: {
     path: "/hotels",
-    text: (m) => ({ title: m.hotelsPage.msg06e21a5dc4, description: m.hotelsPage.msgc83074c070 }),
+    text: (m) => ({ title: m.seo.hotelsTitle, description: m.seo.hotelsDescription }),
   },
   tips: {
     path: "/tips",
-    text: (m) => ({ title: m.tipsPage.msgcb7f53d0f7, description: m.tipsPage.msg383b242ccf }),
+    text: (m) => ({ title: m.seo.tipsTitle, description: m.seo.tipsDescription }),
   },
   privacy: {
     path: "/privacy",
@@ -93,6 +94,10 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   impressum: {
     path: "/impressum",
     text: (m) => ({ title: m.legal.impressum, description: m.legal.impressumDescription }),
+  },
+  about: {
+    path: "/about",
+    text: (m) => ({ title: m.about.title, description: m.about.description }),
   },
   settings: {
     noindex: true,
