@@ -7,6 +7,8 @@ import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { productName } from "@/lib/constants/brand";
 import { catalog, LOCALE_COOKIE, LOCALES, parseLocale } from "@/lib/i18n/locale";
 import { serverMessages } from "@/lib/i18n/server-catalog";
+import { operatorDetails } from "@/lib/legal/operator";
+import { jsonLdScript, siteGraph } from "@/lib/seo/structured-data";
 import { homeTitle, OG_LOCALE } from "@/lib/site/page-meta";
 import { resolveSiteUrl, siteIndexable } from "@/lib/site/site-url";
 
@@ -23,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
     // Pages name themselves ("Гранични пунктове · Priberi.me"); the map uses the default.
     title: { default: homeTitle(locale), template: `%s · ${name}` },
     description: catalog(locale).seo.homeDescription,
+    // The map's address; every public page sets its own, so this only applies to "/".
+    alternates: { canonical: "/" },
     applicationName: name,
     manifest: "/manifest.json",
     // No title or description here: Next fills them from each page's own, and
@@ -34,21 +38,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Tells search engines what the site is: a free travel web app in four languages. */
+/** Tells search engines who runs the site and what it is: a free web app in four languages. */
 function structuredData(locale: ReturnType<typeof parseLocale>): string {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: productName(),
-    url: resolveSiteUrl(),
-    description: catalog(locale).seo.homeDescription,
-    applicationCategory: "TravelApplication",
-    operatingSystem: "Any",
-    inLanguage: [...LOCALES],
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-  };
-  // "<" is escaped so the text can never close the script tag.
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return jsonLdScript(
+    siteGraph({
+      site: resolveSiteUrl(),
+      description: catalog(locale).seo.homeDescription,
+      languages: LOCALES,
+      operator: operatorDetails(),
+    })
+  );
 }
 
 export const viewport: Viewport = {

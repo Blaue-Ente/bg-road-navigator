@@ -3514,5 +3514,455 @@
   "Contact us",
   "Bize ulaşın",
   "Contactează-ne"
+ ],
+ "seo.bordersTitle": [
+  "Опашки на границата сега – Кулата, Капитан Андреево, Калотина",
+  "Border queues now – Kulata, Kapitan Andreevo, Kalotina",
+  "Sınır kuyrukları şimdi – Kulata, Kapitan Andreevo, Kalotina",
+  "Cozi la frontieră acum – Kulata, Kapitan Andreevo, Kalotina"
+ ],
+ "seo.bordersDescription": [
+  "Колко се чака на българските гранични пунктове: чакане на живо, обичайни опашки по часове, най-спокойното време и алтернативи към Гърция, Турция, Сърбия, Румъния и Северна Македония.",
+  "How long the wait is at Bulgaria's border crossings: live waits, typical queues by hour, the quietest time and alternatives towards Greece, Turkey, Serbia, Romania and North Macedonia.",
+  "Bulgaristan sınır kapılarında ne kadar beklenir: canlı bekleme, saatlere göre olağan kuyruklar, en sakin saat ve Yunanistan, Türkiye, Sırbistan, Romanya ve Kuzey Makedonya yönünde alternatifler.",
+  "Cât se așteaptă la punctele de frontieră ale Bulgariei: așteptare live, cozi obișnuite pe ore, ora cea mai liniștită și alternative spre Grecia, Turcia, Serbia, România și Macedonia de Nord."
+ ],
+ "seo.routeTitle": [
+  "План на пътя с кола из Европа – почивки, граница, нощувки",
+  "Plan a road trip across Europe – breaks, borders, overnight stops",
+  "Avrupa'da araba yolculuğu planı – molalar, sınır, konaklama",
+  "Plan de drum cu mașina prin Europa – pauze, frontieră, cazare"
+ ],
+ "seo.routeDescription": [
+  "Безплатен планер за път с кола: маршрут, почивки за шофьора, най-бързата граница, гориво, нощувки, винетки и очаквани разходи, после навигация с Google Maps или Apple Maps.",
+  "Free road trip planner: route, driver breaks, the fastest border, fuel, overnight stops, vignettes and expected costs, then navigate with Google Maps or Apple Maps.",
+  "Ücretsiz araba yolculuğu planlayıcı: rota, sürücü molaları, en hızlı sınır, yakıt, konaklama, vinyetler ve tahmini masraflar; ardından Google Maps veya Apple Maps ile yol tarifi.",
+  "Planificator gratuit de drum cu mașina: rută, pauze pentru șofer, cea mai rapidă frontieră, carburant, cazare, viniete și costuri estimate, apoi navigare cu Google Maps sau Apple Maps."
+ ],
+ "seo.vignettesTitle": [
+  "Винетки и пътни такси в Европа – само официални сайтове",
+  "Vignettes and road tolls in Europe – official sites only",
+  "Avrupa'da vinyetler ve yol ücretleri – yalnızca resmi siteler",
+  "Viniete și taxe de drum în Europa – doar site-uri oficiale"
+ ],
+ "seo.vignettesDescription": [
+  "Къде да купите винетка за България, Румъния, Унгария, Австрия, Словения, Чехия, Словакия, Швейцария и Хърватия и как се плащат пътните такси в Сърбия и Турция – с връзки само към официалните сайтове.",
+  "Where to buy a vignette for Bulgaria, Romania, Hungary, Austria, Slovenia, Czechia, Slovakia, Switzerland and Croatia, and how road tolls are paid in Serbia and Turkey – linking to official sites only.",
+  "Bulgaristan, Romanya, Macaristan, Avusturya, Slovenya, Çekya, Slovakya, İsviçre ve Hırvatistan için vinyet nereden alınır, Sırbistan ve Türkiye'de yol ücreti nasıl ödenir – yalnızca resmi sitelere bağlantılarla.",
+  "De unde cumpărați vinieta pentru Bulgaria, România, Ungaria, Austria, Slovenia, Cehia, Slovacia, Elveția și Croația și cum se plătesc taxele de drum în Serbia și Turcia – doar cu linkuri spre site-urile oficiale."
+ ],
+ "seo.emergencyTitle": [
+  "Спешни телефони за шофьори в Европа – полиция, линейка, пътна помощ",
+  "Emergency numbers for drivers in Europe – police, ambulance, roadside help",
+  "Avrupa'da sürücüler için acil numaralar – polis, ambulans, yol yardımı",
+  "Numere de urgență pentru șoferi în Europa – poliție, ambulanță, asistență rutieră"
+ ],
+ "seo.emergencyDescription": [
+  "Спешни номера по държави (112, полиция, линейка, пожарна, пътна помощ) и най-близките болници и автосервизи около вас от OpenStreetMap.",
+  "Emergency numbers by country (112, police, ambulance, fire, roadside help) and the nearest hospitals and garages around you from OpenStreetMap.",
+  "Ülkelere göre acil numaralar (112, polis, ambulans, itfaiye, yol yardımı) ve OpenStreetMap'ten yakınınızdaki hastaneler ve servisler.",
+  "Numere de urgență pe țări (112, poliție, ambulanță, pompieri, asistență rutieră) și cele mai apropiate spitale și service-uri din OpenStreetMap."
+ ],
+ "seo.tipsTitle": [
+  "Съвети за път с кола из Европа по държави",
+  "Driving tips for Europe by country",
+  "Ülkelere göre Avrupa'da araba kullanma ipuçları",
+  "Sfaturi de condus prin Europa, pe țări"
+ ],
+ "seo.tipsDescription": [
+  "Кратки съвети за шофьори от България: правила по пътя, зимна екипировка, винетки, гранични документи и спешни номера за всяка държава по пътя.",
+  "Short tips for drivers from Bulgaria: road rules, winter equipment, vignettes, border documents and emergency numbers for every country on the way.",
+  "Bulgaristan'dan gelen sürücüler için kısa ipuçları: yol kuralları, kış ekipmanı, vinyetler, sınır belgeleri ve yol üzerindeki her ülke için acil numaralar.",
+  "Sfaturi scurte pentru șoferii din Bulgaria: reguli de circulație, echipament de iarnă, viniete, acte la frontieră și numere de urgență pentru fiecare țară de pe drum."
+ ],
+ "seo.hotelsTitle": [
+  "Почивки и места за спиране по магистралите в Европа",
+  "Rest areas and stops on Europe's motorways",
+  "Avrupa otoyollarında dinlenme alanları ve molalar",
+  "Zone de odihnă și opriri pe autostrăzile din Europa"
+ ],
+ "seo.hotelsDescription": [
+  "Зони за почивка по пътя от България до Германия и Австрия: паркинг, тоалетна, ресторант, гориво, душ и зарядни станции, с отваряне в карти.",
+  "Rest areas on the way from Bulgaria to Germany and Austria: parking, toilets, food, fuel, showers and chargers, opening straight in maps.",
+  "Bulgaristan'dan Almanya ve Avusturya'ya giden yolda dinlenme alanları: otopark, tuvalet, restoran, yakıt, duş ve şarj istasyonları; doğrudan haritada açılır.",
+  "Zone de odihnă pe drumul din Bulgaria spre Germania și Austria: parcare, toaletă, restaurant, carburant, duș și stații de încărcare, deschise direct în hartă."
+ ],
+ "seo.communityTitle": [
+  "Сигнали от шофьори – катастрофи, полиция, ремонти, опашки",
+  "Driver reports – crashes, police, road works, queues",
+  "Sürücü bildirimleri – kazalar, polis, yol çalışmaları, kuyruklar",
+  "Semnalări de la șoferi – accidente, poliție, lucrări, cozi"
+ ],
+ "seo.communityDescription": [
+  "Сигнали от шофьори по пътя: задръствания, катастрофи, полиция, ремонти, опашки на границата, лош път и добри места за почивка.",
+  "Reports from drivers on the road: traffic jams, crashes, police, road works, border queues, bad roads and good places to stop.",
+  "Yoldaki sürücülerden bildirimler: trafik sıkışıklığı, kazalar, polis, yol çalışmaları, sınır kuyrukları, kötü yollar ve iyi mola yerleri.",
+  "Semnalări de la șoferi: ambuteiaje, accidente, poliție, lucrări, cozi la frontieră, drumuri proaste și locuri bune de oprire."
+ ],
+ "seo.homeHeading": [
+  "Priberi.me – опашки на границата, винетки и план на пътя с кола",
+  "Priberi.me – border queues, vignettes and road trip planning",
+  "Priberi.me – sınır kuyrukları, vinyetler ve yolculuk planı",
+  "Priberi.me – cozi la frontieră, viniete și plan de drum"
+ ],
+ "crossing.metaTitle": [
+  "{name}: опашка на границата сега и кога се чака най-малко",
+  "{name}: border queue now and when the wait is shortest",
+  "{name}: şimdi sınır kuyruğu ve en kısa bekleme saati",
+  "{name}: coada la frontieră acum și când se așteaptă cel mai puțin"
+ ],
+ "crossing.metaDescription": [
+  "Колко се чака на ГКПП {name} ({countries}): чакане сега, обичайни опашки по часове, най-спокойното време за минаване, документи и съседни пунктове.",
+  "How long is the wait at the {name} crossing ({countries}): the wait now, typical queues by hour, the quietest time to cross, documents and nearby crossings.",
+  "{name} sınır kapısında ({countries}) ne kadar beklenir: şimdiki bekleme, saatlere göre olağan kuyruklar, geçmek için en sakin saat, belgeler ve yakın kapılar.",
+  "Cât se așteaptă la punctul {name} ({countries}): așteptarea acum, cozile obișnuite pe ore, ora cea mai liniștită, acte și puncte apropiate."
+ ],
+ "crossing.heading": [
+  "Граничен пункт {name}: опашка и време за чакане",
+  "{name} border crossing: queue and waiting time",
+  "{name} sınır kapısı: kuyruk ve bekleme süresi",
+  "Punctul de frontieră {name}: coadă și timp de așteptare"
+ ],
+ "crossing.between": [
+  "Между {countries}",
+  "Between {countries}",
+  "{countries} arasında",
+  "Între {countries}"
+ ],
+ "crossing.breadcrumbHome": [
+  "Начало",
+  "Home",
+  "Ana sayfa",
+  "Acasă"
+ ],
+ "crossing.breadcrumbBorders": [
+  "Граници",
+  "Borders",
+  "Sınırlar",
+  "Frontiere"
+ ],
+ "crossing.nowHeading": [
+  "Чакане сега",
+  "Wait now",
+  "Şimdiki bekleme",
+  "Așteptare acum"
+ ],
+ "crossing.nowLoading": [
+  "Зареждаме чакането сега…",
+  "Loading the current wait…",
+  "Şimdiki bekleme yükleniyor…",
+  "Se încarcă așteptarea actuală…"
+ ],
+ "crossing.nowMissing": [
+  "В момента няма свежи данни за чакането на този пункт. Вижте обичайното чакане по часове по-долу.",
+  "There is no fresh wait data for this crossing right now. See the typical wait by hour below.",
+  "Şu anda bu kapı için güncel bekleme verisi yok. Aşağıdaki saatlik olağan beklemeye bakın.",
+  "Momentan nu există date recente pentru acest punct. Vedeți mai jos așteptarea obișnuită pe ore."
+ ],
+ "crossing.typicalHeading": [
+  "Обичайно чакане по часове",
+  "Typical wait by hour",
+  "Saatlere göre olağan bekleme",
+  "Așteptare obișnuită pe ore"
+ ],
+ "crossing.rangeText": [
+  "Обикновено чакането за коли е между {min} и {max} минути в зависимост от часа.",
+  "The usual wait for cars is between {min} and {max} minutes, depending on the hour.",
+  "Otomobiller için olağan bekleme, saate bağlı olarak {min} ile {max} dakika arasındadır.",
+  "De obicei, așteptarea pentru autoturisme este între {min} și {max} minute, în funcție de oră."
+ ],
+ "crossing.quietText": [
+  "Най-спокойно обикновено е между {from} и {to} ч (около {minutes} мин).",
+  "It is usually quietest between {from}:00 and {to}:00 (about {minutes} min).",
+  "Genellikle en sakin saatler {from}:00 ile {to}:00 arasıdır (yaklaşık {minutes} dk).",
+  "De obicei este cel mai liniștit între {from}:00 și {to}:00 (circa {minutes} min)."
+ ],
+ "crossing.peakText": [
+  "Най-натоварено е около {hour} ч (около {minutes} мин).",
+  "The busiest time is around {hour}:00 (about {minutes} min).",
+  "En yoğun saat {hour}:00 civarıdır (yaklaşık {minutes} dk).",
+  "Cel mai aglomerat este în jurul orei {hour}:00 (circa {minutes} min)."
+ ],
+ "crossing.flatText": [
+  "Чакането е почти еднакво през деня – няма особено по-добър час.",
+  "The wait is about the same all day – no hour is clearly better.",
+  "Bekleme gün boyunca hemen hemen aynıdır – belirgin şekilde daha iyi bir saat yok.",
+  "Așteptarea este cam aceeași toată ziua – nicio oră nu e clar mai bună."
+ ],
+ "crossing.estimateNote": [
+  "Обичайното чакане е наша оценка по часове (българско време), а не гаранция. Преди да тръгнете, проверете чакането сега.",
+  "The typical wait is our estimate by hour (Bulgarian time), not a guarantee. Check the current wait before you set off.",
+  "Olağan bekleme, saate göre (Bulgaristan saati) bizim tahminimizdir, garanti değildir. Yola çıkmadan önce şimdiki beklemeye bakın.",
+  "Așteptarea obișnuită este estimarea noastră pe ore (ora Bulgariei), nu o garanție. Verificați așteptarea actuală înainte de plecare."
+ ],
+ "crossing.infoHeading": [
+  "Документи, превозни средства и работно време",
+  "Documents, vehicles and opening hours",
+  "Belgeler, araçlar ve çalışma saatleri",
+  "Acte, vehicule și program"
+ ],
+ "crossing.hoursAllDay": [
+  "Работи денонощно.",
+  "Open 24 hours.",
+  "24 saat açık.",
+  "Deschis non-stop."
+ ],
+ "crossing.hours": [
+  "Работно време: {hours}.",
+  "Opening hours: {hours}.",
+  "Çalışma saatleri: {hours}.",
+  "Program: {hours}."
+ ],
+ "crossing.docs": [
+  "Документи за граждани на ЕС: {list}.",
+  "Documents for EU citizens: {list}.",
+  "AB vatandaşları için belgeler: {list}.",
+  "Acte pentru cetățenii UE: {list}."
+ ],
+ "crossing.vehicles": [
+  "Минават: {list}.",
+  "Open to: {list}.",
+  "Geçebilenler: {list}.",
+  "Pot trece: {list}."
+ ],
+ "crossing.altHeading": [
+  "Съседни гранични пунктове",
+  "Nearby crossings",
+  "Yakındaki sınır kapıları",
+  "Puncte de frontieră apropiate"
+ ],
+ "crossing.altIntro": [
+  "Ако опашката е голяма, вижте и:",
+  "If the queue is long, also check:",
+  "Kuyruk uzunsa şunlara da bakın:",
+  "Dacă e coadă mare, verificați și:"
+ ],
+ "crossing.faqHeading": [
+  "Често задавани въпроси за {name}",
+  "Frequently asked questions about {name}",
+  "{name} hakkında sık sorulan sorular",
+  "Întrebări frecvente despre {name}"
+ ],
+ "crossing.faqWaitQ": [
+  "Колко се чака на {name} сега?",
+  "How long is the wait at {name} right now?",
+  "{name} sınır kapısında şu an ne kadar bekleniyor?",
+  "Cât se așteaptă acum la {name}?"
+ ],
+ "crossing.faqWaitA": [
+  "Чакането сега се обновява в горната част на тази страница и в списъка с граници на Priberi.me. Обикновено за коли е между {min} и {max} минути в зависимост от часа.",
+  "The current wait is updated at the top of this page and in the Priberi.me border list. For cars it is usually between {min} and {max} minutes, depending on the hour.",
+  "Şimdiki bekleme bu sayfanın üst kısmında ve Priberi.me sınır listesinde güncellenir. Otomobiller için genellikle saate bağlı olarak {min} ile {max} dakika arasındadır.",
+  "Așteptarea actuală se actualizează în partea de sus a acestei pagini și în lista de frontiere Priberi.me. Pentru autoturisme este de obicei între {min} și {max} minute, în funcție de oră."
+ ],
+ "crossing.faqBestQ": [
+  "Кога е най-добре да се мине през {name}?",
+  "When is the best time to cross at {name}?",
+  "{name} kapısından geçmek için en iyi saat ne zaman?",
+  "Când este cel mai bine să treceți prin {name}?"
+ ],
+ "crossing.faqDocsQ": [
+  "Какви документи трябват на {name}?",
+  "Which documents do I need at {name}?",
+  "{name} kapısında hangi belgeler gerekir?",
+  "Ce acte sunt necesare la {name}?"
+ ],
+ "crossing.faqDocsOther": [
+  "Граждани на други държави: паспорт; проверете дали ви трябва виза.",
+  "Citizens of other countries: passport; check whether you need a visa.",
+  "Diğer ülke vatandaşları: pasaport; vize gerekip gerekmediğini kontrol edin.",
+  "Cetățenii altor țări: pașaport; verificați dacă aveți nevoie de viză."
+ ],
+ "crossing.faqHoursQ": [
+  "Работи ли {name} денонощно?",
+  "Is {name} open 24 hours?",
+  "{name} 24 saat açık mı?",
+  "Este {name} deschis non-stop?"
+ ],
+ "crossing.faqAltQ": [
+  "Кои са алтернативите на {name}, ако има опашка?",
+  "What are the alternatives to {name} when there is a queue?",
+  "Kuyruk olduğunda {name} kapısının alternatifleri neler?",
+  "Care sunt alternativele la {name} când e coadă?"
+ ],
+ "crossing.faqAltA": [
+  "Най-близките алтернативи са {list}. На страницата с граници на Priberi.me може да сравните чакането им сега.",
+  "The nearest alternatives are {list}. You can compare their current waits on the Priberi.me borders page.",
+  "En yakın alternatifler {list}. Şimdiki beklemelerini Priberi.me sınırlar sayfasında karşılaştırabilirsiniz.",
+  "Cele mai apropiate alternative sunt {list}. Puteți compara așteptarea lor actuală pe pagina de frontiere Priberi.me."
+ ],
+ "crossing.planCta": [
+  "Планирайте пътя през {name}",
+  "Plan your trip via {name}",
+  "{name} üzerinden yolculuğunuzu planlayın",
+  "Planificați drumul prin {name}"
+ ],
+ "crossing.allCrossings": [
+  "Всички гранични пунктове",
+  "All border crossings",
+  "Tüm sınır kapıları",
+  "Toate punctele de frontieră"
+ ],
+ "crossing.moreAbout": [
+  "Повече за пункта",
+  "More about this crossing",
+  "Bu kapı hakkında daha fazla",
+  "Mai multe despre acest punct"
+ ],
+ "crossing.listHeading": [
+  "Страници на граничните пунктове",
+  "Border crossing pages",
+  "Sınır kapısı sayfaları",
+  "Paginile punctelor de frontieră"
+ ],
+ "about.title": [
+  "За Priberi.me – безплатен пътен помощник",
+  "About Priberi.me – a free road companion",
+  "Priberi.me hakkında – ücretsiz yol arkadaşı",
+  "Despre Priberi.me – asistent de drum gratuit"
+ ],
+ "about.description": [
+  "Какво е Priberi.me, какво може и как работи: опашки по границите, план на пътя с почивки и нощувки, винетки, гориво, времето и сигнали от шофьори. Отговори на честите въпроси.",
+  "What Priberi.me is, what it does and how it works: border queues, trip plans with breaks and overnight stops, vignettes, fuel, weather and driver reports. Answers to common questions.",
+  "Priberi.me nedir, ne yapar ve nasıl çalışır: sınır kuyrukları, molalı ve konaklamalı yolculuk planı, vinyetler, yakıt, hava durumu ve sürücü bildirimleri. Sık sorulan soruların yanıtları.",
+  "Ce este Priberi.me, ce face și cum funcționează: cozi la frontieră, plan de drum cu pauze și cazare, viniete, carburant, vreme și semnalări de la șoferi. Răspunsuri la întrebări frecvente."
+ ],
+ "about.heading": [
+  "Какво е Priberi.me",
+  "What is Priberi.me",
+  "Priberi.me nedir",
+  "Ce este Priberi.me"
+ ],
+ "about.intro": [
+  "Priberi.me е безплатен пътен помощник за българите, които пътуват с кола из Европа – към вкъщи, на почивка или на работа. На едно място събира опашките по границите, плана на пътя, винетките, горивото, времето и сигналите от други шофьори.",
+  "Priberi.me is a free road companion for Bulgarians who drive across Europe – home, on holiday or to work. It brings border queues, the trip plan, vignettes, fuel, weather and reports from other drivers into one place.",
+  "Priberi.me, Avrupa'da araba ile seyahat eden Bulgarlar için ücretsiz bir yol arkadaşıdır – eve, tatile ya da işe. Sınır kuyruklarını, yolculuk planını, vinyetleri, yakıtı, hava durumunu ve diğer sürücülerin bildirimlerini tek bir yerde toplar.",
+  "Priberi.me este un asistent de drum gratuit pentru bulgarii care conduc prin Europa – spre casă, în vacanță sau la muncă. Adună într-un singur loc cozile la frontieră, planul de drum, vinietele, carburantul, vremea și semnalările altor șoferi."
+ ],
+ "about.featuresHeading": [
+  "Какво можете да правите",
+  "What you can do",
+  "Neler yapabilirsiniz",
+  "Ce puteți face"
+ ],
+ "about.featureBorders": [
+  "Да видите колко се чака сега на българските гранични пунктове и кога обикновено е най-спокойно.",
+  "See how long the wait is right now at Bulgaria's border crossings and when it is usually quietest.",
+  "Bulgaristan sınır kapılarında şu an ne kadar beklendiğini ve genellikle ne zaman en sakin olduğunu görün.",
+  "Vedeți cât se așteaptă acum la punctele de frontieră ale Bulgariei și când este de obicei cel mai liniștit."
+ ],
+ "about.featurePlan": [
+  "Да планирате пътя с почивки, нощувки, гориво, граница и очаквани разходи и да го отворите в Google Maps или Apple Maps.",
+  "Plan the trip with breaks, overnight stops, fuel, the border and expected costs, and open it in Google Maps or Apple Maps.",
+  "Yolculuğu molalar, konaklama, yakıt, sınır ve tahmini masraflarla planlayın ve Google Maps veya Apple Maps'te açın.",
+  "Planificați drumul cu pauze, cazare, carburant, frontieră și costuri estimate și deschideți-l în Google Maps sau Apple Maps."
+ ],
+ "about.featureVignettes": [
+  "Да намерите официалния сайт за винетка или пътна такса за всяка държава по пътя.",
+  "Find the official site for the vignette or road toll of every country on the way.",
+  "Yol üzerindeki her ülkenin vinyet veya yol ücreti için resmi siteyi bulun.",
+  "Găsiți site-ul oficial pentru vinieta sau taxa de drum a fiecărei țări de pe traseu."
+ ],
+ "about.featureFuel": [
+  "Да сравните цените на горивото и да намерите бензиностанции и зарядни по маршрута.",
+  "Compare fuel prices and find filling stations and chargers along the route.",
+  "Yakıt fiyatlarını karşılaştırın, rota üzerindeki benzin istasyonlarını ve şarj noktalarını bulun.",
+  "Comparați prețurile carburantului și găsiți benzinării și stații de încărcare pe traseu."
+ ],
+ "about.featureCommunity": [
+  "Да виждате и пускате сигнали за катастрофи, полиция, ремонти и лош път.",
+  "See and post reports of crashes, police, road works and bad roads.",
+  "Kaza, polis, yol çalışması ve kötü yol bildirimlerini görün ve paylaşın.",
+  "Vedeți și publicați semnalări despre accidente, poliție, lucrări și drumuri proaste."
+ ],
+ "about.faqHeading": [
+  "Често задавани въпроси",
+  "Frequently asked questions",
+  "Sık sorulan sorular",
+  "Întrebări frecvente"
+ ],
+ "about.q1": [
+  "Безплатно ли е Priberi.me?",
+  "Is Priberi.me free?",
+  "Priberi.me ücretsiz mi?",
+  "Este Priberi.me gratuit?"
+ ],
+ "about.a1": [
+  "Да. Можете да разглеждате картата, границите, винетките и плана на пътя без профил и без плащане. Профил ви трябва само за любими места, запазени маршрути и сигнали.",
+  "Yes. You can use the map, borders, vignettes and trip planner without an account and without paying. An account is only needed for favourites, saved routes and posting reports.",
+  "Evet. Harita, sınırlar, vinyetler ve yolculuk planı hesapsız ve ücretsiz kullanılabilir. Hesap yalnızca favoriler, kayıtlı rotalar ve bildirim paylaşmak için gerekir.",
+  "Da. Puteți folosi harta, frontierele, vinietele și planificatorul fără cont și fără plată. Contul e necesar doar pentru favorite, rute salvate și semnalări."
+ ],
+ "about.q2": [
+  "Откъде идват данните за опашките по границите?",
+  "Where do the border wait times come from?",
+  "Sınır bekleme süreleri nereden geliyor?",
+  "De unde provin timpii de așteptare la frontieră?"
+ ],
+ "about.a2": [
+  "За част от пунктовете чакането идва от Nakordoni.eu, а за останалите – от нашата оценка по часове. Шофьорите с профил също могат да подадат колко са чакали. Всяка стойност показва източника и часа си.",
+  "For some crossings the wait comes from Nakordoni.eu and for the rest from our own estimate by hour. Signed-in drivers can also report how long they waited. Every value shows its source and time.",
+  "Bazı kapılar için bekleme süresi Nakordoni.eu'dan, diğerleri için saate göre kendi tahminimizden gelir. Giriş yapmış sürücüler ne kadar beklediklerini de bildirebilir. Her değer kaynağını ve saatini gösterir.",
+  "Pentru unele puncte așteptarea vine de la Nakordoni.eu, iar pentru celelalte din estimarea noastră pe ore. Șoferii autentificați pot raporta și cât au așteptat. Fiecare valoare își arată sursa și ora."
+ ],
+ "about.q3": [
+  "Води ли Priberi.me навигация завой по завой?",
+  "Does Priberi.me give turn-by-turn navigation?",
+  "Priberi.me adım adım yol tarifi veriyor mu?",
+  "Oferă Priberi.me navigație viraj cu viraj?"
+ ],
+ "about.a3": [
+  "Не. Priberi.me прави плана на пътя, а за самото шофиране го отваря в Google Maps или Apple Maps с вашите спирки.",
+  "No. Priberi.me builds the trip plan and opens it in Google Maps or Apple Maps, with your stops, for the drive itself.",
+  "Hayır. Priberi.me yolculuk planını hazırlar ve sürüş için durak noktalarınızla birlikte Google Maps veya Apple Maps'te açar.",
+  "Nu. Priberi.me face planul de drum și îl deschide în Google Maps sau Apple Maps, cu opririle dvs., pentru condus."
+ ],
+ "about.q4": [
+  "Мога ли да купя винетка през Priberi.me?",
+  "Can I buy a vignette through Priberi.me?",
+  "Priberi.me üzerinden vinyet alabilir miyim?",
+  "Pot cumpăra vinieta prin Priberi.me?"
+ ],
+ "about.a4": [
+  "Не продаваме винетки. Даваме връзки само към официалните сайтове на всяка държава, за да не платите повече на посредник.",
+  "We do not sell vignettes. We link only to each country's official site, so you do not pay a reseller more.",
+  "Vinyet satmıyoruz. Bir aracıya fazla ödeme yapmamanız için yalnızca her ülkenin resmi sitesine bağlantı veriyoruz.",
+  "Nu vindem viniete. Oferim linkuri doar către site-ul oficial al fiecărei țări, ca să nu plătiți mai mult unui intermediar."
+ ],
+ "about.q5": [
+  "Има ли приложение за телефон?",
+  "Is there a phone app?",
+  "Telefon uygulaması var mı?",
+  "Există o aplicație pentru telefon?"
+ ],
+ "about.a5": [
+  "Priberi.me работи в браузъра на всеки телефон и може да се добави на началния екран. Подготвяме и приложение за Android.",
+  "Priberi.me works in the browser on any phone and can be added to the home screen. An Android app is on the way.",
+  "Priberi.me her telefonun tarayıcısında çalışır ve ana ekrana eklenebilir. Bir Android uygulaması da hazırlanıyor.",
+  "Priberi.me funcționează în browserul oricărui telefon și poate fi adăugat pe ecranul principal. Pregătim și o aplicație Android."
+ ],
+ "about.q6": [
+  "На какви езици е Priberi.me?",
+  "Which languages does Priberi.me support?",
+  "Priberi.me hangi dilleri destekliyor?",
+  "În ce limbi este disponibil Priberi.me?"
+ ],
+ "about.a6": [
+  "На български, английски, турски и румънски.",
+  "Bulgarian, English, Turkish and Romanian.",
+  "Bulgarca, İngilizce, Türkçe ve Rumence.",
+  "Bulgară, engleză, turcă și română."
+ ],
+ "about.contact": [
+  "Въпроси и предложения: {email}.",
+  "Questions and suggestions: {email}.",
+  "Sorular ve öneriler: {email}.",
+  "Întrebări și sugestii: {email}."
+ ],
+ "about.navLabel": [
+  "За Priberi.me",
+  "About Priberi.me",
+  "Priberi.me hakkında",
+  "Despre Priberi.me"
  ]
 }

@@ -18,6 +18,7 @@ export const PUBLIC_PAGES: ReadonlyArray<{
   { path: "/weather", changeFrequency: "daily", priority: 0.5 },
   { path: "/hotels", changeFrequency: "weekly", priority: 0.5 },
   { path: "/community", changeFrequency: "daily", priority: 0.5 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
   { path: "/impressum", changeFrequency: "yearly", priority: 0.1 },

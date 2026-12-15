@@ -175,6 +175,15 @@ See `README.md` / `package.json`: `npm run dev`, `npm run lint`, `npm test`, `np
 - Impressum `/impressum` (`lib/legal/impressum.ts`, `components/legal/ImpressumPageClient.tsx`): German text (§ 5 DDG) with headings translated for bg/en readers; operator name, address and e-mail plus optional `OPERATOR_PHONE` and `OPERATOR_VAT_ID`; linked from the sidebar and the privacy/terms footers; in the sitemap.
 - Address: `https://priberi.me` (DNS at Cloudflare, DNS only, served by Vercel; `www` redirects). Production needs `NEXT_PUBLIC_APP_URL` and `BETTER_AUTH_URL` set to it. Operator steps (Bulgarian): `docs/DOMAIN.md`.
 
+### SEO and answer engines (2026-12-16)
+
+- One page per Bulgarian crossing: `/borders/[id]` (17, `generateStaticParams`, `dynamicParams = false`), built from our own table only (`lib/borders/crossing-page.ts`: typical wait range, quietest window, peak, documents, vehicles, neighbours, FAQ). The live wait, chart and webcam load in the browser (`CrossingLive`), so Nakordoni values never sit in the server HTML that crawlers and AI models read (terms 4.1(n)); the credit line stays under it. JSON-LD: BreadcrumbList, Place (geo), FAQPage. The borders list links each card to its page ("More about this crossing").
+- `/about` (`app/(app)/about/page.tsx`): what the app is, features with links, six FAQ answers (`lib/seo/about-faq.ts`, FAQPage), links to every crossing page, contact from `OPERATOR_EMAIL`. Linked from the menu footer and the Settings "About" card.
+- Site-wide JSON-LD (`lib/seo/structured-data.ts`, `siteGraph`): Organization (logo, legal name and contact e-mail when the operator set them), WebSite, WebApplication; `components/seo/JsonLd.tsx` renders a block. The root layout sets canonical `/` for the map.
+- `/llms.txt` (`app/llms.txt/route.ts`, `lib/seo/llms-txt.ts`): Markdown map for assistants (main pages, every crossing with its typical range and quiet time, FAQ, notes such as "we sell no vignettes"). No live values.
+- Keyword-rich titles and descriptions for borders, route, vignettes, emergency, tips, hotels and community (`seo.*` in `scripts/i18n-features.json`); the map's hidden h1 is `seo.homeHeading`. Route and fuel now render their h1 while loading (`PageSkeleton title`). The sitemap lists the crossing pages and `/about`.
+- Not done: language-specific URLs (the language is a cookie, so there is no hreflang; crawlers see Bulgarian). Keyword volumes: the Ahrefs connector is on the free plan and returns "Insufficient plan".
+
 ### Android app (Trusted Web Activity)
 
 - `android/` is a Gradle project (AGP 9.5.3, Gradle 9.9.4 wrapper, android-browser-helper 2.8.0 + locationdelegation 1.1.2, compileSdk/targetSdk 36, minSdk 24, Java only). Everything that names the app is in `android/gradle.properties`: `twa.applicationId` `me.priberi.app` (permanent after the first Play upload), `twa.host` `priberi.me`, `twa.versionCode`, `twa.versionName`. The DelegationService hands notification and location permissions to the site, so web push and "my position" work in the app. Icons and splash come from `public/icons` (adaptive background `#0B0F14`).

@@ -41,10 +41,13 @@ export function TopBar({ user }: TopBarProps) {
     "/privacy": m.legal.privacy,
     "/terms": m.legal.terms,
     "/impressum": m.legal.impressum,
+    "/about": m.about.navLabel,
     "/setup": operatorSetup ? m.nav.setup : m.nav.services,
   };
 
-  const title = titleByPath[pathname] ?? productName(locale);
+  const title =
+    titleByPath[pathname] ??
+    (pathname.startsWith("/borders/") ? m.nav.borders : productName(locale));
 
   return (
     <header className="sticky top-0 z-20 border-b border-[var(--waze-border)] bg-[var(--waze-surface)]">

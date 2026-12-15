@@ -32,7 +32,10 @@ import {
 import { countryName } from "@/lib/geo/country-name";
 import { useBorderPinsStore } from "@/lib/stores/border-pins.store";
 import type { BorderStatus } from "@/types/border.types";
+import { crossingPageIds } from "@/lib/borders/crossing-page";
 import type { EuropeanBorderRegion } from "@/lib/constants/european-borders";
+
+const CROSSING_PAGE_IDS = new Set(crossingPageIds());
 
 type TabId = "bulgaria" | "europe" | "route";
 
@@ -224,6 +227,15 @@ function BorderPageContent({
                   border={border}
                   allBorders={borderStatus ?? []}
                 />
+
+                {CROSSING_PAGE_IDS.has(border.crossing_id) && (
+                  <Link
+                    href={`/borders/${border.crossing_id}`}
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-[var(--waze-accent-text)] hover:underline"
+                  >
+                    {m.crossing.moreAbout} →
+                  </Link>
+                )}
 
                 <div className="mt-4 grid grid-cols-1 gap-4">
                   <BorderStatsChart
