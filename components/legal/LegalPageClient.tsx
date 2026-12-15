@@ -135,9 +135,12 @@ export function LegalPageClient({
           ))}
         </div>
 
-        <p className="mt-6 pb-8 text-center text-sm">
+        <p className="mt-6 flex flex-wrap justify-center gap-x-4 pb-8 text-center text-sm">
           <Link href={other} className={LINK}>
             {kind === "privacy" ? m.legal.termsTitle : m.legal.privacyTitle}
+          </Link>
+          <Link href="/impressum" className={LINK}>
+            {m.legal.impressum}
           </Link>
         </p>
       </article>

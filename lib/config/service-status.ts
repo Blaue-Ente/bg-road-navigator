@@ -3,6 +3,7 @@
  */
 
 import { aiConfig, aiSetup } from "@/lib/ai/provider";
+import { androidAssetLinks } from "@/lib/android/asset-links";
 import { ociGeoEnvState } from "@/lib/api-clients/oci-geo";
 import { hereKey } from "@/lib/api-clients/here-traffic";
 import { routeStackConfig } from "@/lib/api-clients/routestack";
@@ -10,6 +11,7 @@ import { tripadvisorKey } from "@/lib/api-clients/tripadvisor";
 import { isDatabaseConfigured } from "@/lib/db";
 import {
   OPERATOR_ENV,
+  OPERATOR_OPTIONAL_ENV,
   operatorComplete,
   operatorDetails,
 } from "@/lib/legal/operator";
@@ -36,7 +38,8 @@ export type ServiceId =
   | "cron_warm"
   | "fuelo"
   | "app_url"
-  | "operator";
+  | "operator"
+  | "android";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -235,11 +238,20 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
     {
       id: "operator",
       label: "Operator details",
-      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност и Общите условия (/privacy, /terms). Без тях там пише „(предстои)“",
+      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност, Общите условия и Impressum (/privacy, /terms, /impressum). Без тях там пише „(предстои)“. По избор: OPERATOR_PHONE и OPERATOR_VAT_ID за Impressum",
       configured: operatorComplete(operatorDetails()),
       cost: "public",
       priority: "recommended",
-      env_vars: [...OPERATOR_ENV],
+      env_vars: [...OPERATOR_ENV, ...OPERATOR_OPTIONAL_ENV],
+    },
+    {
+      id: "android",
+      label: "Android app link",
+      unlocks_bg: "Приложението за Android отваря сайта на цял екран, без адресна лента (/.well-known/assetlinks.json). Отпечатъкът е от Play Console → App integrity",
+      configured: androidAssetLinks().length > 0,
+      cost: "public",
+      priority: "optional",
+      env_vars: ["ANDROID_PACKAGE_NAME", "ANDROID_SHA256_CERT_FINGERPRINTS"],
     },
     {
       id: "map_style_custom",

@@ -1,0 +1,78 @@
+name: Android app
+
+# Pull requests that touch android/ get a debug build and Android lint.
+# "Run workflow" builds the signed bundle (.aab) for Google Play; it needs the
+# upload key in these repository secrets (docs/ANDROID.md):
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode: a whole number, one higher than the last upload to Google Play"
+        required: true
+      version_name:
+        description: "versionName shown in Google Play (for example 1.0.1)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Debug build and Android lint
+        if: github.event_name == 'pull_request'
+        run: ./gradlew --no-daemon assembleDebug lintDebug
+
+      - name: Signed bundle for Google Play
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if ! [[ "$VERSION_CODE" =~ ^[1-9][0-9]{0,8}$ ]]; then
+            echo "::error::version_code must be a whole number such as 2"; exit 1
+          fi
+          if ! [[ "$VERSION_NAME" =~ ^[0-9A-Za-z._-]{1,32}$ ]]; then
+            echo "::error::version_name may use letters, digits, dots and dashes"; exit 1
+          fi
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::The upload key secrets are missing (docs/ANDROID.md)"; exit 1
+          fi
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          ./gradlew --no-daemon bundleRelease \
+            -Ptwa.versionCode="$VERSION_CODE" -Ptwa.versionName="$VERSION_NAME"
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab > /dev/null
+
+      - name: Keep the bundle for 7 days
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bg-navigator-${{ inputs.version_code }}.aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7
+          if-no-files-found: error

@@ -8,6 +8,7 @@ export const READING_ROUTES = new Set([
   "/hotels",
   "/privacy",
   "/terms",
+  "/impressum",
 ]);
 
 export function isReadingRoute(pathname: string): boolean {

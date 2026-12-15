@@ -1,11 +1,12 @@
 import { catalog, type Locale } from "@/lib/i18n/locale";
 import {
-  PRODUCT_NAME_BG,
+  PRODUCT_NAME,
   PRODUCT_TAGLINE_BG,
 } from "@/lib/i18n/locales/brand-names";
 
-export function productName(locale: Locale): string {
-  return locale === "bg" ? PRODUCT_NAME_BG : "BG Road Navigator";
+/** "Priberi.me" in every language; the locale stays for callers that pass one. */
+export function productName(_locale?: Locale): string {
+  return PRODUCT_NAME;
 }
 
 export function productTagline(locale: Locale): string {

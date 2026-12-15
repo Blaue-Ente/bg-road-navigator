@@ -29,6 +29,8 @@ describe("operator details", () => {
       name: "Test Ltd",
       address: "1 Test Street, Sofia",
       email: null,
+      phone: null,
+      vatId: null,
     });
     expect(operatorComplete(details)).toBe(false);
   });
@@ -136,5 +138,53 @@ describe("AI services in the privacy policy", () => {
       expect(vars.ai).not.toMatch(/NVIDIA|OpenRouter/);
       expect(vars.aiProcessors).not.toMatch(/NVIDIA|OpenRouter/);
     }
+  });
+});
+
+describe("impressum", () => {
+  it("lists the provider, the contact and the dispute notice", async () => {
+    const { impressumSections } = await import("@/lib/legal/impressum");
+    const sections = impressumSections(
+      operatorDetails({
+        OPERATOR_NAME: "Example Ltd",
+        OPERATOR_ADDRESS: "Main Street 1, 10115 Berlin, Deutschland",
+        OPERATOR_EMAIL: "hello@example.com",
+        OPERATOR_PHONE: "+49 30 123 456",
+      }),
+      "bg",
+      "(предстои)"
+    );
+    expect(sections.map((s) => s.heading)).toEqual([
+      "Angaben gemäß § 5 DDG",
+      "Kontakt",
+      "Verbraucherstreitbeilegung",
+    ]);
+    expect(sections[0].lines.map((l) => l.text)).toEqual([
+      "Example Ltd",
+      "Main Street 1",
+      "10115 Berlin",
+      "Deutschland",
+    ]);
+    expect(sections[1].lines).toEqual([
+      { label: "E-Mail", text: "hello@example.com", href: "mailto:hello@example.com" },
+      { label: "Telefon", text: "+49 30 123 456", href: "tel:+4930123456" },
+    ]);
+    expect(sections[0].translated).toBe("Данни за доставчика");
+  });
+
+  it("shows the placeholder and adds the VAT ID only when set", async () => {
+    const { impressumSections } = await import("@/lib/legal/impressum");
+    const empty = impressumSections(operatorDetails({}), "en", "(to be added)");
+    expect(empty[0].lines.map((l) => l.text)).toEqual(["(to be added)", "(to be added)"]);
+    expect(empty[1].lines).toEqual([{ label: "E-Mail", text: "(to be added)" }]);
+    expect(empty.some((s) => s.heading === "Umsatzsteuer-ID")).toBe(false);
+
+    const withVat = impressumSections(operatorDetails({ OPERATOR_VAT_ID: "DE123456789" }), "en", "-");
+    expect(withVat.find((s) => s.heading === "Umsatzsteuer-ID")?.lines[0].text).toContain("DE123456789");
+  });
+
+  it("turns 0049 into +49 for the phone link", async () => {
+    const { telHref } = await import("@/lib/legal/impressum");
+    expect(telHref("0049 157 1234")).toBe("tel:+491571234");
   });
 });

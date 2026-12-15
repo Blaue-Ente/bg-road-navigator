@@ -39,6 +39,7 @@ export function TopBar({ user }: TopBarProps) {
     "/vignettes": m.nav.vignettes,
     "/privacy": m.legal.privacy,
     "/terms": m.legal.terms,
+    "/impressum": m.legal.impressum,
     "/setup": operatorSetup ? m.nav.setup : m.nav.services,
   };
 

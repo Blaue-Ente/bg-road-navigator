@@ -12,7 +12,7 @@
 | ----------------------------- | -------------------- | ------------------------------------------------ |
 | `DATABASE_URL`                | да                   | `postgresql://user:pass@host/db?sslmode=require` |
 | `BETTER_AUTH_SECRET`          | да, в production     | дълъг произволен низ, поне 32 знака              |
-| `BETTER_AUTH_URL`             | да, в production     | `https://bg-road-navigator.vercel.app`           |
+| `BETTER_AUTH_URL`             | да, в production     | `https://priberi.me`           |
 | `NEXT_PUBLIC_APP_URL`         | да, за публичен сайт | същият публичен адрес                            |
 | `GOOGLE_CLIENT_ID`            | не                   | от Google Cloud                                  |
 | `GOOGLE_CLIENT_SECRET`        | не                   | от Google Cloud                                  |
@@ -79,13 +79,13 @@ psql "$DATABASE_URL" -f drizzle/0009_checklist_trip_log.sql
 
 1. Отворете [Google Cloud Credentials](https://console.cloud.google.com/apis/credentials).
 2. Изберете или създайте проект.
-3. APIs & Services → OAuth consent screen. Тип External. Име на приложението: BG Road Navigator. Попълнете support email и запазете.
+3. APIs & Services → OAuth consent screen. Тип External. Име на приложението: Priberi.me. Попълнете support email и запазете.
 4. Credentials → Create credentials → OAuth client ID. Тип: Web application.
 5. Authorized JavaScript origins:
-   - `https://bg-road-navigator.vercel.app`
+   - `https://priberi.me`
    - `http://localhost:3000`
 6. Authorized redirect URIs:
-   - `https://bg-road-navigator.vercel.app/api/auth/callback/google`
+   - `https://priberi.me/api/auth/callback/google`
    - `http://localhost:3000/api/auth/callback/google`
 7. Копирайте Client ID в `GOOGLE_CLIENT_ID` и Client secret в `GOOGLE_CLIENT_SECRET`.
 
@@ -100,9 +100,9 @@ Sign in with Apple изисква платен Apple Developer Program (99 USD �
 3. Identifiers → Services IDs → регистрирайте Services ID, например `app.bgroadnavigator.web`. Това е `APPLE_CLIENT_ID`.
 4. Отворете Services ID → Sign in with Apple → Configure.
    - Primary App ID: App ID от стъпка 2.
-   - Domains: `bg-road-navigator.vercel.app`
+   - Domains: `priberi.me`
    - Return URLs:
-     - `https://bg-road-navigator.vercel.app/api/auth/callback/apple`
+     - `https://priberi.me/api/auth/callback/apple`
      - `http://localhost:3000/api/auth/callback/apple`
    - Apple приема return URL с `https`. За локален тест ползвайте тунел с https или само продукционния адрес, ако конзолата откаже `http://localhost`.
 5. Keys → създайте ключ с включено Sign in with Apple, вързан към App ID. Свалете файла `.p8` веднъж. Запишете Key ID и Team ID.

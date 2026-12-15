@@ -23,6 +23,7 @@ export type PageKey =
   | "tips"
   | "privacy"
   | "terms"
+  | "impressum"
   | "settings"
   | "profile"
   | "setup"
@@ -88,6 +89,10 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   terms: {
     path: "/terms",
     text: (m) => ({ title: m.legal.termsTitle, description: m.legal.termsDescription }),
+  },
+  impressum: {
+    path: "/impressum",
+    text: (m) => ({ title: m.legal.impressum, description: m.legal.impressumDescription }),
   },
   settings: {
     noindex: true,

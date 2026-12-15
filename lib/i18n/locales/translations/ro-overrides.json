@@ -987,13 +987,16 @@
     "englishOnly": "Deocamdată acest text este disponibil doar în limba engleză.",
     "operatorMissing": "Numele, adresa și e-mailul operatorului nu sunt încă completate (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
     "privacy": "Confidențialitate",
-    "privacyDescription": "Ce date colectează BG Road Navigator, de ce, cât timp le păstrăm și cum le puteți descărca sau șterge.",
+    "privacyDescription": "Ce date colectează Priberi.me, de ce, cât timp le păstrăm și cum le puteți descărca sau șterge.",
     "privacyTitle": "Politica de confidențialitate",
     "readPrivacy": "Citiți politica de confidențialitate",
     "terms": "Termeni de utilizare",
-    "termsDescription": "Termenii de utilizare BG Road Navigator: serviciu gratuit, date orientative și reguli pentru semnalele șoferilor.",
+    "termsDescription": "Termenii de utilizare Priberi.me: serviciu gratuit, date orientative și reguli pentru semnalele șoferilor.",
     "termsTitle": "Termeni de utilizare",
-    "updated": "Ultima actualizare: {date}"
+    "updated": "Ultima actualizare: {date}",
+    "impressum": "Impressum",
+    "impressumDescription": "Cine oferă Priberi.me: nume, adresă și contact.",
+    "impressumNote": "Datele furnizorului cerute de legea germană (§ 5 DDG)."
   },
   "seo": {
     "fuelDescription": "Benzinării și stații de încărcare pe traseu și în apropiere, cu prețuri unde se cunosc și medii pe țări.",

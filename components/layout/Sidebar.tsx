@@ -159,6 +159,14 @@ export function Sidebar() {
           >
             {m.legal.terms}
           </Link>
+          <span aria-hidden>·</span>
+          <Link
+            href="/impressum"
+            onClick={closeMenu}
+            className="inline-flex min-h-11 items-center px-2 hover:text-[var(--waze-text)]"
+          >
+            {m.legal.impressum}
+          </Link>
         </p>
       </aside>
     </>
