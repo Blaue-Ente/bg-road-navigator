@@ -20,6 +20,7 @@ export const PUBLIC_PAGES: ReadonlyArray<{
   { path: "/community", changeFrequency: "daily", priority: 0.5 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/impressum", changeFrequency: "yearly", priority: 0.1 },
 ];
 
 /**

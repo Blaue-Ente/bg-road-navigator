@@ -993,7 +993,10 @@
     "terms": "Termeni de utilizare",
     "termsDescription": "Termenii de utilizare Priberi.me: serviciu gratuit, date orientative și reguli pentru semnalele șoferilor.",
     "termsTitle": "Termeni de utilizare",
-    "updated": "Ultima actualizare: {date}"
+    "updated": "Ultima actualizare: {date}",
+    "impressum": "Impressum",
+    "impressumDescription": "Cine oferă Priberi.me: nume, adresă și contact.",
+    "impressumNote": "Datele furnizorului cerute de legea germană (§ 5 DDG)."
   },
   "seo": {
     "fuelDescription": "Benzinării și stații de încărcare pe traseu și în apropiere, cu prețuri unde se cunosc și medii pe țări.",

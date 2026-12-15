@@ -3466,5 +3466,23 @@
   "Weather along the way",
   "Yol boyunca hava durumu",
   "Vremea pe drum"
+ ],
+ "legal.impressum": [
+  "Impressum",
+  "Impressum",
+  "Impressum",
+  "Impressum"
+ ],
+ "legal.impressumNote": [
+  "Данни за доставчика на услугата според германския закон (§ 5 DDG).",
+  "Provider details required by German law (§ 5 DDG).",
+  "Alman yasasının gerektirdiği hizmet sağlayıcı bilgileri (§ 5 DDG).",
+  "Datele furnizorului cerute de legea germană (§ 5 DDG)."
+ ],
+ "legal.impressumDescription": [
+  "Кой предоставя Priberi.me: име, адрес и контакт.",
+  "Who provides Priberi.me: name, address and contact.",
+  "Priberi.me'yi kim sağlıyor: ad, adres ve iletişim.",
+  "Cine oferă Priberi.me: nume, adresă și contact."
  ]
 }

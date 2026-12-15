@@ -171,6 +171,7 @@ See `README.md` / `package.json`: `npm run dev`, `npm run lint`, `npm test`, `np
 ### Name and domain
 
 - The product is **Priberi.me** in every language (`PRODUCT_NAME` in `lib/i18n/locales/brand-names.ts`, `productName()`; manifest, PDF creator, Android `appName`). The old name "БГ Навигатор / BG Road Navigator" is gone from the UI; the repository and the Vercel project keep their old names.
+- Impressum `/impressum` (`lib/legal/impressum.ts`, `components/legal/ImpressumPageClient.tsx`): German text (§ 5 DDG) with headings translated for bg/en readers; operator name, address and e-mail plus optional `OPERATOR_PHONE` and `OPERATOR_VAT_ID`; linked from the sidebar and the privacy/terms footers; in the sitemap.
 - Address: `https://priberi.me` (DNS at Cloudflare, DNS only, served by Vercel; `www` redirects). Production needs `NEXT_PUBLIC_APP_URL` and `BETTER_AUTH_URL` set to it. Operator steps (Bulgarian): `docs/DOMAIN.md`.
 
 ### Android app (Trusted Web Activity)

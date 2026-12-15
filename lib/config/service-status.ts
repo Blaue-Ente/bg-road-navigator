@@ -11,6 +11,7 @@ import { tripadvisorKey } from "@/lib/api-clients/tripadvisor";
 import { isDatabaseConfigured } from "@/lib/db";
 import {
   OPERATOR_ENV,
+  OPERATOR_OPTIONAL_ENV,
   operatorComplete,
   operatorDetails,
 } from "@/lib/legal/operator";
@@ -237,11 +238,11 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
     {
       id: "operator",
       label: "Operator details",
-      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност и Общите условия (/privacy, /terms). Без тях там пише „(предстои)“",
+      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност, Общите условия и Impressum (/privacy, /terms, /impressum). Без тях там пише „(предстои)“. По избор: OPERATOR_PHONE и OPERATOR_VAT_ID за Impressum",
       configured: operatorComplete(operatorDetails()),
       cost: "public",
       priority: "recommended",
-      env_vars: [...OPERATOR_ENV],
+      env_vars: [...OPERATOR_ENV, ...OPERATOR_OPTIONAL_ENV],
     },
     {
       id: "android",

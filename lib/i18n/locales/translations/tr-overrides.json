@@ -990,7 +990,10 @@
     "terms": "Kullanım koşulları",
     "termsDescription": "Priberi.me kullanım koşulları: ücretsiz hizmet, yaklaşık veriler ve sürücü bildirimleri için kurallar.",
     "termsTitle": "Kullanım koşulları",
-    "updated": "Son güncelleme: {date}"
+    "updated": "Son güncelleme: {date}",
+    "impressum": "Impressum",
+    "impressumDescription": "Priberi.me'yi kim sağlıyor: ad, adres ve iletişim.",
+    "impressumNote": "Alman yasasının gerektirdiği hizmet sağlayıcı bilgileri (§ 5 DDG)."
   },
   "seo": {
     "fuelDescription": "Rotanız boyunca ve yakınınızdaki akaryakıt ve şarj istasyonları; bilinen yerlerde fiyatlar ve ülke ortalamaları.",
