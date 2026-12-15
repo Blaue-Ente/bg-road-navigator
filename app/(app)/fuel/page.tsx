@@ -21,12 +21,25 @@ import { sampleRouteCoordinates } from "@/lib/utils/route-fuel-sample";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import Link from "next/link";
 import { FuelEstimateCard } from "@/components/route/FuelEstimateCard";
-import {
-  fuelPageUsesBulgariaSubtitle,
-  fuelPageViewModel,
-} from "@/lib/fuel/fuel-page-view";
+import { fuelPageViewModel } from "@/lib/fuel/fuel-page-view";
+import { locateStatusMessageCode } from "@/lib/hooks/useGeolocation";
 
-const DEFAULT_BBOX = { w: 22.0, s: 41.0, e: 29.0, n: 44.5 };
+/** The box searched around a point: about 30 km each way. */
+function boxAround(lng: number, lat: number) {
+  return {
+    w: Math.round((lng - 0.35) * 100) / 100,
+    s: Math.round((lat - 0.25) * 100) / 100,
+    e: Math.round((lng + 0.35) * 100) / 100,
+    n: Math.round((lat + 0.25) * 100) / 100,
+  };
+}
+
+/**
+ * Without the driver's position the list shows Sofia. The station search
+ * only reaches about 10 km from the middle of the box, so a box over all of
+ * Bulgaria listed the one station nearest the Balkan range.
+ */
+const SOFIA_BBOX = boxAround(23.3219, 42.6977);
 
 function FuelPageShell({
   subtitle,
@@ -65,8 +78,9 @@ function FuelPageContent() {
       .join(";");
   }, [wantRoute, activeRoute]);
 
-  // Around the driver when the position is known, otherwise Bulgaria.
+  // Around the driver when the position is known, otherwise Sofia.
   const userLocation = useMapStore((s) => s.userLocation);
+  const locateStatus = useMapStore((s) => s.locateStatus);
   const { getCurrentLocation } = useGeolocation();
   useEffect(() => {
     if (wantRoute || useMapStore.getState().userLocation) return;
@@ -74,14 +88,17 @@ function FuelPageContent() {
   }, [wantRoute, getCurrentLocation]);
   const nearUser =
     userLocation && isInEurope(userLocation.lng, userLocation.lat)
-      ? {
-          w: Math.round((userLocation.lng - 0.35) * 100) / 100,
-          s: Math.round((userLocation.lat - 0.25) * 100) / 100,
-          e: Math.round((userLocation.lng + 0.35) * 100) / 100,
-          n: Math.round((userLocation.lat + 0.25) * 100) / 100,
-        }
+      ? boxAround(userLocation.lng, userLocation.lat)
       : null;
-  const bbox = routePolyline ? undefined : (nearUser ?? DEFAULT_BBOX);
+  const bbox = routePolyline ? undefined : (nearUser ?? SOFIA_BBOX);
+  const areaSubtitle = routePolyline
+    ? m.fuelPage.subtitleRoute
+    : nearUser
+      ? m.fuelPage.subtitleNearYou
+      : m.fuelPage.subtitleSofia;
+  const locateCode = locateStatusMessageCode(locateStatus);
+  const locateNote =
+    locateCode && locateCode !== "locating" ? m.location.geo[locateCode] : null;
   const [filter, setFilter] = useState<FuelFilterState>(EMPTY_FUEL_FILTER);
   const { data, isLoading, isError, refetch, isFetching } = useFuelStations(
     bbox,
@@ -97,7 +114,7 @@ function FuelPageContent() {
   if (isError || !data) {
     const view = fuelPageViewModel({ fetchStatus: "error", stationCount: 0 });
     return (
-      <FuelPageShell subtitle={m.fuelPage.subtitleBulgaria}>
+      <FuelPageShell subtitle={areaSubtitle}>
         <WazeCard className="space-y-3 p-4">
           <p className="text-sm text-[var(--waze-text-secondary)]">
             {m.fuelPage.unavailable}
@@ -127,14 +144,6 @@ function FuelPageContent() {
 
   const shownStations = filterStationsByFuel(data.fuelStations, filter.fuels);
   const shownChargers = filterChargers(data.evStations, filter);
-  const alongRoute = data.mode === "route";
-  const centerLat = data.bbox ? (data.bbox.s + data.bbox.n) / 2 : 42.7;
-  const centerLng = data.bbox ? (data.bbox.w + data.bbox.e) / 2 : 23.32;
-  const subtitle = alongRoute
-    ? m.fuelPage.subtitleRoute
-    : fuelPageUsesBulgariaSubtitle(data.mode, centerLat, centerLng)
-      ? m.fuelPage.subtitleBulgaria
-      : m.fuelPage.subtitleNearPlace;
   const view = fuelPageViewModel({
     fetchStatus: "ok",
     stationCount: data.fuelStations.length,
@@ -148,7 +157,29 @@ function FuelPageContent() {
         : null;
 
   return (
-    <FuelPageShell subtitle={subtitle}>
+    <FuelPageShell subtitle={areaSubtitle}>
+      {!routePolyline && !nearUser && (
+        <WazeCard className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1 basis-56">
+            <p className="text-sm text-[var(--waze-text-secondary)]">
+              {m.fuelPage.askLocation}
+            </p>
+            {locateNote ? (
+              <p role="status" className="mt-1 text-xs text-[var(--waze-text-muted)]">
+                {locateNote}
+              </p>
+            ) : null}
+          </div>
+          <button
+            type="button"
+            onClick={() => void getCurrentLocation()}
+            disabled={locateStatus === "locating"}
+            className="waze-btn-secondary min-h-11 shrink-0 px-4 text-sm"
+          >
+            {m.fuelPage.nearMe}
+          </button>
+        </WazeCard>
+      )}
       {wantRoute && !activeRoute && (
         <WazeCard className="mb-4">
           <p className="text-sm text-[var(--waze-text-secondary)]">

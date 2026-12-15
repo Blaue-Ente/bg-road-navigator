@@ -25,6 +25,7 @@ const ALLOWLIST: Record<string, string> = {
   "lib/hazards/cherna-pista.ts":
     "Parses Bulgarian Cherna pista hazard feed text.",
   "lib/api-clients/nvidia.ts": "LLM trip-planner prompt template (Bulgarian source).",
+  "lib/legal": "Privacy policy and terms: the Bulgarian legal text sits beside the English one.",
 };
 
 const BG_SOURCE_FIELD = /\b(bg|\w+_bg|\w+Bg)\s*:/;

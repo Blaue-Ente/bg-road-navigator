@@ -56,8 +56,11 @@ export function AiPlanView() {
         {plan ? (
           <Body plan={plan} />
         ) : (
-          <WazeCard>
+          <WazeCard className="py-8 text-center">
             <p className="text-sm text-[var(--waze-text-secondary)]">{m.aiPlan.noPlan}</p>
+            <Link href="/route" className="waze-btn-primary mt-4 inline-flex min-h-11 items-center px-6 text-sm">
+              {m.weatherPage.msg20e634be39}
+            </Link>
           </WazeCard>
         )}
       </div>

@@ -66,7 +66,8 @@
     "factVignette": "Site oficial pentru taxa de drum",
     "factWinter": "Iarna: {summary}",
     "factsTitle": "{country} pe scurt",
-    "generalTitle": "Sfaturi generale"
+    "generalTitle": "Sfaturi generale",
+    "topicsTitle": "Subiecte"
   },
   "planner": {
     "stops": {
@@ -415,7 +416,11 @@
     "subtitleNearPlace": "Benzinării și încărcare lângă zona selectată",
     "loadError": "Datele despre combustibil și stațiile de încărcare nu au putut fi încărcate.",
     "msg3435c7cdc4": "Datele despre combustibil și stațiile de încărcare nu au putut fi încărcate.",
-    "title": "Combustibil și stații de încărcare"
+    "title": "Combustibil și stații de încărcare",
+    "askLocation": "Afișăm zona Sofiei. Permiteți localizarea pentru a vedea stațiile din apropiere.",
+    "nearMe": "Lângă mine",
+    "subtitleNearYou": "Benzinării și stații de încărcare lângă dvs.",
+    "subtitleSofia": "Benzinării și stații de încărcare în jurul Sofiei"
   },
   "fuelEstimate": {
     "costLine": "{amount} {unit} · ≈ {cost}"
@@ -910,12 +915,17 @@
     "subtitle": "Tema, limba, locația, notificările și ce date păstrăm.",
     "themeDark": "Temă întunecată",
     "themeLight": "Temă luminoasă",
-    "title": "Setări"
+    "title": "Setări",
+    "languageLabel": "Limbă",
+    "themeDarkShort": "Întunecată",
+    "themeLabel": "Temă",
+    "themeLightShort": "Luminoasă"
   },
   "mapControls": {
     "onlyThis": "Doar asta",
     "allKinds": "Toate",
-    "moreOptions": "Mai multe opțiuni"
+    "moreOptions": "Mai multe opțiuni",
+    "dismiss": "Ascunde mesajul"
   },
   "aiPlan": {
     "back": "Înapoi la plan",
@@ -956,7 +966,7 @@
     "busyLight": "Liber (până la 15 min)",
     "busyMedium": "Mediu (15–45 min)",
     "clear": "Șterge filtrele",
-    "country": "Țara 1",
+    "country": "Țara",
     "max": "Cel mult 3 puncte fixate. Anulați unul ca să fixați altul.",
     "noMatch": "Niciun punct nu corespunde filtrelor.",
     "others": "Alte puncte",
@@ -969,5 +979,31 @@
     "unpin": "Anulează fixarea",
     "anyNeighbour": "Oricare",
     "neighbour": "Se învecinează cu"
+  },
+  "legal": {
+    "accept": "Continuând, acceptați {terms} și {privacy}.",
+    "acceptPrivacy": "politica de confidențialitate",
+    "acceptTerms": "termenii de utilizare",
+    "englishOnly": "Deocamdată acest text este disponibil doar în limba engleză.",
+    "operatorMissing": "Numele, adresa și e-mailul operatorului nu sunt încă completate (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
+    "privacy": "Confidențialitate",
+    "privacyDescription": "Ce date colectează BG Road Navigator, de ce, cât timp le păstrăm și cum le puteți descărca sau șterge.",
+    "privacyTitle": "Politica de confidențialitate",
+    "readPrivacy": "Citiți politica de confidențialitate",
+    "terms": "Termeni de utilizare",
+    "termsDescription": "Termenii de utilizare BG Road Navigator: serviciu gratuit, date orientative și reguli pentru semnalele șoferilor.",
+    "termsTitle": "Termeni de utilizare",
+    "updated": "Ultima actualizare: {date}"
+  },
+  "seo": {
+    "fuelDescription": "Benzinării și stații de încărcare pe traseu și în apropiere, cu prețuri unde se cunosc și medii pe țări.",
+    "homeDescription": "Partener de drum gratuit pentru bulgarii din Europa: cozi la frontieră în timp real, plan de călătorie cu pauze și cazări, roviniete, combustibil, vreme și semnale de la șoferi.",
+    "loginDescription": "Autentificați-vă pentru a păstra locuri favorite, rute și liste de verificare și pentru a trimite semnale.",
+    "weatherDescription": "Prognoza pe drum pentru ora la care treceți: ploaie, ninsoare, vânt și trecători riscante.",
+    "ogBorders": "Vămi în timp real",
+    "ogFuel": "Carburant și încărcare",
+    "ogStays": "Pauze și cazare",
+    "ogVignettes": "Viniete și taxe",
+    "ogWeather": "Vremea pe drum"
   }
 }

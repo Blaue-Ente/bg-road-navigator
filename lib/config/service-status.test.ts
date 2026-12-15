@@ -27,6 +27,19 @@ describe("service status catalog", () => {
     }
   });
 
+  it("marks the operator details set only when name, address and e-mail are all there", () => {
+    const operator = () =>
+      getServiceStatusCatalog().find((service) => service.id === "operator");
+    vi.stubEnv("OPERATOR_NAME", "Test Ltd");
+    vi.stubEnv("OPERATOR_ADDRESS", "1 Test Street, Sofia");
+    vi.stubEnv("OPERATOR_EMAIL", "");
+    expect(operator()?.configured).toBe(false);
+    expect(operator()?.priority).toBe("recommended");
+    vi.stubEnv("OPERATOR_EMAIL", "privacy@example.com");
+    expect(operator()?.configured).toBe(true);
+    vi.unstubAllEnvs();
+  });
+
   it("marks OCI geo ready only when both vars are set, and never echoes the key", () => {
     vi.stubEnv("OCI_GEO_BASE_URL", "https://geo.example");
     vi.stubEnv("OCI_GEO_API_KEY", "super-secret-key-value");

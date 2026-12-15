@@ -2,12 +2,12 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { LocationSettings } from "@/components/location/LocationSettings";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { WazeCard } from "@/components/ui/WazeCard";
 import { signOut } from "@/lib/auth/sign-out";
 import { existingSubscription } from "@/lib/push/client";
@@ -55,18 +55,50 @@ const buttonClass =
 export function AppearanceCard() {
   const m = useMessages();
   const scheme = useThemeStore((state) => state.scheme);
+  const setScheme = useThemeStore((state) => state.setScheme);
+  const options = [
+    { value: "light", label: m.settings.themeLightShort, Icon: Sun },
+    { value: "dark", label: m.settings.themeDarkShort, Icon: Moon },
+  ] as const;
   return (
     <WazeCard>
       <Heading>{m.settings.appearance}</Heading>
       <Hint>{m.settings.appearanceHint}</Hint>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <div className="w-48 rounded-2xl border border-[var(--waze-border)]">
-          <ThemeToggle />
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <p id="theme-label" className="mb-1.5 text-sm font-medium text-[var(--waze-text)]">
+            {m.settings.themeLabel}
+          </p>
+          <div
+            role="group"
+            aria-labelledby="theme-label"
+            className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] p-1"
+          >
+            {options.map(({ value, label, Icon }) => {
+              const active = scheme === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setScheme(value)}
+                  className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--waze-surface)] text-[var(--waze-text)] shadow-sm ring-1 ring-[var(--waze-border)]"
+                      : "text-[var(--waze-text-secondary)] hover:text-[var(--waze-text)]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <span className="text-sm text-[var(--waze-text-secondary)]">
-          {scheme === "dark" ? m.settings.themeDark : m.settings.themeLight}
-        </span>
-        <LocaleSwitcher />
+        <div>
+          <p className="mb-1.5 text-sm font-medium text-[var(--waze-text)]">{m.settings.languageLabel}</p>
+          <LocaleSwitcher className="w-full" selectClassName="w-full" />
+        </div>
       </div>
     </WazeCard>
   );
@@ -222,6 +254,12 @@ export function RetentionCard() {
           </div>
         ))}
       </dl>
+      <Link
+        href="/privacy"
+        className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-[var(--waze-accent-text)] hover:underline"
+      >
+        {m.legal.readPrivacy}
+      </Link>
     </WazeCard>
   );
 }

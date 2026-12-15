@@ -39,12 +39,3 @@ export function fuelPageViewModel(input: FuelPageViewInput): FuelPageViewModel {
     showPlanLink: false,
   };
 }
-
-export function fuelPageUsesBulgariaSubtitle(
-  mode: "route" | "bbox" | "default" | undefined,
-  centerLat: number,
-  centerLng: number
-): boolean {
-  if (mode === "route") return false;
-  return centerLat >= 41.2 && centerLat <= 44.3 && centerLng >= 22 && centerLng <= 29.5;
-}

@@ -1,8 +1,10 @@
 {
+  "id": "/",
   "name": "БГ Навигатор",
   "short_name": "БГ Навигатор",
   "description": "Пътен помощник за българи в Европа — маршрути, граници, гориво и почивки",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F3F5F8",
   "theme_color": "#F3F5F8",
@@ -63,7 +65,11 @@
       "purpose": "maskable"
     }
   ],
-  "categories": ["navigation", "travel", "utilities"],
+  "categories": [
+    "navigation",
+    "travel",
+    "utilities"
+  ],
   "lang": "bg",
   "dir": "ltr",
   "prefer_related_applications": false,
@@ -73,6 +79,18 @@
       "short_name": "Карта",
       "description": "Отвори картата",
       "url": "/"
+    },
+    {
+      "name": "Граници",
+      "short_name": "Граници",
+      "description": "Чакане на граничните пунктове",
+      "url": "/borders"
+    },
+    {
+      "name": "Маршрут",
+      "short_name": "Маршрут",
+      "description": "Планирай пътуване",
+      "url": "/route"
     },
     {
       "name": "Спешно",

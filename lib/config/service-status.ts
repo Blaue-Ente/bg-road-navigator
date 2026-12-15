@@ -7,6 +7,11 @@ import { hereKey } from "@/lib/api-clients/here-traffic";
 import { routeStackConfig } from "@/lib/api-clients/routestack";
 import { tripadvisorKey } from "@/lib/api-clients/tripadvisor";
 import { isDatabaseConfigured } from "@/lib/db";
+import {
+  OPERATOR_ENV,
+  operatorComplete,
+  operatorDetails,
+} from "@/lib/legal/operator";
 import { readPoiConfig } from "@/lib/poi/config";
 
 export type ServiceId =
@@ -29,7 +34,8 @@ export type ServiceId =
   | "oci_poi"
   | "cron_warm"
   | "fuelo"
-  | "app_url";
+  | "app_url"
+  | "operator";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -190,6 +196,15 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
       cost: "public",
       priority: "recommended",
       env_vars: ["NEXT_PUBLIC_APP_URL"],
+    },
+    {
+      id: "operator",
+      label: "Operator details",
+      unlocks_bg: "Име, адрес и имейл на оператора в Политиката за поверителност и Общите условия (/privacy, /terms). Без тях там пише „(предстои)“",
+      configured: operatorComplete(operatorDetails()),
+      cost: "public",
+      priority: "recommended",
+      env_vars: [...OPERATOR_ENV],
     },
     {
       id: "map_style_custom",

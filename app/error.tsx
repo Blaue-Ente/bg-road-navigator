@@ -6,10 +6,11 @@ import { useEffect } from "react";
 
 export default function ErrorPage({
   error,
-  reset,
+  retry,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  // Fetches the failed part again (reset() would only redraw it).
+  retry: () => void;
 }) {
   const m = useMessages();
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function ErrorPage({
       </p>
       <button
         type="button"
-        onClick={reset}
+        onClick={() => retry()}
         className="waze-btn-primary mt-4 px-5 py-2.5 text-sm"
       >
         {m.misc.retry}

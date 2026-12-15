@@ -17,8 +17,10 @@ interface RestAreaCardProps {
   name: string;
   location: string;
   facilities: string[];
-  distanceKm: number;
+  /** Straight-line distance from the driver; null when the position is unknown. */
+  distanceKm: number | null;
   coords: { lng: number; lat: number };
+  note?: string | null;
 }
 
 export function RestAreaCard({
@@ -27,6 +29,7 @@ export function RestAreaCard({
   facilities,
   distanceKm,
   coords,
+  note,
 }: RestAreaCardProps) {
   const m = useMessages();
   const facilitiesMeta = useMemo(
@@ -51,12 +54,16 @@ export function RestAreaCard({
             {location}
           </p>
         </div>
-        <span className="shrink-0 rounded-full bg-[var(--waze-accent-muted)] px-2.5 py-1 text-xs font-medium text-[var(--waze-accent-text)]">
-          {distanceKm > 0
-            ? `${distanceKm.toFixed(1)}${m.units.kmPrefix}`
-            : m.hotels.msg41b1643f5f}
-        </span>
+        {distanceKm != null && distanceKm > 0 ? (
+          <span className="shrink-0 rounded-full bg-[var(--waze-accent-muted)] px-2.5 py-1 text-xs font-medium tabular-nums text-[var(--waze-accent-text)]">
+            {`${distanceKm.toFixed(distanceKm < 100 ? 1 : 0)}${m.units.kmPrefix}`}
+          </span>
+        ) : null}
       </div>
+
+      {note ? (
+        <p className="mb-3 text-sm leading-relaxed text-[var(--waze-text-secondary)]">{note}</p>
+      ) : null}
 
       <div className="mb-3 flex flex-wrap gap-2">
         {facilities.map((facility) => {

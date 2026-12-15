@@ -4,9 +4,11 @@ import "@/app/globals.css";
 import { Inter } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
-import { productName, productTagline } from "@/lib/constants/brand";
-import { LOCALE_COOKIE, parseLocale } from "@/lib/i18n/locale";
+import { productName } from "@/lib/constants/brand";
+import { catalog, LOCALE_COOKIE, LOCALES, parseLocale } from "@/lib/i18n/locale";
 import { serverMessages } from "@/lib/i18n/server-catalog";
+import { homeTitle, OG_LOCALE } from "@/lib/site/page-meta";
+import { resolveSiteUrl, siteIndexable } from "@/lib/site/site-url";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
@@ -15,11 +17,39 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value);
+  const name = productName(locale);
   return {
-    title: productName(locale),
-    description: productTagline(locale),
+    metadataBase: new URL(resolveSiteUrl()),
+    // Pages name themselves ("Гранични пунктове · БГ Навигатор"); the map uses the default.
+    title: { default: homeTitle(locale), template: `%s · ${name}` },
+    description: catalog(locale).seo.homeDescription,
+    applicationName: name,
     manifest: "/manifest.json",
+    // No title or description here: Next fills them from each page's own, and
+    // app/opengraph-image.tsx supplies the picture for every page.
+    openGraph: { type: "website", siteName: name, locale: OG_LOCALE[locale] },
+    twitter: { card: "summary_large_image" },
+    // Previews and local builds stay out of search results (robots.ts says the same).
+    ...(siteIndexable() ? {} : { robots: { index: false, follow: false } }),
   };
+}
+
+/** Tells search engines what the site is: a free travel web app in four languages. */
+function structuredData(locale: ReturnType<typeof parseLocale>): string {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: productName("bg"),
+    alternateName: productName("en"),
+    url: resolveSiteUrl(),
+    description: catalog(locale).seo.homeDescription,
+    applicationCategory: "TravelApplication",
+    operatingSystem: "Any",
+    inLanguage: [...LOCALES],
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  };
+  // "<" is escaped so the text can never close the script tag.
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export const viewport: Viewport = {
@@ -71,6 +101,10 @@ export default async function RootLayout({
         >
           {m.nav.skipToContent}
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredData(initialLocale) }}
+        />
         <Providers initialLocale={initialLocale}>
           {children}
           <ServiceWorkerRegister />
