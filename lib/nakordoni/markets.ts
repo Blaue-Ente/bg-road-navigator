@@ -16,12 +16,13 @@ export const CHECKPOINT_MARKETS: Record<
 > = {
   id_390: { origin: 12, destination: 13, crossingId: "kalotina" },
   id_484: { origin: 12, destination: 19, crossingId: "kulata" },
+  // The Greek side of Kulata (Promachon); Greece is not an approved market, so it stays refused.
+  id_485: { origin: 19, destination: 12, crossingId: "kulata" },
   id_384: { origin: 12, destination: 14, crossingId: "kapitan-andreevo" },
   id_289: { origin: 12, destination: 5, crossingId: "danube-bridge-vidin" },
   id_292: { origin: 12, destination: 5, crossingId: "danube-bridge-ruse" },
   id_400: { origin: 12, destination: 15, crossingId: "gyueshevo" },
   id_403: { origin: 12, destination: 15, crossingId: "zlatarevo" },
-  id_485: { origin: 19, destination: 12, crossingId: "promachon" },
   id_388: { origin: 12, destination: 14, crossingId: "malko-tarnovo" },
   id_386: { origin: 12, destination: 14, crossingId: "lesovo" },
   id_392: { origin: 12, destination: 13, crossingId: "bregovo" },

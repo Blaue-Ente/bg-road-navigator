@@ -17,7 +17,6 @@ export const NAKORDONI_BY_CROSSING: Record<string, NakordoniCheckpoint> = {
   "danube-bridge-ruse": { ppid: "id_292", pagePath: "/en/id/id_292" },
   gyueshevo: { ppid: "id_400", pagePath: "/en/id/id_400" },
   zlatarevo: { ppid: "id_403", pagePath: "/en/id/id_403" },
-  promachon: { ppid: "id_485", pagePath: "/en/id/id_485" },
   "malko-tarnovo": { ppid: "id_388", pagePath: "/en/id/id_388" },
   lesovo: { ppid: "id_386", pagePath: "/en/id/id_386" },
   "bregovo": { ppid: "id_392", pagePath: "/en/id/id_392" },

@@ -8,10 +8,9 @@ export const BORDER_ALTERNATIVES: Record<string, string[]> = {
   "danube-bridge-vidin": ["danube-bridge-ruse"],
   "danube-bridge-ruse": ["danube-bridge-vidin"],
   // BG — GR
-  kulata: ["promachon", "makaza", "ilinden"],
-  promachon: ["kulata", "makaza", "ilinden"],
-  makaza: ["kulata", "promachon", "ilinden"],
-  ilinden: ["kulata", "promachon", "makaza"],
+  kulata: ["makaza", "ilinden"],
+  makaza: ["kulata", "ilinden"],
+  ilinden: ["kulata", "makaza"],
   // BG — TR
   "kapitan-andreevo": ["lesovo", "malko-tarnovo"],
   lesovo: ["kapitan-andreevo", "malko-tarnovo"],

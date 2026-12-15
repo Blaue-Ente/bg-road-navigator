@@ -192,7 +192,7 @@ export const TRAVEL_CORRIDORS: TravelCorridor[] = [
   {
     id: "athens-sofia",
     cityIds: ["athens", "thessaloniki", "sofia"],
-    borderIds: ["kulata", "promachon"],
+    borderIds: ["kulata"],
     estimatedHours: 8,
   },
   {

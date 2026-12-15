@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "webcams.windy.com" },
     ],
   },
+  async redirects() {
+    // Promachon is the Greek side of Kulata; the two rows were merged into "kulata".
+    return [{ source: "/borders/promachon", destination: "/borders/kulata", permanent: true }];
+  },
   async headers() {
     return [
       {
