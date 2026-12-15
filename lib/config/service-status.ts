@@ -3,6 +3,7 @@
  */
 
 import { aiConfig, aiSetup } from "@/lib/ai/provider";
+import { androidAssetLinks } from "@/lib/android/asset-links";
 import { ociGeoEnvState } from "@/lib/api-clients/oci-geo";
 import { hereKey } from "@/lib/api-clients/here-traffic";
 import { routeStackConfig } from "@/lib/api-clients/routestack";
@@ -36,7 +37,8 @@ export type ServiceId =
   | "cron_warm"
   | "fuelo"
   | "app_url"
-  | "operator";
+  | "operator"
+  | "android";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -240,6 +242,15 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
       cost: "public",
       priority: "recommended",
       env_vars: [...OPERATOR_ENV],
+    },
+    {
+      id: "android",
+      label: "Android app link",
+      unlocks_bg: "Приложението за Android отваря сайта на цял екран, без адресна лента (/.well-known/assetlinks.json). Отпечатъкът е от Play Console → App integrity",
+      configured: androidAssetLinks().length > 0,
+      cost: "public",
+      priority: "optional",
+      env_vars: ["ANDROID_PACKAGE_NAME", "ANDROID_SHA256_CERT_FINGERPRINTS"],
     },
     {
       id: "map_style_custom",
