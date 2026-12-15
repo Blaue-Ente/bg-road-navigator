@@ -1,6 +1,7 @@
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "@/lib/db/schema";
+import { databaseUrl } from "@/lib/db/connection-url";
 
 export class DatabaseUnavailableError extends Error {
   constructor(message = "DATABASE_URL is not set") {
@@ -20,13 +21,13 @@ let pool: Pool | null = null;
 let database: NodePgDatabase<typeof schema> | null = null;
 
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL?.trim());
+  return Boolean(databaseUrl());
 }
 
 export function getDb(): NodePgDatabase<typeof schema> {
   if (!isDatabaseConfigured()) throw new DatabaseUnavailableError();
   if (!database) {
-    pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    pool = new Pool({ connectionString: databaseUrl() });
     database = drizzle(pool, { schema });
   }
   return database;

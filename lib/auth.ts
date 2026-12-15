@@ -6,12 +6,13 @@ import {
   resolveAuthBaseUrl,
   resolveTrustedOrigins,
 } from "@/lib/auth/config";
+import { databaseUrl } from "@/lib/db/connection-url";
 import { ensureProfile } from "@/lib/db/profiles";
 
 const socialProviders = buildSocialProviders();
 
 export const auth = betterAuth({
-  database: new Pool({ connectionString: process.env.DATABASE_URL }),
+  database: new Pool({ connectionString: databaseUrl() }),
   baseURL: resolveAuthBaseUrl(),
   trustedOrigins: resolveTrustedOrigins(),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
