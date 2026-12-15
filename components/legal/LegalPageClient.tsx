@@ -6,6 +6,8 @@ import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { productName } from "@/lib/constants/brand";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import type { AiSetup } from "@/lib/ai/provider";
+import { aiLegalVars, DEFAULT_AI_SETUP } from "@/lib/legal/ai-recipients";
 import type { OperatorDetails } from "@/lib/legal/operator";
 import { PRIVACY, PRIVACY_UPDATED } from "@/lib/legal/privacy";
 import { TERMS, TERMS_UPDATED } from "@/lib/legal/terms";
@@ -48,10 +50,16 @@ function Block({ block, fill, email }: { block: LegalBlock; fill: (text: string)
   if ("p" in block) {
     return <p className="leading-relaxed">{linked(fill(block.p), email)}</p>;
   }
+  // A filled item may hold several points, one per line (the AI processors).
+  const points = block.list.flatMap((item) =>
+    fill(item)
+      .split("\n")
+      .map((text, index) => ({ key: `${item}#${index}`, text }))
+  );
   return (
     <ul className="list-disc space-y-2 pl-5 leading-relaxed marker:text-[var(--waze-text-muted)]">
-      {block.list.map((item) => (
-        <li key={item}>{linked(fill(item), email)}</li>
+      {points.map((point) => (
+        <li key={point.key}>{linked(point.text, email)}</li>
       ))}
     </ul>
   );
@@ -59,15 +67,18 @@ function Block({ block, fill, email }: { block: LegalBlock; fill: (text: string)
 
 /**
  * The privacy policy or the terms, in Bulgarian or English (Turkish and
- * Romanian readers get English with a note). Operator details come from the
- * server; a visible note says when they are still missing.
+ * Romanian readers get English with a note). Operator details and the AI
+ * services in use come from the server; a visible note says when the operator
+ * details are still missing.
  */
 export function LegalPageClient({
   kind,
   operator,
+  ai = DEFAULT_AI_SETUP,
 }: {
   kind: "privacy" | "terms";
   operator: OperatorDetails;
+  ai?: AiSetup;
 }) {
   const m = useMessages();
   const locale = useLocale();
@@ -81,6 +92,7 @@ export function LegalPageClient({
     address: operator.address ?? missing,
     email: operator.email ?? missing,
     product: productName(language),
+    ...aiLegalVars(ai, language),
   };
   const fill = (text: string) => fillLegal(text, vars);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(

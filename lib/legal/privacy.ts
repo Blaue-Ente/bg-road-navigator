@@ -68,7 +68,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Известия: ако ги разрешите, пазим адреса за известия на браузъра и насрочените известия за текущото пътуване (текст и час). Те минават през услугата за известия на браузъра (Google, Apple, Mozilla или Microsoft). Изпратените се изтриват след кратко време.",
-              "Изкуствен интелект: само когато отворите „План с ИИ“, „Интересни места“ или търсене на разход на автомобил, фактите за пътуването (места по пътя, часове, предпочитания, без име и имейл) се пращат към NVIDIA, за да се напише текстът. Данни от Nakordoni не се пращат към ИИ.",
+              "Изкуствен интелект: само когато отворите „План с ИИ“, „Интересни места“ или търсене на разход на автомобил, фактите за пътуването (места по пътя, часове, предпочитания, без име и имейл) се пращат към {ai}, за да се напише текстът. Данни от Nakordoni не се пращат към ИИ.",
             ],
           },
         ],
@@ -99,7 +99,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Open-Meteo: прогноза за времето по точки от маршрута.",
               "OpenChargeMap, Tankerkönig, E-Control, Fuelo и Европейската комисия: зарядни станции и цени на горивата, по район, без данни за вас.",
               "Tripadvisor и RouteStack: хотели около мястото за нощувка; пращаме само координатите на мястото.",
-              "NVIDIA: текстовете с изкуствен интелект (вижте по-горе).",
+              "{aiProcessors}",
               "fueleconomy.gov (Агенцията за околна среда на САЩ): разход на модел автомобил, когато го търсите.",
               "Google и Apple: само ако изберете вход с техния профил.",
             ],
@@ -239,7 +239,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Notifications: if you allow them, we keep your browser's notification address and the scheduled notices for the current trip (text and time). They pass through the browser's push service (Google, Apple, Mozilla or Microsoft). Sent notices are deleted after a short time.",
-              "Artificial intelligence: only when you open the AI plan, interesting places or a car consumption lookup are the trip facts (places along the road, times, preferences, never your name or email) sent to NVIDIA to write the text. Nakordoni data is never sent to the AI.",
+              "Artificial intelligence: to write the text, and only when you open the AI plan, interesting places or a car consumption lookup, the trip facts (places along the road, times, preferences, never your name or email) are sent to {ai}. Nakordoni data is never sent to the AI.",
             ],
           },
         ],
@@ -270,7 +270,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Open-Meteo: weather forecast for points along the route.",
               "OpenChargeMap, Tankerkönig, E-Control, Fuelo and the European Commission: chargers and fuel prices, per area, with nothing about you.",
               "Tripadvisor and RouteStack: hotels around an overnight stop; we send only the coordinates of the stop.",
-              "NVIDIA: the AI texts (see above).",
+              "{aiProcessors}",
               "fueleconomy.gov (US Environmental Protection Agency): consumption of a car model when you look it up.",
               "Google and Apple: only if you choose to sign in with their account.",
             ],
