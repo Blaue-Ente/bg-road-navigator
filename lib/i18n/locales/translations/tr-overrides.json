@@ -717,7 +717,7 @@
     "showOnMap": "Haritada göster"
   },
   "costs": {
-    "bridge": "Tuna köprüsü veya feribot ({crossings} geçiş): ücret dahil değil, işletmeciden kontrol edin",
+    "bridge": "Tuna köprüsü ücreti, otomobil: gidişte {out}{back}",
     "charge": "Şarj: yaklaşık {kwh} kWh, {price} €/kWh",
     "coffee": "Kahve ve atıştırmalık: {stops} mola",
     "fuel": "Yakıt: yaklaşık {liters} L, {price} €/L",
@@ -732,7 +732,9 @@
     "title": "Tahmini masraflar",
     "tolls": "{country} yol ücreti: yaklaşık {km} km ücretli otoyol",
     "total": "Toplam yaklaşık {total} € ({low} ile {high} € arası)",
-    "vignette": "{country} vinyeti: {count} × {days} gün (her biri {each} €)"
+    "vignette": "{country} vinyeti: {count} × {days} gün (her biri {each} €)",
+    "bridgeBack": ", dönüşte {back}",
+    "bridgeFree": "ücretsiz"
   },
   "ledger": {
     "add": "Harcama ekle",
@@ -1090,6 +1092,12 @@
     "quietText": "Genellikle en sakin saatler {from}:00 ile {to}:00 arasıdır (yaklaşık {minutes} dk).",
     "rangeText": "Otomobiller için olağan bekleme, saate bağlı olarak {min} ile {max} dakika arasındadır.",
     "typicalHeading": "Saatlere göre olağan bekleme",
-    "vehicles": "Geçebilenler: {list}."
+    "vehicles": "Geçebilenler: {list}.",
+    "faqOpenWaitA": "2025'ten beri burada Bulgaristan ile komşusu arasında sınır kontrolü yok (Schengen): belge kontrolü ve gümrük yok. Genellikle {min} ile {max} dakikada geçilir; daha uzun bekleme yalnızca yoğun trafikte olur. Şu anki bekleme sayfanın üstündedir.",
+    "openRangeText": "2025'ten beri sınır kontrolü yok (Schengen), bu yüzden genellikle {min} ile {max} dakikada geçilir. Daha uzun bekleme yalnızca yoğun trafikte olur.",
+    "tollA": "Otomobil için: Bulgaristan'dan Romanya'ya {bgro}, Romanya'dan Bulgaristan'a {robg}. Köprüde ödenir; fiyatlar {date} itibarıyla, yola çıkmadan kontrol edin.",
+    "tollFree": "ücretsiz",
+    "tollHeading": "Köprü ücreti",
+    "tollQ": "{name} geçiş ücreti ne kadar?"
   }
 }

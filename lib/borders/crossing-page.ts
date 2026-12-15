@@ -9,12 +9,14 @@ import {
   BORDER_CROSSINGS,
   borderCrossingName,
   borderNotesText,
+  noBorderControl,
   type BorderCrossing,
 } from "@/lib/constants/border-crossings";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import type { Locale } from "@/lib/i18n/locale";
 import type { MessageCatalog } from "@/lib/i18n/locales/bg";
 import { countryName } from "@/lib/geo/country-name";
+import { DANUBE_BRIDGE_TOLLS } from "@/lib/costs/price-tables";
 import { quietWindow, type QuietWindow } from "@/lib/borders/quiet-window";
 
 export interface CrossingFacts {
@@ -34,7 +36,14 @@ export interface CrossingFacts {
   documents: string[];
   vehicles: string[];
   alternatives: Array<{ id: string; name: string }>;
+  /** Inside Schengen: no passport or customs check. */
+  noControl: boolean;
+  /** Passenger-car toll in euro by direction, for the Danube bridges. */
+  toll: { BG_RO: number; RO_BG: number } | null;
 }
+
+/** The day the bridge tolls were read, shown with them. */
+export const BRIDGE_TOLLS_CHECKED_ON = "15.12.2026";
 
 export interface FaqItem {
   question: string;
@@ -88,7 +97,29 @@ export function crossingFacts(
       .map((code) => m.borders.doc[code]),
     vehicles: (crossing.vehicle_codes ?? []).map((code) => m.borders.vehicle[code]),
     alternatives,
+    noControl: noBorderControl(crossing),
+    toll: DANUBE_BRIDGE_TOLLS[crossing.id] ?? null,
   };
+}
+
+/** The usual-wait sentence: plain range, or "no border control" first. */
+export function rangeSentence(facts: CrossingFacts, m: MessageCatalog): string {
+  return formatTemplate(facts.noControl ? m.crossing.openRangeText : m.crossing.rangeText, {
+    min: String(facts.minWait),
+    max: String(facts.maxWait),
+  });
+}
+
+/** The toll answer for a Danube bridge, or null. */
+export function tollText(facts: CrossingFacts, m: MessageCatalog): string | null {
+  if (!facts.toll) return null;
+  const price = (eur: number) =>
+    eur > 0 ? `${Number.isInteger(eur) ? eur : eur.toFixed(1)} €` : m.crossing.tollFree;
+  return formatTemplate(m.crossing.tollA, {
+    bgro: price(facts.toll.BG_RO),
+    robg: price(facts.toll.RO_BG),
+    date: BRIDGE_TOLLS_CHECKED_ON,
+  });
 }
 
 /** The "best time" sentence, shared by the page body and the FAQ answer. */
@@ -111,7 +142,7 @@ export function crossingFaq(facts: CrossingFacts, m: MessageCatalog): FaqItem[] 
   const items: FaqItem[] = [
     {
       question: formatTemplate(m.crossing.faqWaitQ, vars),
-      answer: formatTemplate(m.crossing.faqWaitA, {
+      answer: formatTemplate(facts.noControl ? m.crossing.faqOpenWaitA : m.crossing.faqWaitA, {
         min: String(facts.minWait),
         max: String(facts.maxWait),
       }),
@@ -121,6 +152,10 @@ export function crossingFaq(facts: CrossingFacts, m: MessageCatalog): FaqItem[] 
       answer: `${bestTimeText(facts, m)} ${m.crossing.estimateNote}`,
     },
   ];
+  const toll = tollText(facts, m);
+  if (toll) {
+    items.push({ question: formatTemplate(m.crossing.tollQ, vars), answer: toll });
+  }
   if (facts.documents.length > 0) {
     items.push({
       question: formatTemplate(m.crossing.faqDocsQ, vars),

@@ -10,6 +10,21 @@ import { pickI18nText, pickText } from "@/lib/i18n/localized-field";
 export type BorderDocument = "id_card" | "passport" | "visa_some" | "visa_if_needed";
 export type BorderVehicle = "car" | "truck" | "bus" | "motorcycle";
 
+/**
+ * Bulgaria joined Schengen by land in 2025: there is no border control towards
+ * Greece or Romania. What is left is traffic (Greece) or the toll booth on the
+ * Danube bridges, so these profiles are small and only rough.
+ */
+const OPEN_ROAD_WAIT = Array.from({ length: 24 }, (_, hour) => (hour >= 8 && hour <= 20 ? 10 : 5));
+const BRIDGE_TOLL_WAIT = Array.from({ length: 24 }, (_, hour) =>
+  [10, 11, 17, 18, 19].includes(hour) ? 15 : hour >= 8 && hour <= 20 ? 10 : 5
+);
+
+/** True for crossings inside Schengen (Greece, Romania): no passport or customs check. */
+export function noBorderControl(crossing: Pick<BorderCrossing, "country_pair">): boolean {
+  return /\b(GR|RO)\b/.test(crossing.country_pair.toUpperCase());
+}
+
 export interface BorderCrossing {
   /** A small post: shown and offered as an alternative, but the planner prefers main crossings. */
   minor?: boolean;
@@ -40,10 +55,10 @@ const BORDER_NOTES: Record<string, Localized> = {
     ro: "Cel mai mare punct de trecere între Bulgaria și Serbia. Cozile lungi sunt frecvente în weekend.",
   },
   kulata: {
-    bg: "Основната граница към Гърция. Висок трафик през лятото.",
-    en: "The main crossing into Greece. Heavy traffic in summer.",
-    tr: "Yunanistan'a açılan ana sınır kapısı. Yazın trafik yoğundur.",
-    ro: "Principalul punct către Grecia. Trafic intens vara.",
+    bg: "Основната връзка с Гърция. Граничен контрол няма от 2025 г. (Шенген); през лятото може да има задръстване.",
+    en: "The main road into Greece. No border control since 2025 (Schengen); summer traffic can still slow you down.",
+    tr: "Yunanistan'a ana yol. 2025'ten beri sınır kontrolü yok (Schengen); yazın trafik yavaşlatabilir.",
+    ro: "Principalul drum spre Grecia. Fără control la frontieră din 2025 (Schengen); vara traficul poate încetini.",
   },
   "kapitan-andreevo": {
     bg: "Най-натоварената граница с Турция. Дълги опашки през сезона.",
@@ -52,16 +67,16 @@ const BORDER_NOTES: Record<string, Localized> = {
     ro: "Cel mai aglomerat punct cu Turcia. Cozi lungi în sezon.",
   },
   "danube-bridge-vidin": {
-    bg: "Мост над Дунав към Румъния. Важна връзка с Централна Европа.",
-    en: "Danube bridge into Romania. A key link to Central Europe.",
-    tr: "Romanya'ya giden Tuna Köprüsü. Orta Avrupa için önemli bir bağlantı.",
-    ro: "Pod peste Dunăre spre România. Legătură importantă cu Europa Centrală.",
+    bg: "Дунав мост 2 (Видин – Калафат). Граничен контрол няма от 2025 г. (Шенген), но мостът е платен в двете посоки; при много коли се чака на пункта за таксата.",
+    en: "Danube Bridge 2 (Vidin – Calafat). No border control since 2025 (Schengen), but the bridge is tolled both ways; with heavy traffic there is a queue at the toll booth.",
+    tr: "Tuna Köprüsü 2 (Vidin – Calafat). 2025'ten beri sınır kontrolü yok (Schengen), ancak köprü her iki yönde ücretli; yoğunlukta gişede kuyruk olur.",
+    ro: "Podul Dunării 2 (Vidin – Calafat). Fără control la frontieră din 2025 (Schengen), dar podul se plătește în ambele sensuri; la trafic mare se stă la coadă la taxare.",
   },
   "danube-bridge-ruse": {
-    bg: "Вторият мост над Дунав. Свързва Русе с Джурджу.",
-    en: "The second Danube bridge. Connects Ruse with Giurgiu.",
-    tr: "İkinci Tuna Köprüsü. Ruse ile Giurgiu'yu birbirine bağlar.",
-    ro: "Al doilea pod peste Dunăre. Leagă Ruse de Giurgiu.",
+    bg: "Дунав мост 1 (Русе – Гюргево). Граничен контрол няма от 2025 г. (Шенген). Таксата се плаща само от Русе към Гюргево; при много коли се чака на пункта за таксата.",
+    en: "Danube Bridge 1 (Ruse – Giurgiu). No border control since 2025 (Schengen). The toll is paid only from Ruse towards Giurgiu; with heavy traffic there is a queue at the toll booth.",
+    tr: "Tuna Köprüsü 1 (Ruse – Giurgiu). 2025'ten beri sınır kontrolü yok (Schengen). Ücret yalnızca Ruse'den Giurgiu yönünde ödenir; yoğunlukta gişede kuyruk olur.",
+    ro: "Podul Dunării 1 (Ruse – Giurgiu). Fără control la frontieră din 2025 (Schengen). Taxa se plătește doar dinspre Ruse spre Giurgiu; la trafic mare se stă la coadă la taxare.",
   },
   gyueshevo: {
     bg: "Граничен пункт към Северна Македония. Планински път.",
@@ -106,22 +121,22 @@ const BORDER_NOTES: Record<string, Localized> = {
     ro: "Punct spre Macedonia de Nord la Logodazh (fost Stanke Lisichkovo), pe drumul din Blagoevgrad.",
   },
   ilinden: {
-    bg: "Граничен пункт към Гърция при Гоце Делчев (срещу Ексохи). Алтернатива на Кулата.",
-    en: "Crossing into Greece at Gotse Delchev (opposite Exochi). An alternative to Kulata.",
-    tr: "Gotse Delchev'de (Exochi karşısında) Yunanistan'a açılan sınır kapısı. Kulata'ya alternatif.",
-    ro: "Punct spre Grecia la Gotse Delchev (vizavi de Exochi). Alternativă la Kulata.",
+    bg: "Към Гърция при Гоце Делчев (срещу Ексохи). Алтернатива на Кулата. Граничен контрол няма от 2025 г. (Шенген).",
+    en: "Into Greece at Gotse Delchev (opposite Exochi). An alternative to Kulata. No border control since 2025 (Schengen).",
+    tr: "Gotse Delchev'de (Exochi karşısında) Yunanistan'a geçiş. Kulata'ya alternatif. 2025'ten beri sınır kontrolü yok (Schengen).",
+    ro: "Spre Grecia la Gotse Delchev (vizavi de Exochi). Alternativă la Kulata. Fără control la frontieră din 2025 (Schengen).",
   },
   promachon: {
-    bg: "Алтернатива на Кулата за Гърция. По-малко натоварване.",
-    en: "Alternative to Kulata for Greece. Usually less busy.",
-    tr: "Yunanistan için Kulata'ya alternatif. Genelde daha az yoğun.",
-    ro: "Alternativă la Kulata spre Grecia. De obicei mai puțin aglomerat.",
+    bg: "Гръцката страна на прехода при Кулата. Граничен контрол няма от 2025 г. (Шенген).",
+    en: "The Greek side of the Kulata crossing. No border control since 2025 (Schengen).",
+    tr: "Kulata geçişinin Yunan tarafı. 2025'ten beri sınır kontrolü yok (Schengen).",
+    ro: "Partea grecească a trecerii de la Kulata. Fără control la frontieră din 2025 (Schengen).",
   },
   makaza: {
-    bg: "Нова граница в Източните Родопи. Добра за Южна България.",
-    en: "New crossing in the Eastern Rhodopes. Handy for southern Bulgaria.",
-    tr: "Doğu Rodoplar'da yeni bir kapı. Güney Bulgaristan için uygun.",
-    ro: "Punct nou în Rhodopele de Est. Potrivit pentru sudul Bulgariei.",
+    bg: "Преход в Източните Родопи, удобен за Южна България. Граничен контрол няма от 2025 г. (Шенген).",
+    en: "Crossing in the Eastern Rhodopes, handy for southern Bulgaria. No border control since 2025 (Schengen).",
+    tr: "Doğu Rodoplar'da, Güney Bulgaristan için uygun geçiş. 2025'ten beri sınır kontrolü yok (Schengen).",
+    ro: "Trecere în Rhodopele de Est, potrivită pentru sudul Bulgariei. Fără control la frontieră din 2025 (Schengen).",
   },
   "malko-tarnovo": {
     bg: "Граничен пункт в Странджа. По-малко натоварване от Капитан Андреево.",
@@ -166,10 +181,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 23.358, lat: 41.39 },
     nakordoni_ppid: "id_484",
-    typical_wait_minutes: [
-      20, 20, 20, 20, 20, 20, 25, 30, 35, 40, 45, 40, 35, 30, 25, 25, 25, 30,
-      35, 40, 35, 30, 25, 22,
-    ],
+    typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
@@ -206,10 +218,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 22.8806, lat: 43.9928 },
     nakordoni_ppid: "id_289",
-    typical_wait_minutes: [
-      25, 25, 25, 25, 25, 25, 30, 35, 40, 45, 50, 45, 40, 35, 30, 30, 30, 35,
-      40, 45, 40, 35, 30, 27,
-    ],
+    typical_wait_minutes: BRIDGE_TOLL_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
@@ -226,10 +235,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 25.9714, lat: 43.8992 },
     nakordoni_ppid: "id_292",
-    typical_wait_minutes: [
-      28, 28, 28, 28, 28, 28, 32, 38, 45, 50, 55, 50, 45, 40, 35, 35, 35, 40,
-      45, 50, 45, 40, 35, 30,
-    ],
+    typical_wait_minutes: BRIDGE_TOLL_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
@@ -381,10 +387,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 23.3386, lat: 41.5167 },
     nakordoni_ppid: null,
-    typical_wait_minutes: [
-      22, 22, 22, 22, 22, 22, 25, 30, 35, 40, 45, 40, 35, 30, 25, 25, 25, 30,
-      35, 40, 35, 30, 25, 22,
-    ],
+    typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
@@ -401,10 +404,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 23.3639, lat: 41.5167 },
     nakordoni_ppid: "id_485",
-    typical_wait_minutes: [
-      25, 25, 25, 25, 25, 25, 28, 35, 40, 45, 50, 45, 40, 35, 28, 28, 28, 35,
-      40, 45, 40, 35, 28, 25,
-    ],
+    typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
@@ -421,10 +421,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     region: "bulgaria",
     coords: { lng: 25.3833, lat: 41.0833 },
     nakordoni_ppid: null,
-    typical_wait_minutes: [
-      20, 20, 20, 20, 20, 20, 22, 28, 32, 38, 42, 38, 32, 28, 22, 22, 22, 28,
-      32, 38, 32, 28, 22, 20,
-    ],
+    typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],

@@ -289,6 +289,19 @@ export function assembleTripPlan(input: AssembleInput): TripPlannerResult {
   };
 }
 
+/** Which way the route crosses between Bulgaria and Romania: the first of the two it meets. */
+function danubeDirection(input: AssembleInput): "BG_RO" | "RO_BG" | null {
+  const coords = input.geometry.coordinates as Array<[number, number]>;
+  const step = Math.max(1, Math.floor(coords.length / 400));
+  for (let i = 0; i < coords.length; i += step) {
+    const [lng, lat] = coords[i]!;
+    const code = input.countryAt(lng, lat);
+    if (code === "BG") return "BG_RO";
+    if (code === "RO") return "RO_BG";
+  }
+  return null;
+}
+
 /** The trip's rough cost, from the route's countries, the stops and who travels. */
 function planCosts(
   input: AssembleInput,
@@ -332,6 +345,7 @@ function planCosts(
     departAt: input.departAt,
     returnAt: input.returnAt ?? null,
     borderId,
+    bridgeDirection: danubeDirection(input),
   });
 }
 

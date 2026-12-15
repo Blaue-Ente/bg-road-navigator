@@ -8,6 +8,8 @@ import {
   bestTimeText,
   crossingFacts,
   crossingFaq,
+  rangeSentence,
+  tollText,
   crossingPageIds,
   findCrossing,
 } from "@/lib/borders/crossing-page";
@@ -50,6 +52,7 @@ export default async function CrossingPage({ params }: { params: Params }) {
   const m = catalog(locale);
   const facts = crossingFacts(crossing, locale, m);
   const faq = crossingFaq(facts, m);
+  const toll = tollText(facts, m);
   const site = resolveSiteUrl();
   const path = `/borders/${id}`;
   const heading = formatTemplate(m.crossing.heading, { name: facts.name });
@@ -117,10 +120,7 @@ export default async function CrossingPage({ params }: { params: Params }) {
             {m.crossing.typicalHeading}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--waze-text)]">
-            {formatTemplate(m.crossing.rangeText, {
-              min: String(facts.minWait),
-              max: String(facts.maxWait),
-            })}{" "}
+            {rangeSentence(facts, m)}{" "}
             {bestTimeText(facts, m)}
           </p>
           <ol className="mt-4 grid grid-cols-[2.5rem_1fr_3.5rem] items-center gap-x-2 gap-y-1 text-xs tabular-nums">
@@ -142,6 +142,15 @@ export default async function CrossingPage({ params }: { params: Params }) {
           </ol>
           <p className="mt-3 text-xs text-[var(--waze-text-muted)]">{m.crossing.estimateNote}</p>
         </WazeCard>
+
+        {toll && (
+          <WazeCard>
+            <h2 className="text-base font-semibold text-[var(--waze-text)]">
+              {m.crossing.tollHeading}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--waze-text)]">{toll}</p>
+          </WazeCard>
+        )}
 
         <WazeCard>
           <h2 className="text-base font-semibold text-[var(--waze-text)]">

@@ -31,7 +31,15 @@ export function costLineText(
     case "tolls":
       return formatTemplate(m.costs.tolls, { country, km: text("km") });
     case "bridge":
-      return formatTemplate(m.costs.bridge, { crossings: text("crossings") });
+      return formatTemplate(m.costs.bridge, {
+        out: Number(d.out_eur) > 0 ? `${text("out_eur")} €` : m.costs.bridgeFree,
+        back:
+          d.back_eur == null
+            ? ""
+            : formatTemplate(m.costs.bridgeBack, {
+                back: Number(d.back_eur) > 0 ? `${text("back_eur")} €` : m.costs.bridgeFree,
+              }),
+      });
     case "lodging":
       return formatTemplate(m.costs.lodging, {
         nights: text("nights"),

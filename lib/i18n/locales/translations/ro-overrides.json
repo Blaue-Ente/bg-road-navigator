@@ -720,7 +720,7 @@
     "showOnMap": "Arată pe hartă"
   },
   "costs": {
-    "bridge": "Pod sau bac peste Dunăre ({crossings} traversare): taxa nu este inclusă, verifică la operator",
+    "bridge": "Taxă pod Dunăre, autoturism: {out} la dus{back}",
     "charge": "Încărcare: circa {kwh} kWh la {price} €/kWh",
     "coffee": "Cafea și gustări: {stops} opriri",
     "fuel": "Combustibil: circa {liters} l la {price} €/l",
@@ -735,7 +735,9 @@
     "title": "Costuri estimate",
     "tolls": "Taxă de drum {country}: circa {km} km de autostradă cu taxă",
     "total": "Total circa {total} € (între {low} și {high} €)",
-    "vignette": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare)"
+    "vignette": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare)",
+    "bridgeBack": ", {back} la întors",
+    "bridgeFree": "gratuit"
   },
   "ledger": {
     "add": "Adaugă o cheltuială",
@@ -1093,6 +1095,12 @@
     "quietText": "De obicei este cel mai liniștit între {from}:00 și {to}:00 (circa {minutes} min).",
     "rangeText": "De obicei, așteptarea pentru autoturisme este între {min} și {max} minute, în funcție de oră.",
     "typicalHeading": "Așteptare obișnuită pe ore",
-    "vehicles": "Pot trece: {list}."
+    "vehicles": "Pot trece: {list}.",
+    "faqOpenWaitA": "Din 2025 nu mai există control la frontieră între Bulgaria și vecinul de aici (Schengen): fără verificarea actelor și fără vamă. De obicei treci în {min} până la {max} minute; se așteaptă mai mult doar la trafic mare. Așteptarea de acum e în partea de sus a paginii.",
+    "openRangeText": "Din 2025 nu mai există control la frontieră (Schengen), așa că de obicei treci în {min} până la {max} minute. Se așteaptă mai mult doar la trafic mare.",
+    "tollA": "Pentru autoturism: din Bulgaria spre România {bgro}, din România spre Bulgaria {robg}. Se plătește la pod; prețuri la {date}, verificați-le înainte de drum.",
+    "tollFree": "gratuit",
+    "tollHeading": "Taxa de pod",
+    "tollQ": "Cât costă taxa pentru {name}?"
   }
 }

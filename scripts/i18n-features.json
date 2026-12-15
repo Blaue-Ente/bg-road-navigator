@@ -1686,10 +1686,10 @@
   "Taxă de drum {country}: circa {km} km de autostradă cu taxă"
  ],
  "costs.bridge": [
-  "Мост или ферибот на Дунав ({crossings} пресичане): таксата не е включена, провери при оператора",
-  "Danube bridge or ferry ({crossings} crossing): the fee is not included, check with the operator",
-  "Tuna köprüsü veya feribot ({crossings} geçiş): ücret dahil değil, işletmeciden kontrol edin",
-  "Pod sau bac peste Dunăre ({crossings} traversare): taxa nu este inclusă, verifică la operator"
+  "Такса за Дунав мост, лека кола: {out} на отиване{back}",
+  "Danube bridge toll, passenger car: {out} going{back}",
+  "Tuna köprüsü ücreti, otomobil: gidişte {out}{back}",
+  "Taxă pod Dunăre, autoturism: {out} la dus{back}"
  ],
  "costs.lodging": [
   "Нощувки: {nights} нощ, {rooms} стая по около {price} €",
@@ -3964,5 +3964,53 @@
   "About Priberi.me",
   "Priberi.me hakkında",
   "Despre Priberi.me"
+ ],
+ "costs.bridgeBack": [
+  ", {back} на връщане",
+  ", {back} coming back",
+  ", dönüşte {back}",
+  ", {back} la întors"
+ ],
+ "costs.bridgeFree": [
+  "безплатно",
+  "free",
+  "ücretsiz",
+  "gratuit"
+ ],
+ "crossing.openRangeText": [
+  "Граничен контрол няма от 2025 г. (Шенген), затова обикновено се минава за {min} до {max} минути. По-дълго се чака само при много коли.",
+  "There has been no border control since 2025 (Schengen), so you usually pass in {min} to {max} minutes. Longer waits only come with heavy traffic.",
+  "2025'ten beri sınır kontrolü yok (Schengen), bu yüzden genellikle {min} ile {max} dakikada geçilir. Daha uzun bekleme yalnızca yoğun trafikte olur.",
+  "Din 2025 nu mai există control la frontieră (Schengen), așa că de obicei treci în {min} până la {max} minute. Se așteaptă mai mult doar la trafic mare."
+ ],
+ "crossing.faqOpenWaitA": [
+  "Граничен контрол между България и съседната страна няма от 2025 г. (Шенген): не се проверяват документи и няма митница. Обикновено се минава за {min} до {max} минути; по-дълго се чака само при много коли. Чакането сега е в горната част на страницата.",
+  "There has been no border control between Bulgaria and its neighbour here since 2025 (Schengen): no document check and no customs. You usually pass in {min} to {max} minutes; longer waits only come with heavy traffic. The wait now is at the top of the page.",
+  "2025'ten beri burada Bulgaristan ile komşusu arasında sınır kontrolü yok (Schengen): belge kontrolü ve gümrük yok. Genellikle {min} ile {max} dakikada geçilir; daha uzun bekleme yalnızca yoğun trafikte olur. Şu anki bekleme sayfanın üstündedir.",
+  "Din 2025 nu mai există control la frontieră între Bulgaria și vecinul de aici (Schengen): fără verificarea actelor și fără vamă. De obicei treci în {min} până la {max} minute; se așteaptă mai mult doar la trafic mare. Așteptarea de acum e în partea de sus a paginii."
+ ],
+ "crossing.tollQ": [
+  "Колко е таксата за {name}?",
+  "How much is the toll on {name}?",
+  "{name} geçiş ücreti ne kadar?",
+  "Cât costă taxa pentru {name}?"
+ ],
+ "crossing.tollA": [
+  "За лека кола: от България към Румъния {bgro}, от Румъния към България {robg}. Плаща се на пункта на моста; цените са към {date}, проверете ги преди пътуване.",
+  "For a car: Bulgaria to Romania {bgro}, Romania to Bulgaria {robg}. It is paid at the bridge; prices as of {date}, check them before you travel.",
+  "Otomobil için: Bulgaristan'dan Romanya'ya {bgro}, Romanya'dan Bulgaristan'a {robg}. Köprüde ödenir; fiyatlar {date} itibarıyla, yola çıkmadan kontrol edin.",
+  "Pentru autoturism: din Bulgaria spre România {bgro}, din România spre Bulgaria {robg}. Se plătește la pod; prețuri la {date}, verificați-le înainte de drum."
+ ],
+ "crossing.tollFree": [
+  "безплатно",
+  "free",
+  "ücretsiz",
+  "gratuit"
+ ],
+ "crossing.tollHeading": [
+  "Такса за моста",
+  "Bridge toll",
+  "Köprü ücreti",
+  "Taxa de pod"
  ]
 }

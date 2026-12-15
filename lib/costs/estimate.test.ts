@@ -99,13 +99,28 @@ describe("trip cost estimate", () => {
     expect(mealsFamily).toBeLessThan(mealsAdults);
   });
 
-  it("names a Danube bridge without counting a fee it does not know", () => {
-    const costs = estimatePlanCosts(input({ borderId: "danube-bridge-ruse" }));
-    const bridge = costs.lines.find((line) => line.id === "bridge")!;
-    expect(bridge.eur).toBeNull();
-    expect(costs.incomplete).toBe(true);
+  it("counts the Danube bridge toll by direction", () => {
+    const ruseOut = estimatePlanCosts(input({ borderId: "danube-bridge-ruse", bridgeDirection: "BG_RO" }));
+    const bridge = ruseOut.lines.find((line) => line.id === "bridge")!;
+    expect(bridge.eur).toBe(2);
+    expect(ruseOut.incomplete).toBe(false);
     const without = estimatePlanCosts(input());
-    expect(costs.total_eur).toBe(without.total_eur);
+    expect(ruseOut.total_eur).toBe(without.total_eur + 2);
+
+    const ruseIn = estimatePlanCosts(input({ borderId: "danube-bridge-ruse", bridgeDirection: "RO_BG" }));
+    expect(ruseIn.lines.find((line) => line.id === "bridge")!.eur).toBe(0);
+
+    const vidinBoth = estimatePlanCosts(
+      input({
+        borderId: "danube-bridge-vidin",
+        bridgeDirection: "BG_RO",
+        returnAt: new Date("2026-12-26T08:00:00Z"),
+      })
+    );
+    const vidin = vidinBoth.lines.find((line) => line.id === "bridge")!;
+    expect(vidin.detail.out_eur).toBe(6);
+    expect(vidin.eur).toBeGreaterThan(11);
+    expect(vidin.eur).toBeLessThan(12);
   });
 
   it("prices an electric car by the kWh", () => {

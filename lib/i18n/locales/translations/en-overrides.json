@@ -715,7 +715,7 @@
     "showOnMap": "Show on the map"
   },
   "costs": {
-    "bridge": "Danube bridge or ferry ({crossings} crossing): the fee is not included, check with the operator",
+    "bridge": "Danube bridge toll, passenger car: {out} going{back}",
     "charge": "Charging: about {kwh} kWh at {price} €/kWh",
     "coffee": "Coffee and snacks: {stops} stops",
     "fuel": "Fuel: about {liters} l at {price} €/l",
@@ -730,7 +730,9 @@
     "title": "Expected costs",
     "tolls": "{country} road toll: about {km} km of tolled motorway",
     "total": "Total about {total} € (between {low} and {high} €)",
-    "vignette": "{country} vignette: {count} × {days} days ({each} € each)"
+    "vignette": "{country} vignette: {count} × {days} days ({each} € each)",
+    "bridgeBack": ", {back} coming back",
+    "bridgeFree": "free"
   },
   "ledger": {
     "add": "Add an expense",
@@ -1088,6 +1090,12 @@
     "quietText": "It is usually quietest between {from}:00 and {to}:00 (about {minutes} min).",
     "rangeText": "The usual wait for cars is between {min} and {max} minutes, depending on the hour.",
     "typicalHeading": "Typical wait by hour",
-    "vehicles": "Open to: {list}."
+    "vehicles": "Open to: {list}.",
+    "faqOpenWaitA": "There has been no border control between Bulgaria and its neighbour here since 2025 (Schengen): no document check and no customs. You usually pass in {min} to {max} minutes; longer waits only come with heavy traffic. The wait now is at the top of the page.",
+    "openRangeText": "There has been no border control since 2025 (Schengen), so you usually pass in {min} to {max} minutes. Longer waits only come with heavy traffic.",
+    "tollA": "For a car: Bulgaria to Romania {bgro}, Romania to Bulgaria {robg}. It is paid at the bridge; prices as of {date}, check them before you travel.",
+    "tollFree": "free",
+    "tollHeading": "Bridge toll",
+    "tollQ": "How much is the toll on {name}?"
   }
 }

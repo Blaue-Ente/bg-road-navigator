@@ -41,7 +41,9 @@ export function buildLlmsTxt(input: {
     "",
     ...crossings.map(
       ({ en: c, bg: b }) =>
-        `- [${c.name} / ${b.name}](${site}/borders/${c.id}): ${c.countriesLabel}. Usual car wait ${c.minWait}-${c.maxWait} min. ${bestTimeText(c, en)}`
+        `- [${c.name} / ${b.name}](${site}/borders/${c.id}): ${c.countriesLabel}. ${c.noControl ? "No border control since 2025 (Schengen). " : ""}Usual car wait ${c.minWait}-${c.maxWait} min. ${c.noControl ? "" : bestTimeText(c, en)}${c.toll ? ` Car toll: Bulgaria to Romania ${c.toll.BG_RO} EUR, Romania to Bulgaria ${c.toll.RO_BG > 0 ? `about ${Math.round(c.toll.RO_BG)} EUR` : "free"}.` : ""}`
+          .replace(/ {2,}/g, " ")
+          .trimEnd()
     ),
     "",
     "## Frequently asked questions",
