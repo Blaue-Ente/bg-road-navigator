@@ -984,11 +984,11 @@
     "englishOnly": "Bu metin şimdilik yalnızca İngilizce olarak sunulmaktadır.",
     "operatorMissing": "İşletmecinin adı, adresi ve e-postası henüz girilmedi (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
     "privacy": "Gizlilik",
-    "privacyDescription": "BG Road Navigator hangi verileri neden topluyor, ne kadar saklıyor ve bunları nasıl indirip silebilirsiniz.",
+    "privacyDescription": "Priberi.me hangi verileri neden topluyor, ne kadar saklıyor ve bunları nasıl indirip silebilirsiniz.",
     "privacyTitle": "Gizlilik politikası",
     "readPrivacy": "Gizlilik politikasını okuyun",
     "terms": "Kullanım koşulları",
-    "termsDescription": "BG Road Navigator kullanım koşulları: ücretsiz hizmet, yaklaşık veriler ve sürücü bildirimleri için kurallar.",
+    "termsDescription": "Priberi.me kullanım koşulları: ücretsiz hizmet, yaklaşık veriler ve sürücü bildirimleri için kurallar.",
     "termsTitle": "Kullanım koşulları",
     "updated": "Son güncelleme: {date}"
   },

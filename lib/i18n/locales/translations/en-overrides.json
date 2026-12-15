@@ -982,11 +982,11 @@
     "englishOnly": "This text is in English.",
     "operatorMissing": "The operator's name, address and email are not filled in yet (OPERATOR_NAME, OPERATOR_ADDRESS, OPERATOR_EMAIL).",
     "privacy": "Privacy",
-    "privacyDescription": "What data BG Road Navigator collects, why, how long we keep it and how to download or delete it.",
+    "privacyDescription": "What data Priberi.me collects, why, how long we keep it and how to download or delete it.",
     "privacyTitle": "Privacy policy",
     "readPrivacy": "Read the privacy policy",
     "terms": "Terms of use",
-    "termsDescription": "The terms of use of BG Road Navigator: a free service, indicative data and rules for drivers' reports.",
+    "termsDescription": "The terms of use of Priberi.me: a free service, indicative data and rules for drivers' reports.",
     "termsTitle": "Terms of use",
     "updated": "Last updated: {date}"
   },

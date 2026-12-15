@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "БГ Навигатор",
-  "short_name": "БГ Навигатор",
+  "name": "Priberi.me",
+  "short_name": "Priberi.me",
   "description": "Пътен помощник за българи в Европа — маршрути, граници, гориво и почивки",
   "start_url": "/",
   "scope": "/",

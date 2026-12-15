@@ -1,5 +1,5 @@
 /**
- * BG Road Navigator - Fuel Types Configuration
+ * Priberi.me - Fuel Types Configuration
  */
 
 import type { Locale } from "@/lib/i18n/locale";

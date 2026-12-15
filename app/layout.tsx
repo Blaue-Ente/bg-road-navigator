@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = productName(locale);
   return {
     metadataBase: new URL(resolveSiteUrl()),
-    // Pages name themselves ("Гранични пунктове · БГ Навигатор"); the map uses the default.
+    // Pages name themselves ("Гранични пунктове · Priberi.me"); the map uses the default.
     title: { default: homeTitle(locale), template: `%s · ${name}` },
     description: catalog(locale).seo.homeDescription,
     applicationName: name,
@@ -39,8 +39,7 @@ function structuredData(locale: ReturnType<typeof parseLocale>): string {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: productName("bg"),
-    alternateName: productName("en"),
+    name: productName(),
     url: resolveSiteUrl(),
     description: catalog(locale).seo.homeDescription,
     applicationCategory: "TravelApplication",

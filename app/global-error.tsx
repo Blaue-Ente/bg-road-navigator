@@ -50,7 +50,7 @@ export default function GlobalError({
   return (
     <html lang="bg">
       <body>
-        <title>БГ Навигатор</title>
+        <title>Priberi.me</title>
         <style>{CSS}</style>
         <main>
           <h1>Нещо се обърка</h1>

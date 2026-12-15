@@ -1,12 +1,12 @@
 # Android приложение (Google Play)
 
 Приложението в `android/` е Trusted Web Activity: отваря
-`https://bg-road-navigator.vercel.app` на цял екран в Chrome. Всичко, което
+`https://priberi.me` на цял екран в Chrome. Всичко, което
 публикуваме на сайта, веднага е и в приложението. Ново качване в Google Play
 трябва само при смяна на иконата, името, адреса или версията на Android.
 
 Всичко, което назовава приложението, е в `android/gradle.properties`:
-пакет `com.iyveris.bgnavigator` (не може да се сменя след първото качване),
+пакет `me.priberi.app` (не може да се сменя след първото качване),
 адрес на сайта, `versionCode` и `versionName`.
 
 ## 1. Ключ за качване (upload key), веднъж
@@ -33,20 +33,20 @@ GitHub → Actions → **Android app** → Run workflow: `version_code` (1 за 
 
 ## 3. Google Play Console
 
-1. Create app: име „БГ Навигатор“, език по подразбиране български, App, Free.
+1. Create app: име „Priberi.me“, език по подразбиране български, App, Free.
 2. Качи `.aab` в Testing → Internal testing (Play App Signing се включва сам).
 3. Test and release → App integrity → App signing → копирай **SHA-256** на
    „App signing key certificate“.
 4. Vercel → Production → Environment Variables:
-   - `ANDROID_PACKAGE_NAME` = `com.iyveris.bgnavigator`
+   - `ANDROID_PACKAGE_NAME` = `me.priberi.app`
    - `ANDROID_SHA256_CERT_FINGERPRINTS` = отпечатъкът от т. 3
    После Redeploy. Провери
-   `https://bg-road-navigator.vercel.app/.well-known/assetlinks.json`.
+   `https://priberi.me/.well-known/assetlinks.json`.
    Без това приложението работи, но показва адресна лента.
 5. Store listing: кратко и пълно описание, икона 512x512
    (`public/icons/icon-512x512.png`), графика 1024x500, поне 2 снимки на екрана.
 6. App content:
-   - Privacy policy: `https://bg-road-navigator.vercel.app/privacy`
+   - Privacy policy: `https://priberi.me/privacy`
    - Изтриване на профил: Настройки → Изтрий профила (описано в `/privacy`)
    - Data safety: местоположение (по избор, за картата и маршрута), имейл и име
      (само при регистрация), сигнали и коментари от шофьорите, без реклами

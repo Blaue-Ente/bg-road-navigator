@@ -352,7 +352,7 @@ export async function buildTripPdf(
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle(input.title);
-  doc.setCreator("BG Road Navigator");
+  doc.setCreator("Priberi.me");
   const fonts: Fonts = {
     regular: await doc.embedFont(fontBytes.regular, { subset: true }),
     bold: await doc.embedFont(fontBytes.bold, { subset: true }),

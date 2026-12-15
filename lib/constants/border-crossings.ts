@@ -1,5 +1,5 @@
 /**
- * BG Road Navigator - Border Crossing Definitions
+ * Priberi.me - Border Crossing Definitions
  * Bulgarian border crossings + metadata for pan-European routing
  */
 

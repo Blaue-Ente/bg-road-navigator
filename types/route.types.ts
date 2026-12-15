@@ -1,5 +1,5 @@
 /**
- * BG Road Navigator — route & geo types.
+ * Priberi.me — route & geo types.
  * Domain types for borders/fuel/weather/community live in their own files.
  */
 

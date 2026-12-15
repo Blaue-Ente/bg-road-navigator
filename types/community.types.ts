@@ -1,5 +1,5 @@
 /**
- * BG Road Navigator — community types
+ * Priberi.me — community types
  */
 
 export type CommunityPinCategory =

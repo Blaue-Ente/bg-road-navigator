@@ -40,7 +40,7 @@ describe("androidAssetLinks", () => {
 
   it("lists every valid key once, in Google's format", () => {
     const env = {
-      ANDROID_PACKAGE_NAME: " com.iyveris.bgnavigator ",
+      ANDROID_PACKAGE_NAME: " me.priberi.app ",
       ANDROID_SHA256_CERT_FINGERPRINTS: `${A}, ${B_HEX}\n${A.toLowerCase()} not-a-key`,
     };
     expect(androidFingerprints(env)).toEqual([A, B]);
@@ -49,7 +49,7 @@ describe("androidAssetLinks", () => {
         relation: ["delegate_permission/common.handle_all_urls"],
         target: {
           namespace: "android_app",
-          package_name: "com.iyveris.bgnavigator",
+          package_name: "me.priberi.app",
           sha256_cert_fingerprints: [A, B],
         },
       },
