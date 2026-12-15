@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LogIn } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { CloseIcon, MenuIcon } from "@/components/icons/NavIcons";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { useMenu } from "@/components/layout/MenuContext";
@@ -62,12 +63,19 @@ export function TopBar({ user }: TopBarProps) {
           <MenuIcon size={20} />
         </button>
 
+        <Link
+          href="/"
+          className="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl max-[359px]:hidden"
+          aria-label={m.brand.home}
+        >
+          <BrandMark size={26} nameClassName="sr-only" />
+        </Link>
+
         <p className="min-w-0 flex-1 truncate text-base font-semibold text-[var(--waze-text)]">
           {title}
         </p>
 
-        <LocaleSwitcher compact className="sm:hidden" />
-        <LocaleSwitcher className="shrink-0 max-sm:hidden" />
+        <LocaleSwitcher compact className="shrink-0" />
 
         {pathname !== "/login" && (
           <Link

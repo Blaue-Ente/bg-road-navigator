@@ -914,7 +914,10 @@
     "languageLabel": "Language",
     "themeDarkShort": "Dark",
     "themeLabel": "Theme",
-    "themeLightShort": "Light"
+    "themeLightShort": "Light",
+    "about": "About Priberi.me",
+    "aboutText": "Route planning, borders, vignettes, fuel and driver reports in one place.",
+    "contact": "Contact us"
   },
   "mapControls": {
     "onlyThis": "Only this",
@@ -1003,5 +1006,9 @@
     "ogStays": "Breaks and overnight stays",
     "ogVignettes": "Vignettes and tolls",
     "ogWeather": "Weather along the way"
+  },
+  "brand": {
+    "home": "Priberi.me – back to the map",
+    "tagline": "Road companion for Bulgarians in Europe"
   }
 }

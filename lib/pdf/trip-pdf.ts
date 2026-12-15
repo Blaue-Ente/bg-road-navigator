@@ -1,4 +1,5 @@
 import type { PDFFont, PDFPage } from "pdf-lib";
+import { PRODUCT_NAME } from "@/lib/i18n/locales/brand-names";
 
 /** A4 in points. */
 const PAGE = { width: 595.28, height: 841.89 };
@@ -172,7 +173,16 @@ function drawFooter(page: PDFPage, fonts: Fonts, left: string, number: number) {
     thickness: 0.5,
     color: rgbOf(RULE),
   });
-  page.drawText(left.slice(0, 110), {
+  const brand = `${PRODUCT_NAME} · ${PRODUCT_NAME.toLowerCase()}`;
+  const brandWidth = fonts.bold.widthOfTextAtSize(brand, 7.5);
+  page.drawText(brand, {
+    x: PAGE.width - MARGIN - 18 - brandWidth,
+    y: 24,
+    size: 7.5,
+    font: fonts.bold,
+    color: rgbOf(MUTED),
+  });
+  page.drawText(left.slice(0, 80), {
     x: MARGIN,
     y: 24,
     size: 7.5,
@@ -352,7 +362,7 @@ export async function buildTripPdf(
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle(input.title);
-  doc.setCreator("Priberi.me");
+  doc.setCreator(PRODUCT_NAME);
   const fonts: Fonts = {
     regular: await doc.embedFont(fontBytes.regular, { subset: true }),
     bold: await doc.embedFont(fontBytes.bold, { subset: true }),

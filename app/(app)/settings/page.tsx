@@ -3,6 +3,7 @@
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
+  AboutCard,
   AccountCard,
   AppearanceCard,
   LocationCard,
@@ -23,6 +24,7 @@ export default function SettingsPage() {
         <PrivacyCard />
         <RetentionCard />
         <AccountCard />
+        <AboutCard />
       </div>
     </div>
   );

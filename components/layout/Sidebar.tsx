@@ -18,6 +18,7 @@ import {
   VignetteIcon,
   WeatherNavIcon,
 } from "@/components/icons/NavIcons";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -82,13 +83,20 @@ export function Sidebar() {
         inert={!open}
         className="motion-menu fixed z-50 overflow-y-auto border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 shadow-2xl max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85svh] max-md:rounded-t-3xl max-md:border-t max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:inset-y-0 md:left-0 md:w-[380px] md:border-r"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2
-            id="app-menu-title"
-            className="text-lg font-bold text-[var(--waze-text)]"
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex min-h-11 min-w-0 flex-col justify-center rounded-xl"
+            aria-label={m.brand.home}
           >
-            {m.nav.more}
-          </h2>
+            <h2 id="app-menu-title" className="min-w-0">
+              <BrandMark size={36} nameClassName="text-xl" />
+            </h2>
+            <span className="mt-0.5 pl-11 text-xs text-[var(--waze-text-muted)]">
+              {m.brand.tagline}
+            </span>
+          </Link>
           <button
             ref={closeRef}
             type="button"

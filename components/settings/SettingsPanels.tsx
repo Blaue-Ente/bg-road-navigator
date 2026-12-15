@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { LocationSettings } from "@/components/location/LocationSettings";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { WazeCard } from "@/components/ui/WazeCard";
 import { signOut } from "@/lib/auth/sign-out";
 import { existingSubscription } from "@/lib/push/client";
@@ -338,4 +339,27 @@ export function AccountCard() {
 
 export function LocationCard() {
   return <LocationSettings />;
+}
+
+export function AboutCard() {
+  const m = useMessages();
+  return (
+    <WazeCard>
+      <h2 className="sr-only">{m.settings.about}</h2>
+      <BrandMark size={44} nameClassName="text-2xl" />
+      <p className="mt-2 text-sm font-medium text-[var(--waze-text)]">{m.brand.tagline}</p>
+      <Hint>{m.settings.aboutText}</Hint>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link href="/impressum" className={buttonClass}>
+          {m.settings.contact}
+        </Link>
+        <Link href="/privacy" className={buttonClass}>
+          {m.legal.privacy}
+        </Link>
+        <Link href="/terms" className={buttonClass}>
+          {m.legal.terms}
+        </Link>
+      </div>
+    </WazeCard>
+  );
 }
