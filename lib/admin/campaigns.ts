@@ -87,7 +87,9 @@ function buildMail(input: CampaignInput, reader: Recipient, siteUrl: string): Ou
 export async function sendTestCampaign(input: CampaignInput, admin: AdminUser, locale: Locale) {
   const reader: Recipient = { id: admin.id, email: admin.email, name: admin.name, locale };
   const mail = buildMail(input, reader, resolveSiteUrl());
-  const result = await sendEmail({ ...mail, subject: `[TEST] ${mail.subject}` });
+  // No "[TEST]" prefix: spam filters at web.de/GMX treat such markers as bulk/test mail.
+  // The copy only ever goes to the admin who pressed the test button.
+  const result = await sendEmail(mail);
   await logEmail({ userId: admin.id, email: admin.email, kind: "test" }, result);
   return result;
 }
