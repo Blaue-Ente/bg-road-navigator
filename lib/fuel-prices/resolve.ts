@@ -5,6 +5,9 @@ import {
   NAKORDONI_FUEL_MARKETS,
 } from "@/lib/fuel-prices/nakordoni-fuel";
 import { fetchTankerkoenigPrices } from "@/lib/fuel-prices/tankerkoenig";
+import { fueloStationPrice } from "@/lib/fuel-prices/fuelo-stations";
+import { fetchEuroRates } from "@/lib/api-clients/frankfurter";
+import { toEuro } from "@/lib/fuel-prices/to-eur";
 import type {
   KnownPrice,
   PriceDeps,
@@ -13,12 +16,12 @@ import type {
   PriceFuel,
 } from "@/lib/fuel-prices/types";
 
-const STUB_COUNTRIES = new Set(["RS", "HU", "TR"]);
 const MATCH_KM = 3;
 
 /**
  * Austria: E-Control. Germany: Tankerkönig when a key is set.
- * BG, GR, MK, RO: Nakordoni fuel-stations (metered, licensed markets only).
+ * Then Fuelo Pro (28 countries, the station's own price, cached an hour),
+ * then Nakordoni fuel-stations for BG, GR, MK, RO (metered, licensed markets).
  * Missing keys or errors fail open to "price unknown".
  */
 export async function resolveStationPrice(
@@ -26,18 +29,13 @@ export async function resolveStationPrice(
   deps: PriceDeps = {}
 ): Promise<PriceLookupResult> {
   const country = query.countryCode?.toUpperCase() ?? "";
-  if (STUB_COUNTRIES.has(country)) {
-    return unknown();
-  }
-
   const fetchImpl = deps.fetchImpl ?? fetch;
   const now = deps.now ?? new Date();
   try {
     if (country === "AT") {
       const prices = await fetchEcontrolPrices(query, { fetchImpl, now });
       const nearest = closest(prices, query.lat, query.lng);
-      if (!nearest) return unknown();
-      return { price: nearest, reason: null };
+      if (nearest) return { price: nearest, reason: null };
     }
     if (country === "DE") {
       const prices = await germanPrices(query, {
@@ -46,9 +44,14 @@ export async function resolveStationPrice(
         apiKey: deps.tankerkoenigKey,
       });
       const nearest = closest(prices, query.lat, query.lng);
-      if (!nearest) return unknown();
-      return { price: nearest, reason: null };
+      if (nearest) return { price: nearest, reason: null };
     }
+    const fromFuelo = await fueloStationPrice(
+      { lat: query.lat, lng: query.lng, countryCode: country },
+      query.fuel,
+      { fetchImpl, toEuro: euroConverter() }
+    );
+    if (fromFuelo) return { price: fromFuelo, reason: null };
     if (NAKORDONI_FUEL_MARKETS.has(country)) {
       const fromNakordoni = await nakordoniPrice(query);
       if (fromNakordoni) return { price: fromNakordoni, reason: null };
@@ -133,4 +136,13 @@ function closest(
 
 function unknown(): PriceLookupResult {
   return { price: null, reason: "price unknown" };
+}
+
+/** Lazily reads the ECB rates once per lookup chain for non-euro Fuelo prices. */
+export function euroConverter(): (amount: number, currency: string) => Promise<number | null> {
+  let rates: ReturnType<typeof fetchEuroRates> | null = null;
+  return async (amount, currency) => {
+    rates ??= fetchEuroRates().catch(() => null);
+    return toEuro(amount, currency, (await rates)?.rates ?? {});
+  };
 }

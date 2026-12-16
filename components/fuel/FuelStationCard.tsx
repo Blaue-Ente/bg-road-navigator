@@ -17,6 +17,7 @@ const SOURCE_LABEL = {
   tankerkoenig: "Tankerk\u00f6nig",
   "e-control": "E-Control",
   nakordoni: "Nakordoni",
+  fuelo: "Fuelo",
 } as const;
 
 export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {

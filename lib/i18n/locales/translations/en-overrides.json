@@ -935,7 +935,9 @@
     "onlyThis": "Only this",
     "allKinds": "All",
     "moreOptions": "More options",
-    "dismiss": "Hide the message"
+    "dismiss": "Hide the message",
+    "hideOverlays": "Hide panels",
+    "showOverlays": "Show panels"
   },
   "aiPlan": {
     "back": "Back to the plan",

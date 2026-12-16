@@ -940,7 +940,9 @@
     "onlyThis": "Doar asta",
     "allKinds": "Toate",
     "moreOptions": "Mai multe opțiuni",
-    "dismiss": "Ascunde mesajul"
+    "dismiss": "Ascunde mesajul",
+    "hideOverlays": "Ascunde panourile",
+    "showOverlays": "Arată panourile"
   },
   "aiPlan": {
     "back": "Înapoi la plan",

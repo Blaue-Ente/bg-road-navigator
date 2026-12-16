@@ -4,6 +4,9 @@ import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { catalog } from "@/lib/i18n/locale";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import type { Map } from "maplibre-gl";
 import {
   useGeolocation,
@@ -104,6 +107,14 @@ export function MapControls({ map }: MapControlsProps) {
   }, [layersOpen, setLayersPanelOpen]);
 
   const layersPresence = usePresence(layersOpen, 150);
+  const onHome = usePathname() === "/";
+  const storedHidden = useSettingsStore((s) => s.mapOverlaysHidden);
+  const setHidden = useSettingsStore((s) => s.setMapOverlaysHidden);
+  const hidden = onHome && storedHidden;
+  const toggleHidden = useCallback(() => {
+    if (!storedHidden) setLayersPanelOpen(false);
+    setHidden(!storedHidden);
+  }, [storedHidden, setHidden, setLayersPanelOpen]);
 
   return (
     <>
@@ -121,12 +132,26 @@ export function MapControls({ map }: MapControlsProps) {
         className="absolute right-3 z-30 flex flex-col items-end gap-2"
         style={{ top: "calc(5.25rem + env(safe-area-inset-top, 0px))" }}
       >
-        <ControlButton onClick={zoomIn} label={m.mapControls.zoomIn}>
-          <PlusIcon size={20} />
-        </ControlButton>
-        <ControlButton onClick={zoomOut} label={m.mapControls.zoomOut}>
-          <MinusIcon size={20} />
-        </ControlButton>
+        {onHome ? (
+          <ControlButton
+            onClick={toggleHidden}
+            label={hidden ? m.mapControls.showOverlays : m.mapControls.hideOverlays}
+            expanded={!hidden}
+            data-tap="overlays-toggle"
+          >
+            {hidden ? <Eye size={20} aria-hidden /> : <EyeOff size={20} aria-hidden />}
+          </ControlButton>
+        ) : null}
+        {hidden ? null : (
+          <>
+            <ControlButton onClick={zoomIn} label={m.mapControls.zoomIn}>
+              <PlusIcon size={20} />
+            </ControlButton>
+            <ControlButton onClick={zoomOut} label={m.mapControls.zoomOut}>
+              <MinusIcon size={20} />
+            </ControlButton>
+          </>
+        )}
         <ControlButton
           onClick={locate}
           label={m.mapControls.myLocation}
@@ -135,16 +160,18 @@ export function MapControls({ map }: MapControlsProps) {
         >
           <LocateIcon size={20} />
         </ControlButton>
-        <ControlButton
-          onClick={toggleLayers}
-          label={m.mapControls.layers}
-          expanded={layersOpen}
-          data-tap="layers-toggle"
-        >
-          <span className="text-sm font-bold" aria-hidden>
-            ≡
-          </span>
-        </ControlButton>
+        {hidden ? null : (
+          <ControlButton
+            onClick={toggleLayers}
+            label={m.mapControls.layers}
+            expanded={layersOpen}
+            data-tap="layers-toggle"
+          >
+            <span className="text-sm font-bold" aria-hidden>
+              ≡
+            </span>
+          </ControlButton>
+        )}
 
         {layersPresence.mounted ? (
           <div

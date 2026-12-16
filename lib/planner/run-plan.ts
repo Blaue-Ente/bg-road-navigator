@@ -18,6 +18,7 @@ import { hotspotsAlongRoute } from "@/lib/hotspots/along-route";
 import { loadHotspots } from "@/lib/hotspots/load";
 import { hotspotReason, hotspotWarnings } from "@/lib/hotspots/present";
 import { resolveStationPrice } from "@/lib/fuel-prices/resolve";
+import { FUELO_COUNTRIES, fueloStationPricesEnabled } from "@/lib/fuel-prices/fuelo-stations";
 import type { KnownPrice } from "@/lib/fuel-prices/types";
 import {
   nakordoniRowUsable,
@@ -121,6 +122,8 @@ const ON_PATH_KM = 12;
 const MAX_VIA = 3;
 /** Price lookups per plan, and how many stations to try near each fuel stop. */
 const PRICE_LOOKUPS = 16;
+/** Fuelo stations asked per plan (two calls each, cached; Pro allows 2,000 calls a day). */
+const FUELO_LOOKUPS_PER_PLAN = 12;
 const PRICE_LOOKUPS_PER_STOP = 4;
 const FUEL_LOOKBACK_KM = 40;
 
@@ -876,10 +879,18 @@ async function officialPricesFor(
     ...fuelPlaces.filter((place) => wanted.has(place.id)),
     ...fuelPlaces.filter((place) => !wanted.has(place.id)),
   ];
+  // AT and DE have free official lists. Elsewhere Fuelo Pro answers, but each
+  // station costs two metered calls, so only stations at planned stops are asked.
+  const fuelo = fueloStationPricesEnabled();
+  let fueloLeft = FUELO_LOOKUPS_PER_PLAN;
   const candidates = ordered
     .filter((place) => {
       const country = countryCodeAtPoint(place.lng, place.lat);
-      return country === "AT" || country === "DE";
+      if (country === "AT" || country === "DE") return true;
+      if (!fuelo || !wanted.has(place.id) || !country || !FUELO_COUNTRIES.has(country)) return false;
+      if (fueloLeft <= 0) return false;
+      fueloLeft -= 1;
+      return true;
     })
     .slice(0, PRICE_LOOKUPS);
   // Small batches keep the free price APIs (Tankerkönig, E-Control) within their rate limits.

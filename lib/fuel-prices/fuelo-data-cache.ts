@@ -35,7 +35,7 @@ export function isFueloCronCountry(countryCode: string): boolean {
 }
 
 export function fueloAverageUrl(country: string, fuel: FueloFuel): string {
-  const fuelParam = fuel === "petrol95" ? "petrol" : fuel;
+  const fuelParam = fuel === "petrol95" || fuel === "petrol" ? "gasoline" : fuel;
   return `${FUELO_ROOT}/v2/prices/average?country=${encodeURIComponent(country.toLowerCase())}&fuel=${encodeURIComponent(fuelParam)}`;
 }
 

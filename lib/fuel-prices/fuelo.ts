@@ -33,7 +33,7 @@ export async function fetchFueloAverage(
 ): Promise<FueloFetchResult> {
   const apiKey = deps.apiKey.trim();
   if (!apiKey) return { ok: false, status: 0, data: null };
-  const fuelParam = fuel === "petrol95" ? "petrol" : fuel;
+  const fuelParam = fuel === "petrol95" || fuel === "petrol" ? "gasoline" : fuel;
   const url = `${FUELO_ROOT}/v2/prices/average?country=${encodeURIComponent(country.toLowerCase())}&fuel=${encodeURIComponent(fuelParam)}`;
   try {
     const response = await (deps.fetchImpl ?? fetch)(url, {
