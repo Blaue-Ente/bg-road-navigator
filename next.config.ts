@@ -25,8 +25,20 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    // Promachon is the Greek side of Kulata; the two rows were merged into "kulata".
-    return [{ source: "/borders/promachon", destination: "/borders/kulata", permanent: true }];
+    return [
+      // The old production host moves to priberi.me with the same path and query (308).
+      // Next lowercases the Host header, drops the port and anchors this regex, so only
+      // this exact host matches (preview and branch *.vercel.app URLs do not). Redirects
+      // run before /public files and proxy.ts, so icons, sw.js, manifest and /api/* move too.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "bg-road-navigator\\.vercel\\.app" }],
+        destination: "https://priberi.me/:path*",
+        permanent: true,
+      },
+      // Promachon is the Greek side of Kulata; the two rows were merged into "kulata".
+      { source: "/borders/promachon", destination: "/borders/kulata", permanent: true },
+    ];
   },
   async headers() {
     return [
