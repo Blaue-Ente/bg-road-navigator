@@ -7,8 +7,11 @@ interface SettingsState {
   historyRecording: boolean;
   /** Measure border waits from positions during a trip (needs location allowed). */
   borderWatch: boolean;
+  /** The home map shows only the map, the locate button and the show button. */
+  mapOverlaysHidden: boolean;
   setHistoryRecording: (value: boolean) => void;
   setBorderWatch: (value: boolean) => void;
+  setMapOverlaysHidden: (value: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -16,6 +19,8 @@ export const useSettingsStore = create<SettingsState>()(
     (set) => ({
       historyRecording: true,
       borderWatch: true,
+      mapOverlaysHidden: false,
+      setMapOverlaysHidden: (mapOverlaysHidden) => set({ mapOverlaysHidden }),
       setHistoryRecording: (historyRecording) => set({ historyRecording }),
       setBorderWatch: (borderWatch) => set({ borderWatch }),
     }),

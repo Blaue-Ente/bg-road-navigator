@@ -4954,5 +4954,17 @@
   "Admin",
   "Admin",
   "Admin"
+ ],
+ "mapControls.hideOverlays": [
+  "Скрий табелите",
+  "Hide panels",
+  "Panelleri gizle",
+  "Ascunde panourile"
+ ],
+ "mapControls.showOverlays": [
+  "Покажи табелите",
+  "Show panels",
+  "Panelleri göster",
+  "Arată panourile"
  ]
 }

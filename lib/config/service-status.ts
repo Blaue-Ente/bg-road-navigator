@@ -332,12 +332,12 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
     },
     {
       id: "fuelo",
-      label: "Fuelo country averages",
-      unlocks_bg: "Дневни средни цени по държава (само /prices/average, free план)",
+      label: "Fuelo prices",
+      unlocks_bg: "Средни цени по държава; с Pro плана и цени по бензиностанция за планираните спирки и списъка (кеш 1 ч)",
       configured: hasEnv("FUELO_API_KEY"),
       cost: "freemium",
       priority: "optional",
-      env_vars: ["FUELO_API_KEY"],
+      env_vars: ["FUELO_API_KEY", "FUELO_PRICE_CACHE_MINUTES", "FUELO_STATION_PRICES"],
     },
   ];
 }

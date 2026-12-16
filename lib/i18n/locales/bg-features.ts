@@ -582,8 +582,10 @@ export const bgFeatures = {
   mapControls: {
     allKinds: "Всички",
     dismiss: "Скрий съобщението",
+    hideOverlays: "Скрий табелите",
     moreOptions: "Още опции",
     onlyThis: "Само това",
+    showOverlays: "Покажи табелите",
   },
   mapStyle: {
     auto: "Автоматично",

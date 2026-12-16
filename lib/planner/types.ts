@@ -23,6 +23,7 @@ export type PlanPriceSource =
   | "e-control"
   | "tankerkoenig"
   | "nakordoni"
+  | "fuelo"
   | "community";
 
 export type { PriceBand };

@@ -31,6 +31,7 @@ import { useThemeStore } from "@/lib/stores/theme.store";
 import { useMapStyleStore } from "@/lib/stores/map-style.store";
 import { useCommunityStore } from "@/lib/stores/community.store";
 import { useMapStore } from "@/lib/stores/map.store";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useTraffic } from "@/lib/hooks/useTraffic";
 import { useInitialLocation } from "@/lib/hooks/useInitialLocation";
 import {
@@ -67,6 +68,8 @@ export function MapExperience() {
   const [mapInstance, setMapInstance] = useState<Map | null>(null);
   const onHome = pathname === "/";
   const layersPanelOpen = useMapStore((s) => s.layersPanelOpen);
+  // "Hide panels" on the home map: only the map, the credits and a few buttons stay.
+  const overlaysHidden = useSettingsStore((s) => s.mapOverlaysHidden) && onHome;
   const tripActive = useTripSessionStore((s) => s.active);
   const showTripDashboard = onHome && tripActive && tripPlan != null && !planOpen;
 
@@ -212,7 +215,7 @@ export function MapExperience() {
       />
       <MapControls map={mapInstance} />
       <MapOverlayColumn>
-        {showTripDashboard ? null : onHome && activeRoute ? (
+        {showTripDashboard || overlaysHidden ? null : onHome && activeRoute ? (
           <RouteBottomSheet
             route={activeRoute}
             className={layersPanelOpen ? "max-md:invisible max-md:pointer-events-none" : ""}
@@ -228,7 +231,7 @@ export function MapExperience() {
             layersPanelOpen ? "max-md:invisible max-md:pointer-events-none" : ""
           }`}
         >
-          <MapLegend />
+          {overlaysHidden ? null : <MapLegend />}
           <HotspotAttributionButton map={mapInstance} />
           <MapAttributionButton />
         </div>

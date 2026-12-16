@@ -15,6 +15,7 @@ import { useMessages } from "@/components/i18n/LocaleProvider";
 import { useMenu } from "@/components/layout/MenuContext";
 import { hydrateRouteTripIntoStore } from "@/lib/stores/hydrate-route-trip";
 import { useCommunityStore } from "@/lib/stores/community.store";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 
 export default function MapPage() {
   const m = useMessages();
@@ -24,6 +25,7 @@ export default function MapPage() {
   const dropCoords = useCommunityStore((s) => s.dropCoords);
   const segmentPending = useCommunityStore((s) => s.segmentPending);
   const { open, openMenu } = useMenu();
+  const overlaysHidden = useSettingsStore((s) => s.mapOverlaysHidden);
 
   useEffect(() => {
     hydrateRouteTripIntoStore();
@@ -33,6 +35,7 @@ export default function MapPage() {
     <>
       <h1 className="sr-only">{m.seo.homeHeading}</h1>
       <div
+        hidden={overlaysHidden && !segmentPending && !isDropMode}
         className="pointer-events-none absolute top-0 left-0 z-30 w-full px-3 md:w-[420px]"
         style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
       >
@@ -99,7 +102,7 @@ export default function MapPage() {
         )}
       </div>
 
-      <PinDropButton mode="map" />
+      {overlaysHidden && !isDropMode ? null : <PinDropButton mode="map" />}
       <PinComposer requireMapTap />
     </>
   );

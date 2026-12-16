@@ -6,7 +6,7 @@ import {
   loadFuelStationsAt,
   mergeFuelStationLists,
 } from "@/lib/fuel/load-route-stations";
-import { withOfficialPrices } from "@/lib/fuel/station-prices";
+import { withFueloPrices, withOfficialPrices } from "@/lib/fuel/station-prices";
 import { haversineKm } from "@/lib/geo/haversine";
 import { readPoiConfig } from "@/lib/poi/config";
 import {
@@ -171,7 +171,7 @@ export async function GET(request: NextRequest) {
               lat: ((parsed.data.s ?? 42.7) + (parsed.data.n ?? 42.7)) / 2,
             },
           ];
-    fuelStations = await withOfficialPrices(fuelStations, priceCenters);
+    fuelStations = await withFueloPrices(await withOfficialPrices(fuelStations, priceCenters));
 
     const bbox =
       routeCoords.length >= 2

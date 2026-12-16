@@ -3,6 +3,8 @@ import { countryCodeAtPoint } from "@/lib/geo/countries-along-route";
 import { haversineKm } from "@/lib/geo/haversine";
 import { fetchEcontrolPrices } from "@/lib/fuel-prices/e-control";
 import { fetchTankerkoenigPrices } from "@/lib/fuel-prices/tankerkoenig";
+import { fueloAllPrices, fueloStationPricesEnabled } from "@/lib/fuel-prices/fuelo-stations";
+import { euroConverter } from "@/lib/fuel-prices/resolve";
 import type { KnownPrice, PriceFuel } from "@/lib/fuel-prices/types";
 import type { FuelStation } from "@/types/fuel.types";
 
@@ -127,4 +129,54 @@ export async function withOfficialPrices(
     diesel: lists.flatMap((list) => list.diesel),
     petrol: lists.flatMap((list) => list.petrol),
   });
+}
+
+/** Stations of one list asked from Fuelo (two cached calls each, Pro allows 2,000 a day). */
+export const FUELO_LIST_LOOKUPS = 8;
+
+/**
+ * Fills the prices of the nearest stations that still have none from Fuelo Pro
+ * (any of its 28 countries). Further stations keep "price unknown".
+ */
+export async function withFueloPrices(
+  stations: FuelStation[],
+  limit: number = FUELO_LIST_LOOKUPS
+): Promise<FuelStation[]> {
+  if (!fueloStationPricesEnabled() || stations.length === 0) return stations;
+  const missing = stations
+    .map((station, index) => ({ station, index }))
+    .filter(({ station }) => station.prices.diesel == null && station.prices.petrol95 == null)
+    .sort((a, b) => a.station.distance_km - b.station.distance_km)
+    .slice(0, limit);
+  if (missing.length === 0) return stations;
+  const toEuro = euroConverter();
+  const found = await Promise.all(
+    missing.map(({ station }) =>
+      fueloAllPrices(
+        {
+          lat: station.coords.lat,
+          lng: station.coords.lng,
+          countryCode: countryCodeAtPoint(station.coords.lng, station.coords.lat),
+        },
+        { toEuro }
+      ).catch(() => null)
+    )
+  );
+  const result = [...stations];
+  missing.forEach(({ station, index }, i) => {
+    const prices = found[i];
+    if (!prices) return;
+    result[index] = {
+      ...station,
+      prices: {
+        ...station.prices,
+        ...(prices.diesel != null ? { diesel: prices.diesel } : {}),
+        ...(prices.petrol95 != null ? { petrol95: prices.petrol95 } : {}),
+        ...(prices.lpg != null ? { lpg: prices.lpg } : {}),
+      },
+      price_source: "fuelo",
+      price_observed_at: prices.observedAt ?? undefined,
+    };
+  });
+  return result;
 }

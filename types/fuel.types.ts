@@ -25,7 +25,7 @@ export interface FuelStation {
   opening_hours?: string;
   phone?: string;
   /** Where the prices come from, and when they were read. */
-  price_source?: "tankerkoenig" | "e-control" | "nakordoni";
+  price_source?: "tankerkoenig" | "e-control" | "nakordoni" | "fuelo";
   price_observed_at?: string;
 }
 

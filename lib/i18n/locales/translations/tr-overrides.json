@@ -937,7 +937,9 @@
     "onlyThis": "Sadece bu",
     "allKinds": "Tümü",
     "moreOptions": "Daha fazla seçenek",
-    "dismiss": "Mesajı gizle"
+    "dismiss": "Mesajı gizle",
+    "hideOverlays": "Panelleri gizle",
+    "showOverlays": "Panelleri göster"
   },
   "aiPlan": {
     "back": "Plana dön",
