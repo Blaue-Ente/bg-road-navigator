@@ -2,7 +2,10 @@
   "home": {
     "title": "Hartă și frontiere",
     "waitNow": "Așteptare acum",
-    "waitEstimateNote": "Așteptările sunt estimări, verificați la fața locului"
+    "waitEstimateNote": "Așteptările sunt estimări, verificați la fața locului",
+    "forecastFor": "prognoză pentru {time}",
+    "updatedAt": "la {time}",
+    "noControl": "Fără control la frontieră"
   },
   "planning": {
     "departYourTime": "{datetime} — ceasul dvs. ({zone})",

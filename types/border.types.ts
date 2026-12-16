@@ -20,6 +20,8 @@ export interface BorderStatus {
   nakordoni_url?: string;
   nakordoni_ppid?: string;
   data_source?: "nakordoni" | "estimate" | "hatarinfo";
+  /** Which reading gave the wait: "forecast" means last_updated is the hour it is forecast for. */
+  wait_source?: string;
   region?: string;
   accepted_documents?: string[];
   document_codes?: BorderDocument[];

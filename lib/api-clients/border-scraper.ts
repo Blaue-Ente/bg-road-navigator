@@ -3,6 +3,7 @@
  * Supports all European crossings (BG + transit borders)
  */
 
+import { parseObservedAt } from "@/lib/nakordoni/parse";
 import {
   getAllEuropeanCrossings,
   getCrossingsByIds,
@@ -127,38 +128,28 @@ async function loadWaitsFromCache(
 
 function asCurrent(payload: unknown): CurrentQueue | null {
   if (!payload || typeof payload !== "object") return null;
-  const record = payload as {
-    wait_min?: unknown;
-    queue_now?: unknown;
-    data_quality?: unknown;
-    updated_at?: unknown;
-    age_minutes?: unknown;
+  // The refresh stores parsed rows (camelCase); older rows used the provider's names.
+  const record = payload as Record<string, unknown>;
+  const pickNum = (...keys: string[]) => {
+    for (const key of keys) {
+      const value = record[key];
+      if (typeof value === "number" && Number.isFinite(value)) return value;
+    }
+    return null;
   };
-  const waitMin =
-    typeof record.wait_min === "number" && Number.isFinite(record.wait_min)
-      ? record.wait_min
-      : null;
-  const queueNow =
-    typeof record.queue_now === "number" && Number.isFinite(record.queue_now)
-      ? record.queue_now
-      : null;
+  const waitMin = pickNum("waitMin", "wait_min");
+  const queueNow = pickNum("queueNow", "queue_now");
   if (waitMin == null && queueNow == null) return null;
-  const quality =
-    record.data_quality === "high" || record.data_quality === "low"
-      ? record.data_quality
-      : null;
-  const observedAt =
-    typeof record.updated_at === "string" ? record.updated_at : null;
-  const ageMin =
-    typeof record.age_minutes === "number" && Number.isFinite(record.age_minutes)
-      ? record.age_minutes
-      : null;
+  const rawQuality = record.quality ?? record.data_quality;
+  const quality = rawQuality === "high" || rawQuality === "low" ? rawQuality : null;
+  const rawObserved = record.observedAt ?? record.updated_at;
+  const observedAt = parseObservedAt(rawObserved);
   return {
     waitMin,
     queueNow,
     quality,
     observedAt,
-    ageMin,
+    ageMin: pickNum("ageMin", "age_minutes"),
   };
 }
 
@@ -260,6 +251,7 @@ function buildStatus(
     nakordoni_url: getNakordoniPageUrl(crossing.id) ?? undefined,
     nakordoni_ppid: crossing.nakordoni_ppid ?? input.live?.ppid,
     data_source: dataSourceFromWait(wait.source, input.licensed),
+    wait_source: wait.source,
     region: crossing.region,
     accepted_documents: crossing.accepted_documents,
     document_codes: crossing.document_codes,

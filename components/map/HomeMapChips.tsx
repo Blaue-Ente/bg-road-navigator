@@ -5,7 +5,8 @@ import Link from "next/link";
 import { BorderWaitBadge } from "@/components/borders/BorderWaitBadge";
 import { CommunityIcon, EmergencyIcon } from "@/components/icons/NavIcons";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
-import { borderDisplayName } from "@/lib/constants/border-crossings";
+import { borderDisplayName, noBorderControl } from "@/lib/constants/border-crossings";
+import { formatTemplate } from "@/lib/i18n/format-template";
 import { useBorderStatus } from "@/lib/hooks/useBorderStatus";
 import { useTraffic } from "@/lib/hooks/useTraffic";
 import {
@@ -87,15 +88,20 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
               })}
             </p>
             <p className="mb-0.5 text-xs text-[var(--waze-text-muted)]">
-              {m.home.waitNow}
+              {noBorderControl(border) ? m.home.noControl : m.home.waitNow}
             </p>
             <BorderWaitBadge waitMinutes={border.wait_time_cars} compact />
             {border.data_source === "nakordoni" && border.last_updated ? (
               <p className="mt-0.5 text-xs text-[var(--waze-text-muted)]">
-                {new Date(border.last_updated).toLocaleTimeString(locale, {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
+                {formatTemplate(
+                  border.wait_source === "forecast" ? m.home.forecastFor : m.home.updatedAt,
+                  {
+                    time: new Date(border.last_updated).toLocaleTimeString(locale, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }),
+                  }
+                )}
               </p>
             ) : null}
           </Link>

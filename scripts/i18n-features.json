@@ -4012,5 +4012,23 @@
   "Bridge toll",
   "Köprü ücreti",
   "Taxa de pod"
+ ],
+ "home.forecastFor": [
+  "прогноза за {time}",
+  "forecast for {time}",
+  "{time} için tahmin",
+  "prognoză pentru {time}"
+ ],
+ "home.updatedAt": [
+  "към {time}",
+  "as of {time}",
+  "{time} itibarıyla",
+  "la {time}"
+ ],
+ "home.noControl": [
+  "Без граничен контрол",
+  "No border control",
+  "Sınır kontrolü yok",
+  "Fără control la frontieră"
  ]
 }

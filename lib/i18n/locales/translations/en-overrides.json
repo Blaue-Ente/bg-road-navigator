@@ -2,7 +2,10 @@
   "home": {
     "title": "Map and borders",
     "waitNow": "Wait now",
-    "waitEstimateNote": "Waits are estimates, check on site"
+    "waitEstimateNote": "Waits are estimates, check on site",
+    "forecastFor": "forecast for {time}",
+    "updatedAt": "as of {time}",
+    "noControl": "No border control"
   },
   "planning": {
     "departYourTime": "{datetime} — your clock ({zone})",
