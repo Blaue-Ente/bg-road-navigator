@@ -24,7 +24,11 @@ export type SendResult =
 
 type Env = Record<string, string | undefined>;
 
-export const DEFAULT_FROM = "Priberi.me <noreply@priberi.me>";
+/**
+ * A monitored mailbox reads better to spam filters than "noreply", and it matches
+ * the Reply-To address (OPERATOR_EMAIL). RESEND_FROM overrides it.
+ */
+export const DEFAULT_FROM = "Priberi.me <kontakt@priberi.me>";
 
 export function emailConfigured(env: Env = process.env): boolean {
   return Boolean(env.RESEND_API_KEY?.trim());

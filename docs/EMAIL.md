@@ -22,7 +22,7 @@ Priberi.me праща четири автоматични писма на ези
 5. **API Keys → Create API key**, права **Sending access**, домейн `priberi.me`.
 6. Във **Vercel → bg-road-navigator → Settings → Environment Variables** (Production и Preview):
    - `RESEND_API_KEY` = ключът (започва с `re_`), маркиран като Sensitive;
-   - по желание `RESEND_FROM` = `Priberi.me <noreply@priberi.me>` (това е и стойността по подразбиране).
+   - по желание `RESEND_FROM` = `Priberi.me <kontakt@priberi.me>` (това е и стойността по подразбиране; адрес без „noreply“ минава по-лесно през спам филтрите).
 7. Redeploy. В `/setup` редът „Resend (e-mail)“ става зелен.
 
 Отговорите на писмата отиват на `OPERATOR_EMAIL` (kontakt@priberi.me).
