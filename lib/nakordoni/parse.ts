@@ -29,7 +29,47 @@ function str(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-export function parseObservedAt(value: unknown): string | null {
+/** Nakordoni writes local clock times (no offset) in the checkpoint's zone; BG and RO share it. */
+export const NAKORDONI_DEFAULT_ZONE = "Europe/Sofia";
+
+const HAS_ZONE = /(?:Z|[+-]\d{2}:?\d{2})$/i;
+const NAIVE = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/;
+
+/** Minutes the zone is ahead of UTC at that instant. */
+function zoneOffsetMin(utcMs: number, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).formatToParts(new Date(utcMs));
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  const asUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
+  return Math.round((asUtc - utcMs) / 60_000);
+}
+
+/** A wall-clock time in `timeZone` as a UTC instant. */
+function zonedToUtc(match: RegExpMatchArray, timeZone: string): number {
+  const [, y, mo, d, h, mi, se] = match;
+  const wall = Date.UTC(+y!, +mo! - 1, +d!, +h!, +mi!, se ? +se : 0);
+  let utc = wall - zoneOffsetMin(wall, timeZone) * 60_000;
+  // Second pass settles the offset on days the clocks change.
+  utc = wall - zoneOffsetMin(utc, timeZone) * 60_000;
+  return utc;
+}
+
+/**
+ * A provider time as an ISO string. Epoch numbers are used as they are; a text
+ * time without an offset is the checkpoint's local clock (`timeZone`), never UTC.
+ */
+export function parseObservedAt(
+  value: unknown,
+  timeZone: string = NAKORDONI_DEFAULT_ZONE
+): string | null {
   if (typeof value === "number" && Number.isFinite(value)) {
     const ms = value > 1e12 ? value : value * 1000;
     const date = new Date(ms);
@@ -37,6 +77,14 @@ export function parseObservedAt(value: unknown): string | null {
   }
   const text = str(value);
   if (!text) return null;
+  const naive = HAS_ZONE.test(text) ? null : text.match(NAIVE);
+  if (naive) {
+    try {
+      return new Date(zonedToUtc(naive, timeZone)).toISOString();
+    } catch {
+      // Unknown zone name: fall through to the plain parse.
+    }
+  }
   const parsed = Date.parse(text);
   if (Number.isNaN(parsed)) return null;
   return new Date(parsed).toISOString();
@@ -56,11 +104,12 @@ function queueFromBlock(ppid: string, block: unknown): ParsedQueue | null {
   const queueNow =
     num(queue.queue_now) ?? num(queue.queue) ?? num(update?.queue_now);
   if (waitMin == null && queueNow == null) return null;
+  const zone = str(update?.timezone) ?? NAKORDONI_DEFAULT_ZONE;
   const observedAt =
-    parseObservedAt(update?.datetime) ??
     parseObservedAt(update?.timestamp) ??
-    parseObservedAt(queue.updated_at) ??
-    parseObservedAt(queue.time);
+    parseObservedAt(update?.datetime, zone) ??
+    parseObservedAt(queue.updated_at, zone) ??
+    parseObservedAt(queue.time, zone);
   return {
     ppid,
     name: str(queue.name),

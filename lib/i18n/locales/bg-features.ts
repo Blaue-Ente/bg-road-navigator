@@ -371,6 +371,9 @@ export const bgFeatures = {
     unavailable: "Историята още не е настроена на сървъра.",
   },
   home: {
+    forecastFor: "прогноза за {time}",
+    noControl: "Без граничен контрол",
+    updatedAt: "към {time}",
     waitEstimateNote: "Чакането е оценка, провери на място",
   },
   hotel: {
