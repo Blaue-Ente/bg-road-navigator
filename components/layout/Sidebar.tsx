@@ -23,12 +23,14 @@ import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useMenu } from "@/components/layout/MenuContext";
+import { useIsAdmin } from "@/lib/hooks/useIsAdmin";
 import { useOperatorMode } from "@/lib/hooks/useOperatorMode";
 import { usePresence } from "@/lib/hooks/usePresence";
 
 export function Sidebar() {
   const { open, closeMenu } = useMenu();
   const { enabled: isOperator } = useOperatorMode();
+  const isAdmin = useIsAdmin();
   const pathname = usePathname();
   const closeRef = useRef<HTMLButtonElement>(null);
   const m = useMessages();
@@ -145,6 +147,15 @@ export function Sidebar() {
               label={m.nav.setup}
               Icon={SettingsIcon}
               active={pathname === "/setup"}
+              onNavigate={closeMenu}
+            />
+          )}
+          {isAdmin && (
+            <MenuLink
+              href="/admin"
+              label={m.nav.admin}
+              Icon={UserIcon}
+              active={pathname === "/admin"}
               onNavigate={closeMenu}
             />
           )}

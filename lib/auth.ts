@@ -6,6 +6,8 @@ import {
   resolveAuthBaseUrl,
   resolveTrustedOrigins,
 } from "@/lib/auth/config";
+import { rememberLocale } from "@/lib/email/preferences";
+import { requestLocale } from "@/lib/i18n/request-locale";
 import { runAfterResponse } from "@/lib/server/background";
 import { databaseUrl } from "@/lib/db/connection-url";
 import { ensureProfile } from "@/lib/db/profiles";
@@ -66,6 +68,7 @@ export const auth = betterAuth({
               email: created.email,
               avatarUrl: created.image,
             });
+            if (context?.request) await rememberLocale(created.id, requestLocale(context.request));
           } catch (error) {
             console.error("Profile seed failed:", error);
           }

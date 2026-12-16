@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { LocationSettings } from "@/components/location/LocationSettings";
@@ -166,6 +166,54 @@ export function NotificationsCard() {
         </div>
       ) : (
         <Hint>{m.settings.pushUnsupported}</Hint>
+      )}
+    </WazeCard>
+  );
+}
+
+export function NewsCard() {
+  const m = useMessages();
+  const signedIn = useUserStore((state) => Boolean(state.session?.user));
+  const queryClient = useQueryClient();
+  const { data: news } = useQuery({
+    queryKey: ["email-news"],
+    enabled: signedIn,
+    queryFn: async (): Promise<boolean | null> => {
+      const response = await fetch("/api/email/preferences", { cache: "no-store" });
+      if (!response.ok) return null;
+      const body = (await response.json()) as { news: boolean | null };
+      return body.news;
+    },
+  });
+  const [message, setMessage] = useState<"saved" | "failed" | null>(null);
+
+  const save = async (value: boolean) => {
+    setMessage(null);
+    const response = await fetch("/api/email/preferences", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ news: value }),
+    }).catch(() => null);
+    if (response?.ok) {
+      queryClient.setQueryData(["email-news"], value);
+      setMessage("saved");
+    } else {
+      setMessage("failed");
+    }
+  };
+
+  return (
+    <WazeCard>
+      <Heading>{m.settings.newsTitle}</Heading>
+      <Hint>{m.settings.newsBody}</Hint>
+      {!signedIn ? (
+        <Hint>{m.settings.newsSignIn}</Hint>
+      ) : news === null ? null : (
+        <>
+          <Toggle checked={Boolean(news)} onChange={(value) => void save(value)} label={m.settings.newsOn} />
+          {message === "saved" && <p className="mt-2 text-sm text-[var(--waze-text-secondary)]">{m.settings.newsSaved}</p>}
+          {message === "failed" && <p className="mt-2 text-sm text-[var(--waze-danger)]">{m.settings.newsFailed}</p>}
+        </>
       )}
     </WazeCard>
   );

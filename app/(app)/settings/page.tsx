@@ -7,6 +7,7 @@ import {
   AccountCard,
   AppearanceCard,
   LocationCard,
+  NewsCard,
   NotificationsCard,
   PrivacyCard,
   RetentionCard,
@@ -21,6 +22,7 @@ export default function SettingsPage() {
         <AppearanceCard />
         <LocationCard />
         <NotificationsCard />
+        <NewsCard />
         <PrivacyCard />
         <RetentionCard />
         <AccountCard />

@@ -4330,5 +4330,629 @@
   "We sent you a link to confirm your e-mail.",
   "E-postanızı onaylamanız için bir bağlantı gönderdik.",
   "V-am trimis un link pentru confirmarea adresei de e-mail."
+ ],
+ "email.newsFooter": [
+  "Получавате това писмо, защото сте поискали новини от {product}.",
+  "You are receiving this e-mail because you asked for news from {product}.",
+  "Bu e-postayı {product} haberlerini istediğiniz için alıyorsunuz.",
+  "Primiți acest e-mail deoarece ați cerut noutăți de la {product}."
+ ],
+ "email.serviceFooter": [
+  "Това е важно съобщение за вашия профил в {product}.",
+  "This is an important notice about your {product} account.",
+  "Bu, {product} hesabınızla ilgili önemli bir bildirimdir.",
+  "Acesta este un anunț important despre contul dvs. {product}."
+ ],
+ "email.unsubscribe": [
+  "Отписване от новините",
+  "Unsubscribe from news",
+  "Haberlerden çık",
+  "Dezabonare de la noutăți"
+ ],
+ "unsubscribe.done": [
+  "Отписахте се. Няма да получавате повече новини от {product}. Важните съобщения за профила ви продължават.",
+  "You are unsubscribed. You will get no more news from {product}. Important notices about your account continue.",
+  "Aboneliğiniz iptal edildi. {product} haberlerini artık almayacaksınız. Hesabınızla ilgili önemli bildirimler devam eder.",
+  "V-ați dezabonat. Nu veți mai primi noutăți de la {product}. Anunțurile importante despre cont continuă."
+ ],
+ "unsubscribe.invalid": [
+  "Линкът за отписване не е валиден. Можете да спрете новините от Настройки.",
+  "The unsubscribe link is not valid. You can stop the news in Settings.",
+  "Abonelikten çıkma bağlantısı geçersiz. Haberleri Ayarlar'dan durdurabilirsiniz.",
+  "Linkul de dezabonare nu este valid. Puteți opri noutățile din Setări."
+ ],
+ "settings.newsTitle": [
+  "Новини по имейл",
+  "News by e-mail",
+  "E-posta ile haberler",
+  "Noutăți prin e-mail"
+ ],
+ "settings.newsBody": [
+  "Рядко писмо за нови функции и важни промени по границите и пътищата. Можете да се отпишете по всяко време.",
+  "An occasional e-mail about new features and important changes at borders and on the roads. You can unsubscribe at any time.",
+  "Yeni özellikler ve sınırlar ile yollardaki önemli değişiklikler hakkında ara sıra bir e-posta. İstediğiniz zaman abonelikten çıkabilirsiniz.",
+  "Un e-mail ocazional despre funcții noi și schimbări importante la frontiere și pe drumuri. Vă puteți dezabona oricând."
+ ],
+ "settings.newsOn": [
+  "Искам новини по имейл",
+  "I want news by e-mail",
+  "E-posta ile haber istiyorum",
+  "Vreau noutăți prin e-mail"
+ ],
+ "settings.newsSaved": [
+  "Запазено.",
+  "Saved.",
+  "Kaydedildi.",
+  "Salvat."
+ ],
+ "settings.newsFailed": [
+  "Не успяхме да запазим. Опитайте по-късно.",
+  "Could not save. Try again later.",
+  "Kaydedilemedi. Daha sonra tekrar deneyin.",
+  "Nu am putut salva. Încercați mai târziu."
+ ],
+ "settings.newsSignIn": [
+  "Влезте, за да получавате новини по имейл.",
+  "Sign in to get news by e-mail.",
+  "E-posta ile haber almak için giriş yapın.",
+  "Autentificați-vă pentru a primi noutăți prin e-mail."
+ ],
+ "admin.title": [
+  "Админ панел",
+  "Admin panel",
+  "Admin panel",
+  "Admin panel"
+ ],
+ "admin.subtitle": [
+  "Потребители, имейли и модерация",
+  "Users, e-mail and moderation",
+  "Users, e-mail and moderation",
+  "Users, e-mail and moderation"
+ ],
+ "admin.denied": [
+  "Тази страница не съществува.",
+  "This page does not exist.",
+  "This page does not exist.",
+  "This page does not exist."
+ ],
+ "admin.tabOverview": [
+  "Табло",
+  "Overview",
+  "Overview",
+  "Overview"
+ ],
+ "admin.tabUsers": [
+  "Потребители",
+  "Users",
+  "Users",
+  "Users"
+ ],
+ "admin.tabEmail": [
+  "Имейли",
+  "E-mail",
+  "E-mail",
+  "E-mail"
+ ],
+ "admin.tabCommunity": [
+  "Сигнали",
+  "Reports",
+  "Reports",
+  "Reports"
+ ],
+ "admin.loading": [
+  "Зареждане…",
+  "Loading…",
+  "Loading…",
+  "Loading…"
+ ],
+ "admin.loadFailed": [
+  "Не успяхме да заредим данните.",
+  "Could not load the data.",
+  "Could not load the data.",
+  "Could not load the data."
+ ],
+ "admin.notSetUp": [
+  "Липсва таблица в базата. Приложете drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql."
+ ],
+ "admin.users": [
+  "Потребители",
+  "Users",
+  "Users",
+  "Users"
+ ],
+ "admin.verified": [
+  "Потвърдени",
+  "Confirmed",
+  "Confirmed",
+  "Confirmed"
+ ],
+ "admin.today": [
+  "Нови днес",
+  "New today",
+  "New today",
+  "New today"
+ ],
+ "admin.last7": [
+  "Нови за 7 дни",
+  "New in 7 days",
+  "New in 7 days",
+  "New in 7 days"
+ ],
+ "admin.last30": [
+  "Нови за 30 дни",
+  "New in 30 days",
+  "New in 30 days",
+  "New in 30 days"
+ ],
+ "admin.active7": [
+  "Активни за 7 дни",
+  "Active in 7 days",
+  "Active in 7 days",
+  "Active in 7 days"
+ ],
+ "admin.newsOptIn": [
+  "Абонирани за новини",
+  "Subscribed to news",
+  "Subscribed to news",
+  "Subscribed to news"
+ ],
+ "admin.signupsChart": [
+  "Регистрации по дни",
+  "Sign-ups per day",
+  "Sign-ups per day",
+  "Sign-ups per day"
+ ],
+ "admin.community": [
+  "Общност",
+  "Community",
+  "Community",
+  "Community"
+ ],
+ "admin.pinsActive": [
+  "Активни сигнали",
+  "Active reports",
+  "Active reports",
+  "Active reports"
+ ],
+ "admin.pins7": [
+  "Сигнали за 7 дни",
+  "Reports in 7 days",
+  "Reports in 7 days",
+  "Reports in 7 days"
+ ],
+ "admin.reportedOpen": [
+  "Докладвани за преглед",
+  "Flagged for review",
+  "Flagged for review",
+  "Flagged for review"
+ ],
+ "admin.comments7": [
+  "Коментари за 7 дни",
+  "Comments in 7 days",
+  "Comments in 7 days",
+  "Comments in 7 days"
+ ],
+ "admin.usage": [
+  "Използване",
+  "Usage",
+  "Usage",
+  "Usage"
+ ],
+ "admin.plans7": [
+  "Планове за 7 дни",
+  "Plans in 7 days",
+  "Plans in 7 days",
+  "Plans in 7 days"
+ ],
+ "admin.borderReports7": [
+  "Времена от границата за 7 дни",
+  "Border times in 7 days",
+  "Border times in 7 days",
+  "Border times in 7 days"
+ ],
+ "admin.pushDevices": [
+  "Устройства с известия",
+  "Devices with notifications",
+  "Devices with notifications",
+  "Devices with notifications"
+ ],
+ "admin.emails30": [
+  "Имейли за 30 дни",
+  "E-mails in 30 days",
+  "E-mails in 30 days",
+  "E-mails in 30 days"
+ ],
+ "admin.emailSent": [
+  "изпратени",
+  "sent",
+  "sent",
+  "sent"
+ ],
+ "admin.emailFailed": [
+  "неуспешни",
+  "failed",
+  "failed",
+  "failed"
+ ],
+ "admin.emailSkipped": [
+  "пропуснати",
+  "skipped",
+  "skipped",
+  "skipped"
+ ],
+ "admin.emailNotConfigured": [
+  "Resend не е настроен: имейли не се изпращат. Вижте docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md."
+ ],
+ "admin.search": [
+  "Търси по имейл или име",
+  "Search by e-mail or name",
+  "Search by e-mail or name",
+  "Search by e-mail or name"
+ ],
+ "admin.joined": [
+  "Регистриран",
+  "Joined",
+  "Joined",
+  "Joined"
+ ],
+ "admin.lastSeen": [
+  "Последно",
+  "Last seen",
+  "Last seen",
+  "Last seen"
+ ],
+ "admin.never": [
+  "никога",
+  "never",
+  "never",
+  "never"
+ ],
+ "admin.unverified": [
+  "непотвърден",
+  "unconfirmed",
+  "unconfirmed",
+  "unconfirmed"
+ ],
+ "admin.newsYes": [
+  "новини: да",
+  "news: yes",
+  "news: yes",
+  "news: yes"
+ ],
+ "admin.pinsCount": [
+  "сигнали: {n}",
+  "reports: {n}",
+  "reports: {n}",
+  "reports: {n}"
+ ],
+ "admin.prev": [
+  "Назад",
+  "Previous",
+  "Previous",
+  "Previous"
+ ],
+ "admin.next": [
+  "Напред",
+  "Next",
+  "Next",
+  "Next"
+ ],
+ "admin.pageOf": [
+  "Страница {page} от {pages} · {total} общо",
+  "Page {page} of {pages} · {total} total",
+  "Page {page} of {pages} · {total} total",
+  "Page {page} of {pages} · {total} total"
+ ],
+ "admin.details": [
+  "Подробности",
+  "Details",
+  "Details",
+  "Details"
+ ],
+ "admin.close": [
+  "Затвори",
+  "Close",
+  "Close",
+  "Close"
+ ],
+ "admin.counts": [
+  "Данни",
+  "Data",
+  "Data",
+  "Data"
+ ],
+ "admin.countFavorites": [
+  "Любими",
+  "Favourites",
+  "Favourites",
+  "Favourites"
+ ],
+ "admin.countHistory": [
+  "История",
+  "History",
+  "History",
+  "History"
+ ],
+ "admin.countVehicles": [
+  "Коли",
+  "Cars",
+  "Cars",
+  "Cars"
+ ],
+ "admin.countChecklists": [
+  "Чек листове",
+  "Checklists",
+  "Checklists",
+  "Checklists"
+ ],
+ "admin.countComments": [
+  "Коментари",
+  "Comments",
+  "Comments",
+  "Comments"
+ ],
+ "admin.countBorderReports": [
+  "Времена от границата",
+  "Border times",
+  "Border times",
+  "Border times"
+ ],
+ "admin.recentEmails": [
+  "Последни имейли",
+  "Recent e-mails",
+  "Recent e-mails",
+  "Recent e-mails"
+ ],
+ "admin.noEmails": [
+  "Няма изпратени имейли.",
+  "No e-mails sent.",
+  "No e-mails sent.",
+  "No e-mails sent."
+ ],
+ "admin.deleteUser": [
+  "Изтрий профила",
+  "Delete account",
+  "Delete account",
+  "Delete account"
+ ],
+ "admin.deletePosts": [
+  "Изтрий и сигналите и коментарите му",
+  "Also delete their reports and comments",
+  "Also delete their reports and comments",
+  "Also delete their reports and comments"
+ ],
+ "admin.deleteConfirm": [
+  "Да изтрия ли профила на {email}? Това не може да се върне.",
+  "Delete the account of {email}? This cannot be undone.",
+  "Delete the account of {email}? This cannot be undone.",
+  "Delete the account of {email}? This cannot be undone."
+ ],
+ "admin.deleted": [
+  "Профилът е изтрит.",
+  "The account was deleted.",
+  "The account was deleted.",
+  "The account was deleted."
+ ],
+ "admin.composeTitle": [
+  "Ново съобщение",
+  "New message",
+  "New message",
+  "New message"
+ ],
+ "admin.audience": [
+  "До кого",
+  "To whom",
+  "To whom",
+  "To whom"
+ ],
+ "admin.audienceNews": [
+  "Абонирани за новини ({n})",
+  "Subscribed to news ({n})",
+  "Subscribed to news ({n})",
+  "Subscribed to news ({n})"
+ ],
+ "admin.audienceService": [
+  "Всички потвърдени ({n}) – само за важни съобщения",
+  "Everyone confirmed ({n}) – important notices only",
+  "Everyone confirmed ({n}) – important notices only",
+  "Everyone confirmed ({n}) – important notices only"
+ ],
+ "admin.audienceServiceNote": [
+  "Без съгласие може да се пращат само важни съобщения за услугата (промяна на условията, прекъсване), не реклама.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing."
+ ],
+ "admin.subject": [
+  "Тема",
+  "Subject",
+  "Subject",
+  "Subject"
+ ],
+ "admin.body": [
+  "Текст (празен ред = нов абзац, {name} = името на човека)",
+  "Text (blank line = new paragraph, {name} = the reader's name)",
+  "Text (blank line = new paragraph, {name} = the reader's name)",
+  "Text (blank line = new paragraph, {name} = the reader's name)"
+ ],
+ "admin.buttonLabel": [
+  "Бутон: надпис (по желание)",
+  "Button label (optional)",
+  "Button label (optional)",
+  "Button label (optional)"
+ ],
+ "admin.buttonUrl": [
+  "Бутон: адрес https://…",
+  "Button address https://…",
+  "Button address https://…",
+  "Button address https://…"
+ ],
+ "admin.sendTest": [
+  "Изпрати тест до мен",
+  "Send a test to me",
+  "Send a test to me",
+  "Send a test to me"
+ ],
+ "admin.testSent": [
+  "Тестът е изпратен до {email}.",
+  "The test was sent to {email}.",
+  "The test was sent to {email}.",
+  "The test was sent to {email}."
+ ],
+ "admin.send": [
+  "Изпрати",
+  "Send",
+  "Send",
+  "Send"
+ ],
+ "admin.sendConfirm": [
+  "Да изпратя ли „{subject}“ до {n} души?",
+  "Send “{subject}” to {n} people?",
+  "Send “{subject}” to {n} people?",
+  "Send “{subject}” to {n} people?"
+ ],
+ "admin.sendStarted": [
+  "Изпращането започна. Броят се обновява в историята.",
+  "Sending has started. The counts update in the history.",
+  "Sending has started. The counts update in the history.",
+  "Sending has started. The counts update in the history."
+ ],
+ "admin.history": [
+  "История",
+  "History",
+  "History",
+  "History"
+ ],
+ "admin.noCampaigns": [
+  "Още няма изпратени съобщения.",
+  "No messages sent yet.",
+  "No messages sent yet.",
+  "No messages sent yet."
+ ],
+ "admin.campaignCounts": [
+  "{sent} от {total} изпратени · {failed} неуспешни",
+  "{sent} of {total} sent · {failed} failed",
+  "{sent} of {total} sent · {failed} failed",
+  "{sent} of {total} sent · {failed} failed"
+ ],
+ "admin.statusSending": [
+  "изпраща се",
+  "sending",
+  "sending",
+  "sending"
+ ],
+ "admin.statusDone": [
+  "готово",
+  "done",
+  "done",
+  "done"
+ ],
+ "admin.statusFailed": [
+  "неуспешно",
+  "failed",
+  "failed",
+  "failed"
+ ],
+ "admin.refresh": [
+  "Обнови",
+  "Refresh",
+  "Refresh",
+  "Refresh"
+ ],
+ "admin.filterReported": [
+  "Докладвани",
+  "Flagged",
+  "Flagged",
+  "Flagged"
+ ],
+ "admin.filterRecent": [
+  "Последни",
+  "Recent",
+  "Recent",
+  "Recent"
+ ],
+ "admin.filterHidden": [
+  "Скрити",
+  "Hidden",
+  "Hidden",
+  "Hidden"
+ ],
+ "admin.noPins": [
+  "Няма сигнали тук.",
+  "No reports here.",
+  "No reports here.",
+  "No reports here."
+ ],
+ "admin.reportsCount": [
+  "доклади: {n}",
+  "flags: {n}",
+  "flags: {n}",
+  "flags: {n}"
+ ],
+ "admin.hide": [
+  "Скрий",
+  "Hide",
+  "Hide",
+  "Hide"
+ ],
+ "admin.unhide": [
+  "Покажи отново",
+  "Show again",
+  "Show again",
+  "Show again"
+ ],
+ "admin.deletePin": [
+  "Изтрий",
+  "Delete",
+  "Delete",
+  "Delete"
+ ],
+ "admin.deletePinConfirm": [
+  "Да изтрия ли този сигнал завинаги?",
+  "Delete this report for good?",
+  "Delete this report for good?",
+  "Delete this report for good?"
+ ],
+ "admin.hiddenBadge": [
+  "скрит",
+  "hidden",
+  "hidden",
+  "hidden"
+ ],
+ "admin.expiredBadge": [
+  "изтекъл",
+  "expired",
+  "expired",
+  "expired"
+ ],
+ "admin.openOnMap": [
+  "На картата",
+  "On the map",
+  "On the map",
+  "On the map"
+ ],
+ "admin.anonymous": [
+  "без автор",
+  "no author",
+  "no author",
+  "no author"
+ ],
+ "admin.error": [
+  "Грешка: {error}",
+  "Error: {error}",
+  "Error: {error}",
+  "Error: {error}"
+ ],
+ "nav.admin": [
+  "Админ",
+  "Admin",
+  "Admin",
+  "Admin"
  ]
 }

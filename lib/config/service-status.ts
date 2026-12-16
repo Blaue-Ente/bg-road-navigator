@@ -1,6 +1,7 @@
 /**
  * Server-side service readiness flags (booleans only — never leak secrets).
  */
+import { adminEmails } from "@/lib/admin/admin-emails";
 
 import { aiConfig, aiSetup } from "@/lib/ai/provider";
 import { androidAssetLinks } from "@/lib/android/asset-links";
@@ -41,7 +42,8 @@ export type ServiceId =
   | "app_url"
   | "operator"
   | "android"
-  | "email";
+  | "email"
+  | "admin";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -237,6 +239,15 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
       priority: "recommended",
       signup_url: "https://resend.com/domains",
       env_vars: ["RESEND_API_KEY", "RESEND_FROM"],
+    },
+    {
+      id: "admin",
+      label: "Admin panel",
+      unlocks_bg: "Админ панел /admin: абонати, имейли до потребителите, модерация (нужен е и drizzle/0013)",
+      configured: adminEmails().size > 0,
+      cost: "free",
+      priority: "recommended",
+      env_vars: ["ADMIN_EMAILS"],
     },
     {
       id: "app_url",

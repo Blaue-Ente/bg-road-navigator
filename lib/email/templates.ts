@@ -22,6 +22,8 @@ interface Block {
   button?: { label: string; url: string };
   /** Small print under the button (e.g. "ignore this if it was not you"). */
   note?: string;
+  /** Replaces the account footer line; `link` adds e.g. an unsubscribe link. */
+  footer?: { text: string; link?: { label: string; url: string } };
 }
 
 const ACCENT = "#1E88E5";
@@ -42,7 +44,8 @@ function layout(locale: Locale, siteUrl: string, name: string | null | undefined
   const product = productName(locale);
   const hello = greeting(locale, name);
   const paragraphs = [hello, ...block.paragraphs];
-  const footer = formatTemplate(m.footerAccount, { product });
+  const footer = block.footer?.text ?? formatTemplate(m.footerAccount, { product });
+  const footerLink = block.footer?.link;
   const signature = formatTemplate(m.signature, { product });
   const logo = `${siteUrl}/icons/icon-192x192.png`;
 
@@ -73,7 +76,7 @@ function layout(locale: Locale, siteUrl: string, name: string | null | undefined
 ${htmlParagraphs}${htmlBullets}${htmlButton}${htmlNote}
 <p style="margin:18px 0 0;font-size:15px;color:${TEXT}">${escapeHtml(signature)}</p>
 </td></tr></table>
-<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:${MUTED}">${escapeHtml(footer)}<br><a href="${escapeHtml(siteUrl)}" style="color:${MUTED}">${escapeHtml(siteUrl.replace(/^https?:\/\//, ""))}</a></p>
+<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:${MUTED}">${escapeHtml(footer)}${footerLink ? ` <a href="${escapeHtml(footerLink.url)}" style="color:${MUTED}">${escapeHtml(footerLink.label)}</a>` : ""}<br><a href="${escapeHtml(siteUrl)}" style="color:${MUTED}">${escapeHtml(siteUrl.replace(/^https?:\/\//, ""))}</a></p>
 </td></tr></table>
 </body></html>`;
 
@@ -89,6 +92,7 @@ ${htmlParagraphs}${htmlBullets}${htmlButton}${htmlNote}
     "",
     "--",
     footer,
+    ...(footerLink ? [`${footerLink.label}: ${footerLink.url}`] : []),
     siteUrl,
   ];
   return { html, text: textParts.join("\n") };
@@ -152,6 +156,46 @@ export function welcomeMail(input: AccountMailInput): RenderedEmail {
       bullets: [m.welcomeBorders, m.welcomePlan, m.welcomeCommunity],
       button: { label: m.welcomeButton, url: `${input.siteUrl}/route` },
       note: m.welcomeHelp,
+    }),
+  };
+}
+
+export interface CampaignMailInput extends AccountMailInput {
+  subject: string;
+  /** The admin's text; blank lines split paragraphs, `{name}` becomes the reader's name. */
+  body: string;
+  button?: { label: string; url: string } | null;
+  audience: "news" | "service";
+  /** Required for news, which the reader can stop with one click. */
+  unsubscribeUrl?: string | null;
+}
+
+/** Turns the admin's text into paragraphs, with `{name}` filled in. */
+export function campaignParagraphs(body: string, name: string | null | undefined): string[] {
+  const reader = name?.trim() ?? "";
+  return body
+    .replace(/\r\n/g, "\n")
+    .split(/\n\s*\n/)
+    .map((part) => part.replace(/\{name\}/g, reader).replace(/\s*\n\s*/g, " ").trim())
+    .filter(Boolean);
+}
+
+export function campaignMail(input: CampaignMailInput): RenderedEmail {
+  const m = catalog(input.locale).email;
+  const product = productName(input.locale);
+  const reader = input.name?.trim() ?? "";
+  const subject = input.subject.replace(/\{name\}/g, reader).trim();
+  const news = input.audience === "news";
+  return {
+    subject,
+    ...layout(input.locale, input.siteUrl, input.name, {
+      heading: subject,
+      paragraphs: campaignParagraphs(input.body, input.name),
+      button: input.button ?? undefined,
+      footer: {
+        text: formatTemplate(news ? m.newsFooter : m.serviceFooter, { product }),
+        link: news && input.unsubscribeUrl ? { label: m.unsubscribe, url: input.unsubscribeUrl } : undefined,
+      },
     }),
   };
 }

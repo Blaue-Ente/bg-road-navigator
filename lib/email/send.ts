@@ -84,3 +84,54 @@ export async function sendEmail(
     return { ok: false, error: error instanceof Error ? error.message.slice(0, 300) : "send failed" };
   }
 }
+
+/** Resend sends at most 100 e-mails in one batch request. */
+export const BATCH_SIZE = 100;
+
+/**
+ * Sends up to BATCH_SIZE e-mails in one request (https://resend.com/docs/api-reference/emails/send-batch-emails).
+ * The batch succeeds or fails as a whole, so every result is the same kind.
+ */
+export async function sendEmailBatch(
+  mails: OutgoingEmail[],
+  env: Env = process.env,
+  fetcher: typeof fetch = fetch
+): Promise<SendResult[]> {
+  if (mails.length > BATCH_SIZE) throw new Error(`at most ${BATCH_SIZE} e-mails per batch`);
+  const key = env.RESEND_API_KEY?.trim();
+  if (!key) return mails.map(() => ({ ok: false, skipped: true, reason: "RESEND_API_KEY not set" }));
+  const from = senderAddress(env);
+  const replyTo = replyToAddress(env);
+  const body = mails.map((mail) => ({
+    from,
+    to: [mail.to],
+    subject: mail.subject,
+    html: mail.html,
+    text: mail.text,
+    ...(replyTo ? { reply_to: replyTo } : {}),
+    ...(mail.headers ? { headers: mail.headers } : {}),
+  }));
+  try {
+    const response = await fetcher("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        "User-Agent": "priberi-me/1.0 (https://priberi.me)",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const payload = (await response.json().catch(() => null)) as
+      | { data?: { id?: string }[]; message?: string }
+      | null;
+    if (!response.ok) {
+      const error = (payload?.message ?? `HTTP ${response.status}`).slice(0, 300);
+      return mails.map(() => ({ ok: false, status: response.status, error }));
+    }
+    return mails.map((_, index) => ({ ok: true, id: payload?.data?.[index]?.id ?? null }));
+  } catch (error) {
+    const message = error instanceof Error ? error.message.slice(0, 300) : "send failed";
+    return mails.map(() => ({ ok: false, error: message }));
+  }
+}

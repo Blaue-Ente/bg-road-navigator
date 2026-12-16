@@ -458,3 +458,46 @@ export const pinReports = pgTable(
   },
   (table) => [unique("community_pin_reports_pin_reporter").on(table.pinId, table.reporterId)]
 );
+
+/**
+ * The newsletter-consent columns of `profiles` (drizzle/0013_admin_email.sql),
+ * kept apart from `profiles` so that every existing profile query still works
+ * on a database where 0013 has not been applied yet.
+ */
+export const profileEmail = pgTable("profiles", {
+  userId: text("user_id").primaryKey(),
+  emailNews: boolean("email_news").notNull().default(false),
+  emailNewsAt: timestamp("email_news_at", { withTimezone: true }),
+  locale: text("locale"),
+});
+
+/** Announcements sent from /admin (drizzle/0013_admin_email.sql). */
+export const emailCampaigns = pgTable("email_campaigns", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  subject: text("subject").notNull(),
+  body: text("body").notNull(),
+  buttonLabel: text("button_label"),
+  buttonUrl: text("button_url"),
+  audience: text("audience").notNull().$type<"news" | "service">(),
+  status: text("status").notNull().default("sending").$type<"sending" | "done" | "failed">(),
+  recipientCount: integer("recipient_count").notNull().default(0),
+  sentCount: integer("sent_count").notNull().default(0),
+  failedCount: integer("failed_count").notNull().default(0),
+  createdBy: text("created_by").notNull(),
+  error: text("error"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  finishedAt: timestamp("finished_at", { withTimezone: true }),
+});
+
+/** Every e-mail the app sent, kept 180 days (drizzle/0013_admin_email.sql). */
+export const emailLog = pgTable("email_log", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+  email: text("email").notNull(),
+  kind: text("kind").notNull(),
+  campaignId: uuid("campaign_id").references(() => emailCampaigns.id, { onDelete: "set null" }),
+  status: text("status").notNull().$type<"sent" | "failed" | "skipped">(),
+  providerId: text("provider_id"),
+  error: text("error"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

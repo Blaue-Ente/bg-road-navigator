@@ -47,3 +47,23 @@ describe("account e-mails", () => {
     }
   });
 });
+
+describe("campaign mail", () => {
+  it("splits paragraphs on blank lines and fills in the name", async () => {
+    const { campaignParagraphs } = await import("@/lib/email/templates");
+    expect(campaignParagraphs("Hi {name},\nline two\n\n\nSecond", "Ana")).toEqual(["Hi Ana, line two", "Second"]);
+    expect(campaignParagraphs("Hi {name}!", null)).toEqual(["Hi !"]);
+  });
+
+  it("escapes the admin's text and adds the unsubscribe link only to news", async () => {
+    const { campaignMail } = await import("@/lib/email/templates");
+    const base = { locale: "en" as const, siteUrl: "https://priberi.me", name: "Ana", subject: "News for {name}", body: "<b>x</b>" };
+    const news = campaignMail({ ...base, audience: "news", unsubscribeUrl: "https://priberi.me/api/email/unsubscribe?u=1&t=2" });
+    expect(news.subject).toBe("News for Ana");
+    expect(news.html).not.toContain("<b>x</b>");
+    expect(news.html).toContain("&lt;b&gt;");
+    expect(news.html).toContain("/api/email/unsubscribe");
+    const service = campaignMail({ ...base, audience: "service" });
+    expect(service.html).not.toContain("/api/email/unsubscribe");
+  });
+});

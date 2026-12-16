@@ -28,6 +28,7 @@ export type PageKey =
   | "settings"
   | "profile"
   | "setup"
+  | "admin"
   | "planAi"
   | "login"
   | "register"
@@ -108,6 +109,10 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   profile: {
     noindex: true,
     text: (m) => ({ title: m.profilePage.msga5d9b9afd3, description: m.profilePage.msgb494b3b3d6 }),
+  },
+  admin: {
+    noindex: true,
+    text: (m) => ({ title: m.admin.title }),
   },
   setup: {
     noindex: true,
