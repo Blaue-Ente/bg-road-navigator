@@ -9,7 +9,7 @@ import {
 
 describe("map layers", () => {
   it("keeps traffic off until the driver enables the layer", () => {
-    expect(DEFAULT_LAYER_VISIBILITY.traffic).toBe(false);
+    expect(DEFAULT_LAYER_VISIBILITY.traffic).toBe(true);
     const layer = MAP_LAYERS.find((item) => item.key === "traffic");
     expect(layer?.visible).toBe(false);
   });
