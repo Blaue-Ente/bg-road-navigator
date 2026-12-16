@@ -15,7 +15,6 @@ const ORIGIN_BY_CROSSING: Record<string, number> = {
   "danube-bridge-ruse": 12,
   gyueshevo: 12,
   zlatarevo: 12,
-  promachon: 19,
   "malko-tarnovo": 12,
   lesovo: 12,
 };

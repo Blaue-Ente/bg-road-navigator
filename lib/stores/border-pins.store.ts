@@ -24,6 +24,16 @@ export const useBorderPinsStore = create<BorderPinsState>()(
       },
       unpin: (id) => set((state) => ({ pinned: state.pinned.filter((item) => item !== id) })),
     }),
-    { name: "bg-road-border-pins" }
+    {
+      name: "bg-road-border-pins",
+      version: 1,
+      // v1: Promachon was merged into Kulata (the same crossing, Greek side).
+      migrate: (persisted) => {
+        const state = (persisted ?? {}) as { pinned?: unknown };
+        const list = Array.isArray(state.pinned) ? (state.pinned as string[]) : [];
+        const pinned = [...new Set(list.map((id) => (id === "promachon" ? "kulata" : id)))];
+        return { ...state, pinned } as BorderPinsState;
+      },
+    }
   )
 );

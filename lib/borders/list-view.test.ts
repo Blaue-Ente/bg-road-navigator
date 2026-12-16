@@ -30,7 +30,7 @@ const LIST = [
   border("kalotina", "BG - RS", 60),
   border("kulata", "BG - GR", 10),
   border("ruse", "BG - RO", 30),
-  border("promachon", "BG - GR", 20),
+  border("makaza", "BG - GR", 20),
 ];
 
 describe("border list view", () => {
@@ -43,7 +43,7 @@ describe("border list view", () => {
     expect(neighboursOf(LIST, "BG")).toEqual(["GR", "RO", "RS"]);
     expect(neighboursOf(LIST, "GR")).toEqual(["BG"]);
     const pair = filterBorders(LIST, { ...EMPTY_BORDER_FILTER, country: "BG", neighbour: "GR" });
-    expect(pair.map((b) => b.crossing_id)).toEqual(["kulata", "promachon"]);
+    expect(pair.map((b) => b.crossing_id)).toEqual(["kulata", "makaza"]);
   });
 
   it("sorts waits into light, medium and heavy", () => {
@@ -56,14 +56,14 @@ describe("border list view", () => {
   it("filters by country and by busyness, and sorts by wait", () => {
     expect(filterBorders(LIST, { ...EMPTY_BORDER_FILTER, country: "GR" }).map((b) => b.crossing_id)).toEqual([
       "kulata",
-      "promachon",
+      "makaza",
     ]);
     expect(filterBorders(LIST, { ...EMPTY_BORDER_FILTER, busy: "heavy" }).map((b) => b.crossing_id)).toEqual([
       "kalotina",
     ]);
     expect(filterBorders(LIST, { ...EMPTY_BORDER_FILTER, sort: "wait" }).map((b) => b.crossing_id)).toEqual([
       "kulata",
-      "promachon",
+      "makaza",
       "ruse",
       "kalotina",
     ]);
@@ -72,6 +72,6 @@ describe("border list view", () => {
   it("puts pinned crossings first in the order they were pinned", () => {
     const split = splitPinned(LIST, ["ruse", "kulata", "gone"]);
     expect(split.pinned.map((b) => b.crossing_id)).toEqual(["ruse", "kulata"]);
-    expect(split.rest.map((b) => b.crossing_id)).toEqual(["kalotina", "promachon"]);
+    expect(split.rest.map((b) => b.crossing_id)).toEqual(["kalotina", "makaza"]);
   });
 });

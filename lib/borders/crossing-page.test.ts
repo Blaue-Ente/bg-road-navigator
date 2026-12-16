@@ -14,7 +14,7 @@ describe("crossing pages", () => {
     const ids = crossingPageIds();
     expect(ids).toContain("kalotina");
     expect(ids).toContain("kapitan-andreevo");
-    expect(ids.length).toBe(17);
+    expect(ids.length).toBe(16);
     expect(findCrossing("nickelsdorf")).toBeUndefined();
   });
 
@@ -37,7 +37,7 @@ describe("crossing pages", () => {
     const facts = crossingFacts(findCrossing("kulata")!, "en", m);
     const faq = crossingFaq(facts, m);
     expect(faq[0]!.question).toBe("How long is the wait at Kulata right now?");
-    expect(faq.some((f) => f.answer.includes("Promachon"))).toBe(true);
+    expect(faq.some((f) => f.answer.includes("Makaza"))).toBe(true);
     for (const item of faq) {
       expect(item.answer).not.toMatch(/\{\w+\}/);
       expect(item.question).not.toMatch(/\{\w+\}/);
