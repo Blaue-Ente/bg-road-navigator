@@ -186,6 +186,12 @@ See `README.md` / `package.json`: `npm run dev`, `npm run lint`, `npm test`, `np
 - Keyword-rich titles and descriptions for borders, route, vignettes, emergency, tips, hotels and community (`seo.*` in `scripts/i18n-features.json`); the map's hidden h1 is `seo.homeHeading`. Route and fuel now render their h1 while loading (`PageSkeleton title`). The sitemap lists the crossing pages and `/about`.
 - Not done: language-specific URLs (the language is a cookie, so there is no hreflang; crawlers see Bulgarian). Keyword volumes: the Ahrefs connector is on the free plan and returns "Insufficient plan".
 
+### Account e-mails (Resend)
+
+- `lib/email/send.ts` posts to Resend (`RESEND_API_KEY`, optional `RESEND_FROM`, default `Priberi.me <noreply@priberi.me>`; reply-to is `OPERATOR_EMAIL`). Without the key it returns `{ok:false, skipped:true}` and nothing breaks. `lib/email/templates.ts` builds the HTML + text mails from the `email.*` catalog strings (escaped); `lib/email/account-mail.ts` picks the language from the request's locale cookie. Operator steps (Bulgarian): `docs/EMAIL.md`.
+- Better Auth (`lib/auth.ts`): verification mail on sign-up (24 h, `requireEmailVerification: false`, so nothing is blocked; `autoSignInAfterVerification`), welcome mail in `afterEmailVerification` and, for Google/Apple accounts that arrive verified, in the user-create hook; reset mail (1 h, sessions revoked on reset) and a "password changed" mail in `onPasswordReset`. Sends run after the response through `runAfterResponse` (`lib/server/background.ts`, Next `after`).
+- Pages: `/forgot-password` (`requestPasswordReset`, same answer whether or not the address exists), `/reset-password?token=` (`resetPassword`; `?error=` shows "link expired"), a "Forgot password?" link on sign-in, and `EmailVerifyNotice` on the profile (resend button, thanks after `?verified=1`). `/setup` lists `email`. Resend is in the privacy processor list.
+
 ### Android app (Trusted Web Activity)
 
 - `android/` is a Gradle project (AGP 9.5.3, Gradle 9.9.4 wrapper, android-browser-helper 2.8.0 + locationdelegation 1.1.2, compileSdk/targetSdk 36, minSdk 24, Java only). Everything that names the app is in `android/gradle.properties`: `twa.applicationId` `me.priberi.app` (permanent after the first Play upload), `twa.host` `priberi.me`, `twa.versionCode`, `twa.versionName`. The DelegationService hands notification and location permissions to the site, so web push and "my position" work in the app. Icons and splash come from `public/icons` (adaptive background `#0B0F14`).

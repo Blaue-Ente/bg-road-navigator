@@ -33,6 +33,8 @@ export function RegisterForm({
         email,
         password,
         name: username,
+        // Where the confirmation link in the e-mail lands.
+        callbackURL: "/profile?verified=1",
       });
       if (authError) {
         setError(

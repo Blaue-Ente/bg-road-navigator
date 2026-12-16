@@ -1,7 +1,7 @@
 import type { LegalDoc, LegalLanguage } from "@/lib/legal/types";
 
 /** Change together with the text below. */
-export const PRIVACY_UPDATED = "2026-12-15";
+export const PRIVACY_UPDATED = "2026-12-16";
 
 /**
  * Written from what the app really stores and sends (see AGENTS.md and the
@@ -92,6 +92,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
             list: [
               "Vercel: хостинг на приложението.",
               "Neon: база данни, сървъри във Франкфурт, Германия.",
+              "Resend: изпращане на имейли за профила (потвърждение на адреса, нова парола, съобщения); получава имейл адреса, името и текста на писмото.",
               "Oracle Cloud: нашите сървъри за маршрути, адреси и места по пътя.",
               "CARTO и OpenFreeMap: картата. Браузърът ви я тегли директно от тях, затова виждат IP адреса и района на картата.",
               "TomTom и HERE: пътни събития. Слоят „Интензивност на трафика“ се тегли директно от TomTom.",
@@ -263,6 +264,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
             list: [
               "Vercel: hosting of the app.",
               "Neon: database, servers in Frankfurt, Germany.",
+              "Resend: sending account e-mails (address confirmation, new password, notices); it receives the e-mail address, the name and the text of the message.",
               "Oracle Cloud: our servers for routing, addresses and places along the road.",
               "CARTO and OpenFreeMap: the map. Your browser loads it from them directly, so they see your IP address and the map area.",
               "TomTom and HERE: road incidents. The traffic intensity layer loads directly from TomTom.",

@@ -30,7 +30,9 @@ export type PageKey =
   | "setup"
   | "planAi"
   | "login"
-  | "register";
+  | "register"
+  | "forgotPassword"
+  | "resetPassword";
 
 interface PageText {
   title: string;
@@ -122,6 +124,14 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   register: {
     noindex: true,
     text: (m) => ({ title: m.login.register, description: m.seo.loginDescription }),
+  },
+  forgotPassword: {
+    noindex: true,
+    text: (m) => ({ title: m.forgot.title, description: m.forgot.body }),
+  },
+  resetPassword: {
+    noindex: true,
+    text: (m) => ({ title: m.reset.title }),
   },
 };
 

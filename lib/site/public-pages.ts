@@ -35,5 +35,7 @@ export const PRIVATE_PATHS = [
   "/setup",
   "/plan/",
   "/login",
+  "/forgot-password",
+  "/reset-password",
   "/register",
 ] as const;

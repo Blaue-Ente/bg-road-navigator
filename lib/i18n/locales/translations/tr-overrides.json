@@ -1102,5 +1102,65 @@
     "tollFree": "ücretsiz",
     "tollHeading": "Köprü ücreti",
     "tollQ": "{name} geçiş ücreti ne kadar?"
+  },
+  "email": {
+    "changedBody": "Hesabınızın şifresi az önce değiştirildi ve önceki tüm oturumlar kapatıldı.",
+    "changedHeading": "Şifre değiştirildi",
+    "changedSubject": "{product} şifreniz değiştirildi",
+    "changedWarning": "Bu siz değilseniz hemen “Şifremi unuttum” ile şifrenizi sıfırlayın ve bize {contact} adresinden yazın.",
+    "footerAccount": "Bu e-postayı, bu adresle {product} üzerinde bir hesap olduğu için alıyorsunuz.",
+    "greeting": "Merhaba {name},",
+    "greetingNoName": "Merhaba,",
+    "linkFallback": "Düğme çalışmazsa bu adresi açın:",
+    "resetBody": "Hesabınız için şifre sıfırlama isteği aldık. Düğmeye basın ve yeni bir şifre seçin. Bağlantı 1 saat geçerlidir ve yalnızca bir kez kullanılabilir.",
+    "resetButton": "Yeni şifre seç",
+    "resetHeading": "Şifrenizi sıfırlayın",
+    "resetIgnore": "Yeni şifre istemediyseniz bu e-postayı dikkate almayın. Mevcut şifreniz değişmez.",
+    "resetSubject": "{product} şifrenizi sıfırlayın",
+    "signature": "{product} ekibi",
+    "verifyBody": "Kaydolduğunuz için teşekkürler. Bu adresin size ait olduğunu onaylamak için düğmeye basın. Bağlantı 24 saat geçerlidir.",
+    "verifyButton": "E-postayı onayla",
+    "verifyHeading": "E-postanızı onaylayın",
+    "verifyIgnore": "Kaydolan siz değilseniz bu e-postayı dikkate almayın.",
+    "verifySubject": "{product} için e-postanızı onaylayın",
+    "welcomeBody": "Hesabınız hazır. {product} yolda size şöyle yardımcı olur:",
+    "welcomeBorders": "Canlı sınır bekleme süreleri ve geçiş için en sakin saatler",
+    "welcomeButton": "Yolculuk planla",
+    "welcomeCommunity": "Diğer sürücülerden trafik, yol çalışması ve kötü yol bildirimleri",
+    "welcomeHeading": "Hoş geldiniz!",
+    "welcomeHelp": "Bir sorunuz veya fikriniz mi var? Bu e-postayı yanıtlamanız yeterli.",
+    "welcomePlan": "Molalar, yakıt, vinyetler ve masraflarla bir yolculuk planı",
+    "welcomeSubject": "{product}'a hoş geldiniz"
+  },
+  "forgot": {
+    "back": "Girişe dön",
+    "body": "Hesabınızın e-postasını girin, size yeni şifre bağlantısı gönderelim.",
+    "error": "Bağlantıyı gönderemedik. Lütfen biraz sonra tekrar deneyin.",
+    "sending": "Gönderiliyor…",
+    "sent": "Bu e-postayla bir hesap varsa bağlantı gönderdik. Spam klasörünü de kontrol edin. Bağlantı 1 saat geçerlidir.",
+    "submit": "Bağlantı gönder",
+    "title": "Şifremi unuttum"
+  },
+  "login": {
+    "forgot": "Şifremi unuttum?"
+  },
+  "reset": {
+    "confirm": "Şifreyi tekrarlayın",
+    "done": "Şifreniz değiştirildi. Yeni şifreyle giriş yapın.",
+    "invalid": "Bağlantının süresi dolmuş veya zaten kullanılmış. Yeni bir tane isteyin.",
+    "mismatch": "İki şifre eşleşmiyor.",
+    "password": "Yeni şifre (en az 8 karakter)",
+    "requestNew": "Yeni bağlantı iste",
+    "submit": "Şifreyi kaydet",
+    "title": "Yeni şifre",
+    "tooShort": "Şifre en az 8 karakter olmalıdır."
+  },
+  "verify": {
+    "checkInbox": "E-postanızı onaylamanız için bir bağlantı gönderdik.",
+    "done": "E-postanız onaylandı. Teşekkürler!",
+    "failed": "Bağlantıyı gönderemedik. Daha sonra tekrar deneyin.",
+    "notice": "E-postanız henüz onaylanmadı. Onaylamak, şifrenizi unutursanız erişiminizi geri vermemizi sağlar.",
+    "resend": "Bağlantıyı tekrar gönder",
+    "sent": "{email} adresine yeni bir bağlantı gönderdik."
   }
 }

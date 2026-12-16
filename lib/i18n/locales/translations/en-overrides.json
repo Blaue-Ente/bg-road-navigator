@@ -1100,5 +1100,65 @@
     "tollFree": "free",
     "tollHeading": "Bridge toll",
     "tollQ": "How much is the toll on {name}?"
+  },
+  "email": {
+    "changedBody": "The password of your account was just changed and all earlier sign-ins were ended.",
+    "changedHeading": "Password changed",
+    "changedSubject": "Your {product} password was changed",
+    "changedWarning": "If this was not you, reset your password right away with “Forgot password” and write to us at {contact}.",
+    "footerAccount": "You are receiving this e-mail because this address has an account on {product}.",
+    "greeting": "Hello {name},",
+    "greetingNoName": "Hello,",
+    "linkFallback": "If the button does not work, open this address:",
+    "resetBody": "We received a request to reset the password for your account. Press the button and choose a new password. The link is valid for 1 hour and can be used only once.",
+    "resetButton": "Choose a new password",
+    "resetHeading": "Reset your password",
+    "resetIgnore": "If you did not ask for a new password, ignore this e-mail. Your current password stays the same.",
+    "resetSubject": "Reset your {product} password",
+    "signature": "The {product} team",
+    "verifyBody": "Thank you for signing up. Press the button to confirm that this address is yours. The link is valid for 24 hours.",
+    "verifyButton": "Confirm e-mail",
+    "verifyHeading": "Confirm your e-mail",
+    "verifyIgnore": "If you did not sign up, simply ignore this e-mail.",
+    "verifySubject": "Confirm your e-mail for {product}",
+    "welcomeBody": "Your account is ready. This is how {product} helps on the road:",
+    "welcomeBorders": "Live border waits and the quietest hours to cross",
+    "welcomeButton": "Plan a trip",
+    "welcomeCommunity": "Reports from other drivers about jams, roadworks and bad roads",
+    "welcomeHeading": "Welcome!",
+    "welcomeHelp": "A question or an idea? Just reply to this e-mail.",
+    "welcomePlan": "A trip plan with breaks, fuel, vignettes and costs",
+    "welcomeSubject": "Welcome to {product}"
+  },
+  "forgot": {
+    "back": "Back to sign in",
+    "body": "Enter your account e-mail and we will send you a link to choose a new password.",
+    "error": "We could not send the link. Please try again in a moment.",
+    "sending": "Sending…",
+    "sent": "If an account uses this e-mail, we have sent a link. Check the spam folder too. The link is valid for 1 hour.",
+    "submit": "Send link",
+    "title": "Forgot password"
+  },
+  "login": {
+    "forgot": "Forgot password?"
+  },
+  "reset": {
+    "confirm": "Repeat the password",
+    "done": "Your password was changed. Sign in with the new one.",
+    "invalid": "The link has expired or was already used. Ask for a new one.",
+    "mismatch": "The two passwords do not match.",
+    "password": "New password (at least 8 characters)",
+    "requestNew": "Ask for a new link",
+    "submit": "Save password",
+    "title": "New password",
+    "tooShort": "The password must be at least 8 characters."
+  },
+  "verify": {
+    "checkInbox": "We sent you a link to confirm your e-mail.",
+    "done": "Your e-mail is confirmed. Thank you!",
+    "failed": "We could not send the link. Try again later.",
+    "notice": "Your e-mail is not confirmed yet. Confirming it lets us give you access back if you forget your password.",
+    "resend": "Send me the link again",
+    "sent": "We sent a new link to {email}."
   }
 }

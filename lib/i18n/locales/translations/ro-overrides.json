@@ -1105,5 +1105,65 @@
     "tollFree": "gratuit",
     "tollHeading": "Taxa de pod",
     "tollQ": "Cât costă taxa pentru {name}?"
+  },
+  "email": {
+    "changedBody": "Parola contului dvs. tocmai a fost schimbată și toate autentificările anterioare au fost închise.",
+    "changedHeading": "Parola a fost schimbată",
+    "changedSubject": "Parola {product} a fost schimbată",
+    "changedWarning": "Dacă nu ați fost dvs., resetați imediat parola cu „Am uitat parola” și scrieți-ne la {contact}.",
+    "footerAccount": "Primiți acest e-mail deoarece această adresă are un cont pe {product}.",
+    "greeting": "Bună, {name},",
+    "greetingNoName": "Bună,",
+    "linkFallback": "Dacă butonul nu funcționează, deschideți această adresă:",
+    "resetBody": "Am primit o cerere de resetare a parolei pentru contul dvs. Apăsați butonul și alegeți o parolă nouă. Linkul este valabil o oră și poate fi folosit o singură dată.",
+    "resetButton": "Aleg o parolă nouă",
+    "resetHeading": "Resetați parola",
+    "resetIgnore": "Dacă nu ați cerut o parolă nouă, ignorați acest e-mail. Parola actuală rămâne neschimbată.",
+    "resetSubject": "Resetați parola {product}",
+    "signature": "Echipa {product}",
+    "verifyBody": "Vă mulțumim pentru înregistrare. Apăsați butonul pentru a confirma că această adresă vă aparține. Linkul este valabil 24 de ore.",
+    "verifyButton": "Confirm adresa",
+    "verifyHeading": "Confirmați adresa de e-mail",
+    "verifyIgnore": "Dacă nu v-ați înregistrat dvs., ignorați acest e-mail.",
+    "verifySubject": "Confirmați adresa de e-mail pentru {product}",
+    "welcomeBody": "Contul dvs. este gata. Iată cum vă ajută {product} pe drum:",
+    "welcomeBorders": "Timpi de așteptare la frontieră în direct și orele cele mai liniștite",
+    "welcomeButton": "Planifică o călătorie",
+    "welcomeCommunity": "Semnalări de la alți șoferi despre ambuteiaje, lucrări și drumuri proaste",
+    "welcomeHeading": "Bun venit!",
+    "welcomeHelp": "Aveți o întrebare sau o idee? Răspundeți la acest e-mail.",
+    "welcomePlan": "Un plan de călătorie cu pauze, combustibil, viniete și costuri",
+    "welcomeSubject": "Bun venit la {product}"
+  },
+  "forgot": {
+    "back": "Înapoi la autentificare",
+    "body": "Introduceți adresa de e-mail a contului și vă trimitem un link pentru o parolă nouă.",
+    "error": "Nu am putut trimite linkul. Încercați din nou peste puțin timp.",
+    "sending": "Se trimite…",
+    "sent": "Dacă există un cont cu această adresă, am trimis un link. Verificați și dosarul spam. Linkul este valabil o oră.",
+    "submit": "Trimite linkul",
+    "title": "Am uitat parola"
+  },
+  "login": {
+    "forgot": "Ați uitat parola?"
+  },
+  "reset": {
+    "confirm": "Repetați parola",
+    "done": "Parola a fost schimbată. Autentificați-vă cu noua parolă.",
+    "invalid": "Linkul a expirat sau a fost deja folosit. Cereți unul nou.",
+    "mismatch": "Cele două parole nu coincid.",
+    "password": "Parolă nouă (cel puțin 8 caractere)",
+    "requestNew": "Cere un link nou",
+    "submit": "Salvează parola",
+    "title": "Parolă nouă",
+    "tooShort": "Parola trebuie să aibă cel puțin 8 caractere."
+  },
+  "verify": {
+    "checkInbox": "V-am trimis un link pentru confirmarea adresei de e-mail.",
+    "done": "Adresa de e-mail a fost confirmată. Mulțumim!",
+    "failed": "Nu am putut trimite linkul. Încercați mai târziu.",
+    "notice": "Adresa de e-mail nu este încă confirmată. Confirmarea ne permite să vă redăm accesul dacă uitați parola.",
+    "resend": "Trimite-mi din nou linkul",
+    "sent": "Am trimis un link nou la {email}."
   }
 }

@@ -4030,5 +4030,305 @@
   "No border control",
   "Sınır kontrolü yok",
   "Fără control la frontieră"
+ ],
+ "email.greeting": [
+  "Здравейте, {name},",
+  "Hello {name},",
+  "Merhaba {name},",
+  "Bună, {name},"
+ ],
+ "email.greetingNoName": [
+  "Здравейте,",
+  "Hello,",
+  "Merhaba,",
+  "Bună,"
+ ],
+ "email.linkFallback": [
+  "Ако бутонът не работи, отворете този адрес:",
+  "If the button does not work, open this address:",
+  "Düğme çalışmazsa bu adresi açın:",
+  "Dacă butonul nu funcționează, deschideți această adresă:"
+ ],
+ "email.footerAccount": [
+  "Получавате това писмо, защото с този адрес има профил в {product}.",
+  "You are receiving this e-mail because this address has an account on {product}.",
+  "Bu e-postayı, bu adresle {product} üzerinde bir hesap olduğu için alıyorsunuz.",
+  "Primiți acest e-mail deoarece această adresă are un cont pe {product}."
+ ],
+ "email.signature": [
+  "Екипът на {product}",
+  "The {product} team",
+  "{product} ekibi",
+  "Echipa {product}"
+ ],
+ "email.verifySubject": [
+  "Потвърдете имейла си за {product}",
+  "Confirm your e-mail for {product}",
+  "{product} için e-postanızı onaylayın",
+  "Confirmați adresa de e-mail pentru {product}"
+ ],
+ "email.verifyHeading": [
+  "Потвърдете имейла си",
+  "Confirm your e-mail",
+  "E-postanızı onaylayın",
+  "Confirmați adresa de e-mail"
+ ],
+ "email.verifyBody": [
+  "Благодарим, че се регистрирахте. Натиснете бутона, за да потвърдите, че този адрес е ваш. Линкът важи 24 часа.",
+  "Thank you for signing up. Press the button to confirm that this address is yours. The link is valid for 24 hours.",
+  "Kaydolduğunuz için teşekkürler. Bu adresin size ait olduğunu onaylamak için düğmeye basın. Bağlantı 24 saat geçerlidir.",
+  "Vă mulțumim pentru înregistrare. Apăsați butonul pentru a confirma că această adresă vă aparține. Linkul este valabil 24 de ore."
+ ],
+ "email.verifyButton": [
+  "Потвърждавам имейла",
+  "Confirm e-mail",
+  "E-postayı onayla",
+  "Confirm adresa"
+ ],
+ "email.verifyIgnore": [
+  "Ако не сте се регистрирали вие, просто пренебрегнете това писмо.",
+  "If you did not sign up, simply ignore this e-mail.",
+  "Kaydolan siz değilseniz bu e-postayı dikkate almayın.",
+  "Dacă nu v-ați înregistrat dvs., ignorați acest e-mail."
+ ],
+ "email.resetSubject": [
+  "Нова парола за {product}",
+  "Reset your {product} password",
+  "{product} şifrenizi sıfırlayın",
+  "Resetați parola {product}"
+ ],
+ "email.resetHeading": [
+  "Смяна на паролата",
+  "Reset your password",
+  "Şifrenizi sıfırlayın",
+  "Resetați parola"
+ ],
+ "email.resetBody": [
+  "Получихме заявка за нова парола за вашия профил. Натиснете бутона и изберете нова парола. Линкът важи 1 час и може да се ползва само веднъж.",
+  "We received a request to reset the password for your account. Press the button and choose a new password. The link is valid for 1 hour and can be used only once.",
+  "Hesabınız için şifre sıfırlama isteği aldık. Düğmeye basın ve yeni bir şifre seçin. Bağlantı 1 saat geçerlidir ve yalnızca bir kez kullanılabilir.",
+  "Am primit o cerere de resetare a parolei pentru contul dvs. Apăsați butonul și alegeți o parolă nouă. Linkul este valabil o oră și poate fi folosit o singură dată."
+ ],
+ "email.resetButton": [
+  "Избирам нова парола",
+  "Choose a new password",
+  "Yeni şifre seç",
+  "Aleg o parolă nouă"
+ ],
+ "email.resetIgnore": [
+  "Ако не сте поискали нова парола, пренебрегнете това писмо. Сегашната ви парола остава непроменена.",
+  "If you did not ask for a new password, ignore this e-mail. Your current password stays the same.",
+  "Yeni şifre istemediyseniz bu e-postayı dikkate almayın. Mevcut şifreniz değişmez.",
+  "Dacă nu ați cerut o parolă nouă, ignorați acest e-mail. Parola actuală rămâne neschimbată."
+ ],
+ "email.changedSubject": [
+  "Паролата ви за {product} е сменена",
+  "Your {product} password was changed",
+  "{product} şifreniz değiştirildi",
+  "Parola {product} a fost schimbată"
+ ],
+ "email.changedHeading": [
+  "Паролата е сменена",
+  "Password changed",
+  "Şifre değiştirildi",
+  "Parola a fost schimbată"
+ ],
+ "email.changedBody": [
+  "Паролата на профила ви току-що беше сменена и всички стари вписвания бяха прекратени.",
+  "The password of your account was just changed and all earlier sign-ins were ended.",
+  "Hesabınızın şifresi az önce değiştirildi ve önceki tüm oturumlar kapatıldı.",
+  "Parola contului dvs. tocmai a fost schimbată și toate autentificările anterioare au fost închise."
+ ],
+ "email.changedWarning": [
+  "Ако не сте били вие, сменете паролата веднага от „Забравена парола“ и ни пишете на {contact}.",
+  "If this was not you, reset your password right away with “Forgot password” and write to us at {contact}.",
+  "Bu siz değilseniz hemen “Şifremi unuttum” ile şifrenizi sıfırlayın ve bize {contact} adresinden yazın.",
+  "Dacă nu ați fost dvs., resetați imediat parola cu „Am uitat parola” și scrieți-ne la {contact}."
+ ],
+ "email.welcomeSubject": [
+  "Добре дошли в {product}",
+  "Welcome to {product}",
+  "{product}'a hoş geldiniz",
+  "Bun venit la {product}"
+ ],
+ "email.welcomeHeading": [
+  "Добре дошли!",
+  "Welcome!",
+  "Hoş geldiniz!",
+  "Bun venit!"
+ ],
+ "email.welcomeBody": [
+  "Профилът ви е готов. Ето с какво {product} помага по пътя:",
+  "Your account is ready. This is how {product} helps on the road:",
+  "Hesabınız hazır. {product} yolda size şöyle yardımcı olur:",
+  "Contul dvs. este gata. Iată cum vă ajută {product} pe drum:"
+ ],
+ "email.welcomeBorders": [
+  "Чакане на границите на живо и най-тихите часове за преминаване",
+  "Live border waits and the quietest hours to cross",
+  "Canlı sınır bekleme süreleri ve geçiş için en sakin saatler",
+  "Timpi de așteptare la frontieră în direct și orele cele mai liniștite"
+ ],
+ "email.welcomePlan": [
+  "План на пътуването с почивки, гориво, винетки и разходи",
+  "A trip plan with breaks, fuel, vignettes and costs",
+  "Molalar, yakıt, vinyetler ve masraflarla bir yolculuk planı",
+  "Un plan de călătorie cu pauze, combustibil, viniete și costuri"
+ ],
+ "email.welcomeCommunity": [
+  "Сигнали от други шофьори за задръствания, ремонти и лош път",
+  "Reports from other drivers about jams, roadworks and bad roads",
+  "Diğer sürücülerden trafik, yol çalışması ve kötü yol bildirimleri",
+  "Semnalări de la alți șoferi despre ambuteiaje, lucrări și drumuri proaste"
+ ],
+ "email.welcomeButton": [
+  "Планирай пътуване",
+  "Plan a trip",
+  "Yolculuk planla",
+  "Planifică o călătorie"
+ ],
+ "email.welcomeHelp": [
+  "Имате въпрос или идея? Просто отговорете на това писмо.",
+  "A question or an idea? Just reply to this e-mail.",
+  "Bir sorunuz veya fikriniz mi var? Bu e-postayı yanıtlamanız yeterli.",
+  "Aveți o întrebare sau o idee? Răspundeți la acest e-mail."
+ ],
+ "login.forgot": [
+  "Забравена парола?",
+  "Forgot password?",
+  "Şifremi unuttum?",
+  "Ați uitat parola?"
+ ],
+ "forgot.title": [
+  "Забравена парола",
+  "Forgot password",
+  "Şifremi unuttum",
+  "Am uitat parola"
+ ],
+ "forgot.body": [
+  "Въведете имейла на профила си и ще ви изпратим линк за нова парола.",
+  "Enter your account e-mail and we will send you a link to choose a new password.",
+  "Hesabınızın e-postasını girin, size yeni şifre bağlantısı gönderelim.",
+  "Introduceți adresa de e-mail a contului și vă trimitem un link pentru o parolă nouă."
+ ],
+ "forgot.submit": [
+  "Изпрати линк",
+  "Send link",
+  "Bağlantı gönder",
+  "Trimite linkul"
+ ],
+ "forgot.sending": [
+  "Изпращане…",
+  "Sending…",
+  "Gönderiliyor…",
+  "Se trimite…"
+ ],
+ "forgot.sent": [
+  "Ако има профил с този имейл, изпратихме линк. Проверете и папката за спам. Линкът важи 1 час.",
+  "If an account uses this e-mail, we have sent a link. Check the spam folder too. The link is valid for 1 hour.",
+  "Bu e-postayla bir hesap varsa bağlantı gönderdik. Spam klasörünü de kontrol edin. Bağlantı 1 saat geçerlidir.",
+  "Dacă există un cont cu această adresă, am trimis un link. Verificați și dosarul spam. Linkul este valabil o oră."
+ ],
+ "forgot.error": [
+  "Не успяхме да изпратим линка. Опитайте отново след малко.",
+  "We could not send the link. Please try again in a moment.",
+  "Bağlantıyı gönderemedik. Lütfen biraz sonra tekrar deneyin.",
+  "Nu am putut trimite linkul. Încercați din nou peste puțin timp."
+ ],
+ "forgot.back": [
+  "Обратно към вход",
+  "Back to sign in",
+  "Girişe dön",
+  "Înapoi la autentificare"
+ ],
+ "reset.title": [
+  "Нова парола",
+  "New password",
+  "Yeni şifre",
+  "Parolă nouă"
+ ],
+ "reset.password": [
+  "Нова парола (поне 8 знака)",
+  "New password (at least 8 characters)",
+  "Yeni şifre (en az 8 karakter)",
+  "Parolă nouă (cel puțin 8 caractere)"
+ ],
+ "reset.confirm": [
+  "Повторете паролата",
+  "Repeat the password",
+  "Şifreyi tekrarlayın",
+  "Repetați parola"
+ ],
+ "reset.submit": [
+  "Запази паролата",
+  "Save password",
+  "Şifreyi kaydet",
+  "Salvează parola"
+ ],
+ "reset.mismatch": [
+  "Двете пароли не съвпадат.",
+  "The two passwords do not match.",
+  "İki şifre eşleşmiyor.",
+  "Cele două parole nu coincid."
+ ],
+ "reset.tooShort": [
+  "Паролата трябва да е поне 8 знака.",
+  "The password must be at least 8 characters.",
+  "Şifre en az 8 karakter olmalıdır.",
+  "Parola trebuie să aibă cel puțin 8 caractere."
+ ],
+ "reset.invalid": [
+  "Линкът е изтекъл или вече е използван. Поискайте нов.",
+  "The link has expired or was already used. Ask for a new one.",
+  "Bağlantının süresi dolmuş veya zaten kullanılmış. Yeni bir tane isteyin.",
+  "Linkul a expirat sau a fost deja folosit. Cereți unul nou."
+ ],
+ "reset.requestNew": [
+  "Поискай нов линк",
+  "Ask for a new link",
+  "Yeni bağlantı iste",
+  "Cere un link nou"
+ ],
+ "reset.done": [
+  "Паролата е сменена. Влезте с новата парола.",
+  "Your password was changed. Sign in with the new one.",
+  "Şifreniz değiştirildi. Yeni şifreyle giriş yapın.",
+  "Parola a fost schimbată. Autentificați-vă cu noua parolă."
+ ],
+ "verify.notice": [
+  "Имейлът ви още не е потвърден. Потвърждението ни позволява да ви върнем достъпа, ако забравите паролата.",
+  "Your e-mail is not confirmed yet. Confirming it lets us give you access back if you forget your password.",
+  "E-postanız henüz onaylanmadı. Onaylamak, şifrenizi unutursanız erişiminizi geri vermemizi sağlar.",
+  "Adresa de e-mail nu este încă confirmată. Confirmarea ne permite să vă redăm accesul dacă uitați parola."
+ ],
+ "verify.resend": [
+  "Изпрати ми линк отново",
+  "Send me the link again",
+  "Bağlantıyı tekrar gönder",
+  "Trimite-mi din nou linkul"
+ ],
+ "verify.sent": [
+  "Изпратихме нов линк на {email}.",
+  "We sent a new link to {email}.",
+  "{email} adresine yeni bir bağlantı gönderdik.",
+  "Am trimis un link nou la {email}."
+ ],
+ "verify.failed": [
+  "Не успяхме да изпратим линка. Опитайте по-късно.",
+  "We could not send the link. Try again later.",
+  "Bağlantıyı gönderemedik. Daha sonra tekrar deneyin.",
+  "Nu am putut trimite linkul. Încercați mai târziu."
+ ],
+ "verify.done": [
+  "Имейлът е потвърден. Благодарим!",
+  "Your e-mail is confirmed. Thank you!",
+  "E-postanız onaylandı. Teşekkürler!",
+  "Adresa de e-mail a fost confirmată. Mulțumim!"
+ ],
+ "verify.checkInbox": [
+  "Изпратихме ви линк за потвърждение на имейла.",
+  "We sent you a link to confirm your e-mail.",
+  "E-postanızı onaylamanız için bir bağlantı gönderdik.",
+  "V-am trimis un link pentru confirmarea adresei de e-mail."
  ]
 }
