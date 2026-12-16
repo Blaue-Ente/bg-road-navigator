@@ -27,6 +27,8 @@ const CLUSTER_COUNT = "attention-hotspots-count";
 
 /** Hundreds of warning signs at country zoom hide the map; below this they join into numbered circles. */
 const CLUSTER_MAX_ZOOM = 10;
+/** Below this zoom the layer stays hidden: country-wide circles crowded the map (e.g. all of Germany). */
+export const HOTSPOT_MIN_ZOOM = 9;
 
 /**
  * A circle's rank from the share of serious places in it. "Any fatal place"
@@ -109,6 +111,7 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         id: CLUSTERS,
         type: "circle",
         source: SOURCE,
+        minzoom: HOTSPOT_MIN_ZOOM,
         filter: ["has", "point_count"],
         paint: {
           "circle-color": [
@@ -131,6 +134,7 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         id: CLUSTER_COUNT,
         type: "symbol",
         source: SOURCE,
+        minzoom: HOTSPOT_MIN_ZOOM,
         filter: ["has", "point_count"],
         layout: {
           "text-field": ["get", "point_count_abbreviated"],
@@ -148,6 +152,7 @@ export function HotspotLayer({ map }: { map: Map | null }) {
         id: LAYER,
         type: "symbol",
         source: SOURCE,
+        minzoom: HOTSPOT_MIN_ZOOM,
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": [
@@ -167,6 +172,8 @@ export function HotspotLayer({ map }: { map: Map | null }) {
 
     const load = () => {
       if (!isMapReady(map)) return;
+      // Hidden below this zoom, so there is nothing to fetch.
+      if (map.getZoom() < HOTSPOT_MIN_ZOOM) return;
       const bounds = map.getBounds();
       const params = new URLSearchParams({
         west: String(bounds.getWest()),

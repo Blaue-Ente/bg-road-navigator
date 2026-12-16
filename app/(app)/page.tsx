@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { unitsFrom } from "@/lib/i18n/units";
 import { formatDuration } from "@/lib/utils/route-planner";
 import { PinDropButton } from "@/components/community/PinDropButton";
 import { PinComposer } from "@/components/community/PinComposer";
-import { MenuIcon, SearchIcon } from "@/components/icons/NavIcons";
+import { MenuIcon } from "@/components/icons/NavIcons";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { LocaleOffer } from "@/components/i18n/LocaleOffer";
 import { useMessages } from "@/components/i18n/LocaleProvider";
@@ -57,7 +58,14 @@ export default function MapPage() {
             href="/route"
             className="pointer-events-auto relative block h-12 min-w-0 flex-1 rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] shadow-sm sm:min-w-0"
           >
-            <SearchIcon className="absolute top-3.5 left-3 text-[var(--waze-accent-text)]" />
+            <Image
+              src="/icons/icon-192x192.png"
+              alt=""
+              width={28}
+              height={28}
+              className="absolute top-2.5 left-2.5 rounded-[28%]"
+              style={{ width: 28, height: 28 }}
+            />
             <p className="m-0 h-12 truncate pr-[5.5rem] pl-11 text-base font-medium leading-[48px] text-[var(--waze-text)]">
               {activeRoute
                 ? `${activeRoute.origin.label} → ${activeRoute.destination.label}`
