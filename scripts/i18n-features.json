@@ -4030,5 +4030,929 @@
   "No border control",
   "Sınır kontrolü yok",
   "Fără control la frontieră"
+ ],
+ "email.greeting": [
+  "Здравейте, {name},",
+  "Hello {name},",
+  "Merhaba {name},",
+  "Bună, {name},"
+ ],
+ "email.greetingNoName": [
+  "Здравейте,",
+  "Hello,",
+  "Merhaba,",
+  "Bună,"
+ ],
+ "email.linkFallback": [
+  "Ако бутонът не работи, отворете този адрес:",
+  "If the button does not work, open this address:",
+  "Düğme çalışmazsa bu adresi açın:",
+  "Dacă butonul nu funcționează, deschideți această adresă:"
+ ],
+ "email.footerAccount": [
+  "Получавате това писмо, защото с този адрес има профил в {product}.",
+  "You are receiving this e-mail because this address has an account on {product}.",
+  "Bu e-postayı, bu adresle {product} üzerinde bir hesap olduğu için alıyorsunuz.",
+  "Primiți acest e-mail deoarece această adresă are un cont pe {product}."
+ ],
+ "email.signature": [
+  "Екипът на {product}",
+  "The {product} team",
+  "{product} ekibi",
+  "Echipa {product}"
+ ],
+ "email.verifySubject": [
+  "Потвърдете имейла си за {product}",
+  "Confirm your e-mail for {product}",
+  "{product} için e-postanızı onaylayın",
+  "Confirmați adresa de e-mail pentru {product}"
+ ],
+ "email.verifyHeading": [
+  "Потвърдете имейла си",
+  "Confirm your e-mail",
+  "E-postanızı onaylayın",
+  "Confirmați adresa de e-mail"
+ ],
+ "email.verifyBody": [
+  "Благодарим, че се регистрирахте. Натиснете бутона, за да потвърдите, че този адрес е ваш. Линкът важи 24 часа.",
+  "Thank you for signing up. Press the button to confirm that this address is yours. The link is valid for 24 hours.",
+  "Kaydolduğunuz için teşekkürler. Bu adresin size ait olduğunu onaylamak için düğmeye basın. Bağlantı 24 saat geçerlidir.",
+  "Vă mulțumim pentru înregistrare. Apăsați butonul pentru a confirma că această adresă vă aparține. Linkul este valabil 24 de ore."
+ ],
+ "email.verifyButton": [
+  "Потвърждавам имейла",
+  "Confirm e-mail",
+  "E-postayı onayla",
+  "Confirm adresa"
+ ],
+ "email.verifyIgnore": [
+  "Ако не сте се регистрирали вие, просто пренебрегнете това писмо.",
+  "If you did not sign up, simply ignore this e-mail.",
+  "Kaydolan siz değilseniz bu e-postayı dikkate almayın.",
+  "Dacă nu v-ați înregistrat dvs., ignorați acest e-mail."
+ ],
+ "email.resetSubject": [
+  "Нова парола за {product}",
+  "Reset your {product} password",
+  "{product} şifrenizi sıfırlayın",
+  "Resetați parola {product}"
+ ],
+ "email.resetHeading": [
+  "Смяна на паролата",
+  "Reset your password",
+  "Şifrenizi sıfırlayın",
+  "Resetați parola"
+ ],
+ "email.resetBody": [
+  "Получихме заявка за нова парола за вашия профил. Натиснете бутона и изберете нова парола. Линкът важи 1 час и може да се ползва само веднъж.",
+  "We received a request to reset the password for your account. Press the button and choose a new password. The link is valid for 1 hour and can be used only once.",
+  "Hesabınız için şifre sıfırlama isteği aldık. Düğmeye basın ve yeni bir şifre seçin. Bağlantı 1 saat geçerlidir ve yalnızca bir kez kullanılabilir.",
+  "Am primit o cerere de resetare a parolei pentru contul dvs. Apăsați butonul și alegeți o parolă nouă. Linkul este valabil o oră și poate fi folosit o singură dată."
+ ],
+ "email.resetButton": [
+  "Избирам нова парола",
+  "Choose a new password",
+  "Yeni şifre seç",
+  "Aleg o parolă nouă"
+ ],
+ "email.resetIgnore": [
+  "Ако не сте поискали нова парола, пренебрегнете това писмо. Сегашната ви парола остава непроменена.",
+  "If you did not ask for a new password, ignore this e-mail. Your current password stays the same.",
+  "Yeni şifre istemediyseniz bu e-postayı dikkate almayın. Mevcut şifreniz değişmez.",
+  "Dacă nu ați cerut o parolă nouă, ignorați acest e-mail. Parola actuală rămâne neschimbată."
+ ],
+ "email.changedSubject": [
+  "Паролата ви за {product} е сменена",
+  "Your {product} password was changed",
+  "{product} şifreniz değiştirildi",
+  "Parola {product} a fost schimbată"
+ ],
+ "email.changedHeading": [
+  "Паролата е сменена",
+  "Password changed",
+  "Şifre değiştirildi",
+  "Parola a fost schimbată"
+ ],
+ "email.changedBody": [
+  "Паролата на профила ви току-що беше сменена и всички стари вписвания бяха прекратени.",
+  "The password of your account was just changed and all earlier sign-ins were ended.",
+  "Hesabınızın şifresi az önce değiştirildi ve önceki tüm oturumlar kapatıldı.",
+  "Parola contului dvs. tocmai a fost schimbată și toate autentificările anterioare au fost închise."
+ ],
+ "email.changedWarning": [
+  "Ако не сте били вие, сменете паролата веднага от „Забравена парола“ и ни пишете на {contact}.",
+  "If this was not you, reset your password right away with “Forgot password” and write to us at {contact}.",
+  "Bu siz değilseniz hemen “Şifremi unuttum” ile şifrenizi sıfırlayın ve bize {contact} adresinden yazın.",
+  "Dacă nu ați fost dvs., resetați imediat parola cu „Am uitat parola” și scrieți-ne la {contact}."
+ ],
+ "email.welcomeSubject": [
+  "Добре дошли в {product}",
+  "Welcome to {product}",
+  "{product}'a hoş geldiniz",
+  "Bun venit la {product}"
+ ],
+ "email.welcomeHeading": [
+  "Добре дошли!",
+  "Welcome!",
+  "Hoş geldiniz!",
+  "Bun venit!"
+ ],
+ "email.welcomeBody": [
+  "Профилът ви е готов. Ето с какво {product} помага по пътя:",
+  "Your account is ready. This is how {product} helps on the road:",
+  "Hesabınız hazır. {product} yolda size şöyle yardımcı olur:",
+  "Contul dvs. este gata. Iată cum vă ajută {product} pe drum:"
+ ],
+ "email.welcomeBorders": [
+  "Чакане на границите на живо и най-тихите часове за преминаване",
+  "Live border waits and the quietest hours to cross",
+  "Canlı sınır bekleme süreleri ve geçiş için en sakin saatler",
+  "Timpi de așteptare la frontieră în direct și orele cele mai liniștite"
+ ],
+ "email.welcomePlan": [
+  "План на пътуването с почивки, гориво, винетки и разходи",
+  "A trip plan with breaks, fuel, vignettes and costs",
+  "Molalar, yakıt, vinyetler ve masraflarla bir yolculuk planı",
+  "Un plan de călătorie cu pauze, combustibil, viniete și costuri"
+ ],
+ "email.welcomeCommunity": [
+  "Сигнали от други шофьори за задръствания, ремонти и лош път",
+  "Reports from other drivers about jams, roadworks and bad roads",
+  "Diğer sürücülerden trafik, yol çalışması ve kötü yol bildirimleri",
+  "Semnalări de la alți șoferi despre ambuteiaje, lucrări și drumuri proaste"
+ ],
+ "email.welcomeButton": [
+  "Планирай пътуване",
+  "Plan a trip",
+  "Yolculuk planla",
+  "Planifică o călătorie"
+ ],
+ "email.welcomeHelp": [
+  "Имате въпрос или идея? Просто отговорете на това писмо.",
+  "A question or an idea? Just reply to this e-mail.",
+  "Bir sorunuz veya fikriniz mi var? Bu e-postayı yanıtlamanız yeterli.",
+  "Aveți o întrebare sau o idee? Răspundeți la acest e-mail."
+ ],
+ "login.forgot": [
+  "Забравена парола?",
+  "Forgot password?",
+  "Şifremi unuttum?",
+  "Ați uitat parola?"
+ ],
+ "forgot.title": [
+  "Забравена парола",
+  "Forgot password",
+  "Şifremi unuttum",
+  "Am uitat parola"
+ ],
+ "forgot.body": [
+  "Въведете имейла на профила си и ще ви изпратим линк за нова парола.",
+  "Enter your account e-mail and we will send you a link to choose a new password.",
+  "Hesabınızın e-postasını girin, size yeni şifre bağlantısı gönderelim.",
+  "Introduceți adresa de e-mail a contului și vă trimitem un link pentru o parolă nouă."
+ ],
+ "forgot.submit": [
+  "Изпрати линк",
+  "Send link",
+  "Bağlantı gönder",
+  "Trimite linkul"
+ ],
+ "forgot.sending": [
+  "Изпращане…",
+  "Sending…",
+  "Gönderiliyor…",
+  "Se trimite…"
+ ],
+ "forgot.sent": [
+  "Ако има профил с този имейл, изпратихме линк. Проверете и папката за спам. Линкът важи 1 час.",
+  "If an account uses this e-mail, we have sent a link. Check the spam folder too. The link is valid for 1 hour.",
+  "Bu e-postayla bir hesap varsa bağlantı gönderdik. Spam klasörünü de kontrol edin. Bağlantı 1 saat geçerlidir.",
+  "Dacă există un cont cu această adresă, am trimis un link. Verificați și dosarul spam. Linkul este valabil o oră."
+ ],
+ "forgot.error": [
+  "Не успяхме да изпратим линка. Опитайте отново след малко.",
+  "We could not send the link. Please try again in a moment.",
+  "Bağlantıyı gönderemedik. Lütfen biraz sonra tekrar deneyin.",
+  "Nu am putut trimite linkul. Încercați din nou peste puțin timp."
+ ],
+ "forgot.back": [
+  "Обратно към вход",
+  "Back to sign in",
+  "Girişe dön",
+  "Înapoi la autentificare"
+ ],
+ "reset.title": [
+  "Нова парола",
+  "New password",
+  "Yeni şifre",
+  "Parolă nouă"
+ ],
+ "reset.password": [
+  "Нова парола (поне 8 знака)",
+  "New password (at least 8 characters)",
+  "Yeni şifre (en az 8 karakter)",
+  "Parolă nouă (cel puțin 8 caractere)"
+ ],
+ "reset.confirm": [
+  "Повторете паролата",
+  "Repeat the password",
+  "Şifreyi tekrarlayın",
+  "Repetați parola"
+ ],
+ "reset.submit": [
+  "Запази паролата",
+  "Save password",
+  "Şifreyi kaydet",
+  "Salvează parola"
+ ],
+ "reset.mismatch": [
+  "Двете пароли не съвпадат.",
+  "The two passwords do not match.",
+  "İki şifre eşleşmiyor.",
+  "Cele două parole nu coincid."
+ ],
+ "reset.tooShort": [
+  "Паролата трябва да е поне 8 знака.",
+  "The password must be at least 8 characters.",
+  "Şifre en az 8 karakter olmalıdır.",
+  "Parola trebuie să aibă cel puțin 8 caractere."
+ ],
+ "reset.invalid": [
+  "Линкът е изтекъл или вече е използван. Поискайте нов.",
+  "The link has expired or was already used. Ask for a new one.",
+  "Bağlantının süresi dolmuş veya zaten kullanılmış. Yeni bir tane isteyin.",
+  "Linkul a expirat sau a fost deja folosit. Cereți unul nou."
+ ],
+ "reset.requestNew": [
+  "Поискай нов линк",
+  "Ask for a new link",
+  "Yeni bağlantı iste",
+  "Cere un link nou"
+ ],
+ "reset.done": [
+  "Паролата е сменена. Влезте с новата парола.",
+  "Your password was changed. Sign in with the new one.",
+  "Şifreniz değiştirildi. Yeni şifreyle giriş yapın.",
+  "Parola a fost schimbată. Autentificați-vă cu noua parolă."
+ ],
+ "verify.notice": [
+  "Имейлът ви още не е потвърден. Потвърждението ни позволява да ви върнем достъпа, ако забравите паролата.",
+  "Your e-mail is not confirmed yet. Confirming it lets us give you access back if you forget your password.",
+  "E-postanız henüz onaylanmadı. Onaylamak, şifrenizi unutursanız erişiminizi geri vermemizi sağlar.",
+  "Adresa de e-mail nu este încă confirmată. Confirmarea ne permite să vă redăm accesul dacă uitați parola."
+ ],
+ "verify.resend": [
+  "Изпрати ми линк отново",
+  "Send me the link again",
+  "Bağlantıyı tekrar gönder",
+  "Trimite-mi din nou linkul"
+ ],
+ "verify.sent": [
+  "Изпратихме нов линк на {email}.",
+  "We sent a new link to {email}.",
+  "{email} adresine yeni bir bağlantı gönderdik.",
+  "Am trimis un link nou la {email}."
+ ],
+ "verify.failed": [
+  "Не успяхме да изпратим линка. Опитайте по-късно.",
+  "We could not send the link. Try again later.",
+  "Bağlantıyı gönderemedik. Daha sonra tekrar deneyin.",
+  "Nu am putut trimite linkul. Încercați mai târziu."
+ ],
+ "verify.done": [
+  "Имейлът е потвърден. Благодарим!",
+  "Your e-mail is confirmed. Thank you!",
+  "E-postanız onaylandı. Teşekkürler!",
+  "Adresa de e-mail a fost confirmată. Mulțumim!"
+ ],
+ "verify.checkInbox": [
+  "Изпратихме ви линк за потвърждение на имейла.",
+  "We sent you a link to confirm your e-mail.",
+  "E-postanızı onaylamanız için bir bağlantı gönderdik.",
+  "V-am trimis un link pentru confirmarea adresei de e-mail."
+ ],
+ "email.newsFooter": [
+  "Получавате това писмо, защото сте поискали новини от {product}.",
+  "You are receiving this e-mail because you asked for news from {product}.",
+  "Bu e-postayı {product} haberlerini istediğiniz için alıyorsunuz.",
+  "Primiți acest e-mail deoarece ați cerut noutăți de la {product}."
+ ],
+ "email.serviceFooter": [
+  "Това е важно съобщение за вашия профил в {product}.",
+  "This is an important notice about your {product} account.",
+  "Bu, {product} hesabınızla ilgili önemli bir bildirimdir.",
+  "Acesta este un anunț important despre contul dvs. {product}."
+ ],
+ "email.unsubscribe": [
+  "Отписване от новините",
+  "Unsubscribe from news",
+  "Haberlerden çık",
+  "Dezabonare de la noutăți"
+ ],
+ "unsubscribe.done": [
+  "Отписахте се. Няма да получавате повече новини от {product}. Важните съобщения за профила ви продължават.",
+  "You are unsubscribed. You will get no more news from {product}. Important notices about your account continue.",
+  "Aboneliğiniz iptal edildi. {product} haberlerini artık almayacaksınız. Hesabınızla ilgili önemli bildirimler devam eder.",
+  "V-ați dezabonat. Nu veți mai primi noutăți de la {product}. Anunțurile importante despre cont continuă."
+ ],
+ "unsubscribe.invalid": [
+  "Линкът за отписване не е валиден. Можете да спрете новините от Настройки.",
+  "The unsubscribe link is not valid. You can stop the news in Settings.",
+  "Abonelikten çıkma bağlantısı geçersiz. Haberleri Ayarlar'dan durdurabilirsiniz.",
+  "Linkul de dezabonare nu este valid. Puteți opri noutățile din Setări."
+ ],
+ "settings.newsTitle": [
+  "Новини по имейл",
+  "News by e-mail",
+  "E-posta ile haberler",
+  "Noutăți prin e-mail"
+ ],
+ "settings.newsBody": [
+  "Рядко писмо за нови функции и важни промени по границите и пътищата. Можете да се отпишете по всяко време.",
+  "An occasional e-mail about new features and important changes at borders and on the roads. You can unsubscribe at any time.",
+  "Yeni özellikler ve sınırlar ile yollardaki önemli değişiklikler hakkında ara sıra bir e-posta. İstediğiniz zaman abonelikten çıkabilirsiniz.",
+  "Un e-mail ocazional despre funcții noi și schimbări importante la frontiere și pe drumuri. Vă puteți dezabona oricând."
+ ],
+ "settings.newsOn": [
+  "Искам новини по имейл",
+  "I want news by e-mail",
+  "E-posta ile haber istiyorum",
+  "Vreau noutăți prin e-mail"
+ ],
+ "settings.newsSaved": [
+  "Запазено.",
+  "Saved.",
+  "Kaydedildi.",
+  "Salvat."
+ ],
+ "settings.newsFailed": [
+  "Не успяхме да запазим. Опитайте по-късно.",
+  "Could not save. Try again later.",
+  "Kaydedilemedi. Daha sonra tekrar deneyin.",
+  "Nu am putut salva. Încercați mai târziu."
+ ],
+ "settings.newsSignIn": [
+  "Влезте, за да получавате новини по имейл.",
+  "Sign in to get news by e-mail.",
+  "E-posta ile haber almak için giriş yapın.",
+  "Autentificați-vă pentru a primi noutăți prin e-mail."
+ ],
+ "admin.title": [
+  "Админ панел",
+  "Admin panel",
+  "Admin panel",
+  "Admin panel"
+ ],
+ "admin.subtitle": [
+  "Потребители, имейли и модерация",
+  "Users, e-mail and moderation",
+  "Users, e-mail and moderation",
+  "Users, e-mail and moderation"
+ ],
+ "admin.denied": [
+  "Тази страница не съществува.",
+  "This page does not exist.",
+  "This page does not exist.",
+  "This page does not exist."
+ ],
+ "admin.tabOverview": [
+  "Табло",
+  "Overview",
+  "Overview",
+  "Overview"
+ ],
+ "admin.tabUsers": [
+  "Потребители",
+  "Users",
+  "Users",
+  "Users"
+ ],
+ "admin.tabEmail": [
+  "Имейли",
+  "E-mail",
+  "E-mail",
+  "E-mail"
+ ],
+ "admin.tabCommunity": [
+  "Сигнали",
+  "Reports",
+  "Reports",
+  "Reports"
+ ],
+ "admin.loading": [
+  "Зареждане…",
+  "Loading…",
+  "Loading…",
+  "Loading…"
+ ],
+ "admin.loadFailed": [
+  "Не успяхме да заредим данните.",
+  "Could not load the data.",
+  "Could not load the data.",
+  "Could not load the data."
+ ],
+ "admin.notSetUp": [
+  "Липсва таблица в базата. Приложете drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql.",
+  "A database table is missing. Apply drizzle/0013_admin_email.sql."
+ ],
+ "admin.users": [
+  "Потребители",
+  "Users",
+  "Users",
+  "Users"
+ ],
+ "admin.verified": [
+  "Потвърдени",
+  "Confirmed",
+  "Confirmed",
+  "Confirmed"
+ ],
+ "admin.today": [
+  "Нови днес",
+  "New today",
+  "New today",
+  "New today"
+ ],
+ "admin.last7": [
+  "Нови за 7 дни",
+  "New in 7 days",
+  "New in 7 days",
+  "New in 7 days"
+ ],
+ "admin.last30": [
+  "Нови за 30 дни",
+  "New in 30 days",
+  "New in 30 days",
+  "New in 30 days"
+ ],
+ "admin.active7": [
+  "Активни за 7 дни",
+  "Active in 7 days",
+  "Active in 7 days",
+  "Active in 7 days"
+ ],
+ "admin.newsOptIn": [
+  "Абонирани за новини",
+  "Subscribed to news",
+  "Subscribed to news",
+  "Subscribed to news"
+ ],
+ "admin.signupsChart": [
+  "Регистрации по дни",
+  "Sign-ups per day",
+  "Sign-ups per day",
+  "Sign-ups per day"
+ ],
+ "admin.community": [
+  "Общност",
+  "Community",
+  "Community",
+  "Community"
+ ],
+ "admin.pinsActive": [
+  "Активни сигнали",
+  "Active reports",
+  "Active reports",
+  "Active reports"
+ ],
+ "admin.pins7": [
+  "Сигнали за 7 дни",
+  "Reports in 7 days",
+  "Reports in 7 days",
+  "Reports in 7 days"
+ ],
+ "admin.reportedOpen": [
+  "Докладвани за преглед",
+  "Flagged for review",
+  "Flagged for review",
+  "Flagged for review"
+ ],
+ "admin.comments7": [
+  "Коментари за 7 дни",
+  "Comments in 7 days",
+  "Comments in 7 days",
+  "Comments in 7 days"
+ ],
+ "admin.usage": [
+  "Използване",
+  "Usage",
+  "Usage",
+  "Usage"
+ ],
+ "admin.plans7": [
+  "Планове за 7 дни",
+  "Plans in 7 days",
+  "Plans in 7 days",
+  "Plans in 7 days"
+ ],
+ "admin.borderReports7": [
+  "Времена от границата за 7 дни",
+  "Border times in 7 days",
+  "Border times in 7 days",
+  "Border times in 7 days"
+ ],
+ "admin.pushDevices": [
+  "Устройства с известия",
+  "Devices with notifications",
+  "Devices with notifications",
+  "Devices with notifications"
+ ],
+ "admin.emails30": [
+  "Имейли за 30 дни",
+  "E-mails in 30 days",
+  "E-mails in 30 days",
+  "E-mails in 30 days"
+ ],
+ "admin.emailSent": [
+  "изпратени",
+  "sent",
+  "sent",
+  "sent"
+ ],
+ "admin.emailFailed": [
+  "неуспешни",
+  "failed",
+  "failed",
+  "failed"
+ ],
+ "admin.emailSkipped": [
+  "пропуснати",
+  "skipped",
+  "skipped",
+  "skipped"
+ ],
+ "admin.emailNotConfigured": [
+  "Resend не е настроен: имейли не се изпращат. Вижте docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md.",
+  "Resend is not set up: no e-mail is sent. See docs/EMAIL.md."
+ ],
+ "admin.search": [
+  "Търси по имейл или име",
+  "Search by e-mail or name",
+  "Search by e-mail or name",
+  "Search by e-mail or name"
+ ],
+ "admin.joined": [
+  "Регистриран",
+  "Joined",
+  "Joined",
+  "Joined"
+ ],
+ "admin.lastSeen": [
+  "Последно",
+  "Last seen",
+  "Last seen",
+  "Last seen"
+ ],
+ "admin.never": [
+  "никога",
+  "never",
+  "never",
+  "never"
+ ],
+ "admin.unverified": [
+  "непотвърден",
+  "unconfirmed",
+  "unconfirmed",
+  "unconfirmed"
+ ],
+ "admin.newsYes": [
+  "новини: да",
+  "news: yes",
+  "news: yes",
+  "news: yes"
+ ],
+ "admin.pinsCount": [
+  "сигнали: {n}",
+  "reports: {n}",
+  "reports: {n}",
+  "reports: {n}"
+ ],
+ "admin.prev": [
+  "Назад",
+  "Previous",
+  "Previous",
+  "Previous"
+ ],
+ "admin.next": [
+  "Напред",
+  "Next",
+  "Next",
+  "Next"
+ ],
+ "admin.pageOf": [
+  "Страница {page} от {pages} · {total} общо",
+  "Page {page} of {pages} · {total} total",
+  "Page {page} of {pages} · {total} total",
+  "Page {page} of {pages} · {total} total"
+ ],
+ "admin.details": [
+  "Подробности",
+  "Details",
+  "Details",
+  "Details"
+ ],
+ "admin.close": [
+  "Затвори",
+  "Close",
+  "Close",
+  "Close"
+ ],
+ "admin.counts": [
+  "Данни",
+  "Data",
+  "Data",
+  "Data"
+ ],
+ "admin.countFavorites": [
+  "Любими",
+  "Favourites",
+  "Favourites",
+  "Favourites"
+ ],
+ "admin.countHistory": [
+  "История",
+  "History",
+  "History",
+  "History"
+ ],
+ "admin.countVehicles": [
+  "Коли",
+  "Cars",
+  "Cars",
+  "Cars"
+ ],
+ "admin.countChecklists": [
+  "Чек листове",
+  "Checklists",
+  "Checklists",
+  "Checklists"
+ ],
+ "admin.countComments": [
+  "Коментари",
+  "Comments",
+  "Comments",
+  "Comments"
+ ],
+ "admin.countBorderReports": [
+  "Времена от границата",
+  "Border times",
+  "Border times",
+  "Border times"
+ ],
+ "admin.recentEmails": [
+  "Последни имейли",
+  "Recent e-mails",
+  "Recent e-mails",
+  "Recent e-mails"
+ ],
+ "admin.noEmails": [
+  "Няма изпратени имейли.",
+  "No e-mails sent.",
+  "No e-mails sent.",
+  "No e-mails sent."
+ ],
+ "admin.deleteUser": [
+  "Изтрий профила",
+  "Delete account",
+  "Delete account",
+  "Delete account"
+ ],
+ "admin.deletePosts": [
+  "Изтрий и сигналите и коментарите му",
+  "Also delete their reports and comments",
+  "Also delete their reports and comments",
+  "Also delete their reports and comments"
+ ],
+ "admin.deleteConfirm": [
+  "Да изтрия ли профила на {email}? Това не може да се върне.",
+  "Delete the account of {email}? This cannot be undone.",
+  "Delete the account of {email}? This cannot be undone.",
+  "Delete the account of {email}? This cannot be undone."
+ ],
+ "admin.deleted": [
+  "Профилът е изтрит.",
+  "The account was deleted.",
+  "The account was deleted.",
+  "The account was deleted."
+ ],
+ "admin.composeTitle": [
+  "Ново съобщение",
+  "New message",
+  "New message",
+  "New message"
+ ],
+ "admin.audience": [
+  "До кого",
+  "To whom",
+  "To whom",
+  "To whom"
+ ],
+ "admin.audienceNews": [
+  "Абонирани за новини ({n})",
+  "Subscribed to news ({n})",
+  "Subscribed to news ({n})",
+  "Subscribed to news ({n})"
+ ],
+ "admin.audienceService": [
+  "Всички потвърдени ({n}) – само за важни съобщения",
+  "Everyone confirmed ({n}) – important notices only",
+  "Everyone confirmed ({n}) – important notices only",
+  "Everyone confirmed ({n}) – important notices only"
+ ],
+ "admin.audienceServiceNote": [
+  "Без съгласие може да се пращат само важни съобщения за услугата (промяна на условията, прекъсване), не реклама.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing.",
+  "Without consent you may only send important service notices (changed terms, an outage), not marketing."
+ ],
+ "admin.subject": [
+  "Тема",
+  "Subject",
+  "Subject",
+  "Subject"
+ ],
+ "admin.body": [
+  "Текст (празен ред = нов абзац, {name} = името на човека)",
+  "Text (blank line = new paragraph, {name} = the reader's name)",
+  "Text (blank line = new paragraph, {name} = the reader's name)",
+  "Text (blank line = new paragraph, {name} = the reader's name)"
+ ],
+ "admin.buttonLabel": [
+  "Бутон: надпис (по желание)",
+  "Button label (optional)",
+  "Button label (optional)",
+  "Button label (optional)"
+ ],
+ "admin.buttonUrl": [
+  "Бутон: адрес https://…",
+  "Button address https://…",
+  "Button address https://…",
+  "Button address https://…"
+ ],
+ "admin.sendTest": [
+  "Изпрати тест до мен",
+  "Send a test to me",
+  "Send a test to me",
+  "Send a test to me"
+ ],
+ "admin.testSent": [
+  "Тестът е изпратен до {email}.",
+  "The test was sent to {email}.",
+  "The test was sent to {email}.",
+  "The test was sent to {email}."
+ ],
+ "admin.send": [
+  "Изпрати",
+  "Send",
+  "Send",
+  "Send"
+ ],
+ "admin.sendConfirm": [
+  "Да изпратя ли „{subject}“ до {n} души?",
+  "Send “{subject}” to {n} people?",
+  "Send “{subject}” to {n} people?",
+  "Send “{subject}” to {n} people?"
+ ],
+ "admin.sendStarted": [
+  "Изпращането започна. Броят се обновява в историята.",
+  "Sending has started. The counts update in the history.",
+  "Sending has started. The counts update in the history.",
+  "Sending has started. The counts update in the history."
+ ],
+ "admin.history": [
+  "История",
+  "History",
+  "History",
+  "History"
+ ],
+ "admin.noCampaigns": [
+  "Още няма изпратени съобщения.",
+  "No messages sent yet.",
+  "No messages sent yet.",
+  "No messages sent yet."
+ ],
+ "admin.campaignCounts": [
+  "{sent} от {total} изпратени · {failed} неуспешни",
+  "{sent} of {total} sent · {failed} failed",
+  "{sent} of {total} sent · {failed} failed",
+  "{sent} of {total} sent · {failed} failed"
+ ],
+ "admin.statusSending": [
+  "изпраща се",
+  "sending",
+  "sending",
+  "sending"
+ ],
+ "admin.statusDone": [
+  "готово",
+  "done",
+  "done",
+  "done"
+ ],
+ "admin.statusFailed": [
+  "неуспешно",
+  "failed",
+  "failed",
+  "failed"
+ ],
+ "admin.refresh": [
+  "Обнови",
+  "Refresh",
+  "Refresh",
+  "Refresh"
+ ],
+ "admin.filterReported": [
+  "Докладвани",
+  "Flagged",
+  "Flagged",
+  "Flagged"
+ ],
+ "admin.filterRecent": [
+  "Последни",
+  "Recent",
+  "Recent",
+  "Recent"
+ ],
+ "admin.filterHidden": [
+  "Скрити",
+  "Hidden",
+  "Hidden",
+  "Hidden"
+ ],
+ "admin.noPins": [
+  "Няма сигнали тук.",
+  "No reports here.",
+  "No reports here.",
+  "No reports here."
+ ],
+ "admin.reportsCount": [
+  "доклади: {n}",
+  "flags: {n}",
+  "flags: {n}",
+  "flags: {n}"
+ ],
+ "admin.hide": [
+  "Скрий",
+  "Hide",
+  "Hide",
+  "Hide"
+ ],
+ "admin.unhide": [
+  "Покажи отново",
+  "Show again",
+  "Show again",
+  "Show again"
+ ],
+ "admin.deletePin": [
+  "Изтрий",
+  "Delete",
+  "Delete",
+  "Delete"
+ ],
+ "admin.deletePinConfirm": [
+  "Да изтрия ли този сигнал завинаги?",
+  "Delete this report for good?",
+  "Delete this report for good?",
+  "Delete this report for good?"
+ ],
+ "admin.hiddenBadge": [
+  "скрит",
+  "hidden",
+  "hidden",
+  "hidden"
+ ],
+ "admin.expiredBadge": [
+  "изтекъл",
+  "expired",
+  "expired",
+  "expired"
+ ],
+ "admin.openOnMap": [
+  "На картата",
+  "On the map",
+  "On the map",
+  "On the map"
+ ],
+ "admin.anonymous": [
+  "без автор",
+  "no author",
+  "no author",
+  "no author"
+ ],
+ "admin.error": [
+  "Грешка: {error}",
+  "Error: {error}",
+  "Error: {error}",
+  "Error: {error}"
+ ],
+ "nav.admin": [
+  "Админ",
+  "Admin",
+  "Admin",
+  "Admin"
  ]
 }

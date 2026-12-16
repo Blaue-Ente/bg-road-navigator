@@ -28,9 +28,12 @@ export type PageKey =
   | "settings"
   | "profile"
   | "setup"
+  | "admin"
   | "planAi"
   | "login"
-  | "register";
+  | "register"
+  | "forgotPassword"
+  | "resetPassword";
 
 interface PageText {
   title: string;
@@ -107,6 +110,10 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
     noindex: true,
     text: (m) => ({ title: m.profilePage.msga5d9b9afd3, description: m.profilePage.msgb494b3b3d6 }),
   },
+  admin: {
+    noindex: true,
+    text: (m) => ({ title: m.admin.title }),
+  },
   setup: {
     noindex: true,
     text: (m) => ({ title: m.nav.services }),
@@ -122,6 +129,14 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   register: {
     noindex: true,
     text: (m) => ({ title: m.login.register, description: m.seo.loginDescription }),
+  },
+  forgotPassword: {
+    noindex: true,
+    text: (m) => ({ title: m.forgot.title, description: m.forgot.body }),
+  },
+  resetPassword: {
+    noindex: true,
+    text: (m) => ({ title: m.reset.title }),
   },
 };
 

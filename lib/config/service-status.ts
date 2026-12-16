@@ -1,6 +1,7 @@
 /**
  * Server-side service readiness flags (booleans only — never leak secrets).
  */
+import { adminEmails } from "@/lib/admin/admin-emails";
 
 import { aiConfig, aiSetup } from "@/lib/ai/provider";
 import { androidAssetLinks } from "@/lib/android/asset-links";
@@ -9,6 +10,7 @@ import { hereKey } from "@/lib/api-clients/here-traffic";
 import { routeStackConfig } from "@/lib/api-clients/routestack";
 import { tripadvisorKey } from "@/lib/api-clients/tripadvisor";
 import { isDatabaseConfigured } from "@/lib/db";
+import { emailConfigured } from "@/lib/email/send";
 import {
   OPERATOR_ENV,
   OPERATOR_OPTIONAL_ENV,
@@ -39,7 +41,9 @@ export type ServiceId =
   | "fuelo"
   | "app_url"
   | "operator"
-  | "android";
+  | "android"
+  | "email"
+  | "admin";
 
 export interface ServiceStatusItem {
   id: ServiceId;
@@ -225,6 +229,25 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
         "APPLE_CLIENT_SECRET",
         "APPLE_APP_BUNDLE_IDENTIFIER",
       ],
+    },
+    {
+      id: "email",
+      label: "Resend (e-mail)",
+      unlocks_bg: "Имейли за потвърждение, добре дошли и забравена парола",
+      configured: emailConfigured(),
+      cost: "freemium",
+      priority: "recommended",
+      signup_url: "https://resend.com/domains",
+      env_vars: ["RESEND_API_KEY", "RESEND_FROM"],
+    },
+    {
+      id: "admin",
+      label: "Admin panel",
+      unlocks_bg: "Админ панел /admin: абонати, имейли до потребителите, модерация (нужен е и drizzle/0013)",
+      configured: adminEmails().size > 0,
+      cost: "free",
+      priority: "recommended",
+      env_vars: ["ADMIN_EMAILS"],
     },
     {
       id: "app_url",

@@ -21,7 +21,8 @@ import { useOperatorMode } from "@/lib/hooks/useOperatorMode";
 import { productName } from "@/lib/constants/brand";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { signOut } from "@/lib/auth/sign-out";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { EmailVerifyNotice } from "@/components/auth/EmailVerifyNotice";
 
 export default function ProfilePage() {
   const m = useMessages();
@@ -54,6 +55,9 @@ export default function ProfilePage() {
         />
 
         <RequireAuth reason={m.profilePage.msg80b1a91f81}>
+          <Suspense fallback={null}>
+            <EmailVerifyNotice />
+          </Suspense>
           <WazeCard>
             <div className="flex items-start justify-between gap-3">
               <div>

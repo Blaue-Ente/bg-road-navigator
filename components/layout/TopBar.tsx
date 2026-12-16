@@ -36,6 +36,7 @@ export function TopBar({ user }: TopBarProps) {
     "/tips": m.nav.tips,
     "/profile": m.nav.profilePage,
     "/settings": m.nav.settings,
+    "/admin": m.admin.title,
     "/plan/ai": m.aiPlan.title,
     "/vignettes": m.nav.vignettes,
     "/privacy": m.legal.privacy,

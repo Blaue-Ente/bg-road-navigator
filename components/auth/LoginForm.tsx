@@ -89,6 +89,11 @@ export function LoginForm({ providers }: { providers: SocialProviderId[] }) {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
+          <p className="-mt-2 text-right text-sm">
+            <Link href="/forgot-password" className="text-[var(--waze-accent-text)] hover:underline">
+              {m.login.forgot}
+            </Link>
+          </p>
           {error && <p className="text-sm text-[var(--waze-danger)]">{error}</p>}
           <button
             type="submit"
