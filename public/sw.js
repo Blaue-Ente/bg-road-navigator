@@ -1,17 +1,50 @@
+const CACHE = "priberi-shell-v2";
 const SHELL = ["/", "/emergency", "/manifest.json"];
+
+// iOS refuses a page that a service worker serves from a redirected response
+// (for example a copy cached while an old address redirected here), so only
+// clean, successful, same-origin answers are kept.
+function cacheable(response) {
+  return response && response.ok && !response.redirected && response.type === "basic";
+}
+
+// A redirected answer rebuilt as a plain one, so Safari accepts it for a page.
+function clean(response) {
+  if (!response || !response.redirected) return response;
+  return response.blob().then(
+    (body) =>
+      new Response(body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      })
+  );
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open("bg-road-shell-v1")
-      .then((cache) => cache.addAll(SHELL))
-      .catch(() => undefined)
+      .open(CACHE)
+      .then((cache) =>
+        Promise.all(
+          SHELL.map((path) =>
+            fetch(path, { cache: "reload" })
+              .then((response) => (cacheable(response) ? cache.put(path, response) : undefined))
+              .catch(() => undefined)
+          )
+        )
+      )
   );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("message", (event) => {
@@ -69,20 +102,43 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
+  // React Server Component data changes with every deploy: never cache it.
+  if (url.searchParams.has("_rsc") || request.headers.get("RSC")) return;
 
+  // Build files have a hash in their name and never change: cache first.
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            if (cacheable(response)) {
+              const copy = response.clone();
+              caches.open(CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+      )
+    );
+    return;
+  }
+
+  const isPage = request.mode === "navigate";
   event.respondWith(
     fetch(request)
       .then((response) => {
-        const copy = response.clone();
-        caches
-          .open("bg-road-shell-v1")
-          .then((cache) => cache.put(request, copy));
+        if (cacheable(response)) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
         return response;
       })
       .catch(() =>
         caches
           .match(request)
-          .then((cached) => cached || caches.match("/emergency"))
+          .then((cached) => cached || (isPage ? caches.match("/") : undefined))
+          .then((cached) => cached || (isPage ? caches.match("/emergency") : undefined))
+          .then((cached) => (cached ? clean(cached) : Response.error()))
       )
   );
 });
