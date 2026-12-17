@@ -33,6 +33,7 @@ import {
   readNakordoniCache,
 } from "@/lib/nakordoni/cache-store";
 import { withTimeout } from "@/lib/server/with-timeout";
+import { scheduleLiveRefresh } from "@/lib/nakordoni/live-refresh";
 import { isCrossingLicensed } from "@/lib/nakordoni/markets";
 import { parseDayStats, parseForecast } from "@/lib/nakordoni/parse";
 import {
@@ -278,6 +279,8 @@ export async function fetchBorderStatus(
   // A slow source must not hold the whole page: answer with what is at hand
   // and say which one was late (see the X-Border-Timings header with ?debug=1).
   const slow = (name: string) => () => options.diagnostics?.push(`${name} timed out`);
+  // Reads come from the shared cache; a refresh, if due, runs after the response.
+  if (ppids.length > 0) scheduleLiveRefresh(now);
   const [liveQueues, hatarinfo, waits] = await Promise.all([
     withTimeout(fetchNakordoniQueues(now), SOURCE_TIMEOUT_MS, [], slow("nakordoni")),
     crossings.some((crossing) => isHatarinfoCrossingId(crossing.id))

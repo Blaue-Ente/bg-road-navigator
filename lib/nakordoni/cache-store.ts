@@ -97,6 +97,37 @@ export async function writeNakordoniCache(input: {
     });
 }
 
+/**
+ * Takes a shared slot for one server: true only when no other server took it in
+ * the last `intervalMs`, so every Vercel instance together calls at most once.
+ */
+export async function claimNakordoniSlot(
+  key: string,
+  intervalMs: number,
+  now: Date
+): Promise<boolean> {
+  if (!isDatabaseConfigured()) return false;
+  const db = getDb();
+  const expiresAt = new Date(now.getTime() + 2 * intervalMs);
+  const rows = await db
+    .insert(nakordoniCache)
+    .values({
+      cacheKey: key,
+      kind: "lock",
+      payload: {},
+      fetchedAt: now,
+      expiresAt,
+      observedAt: null,
+    })
+    .onConflictDoUpdate({
+      target: nakordoniCache.cacheKey,
+      set: { fetchedAt: now, expiresAt },
+      setWhere: lt(nakordoniCache.fetchedAt, new Date(now.getTime() - intervalMs)),
+    })
+    .returning({ key: nakordoniCache.cacheKey });
+  return rows.length > 0;
+}
+
 export async function readNakordoniBudget(day: string): Promise<{
   cheap: number;
   heavy: number;
