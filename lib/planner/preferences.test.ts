@@ -173,6 +173,15 @@ describe("departure and borders", () => {
     );
   });
 
+  it("leaves out a crossing that turns pets back, unless the driver picked it", () => {
+    expect(allowsBorder("vrashka-chuka", prefs({ with_pet: true }))).toBe(false);
+    expect(allowsBorder("bregovo", prefs({ with_pet: true }))).toBe(true);
+    expect(allowsBorder("vrashka-chuka", prefs({}))).toBe(true);
+    expect(
+      allowsBorder("vrashka-chuka", prefs({ with_pet: true, preferred_border: "vrashka-chuka" }))
+    ).toBe(true);
+  });
+
   it("drops an avoided border and keeps a preferred one chosen", () => {
     expect(allowsBorder("kalotina", prefs({ avoid_borders: ["kalotina"] }))).toBe(
       false

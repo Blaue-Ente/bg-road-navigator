@@ -743,7 +743,9 @@
     "total": "Total about {total} € (between {low} and {high} €)",
     "vignette": "{country} vignette: {count} × {days} days ({each} € each)",
     "bridgeBack": ", {back} coming back",
-    "bridgeFree": "free"
+    "bridgeFree": "free",
+    "tollsBoth": "{country} road toll: about {km} km of tolled motorway each way, {each} € each way × 2 (there and back)",
+    "vignetteStay": "{country} vignette: {count} × {days} days ({each} € each), for the whole stay"
   },
   "ledger": {
     "add": "Add an expense",

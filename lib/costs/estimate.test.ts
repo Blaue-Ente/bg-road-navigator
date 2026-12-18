@@ -87,6 +87,16 @@ describe("trip cost estimate", () => {
     expect(back.total_eur).toBeGreaterThan(oneWay.total_eur);
   });
 
+  it("covers the whole stay in the country the trip ends in", () => {
+    const returnAt = new Date("2027-01-15T06:00:00Z");
+    const passing = estimatePlanCosts(input({ returnAt }));
+    const staying = estimatePlanCosts(input({ returnAt, stayCountry: "BG" }));
+    const bgPassing = passing.lines.find((line) => line.id === "vignette" && line.country === "BG")!;
+    const bgStaying = staying.lines.find((line) => line.id === "vignette" && line.country === "BG")!;
+    expect(bgPassing.detail).toMatchObject({ count: 2, days: 1 });
+    expect(bgStaying.detail).toMatchObject({ count: 1, days: 30 });
+  });
+
   it("charges nights by rooms for the adults, and children eat less", () => {
     const family = estimatePlanCosts(input({ adults: 2, childrenAges: [9] }));
     const six = estimatePlanCosts(input({ adults: 4, childrenAges: [] }));

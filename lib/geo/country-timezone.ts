@@ -178,7 +178,34 @@ const ZONE_LABEL: Record<string, Localized> = {
   },
 };
 
+const COUNTRY_OF_ZONE: Record<string, string> = Object.fromEntries(
+  Object.entries(COUNTRY_TIME_ZONE).map(([code, zone]) => [zone, code])
+);
+
+/** "time in Bulgaria": a city name next to an arrival read as "you arrive in Sofia". */
+const COUNTRY_TIME: Localized = {
+  bg: "време в {country}",
+  en: "{country} time",
+  tr: "{country} saati",
+  ro: "ora din {country}",
+};
+
+function countryTimeLabel(timeZone: string, locale: Locale): string | null {
+  const code = COUNTRY_OF_ZONE[timeZone];
+  if (!code) return null;
+  try {
+    const name = new Intl.DisplayNames([locale], { type: "region" }).of(code);
+    if (!name || name === code) return null;
+    return pickText(locale, COUNTRY_TIME).replace("{country}", name);
+  } catch {
+    return null;
+  }
+}
+
+/** How a clock time's zone is named next to it: by country, e.g. "време в България". */
 export function timeZoneLabel(timeZone: string, locale: Locale = "bg"): string {
+  const byCountry = countryTimeLabel(timeZone, locale);
+  if (byCountry) return byCountry;
   const row = ZONE_LABEL[timeZone];
   if (row) return pickText(locale, row);
   if (locale === "bg")

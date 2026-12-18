@@ -745,7 +745,9 @@
     "total": "Toplam yaklaşık {total} € ({low} ile {high} € arası)",
     "vignette": "{country} vinyeti: {count} × {days} gün (her biri {each} €)",
     "bridgeBack": ", dönüşte {back}",
-    "bridgeFree": "ücretsiz"
+    "bridgeFree": "ücretsiz",
+    "tollsBoth": "{country} yol ücreti: her yönde yaklaşık {km} km ücretli otoyol, yön başına {each} € × 2 (gidiş-dönüş)",
+    "vignetteStay": "{country} vinyeti: {count} × {days} gün (her biri {each} €), tüm kalış için"
   },
   "ledger": {
     "add": "Harcama ekle",

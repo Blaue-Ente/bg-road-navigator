@@ -748,7 +748,9 @@
     "total": "Total circa {total} € (între {low} și {high} €)",
     "vignette": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare)",
     "bridgeBack": ", {back} la întors",
-    "bridgeFree": "gratuit"
+    "bridgeFree": "gratuit",
+    "tollsBoth": "Taxă de drum {country}: circa {km} km de autostradă cu taxă pe sens, {each} € pe sens × 2 (dus-întors)",
+    "vignetteStay": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare), pentru tot sejurul"
   },
   "ledger": {
     "add": "Adaugă o cheltuială",

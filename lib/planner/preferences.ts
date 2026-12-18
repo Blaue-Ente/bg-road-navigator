@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
 
 export const TripPreferencePatchSchema = z.object({
   fuel_stop: z.enum(["on_route", "detour"]).optional(),
@@ -295,5 +296,10 @@ export function allowsBorder(
   borderId: string,
   prefs: TripPreferences
 ): boolean {
-  return !prefs.avoid_borders.includes(borderId);
+  if (prefs.avoid_borders.includes(borderId)) return false;
+  if (prefs.with_pet && prefs.preferred_border !== borderId) {
+    const crossing = BORDER_CROSSINGS.find((row) => row.id === borderId);
+    if (crossing?.pet_entry === false) return false;
+  }
+  return true;
 }

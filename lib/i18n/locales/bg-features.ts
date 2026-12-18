@@ -244,8 +244,10 @@ export const bgFeatures = {
     shop: "Официален магазин за винетките: виж „Винетки“.",
     title: "Очаквани разходи",
     tolls: "Пътна такса {country}: около {km} км платена магистрала",
+    tollsBoth: "Пътна такса {country}: около {km} км платена магистрала в посока, {each} € в посока × 2 (отиване и връщане)",
     total: "Общо около {total} € (между {low} и {high} €)",
     vignette: "Винетка {country}: {count} × {days} дни ({each} € всяка)",
+    vignetteStay: "Винетка {country}: {count} × {days} дни ({each} € всяка), за целия престой",
   },
   crossing: {
     allCrossings: "Всички гранични пунктове",

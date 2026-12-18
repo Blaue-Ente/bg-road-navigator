@@ -22,14 +22,20 @@ export function costLineText(
         ? formatTemplate(m.costs.charge, { kwh: text("kwh"), price: text("eur_per_unit") })
         : formatTemplate(m.costs.fuel, { liters: text("liters"), price: text("eur_per_unit") });
     case "vignette":
-      return formatTemplate(m.costs.vignette, {
+      return formatTemplate(d.stay === 1 ? m.costs.vignetteStay : m.costs.vignette, {
         country,
         count: text("count"),
         days: text("days"),
         each: text("each_eur"),
       });
     case "tolls":
-      return formatTemplate(m.costs.tolls, { country, km: text("km") });
+      return Number(d.ways) === 2
+        ? formatTemplate(m.costs.tollsBoth, {
+            country,
+            km: text("km_each"),
+            each: text("each_eur"),
+          })
+        : formatTemplate(m.costs.tolls, { country, km: text("km") });
     case "bridge":
       return formatTemplate(m.costs.bridge, {
         out: Number(d.out_eur) > 0 ? `${text("out_eur")} €` : m.costs.bridgeFree,
