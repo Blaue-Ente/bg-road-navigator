@@ -341,7 +341,7 @@
     "unitPerLitre": "€/l",
     "unitPerKwh": "€/kWh",
     "estimateDisclaimer": "Estimate from average consumption and reference price — not an actual station price.",
-    "attributionFuelo": "Prices: Fuelo",
+    "attributionFuelo": "Data: Fuelo.net",
     "attributionNakordoni": "Data by nakordoni.eu",
     "eurSuffix": "€",
     "kwhec63": "€/kWh",
@@ -356,7 +356,9 @@
     "typeHvo": "HVO",
     "typeLpg": "LPG",
     "typePetrol95": "Petrol 95",
-    "typePetrol98": "Petrol 98+"
+    "typePetrol98": "Petrol 98+",
+    "approxNote": "Approximate prices; the pump may differ.",
+    "sourceFueloAgo": "Data: Fuelo.net · updated {hours} h ago"
   },
   "tripHeuristic": {
     "restTitle": "Rest break",

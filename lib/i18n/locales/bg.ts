@@ -82,7 +82,7 @@ const bgCore = {
     unitPerKwh: "€/кВтч",
     estimateDisclaimer:
       "Оценка по среден разход и референтна цена — не е реална цена на станция.",
-    attributionFuelo: "Данни: Fuelo",
+    attributionFuelo: "Данни: Fuelo.net",
     attributionNakordoni: "Data by nakordoni.eu",
     eurSuffix: "€",
   },

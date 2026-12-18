@@ -343,7 +343,7 @@
     "unitPerLitre": "€/l",
     "unitPerKwh": "€/kWh",
     "estimateDisclaimer": "Ortalama tüketim ve referans fiyata göre tahmin — istasyon fiyatı değil.",
-    "attributionFuelo": "Veri: Fuelo",
+    "attributionFuelo": "Veri: Fuelo.net",
     "attributionNakordoni": "Data by nakordoni.eu",
     "eurSuffix": "€",
     "kwhec63": "€/kWh",
@@ -358,7 +358,9 @@
     "typeHvo": "HVO",
     "typeLpg": "LPG",
     "typePetrol95": "Benzin 95",
-    "typePetrol98": "Benzin 98+"
+    "typePetrol98": "Benzin 98+",
+    "approxNote": "Yaklaşık fiyatlar; pompadaki fiyat farklı olabilir.",
+    "sourceFueloAgo": "Veri: Fuelo.net · {hours} sa önce güncellendi"
   },
   "tripHeuristic": {
     "restTitle": "Mola",

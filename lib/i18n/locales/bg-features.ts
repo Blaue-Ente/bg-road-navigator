@@ -357,11 +357,13 @@ export const bgFeatures = {
     title: "Забравена парола",
   },
   fuel: {
+    approxNote: "Ориентировъчни цени; на колонката може да се различават.",
     call: "Обади се",
     kwhec63: "€/kWh",
     navigate: "Навигирай",
     noPrices: "Няма данни за цени на тази станция.",
     priceFrom: "Цени от {source}, {time}",
+    sourceFueloAgo: "Данни: Fuelo.net · обновена преди {hours} ч",
     typeAdblue: "AdBlue",
     typeCng: "Метан (CNG)",
     typeDiesel: "Дизел",
