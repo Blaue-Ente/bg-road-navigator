@@ -3,7 +3,12 @@ import { countryCodeAtPoint } from "@/lib/geo/countries-along-route";
 import { haversineKm } from "@/lib/geo/haversine";
 import { fetchEcontrolPrices } from "@/lib/fuel-prices/e-control";
 import { fetchTankerkoenigPrices } from "@/lib/fuel-prices/tankerkoenig";
-import { fueloAllPrices, fueloStationPricesEnabled } from "@/lib/fuel-prices/fuelo-stations";
+import {
+  FUELO_LIST_RESERVE,
+  fueloAllPrices,
+  fueloHasQuota,
+  fueloStationPricesEnabled,
+} from "@/lib/fuel-prices/fuelo-stations";
 import { euroConverter } from "@/lib/fuel-prices/resolve";
 import type { KnownPrice, PriceFuel } from "@/lib/fuel-prices/types";
 import type { FuelStation } from "@/types/fuel.types";
@@ -143,6 +148,8 @@ export async function withFueloPrices(
   limit: number = FUELO_LIST_LOOKUPS
 ): Promise<FuelStation[]> {
   if (!fueloStationPricesEnabled() || stations.length === 0) return stations;
+  // The list is a nice-to-have: it leaves the last calls of the day to the planner.
+  if (!fueloHasQuota(FUELO_LIST_RESERVE)) return stations;
   const missing = stations
     .map((station, index) => ({ station, index }))
     .filter(({ station }) => station.prices.diesel == null && station.prices.petrol95 == null)

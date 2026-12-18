@@ -4,6 +4,7 @@ import { foodChainSpots, type FoodSpotDraft } from "@/lib/planner/food-spots";
 import { buildFuelAdvice, fillLiters } from "@/lib/fuel-prices/advice";
 import {
   isNamedPlace,
+  fillCostEur,
   pickPlace,
   pickSights,
   type AnnotatedPlace,
@@ -60,6 +61,12 @@ export function attachStops(input: {
         kinds: [energy],
         windowStartKm: Math.max(0, stop.distanceKm - FUEL_LOOKBACK_KM),
         windowEndKm: stop.distanceKm,
+        // "Cheapest within the detour": the lowest bill for a full tank wins.
+        costOf:
+          energy === "fuel" && input.preferences.fuel_stop === "detour"
+            ? (candidate) =>
+                fillCostEur(candidate, liters, input.vehicle.consumption_per_100)
+            : undefined,
       });
     }
 

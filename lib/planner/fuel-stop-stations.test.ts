@@ -37,3 +37,18 @@ describe("fuelStopStations", () => {
     ).toHaveLength(4);
   });
 });
+
+describe("fuelStopStations by fuel mode", () => {
+  it("prices more stations for the cheapest mode, only within the detour, never lorry depots", () => {
+    const places = [
+      ...Array.from({ length: 10 }, (_, i) => place(`s${i}`, 80 + i, i * 0.5)),
+      { ...place("truck", 95, 0.1), name: "Eurowag Truck Stop" },
+    ];
+    const ids = fuelStopStations(places, [{ kinds: ["fuel"], distanceKm: 100 }], {
+      perStop: 8,
+      maxDetourKm: 3,
+    });
+    expect(ids).not.toContain("truck");
+    expect(ids).toEqual(["s0", "s1", "s2", "s3", "s4", "s5", "s6"]);
+  });
+});

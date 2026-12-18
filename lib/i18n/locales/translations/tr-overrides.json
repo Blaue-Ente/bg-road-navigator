@@ -633,7 +633,11 @@
     "nightHint": "Değişimle: sürücü başına yaklaşık 7 saat, yaklaşık her 2,5 saatte bir değişim, diğerleri dinlenir.",
     "nightMode": "Geceleyin",
     "nightSleep": "Konaklayarak uyuyalım",
-    "nightSwap": "Geceleyin sürücü değiştirerek devam"
+    "nightSwap": "Geceleyin sürücü değiştirerek devam",
+    "fuelCheapest": "Yakındaki en ucuz",
+    "fuelCheapestHint": "Yoldan yaklaşık {km} km'ye kadar fiyatları karşılaştırıyor, sapma için yakıtı da hesaba katıyoruz.",
+    "fuelConvenient": "Yol üzerinde en kolay",
+    "fuelConvenientHint": "Yolun üzerinde veya dinlenme tesisinde bir istasyon, sapma yok."
   },
   "checklist": {
     "prep": "Yola hazırlık"

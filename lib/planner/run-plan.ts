@@ -18,7 +18,12 @@ import { hotspotsAlongRoute } from "@/lib/hotspots/along-route";
 import { loadHotspots } from "@/lib/hotspots/load";
 import { hotspotReason, hotspotWarnings } from "@/lib/hotspots/present";
 import { resolveStationPrice } from "@/lib/fuel-prices/resolve";
-import { FUELO_COUNTRIES, fueloStationPricesEnabled } from "@/lib/fuel-prices/fuelo-stations";
+import {
+  FUELO_COUNTRIES,
+  FUELO_PLAN_RESERVE,
+  fueloHasQuota,
+  fueloStationPricesEnabled,
+} from "@/lib/fuel-prices/fuelo-stations";
 import type { KnownPrice } from "@/lib/fuel-prices/types";
 import {
   nakordoniRowUsable,
@@ -88,11 +93,16 @@ import {
   lineLengthKm,
   pointAtDistance,
 } from "@/lib/planner/line";
-import { annotatePlaces, type AnnotatedPlace } from "@/lib/planner/pick-place";
+import {
+  annotatePlaces,
+  isTruckOnlyStation,
+  type AnnotatedPlace,
+} from "@/lib/planner/pick-place";
 import {
   allowsBorder,
   childAmenityTypes,
   costingFromPreferences,
+  detourLimitKm,
   drivingDayLimits,
   effectiveBreakEveryMin,
   healthDayLimitH,
@@ -120,11 +130,17 @@ import type { ProvidedRoadRoute } from "@/lib/api-clients/road-route";
 
 const ON_PATH_KM = 12;
 const MAX_VIA = 3;
-/** Price lookups per plan, and how many stations to try near each fuel stop. */
-const PRICE_LOOKUPS = 16;
-/** Fuelo stations asked per plan (two calls each, cached; Pro allows 2,000 calls a day). */
-const FUELO_LOOKUPS_PER_PLAN = 12;
-const PRICE_LOOKUPS_PER_STOP = 4;
+/**
+ * Price lookups per plan and stations tried near each fuel stop, by fuel mode.
+ * "on_route" (the handiest station) prices the few nearest ones; "detour" (the
+ * cheapest within the chosen detour) prices more so the cheapest can be found.
+ * A Fuelo station costs one metered price call (cached an hour, shared by every
+ * plan) plus a station lookup cached a week; Pro allows 2,000 calls a day.
+ */
+export const FUEL_LOOKUP_BUDGET = {
+  on_route: { perStop: 4, total: 16, fuelo: 12 },
+  detour: { perStop: 8, total: 32, fuelo: 24 },
+} as const;
 const FUEL_LOOKBACK_KM = 40;
 
 export interface TripPlanRequest {
@@ -578,7 +594,11 @@ export async function runTripPlan(input: TripPlanRequest) {
 
   const places = dedupeChargers([...corridor.places, ...chargers], chosenLine);
   const annotatedPlaces = annotatePlaces(chosenLine, roadKm, places);
-  const fuelStopCandidates = fuelStopStations(annotatedPlaces, merged);
+  const fuelBudget = FUEL_LOOKUP_BUDGET[prefs.fuel_stop];
+  const fuelStopCandidates = fuelStopStations(annotatedPlaces, merged, {
+    perStop: fuelBudget.perStop,
+    maxDetourKm: detourLimitKm(prefs),
+  });
   const [flagRows, reportRows, officialPrices] = await Promise.all([
     safeFlags(places.map((place) => place.id)),
     safeReports(
@@ -586,7 +606,7 @@ export async function runTripPlan(input: TripPlanRequest) {
       bulletinFuel,
       now
     ),
-    officialPricesFor(places, fuelStopCandidates, bulletinFuel, now),
+    officialPricesFor(places, fuelStopCandidates, bulletinFuel, now, fuelBudget),
   ]);
   const flags = aggregateFlags(flagRows, now);
   const reports = newestReport(reportRows);
@@ -839,9 +859,14 @@ export function fuelStopStations(
     lng: number;
     alongKm: number;
     detourKm: number;
+    name?: string;
+    brand?: string | null;
   }>,
-  merged: Array<{ kinds: string[]; distanceKm: number }>
+  merged: Array<{ kinds: string[]; distanceKm: number }>,
+  options: { perStop?: number; maxDetourKm?: number } = {}
 ): string[] {
+  const perStop = options.perStop ?? FUEL_LOOKUP_BUDGET.on_route.perStop;
+  const maxDetourKm = options.maxDetourKm ?? Infinity;
   const ids: string[] = [];
   const seen = new Set<string>();
   for (const stop of merged) {
@@ -851,10 +876,13 @@ export function fuelStopStations(
         (place) =>
           place.kind === "fuel" &&
           place.alongKm >= stop.distanceKm - FUEL_LOOKBACK_KM &&
-          place.alongKm <= stop.distanceKm
+          place.alongKm <= stop.distanceKm &&
+          // Stations the stop could never pick are not worth a metered call.
+          place.detourKm <= maxDetourKm &&
+          !isTruckOnlyStation({ name: place.name ?? "", brand: place.brand })
       )
       .sort((a, b) => a.detourKm - b.detourKm)
-      .slice(0, PRICE_LOOKUPS_PER_STOP);
+      .slice(0, perStop);
     for (const place of near) {
       if (seen.has(place.id)) continue;
       seen.add(place.id);
@@ -868,7 +896,8 @@ async function officialPricesFor(
   places: CorridorPlace[],
   stopStationIds: string[],
   fuel: "petrol" | "diesel" | null,
-  now: Date
+  now: Date,
+  budget: { total: number; fuelo: number } = FUEL_LOOKUP_BUDGET.on_route
 ): Promise<Map<string, KnownPrice>> {
   const found = new Map<string, KnownPrice>();
   if (!fuel) return found;
@@ -880,9 +909,10 @@ async function officialPricesFor(
     ...fuelPlaces.filter((place) => !wanted.has(place.id)),
   ];
   // AT and DE have free official lists. Elsewhere Fuelo Pro answers, but each
-  // station costs two metered calls, so only stations at planned stops are asked.
-  const fuelo = fueloStationPricesEnabled();
-  let fueloLeft = FUELO_LOOKUPS_PER_PLAN;
+  // station costs a metered call, so only stations at planned stops are asked.
+  // Below the day's reserve the plan uses country averages instead of Fuelo.
+  const fuelo = fueloStationPricesEnabled() && fueloHasQuota(FUELO_PLAN_RESERVE);
+  let fueloLeft = budget.fuelo;
   const candidates = ordered
     .filter((place) => {
       const country = countryCodeAtPoint(place.lng, place.lat);
@@ -892,7 +922,7 @@ async function officialPricesFor(
       fueloLeft -= 1;
       return true;
     })
-    .slice(0, PRICE_LOOKUPS);
+    .slice(0, budget.total);
   // Small batches keep the free price APIs (Tankerkönig, E-Control) within their rate limits.
   const looked: Array<readonly [string, KnownPrice] | null> = [];
   for (let i = 0; i < candidates.length; i += 4) {

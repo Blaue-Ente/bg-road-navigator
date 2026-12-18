@@ -631,7 +631,11 @@
     "nightHint": "With swapping: about 7 h of driving each, a swap about every 2.5 h, and the others rest.",
     "nightMode": "At night",
     "nightSleep": "Sleep at a hotel",
-    "nightSwap": "Keep going at night and swap drivers"
+    "nightSwap": "Keep going at night and swap drivers",
+    "fuelCheapest": "Cheapest nearby",
+    "fuelCheapestHint": "We compare prices up to about {km} km off the road and count the fuel for the detour too.",
+    "fuelConvenient": "Handiest on the road",
+    "fuelConvenientHint": "A station on the road itself or at a service area, no detours."
   },
   "checklist": {
     "prep": "Getting ready for the road"
