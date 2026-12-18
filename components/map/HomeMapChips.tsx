@@ -128,7 +128,8 @@ export function HomeMapChips({ className = "" }: { className?: string }) {
         <span aria-hidden className="w-4 shrink-0" />
       </div>
       {topBorders.some((border) => border.data_source === "nakordoni") ? (
-        <p className="pointer-events-auto mt-0.5 text-[10px] text-[var(--waze-text-muted)]">
+        // A backplate keeps the credit readable over any map style, light or dark.
+        <p className="pointer-events-auto mt-1 inline-block rounded-md border border-[var(--waze-border)] bg-[var(--waze-surface)] px-2 py-0.5 text-[10px] text-[var(--waze-text-secondary)] shadow-sm">
           {m.home.waitEstimateNote} ·{" "}
           <a
             href="https://nakordoni.eu/"
