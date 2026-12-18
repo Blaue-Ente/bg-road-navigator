@@ -10,7 +10,7 @@ import { preferenceBorderCrossings } from "@/lib/constants/preference-borders";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/locale";
 import type { BorderCrossing } from "@/lib/constants/border-crossings";
-import { childBreakCapMin, type TripPreferences } from "@/lib/planner/preferences";
+import { childBreakCapMin, detourLimitKm, type TripPreferences } from "@/lib/planner/preferences";
 import { formatTemplate } from "@/lib/i18n/format-template";
 
 export function PreferenceFields({
@@ -361,16 +361,23 @@ export function RouteStylePreferenceFields({
           <Choice
             name="fuel-stop"
             checked={value.fuel_stop === "on_route"}
-            label={m.prefs.onRoute}
+            label={m.prefs.fuelConvenient}
             onChange={() => patch({ fuel_stop: "on_route" })}
           />
           <Choice
             name="fuel-stop"
             checked={value.fuel_stop === "detour"}
-            label={m.prefs.detour}
+            label={m.prefs.fuelCheapest}
             onChange={() => patch({ fuel_stop: "detour" })}
           />
         </div>
+        <p className="mt-1.5 text-xs text-[var(--waze-text-muted)]">
+          {value.fuel_stop === "detour"
+            ? formatTemplate(m.prefs.fuelCheapestHint, {
+                km: String(detourLimitKm(value)),
+              })
+            : m.prefs.fuelConvenientHint}
+        </p>
         {value.fuel_stop === "detour" && (
           <RangeField
             id="max-detour"

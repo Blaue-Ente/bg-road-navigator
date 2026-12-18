@@ -94,12 +94,12 @@ describe("named stops", () => {
     expect(attachments[0]?.name).toBe("Евтина");
   });
 
-  it("prefers green over a closer yellow station inside the same detour budget", () => {
+  it("prefers the cheaper full tank over a closer dearer station inside the detour budget", () => {
     const vehicle = resolveVehicle({
       fuel_type: "diesel",
-      tank_capacity_liters: 8,
-      reserve: 0.4,
-      level: 0.5,
+      tank_capacity_liters: 50,
+      reserve: 0.2,
+      level: 0.3,
     });
     const places = pricedPair(line, {
       cheap: {

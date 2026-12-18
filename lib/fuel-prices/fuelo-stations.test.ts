@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   fueloAllPrices,
+  fueloHasQuota,
+  noteFueloHeaders,
+  resetFueloQuotaForTests,
   fueloNearbyUrl,
   fueloPriceCacheSec,
   fueloStationPrice,
@@ -99,5 +102,45 @@ describe("Fuelo station prices", () => {
     const all = await fueloAllPrices(point, { fetchImpl: fetchImpl as typeof fetch, env, toEuro: async () => null });
     expect(all).toEqual({ diesel: 1.55, petrol95: 1.49, lpg: null, observedAt: "2026-12-16T08:00:00Z" });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("Fuelo daily quota", () => {
+  const now = Date.parse("2026-12-18T12:00:00Z");
+  const reset = Date.parse("2026-12-19T00:00:00Z") / 1000;
+
+  it("is open until Fuelo has said anything", () => {
+    resetFueloQuotaForTests();
+    expect(fueloHasQuota(300, now)).toBe(true);
+  });
+
+  it("keeps a reserve from the remaining count Fuelo sends", () => {
+    resetFueloQuotaForTests();
+    noteFueloHeaders(
+      new Headers({ "X-RateLimit-Remaining": "250", "X-RateLimit-Reset": String(reset) }),
+      200,
+      now
+    );
+    expect(fueloHasQuota(300, now)).toBe(false);
+    expect(fueloHasQuota(100, now)).toBe(true);
+    // A new UTC day starts full again.
+    expect(fueloHasQuota(300, reset * 1000 + 1)).toBe(true);
+  });
+
+  it("backs off after a 429 for Retry-After, or until the reset when the day is spent", () => {
+    resetFueloQuotaForTests();
+    noteFueloHeaders(new Headers({ "Retry-After": "20" }), 429, now);
+    expect(fueloHasQuota(0, now + 10_000)).toBe(false);
+    expect(fueloHasQuota(0, now + 21_000)).toBe(true);
+
+    resetFueloQuotaForTests();
+    noteFueloHeaders(
+      new Headers({ "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": String(reset), "Retry-After": "60" }),
+      429,
+      now
+    );
+    expect(fueloHasQuota(0, now + 3_600_000)).toBe(false);
+    expect(fueloHasQuota(0, reset * 1000)).toBe(true);
+    resetFueloQuotaForTests();
   });
 });

@@ -4966,5 +4966,29 @@
   "Show panels",
   "Panelleri göster",
   "Arată panourile"
+ ],
+ "prefs.fuelConvenient": [
+  "Най-удобна по пътя",
+  "Handiest on the road",
+  "Yol üzerinde en kolay",
+  "Cea mai la îndemână pe drum"
+ ],
+ "prefs.fuelCheapest": [
+  "Най-изгодна наблизо",
+  "Cheapest nearby",
+  "Yakındaki en ucuz",
+  "Cea mai ieftină din apropiere"
+ ],
+ "prefs.fuelConvenientHint": [
+  "Станция на самия път или в зона за отдих, без отбивки.",
+  "A station on the road itself or at a service area, no detours.",
+  "Yolun üzerinde veya dinlenme tesisinde bir istasyon, sapma yok.",
+  "O stație chiar pe drum sau într-o zonă de servicii, fără ocoluri."
+ ],
+ "prefs.fuelCheapestHint": [
+  "Сравняваме цените до около {km} км встрани от пътя и броим и горивото за отбивката.",
+  "We compare prices up to about {km} km off the road and count the fuel for the detour too.",
+  "Yoldan yaklaşık {km} km'ye kadar fiyatları karşılaştırıyor, sapma için yakıtı da hesaba katıyoruz.",
+  "Comparăm prețurile până la aproximativ {km} km de drum și socotim și combustibilul pentru ocol."
  ]
 }

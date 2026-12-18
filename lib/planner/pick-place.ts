@@ -73,6 +73,12 @@ export function pickPlace(
     windowStartKm: number;
     windowEndKm: number;
     looseDetourKm?: number;
+    /**
+     * Fuel only: what filling up at a station costs in euro, the way there and
+     * back included, or null when its price is unknown. When given, the
+     * cheapest priced station wins and unpriced ones come after.
+     */
+    costOf?: (place: AnnotatedPlace) => number | null;
   }
 ): AnnotatedPlace | null {
   const limit = options.looseDetourKm ?? detourLimitKm(prefs);
@@ -88,10 +94,21 @@ export function pickPlace(
     .map((place) => ({ place, score: scorePlace(place, prefs) }));
   const fuelOnly =
     options.kinds.length > 0 && options.kinds.every((kind) => kind === "fuel");
+  const costOf = fuelOnly ? options.costOf : undefined;
   ranked.sort((a, b) => {
-    let cmp = fuelOnly
-      ? compareFuelStops(a.place, a.score, b.place, b.score)
-      : b.score - a.score;
+    let cmp = 0;
+    if (costOf) {
+      const aCost = costOf(a.place);
+      const bCost = costOf(b.place);
+      if ((aCost == null) !== (bCost == null)) return aCost == null ? 1 : -1;
+      // Cents decide; within a cent the handier station wins.
+      if (aCost != null && bCost != null) cmp = Math.round((aCost - bCost) * 100);
+    }
+    if (cmp === 0) {
+      cmp = fuelOnly
+        ? compareFuelStops(a.place, a.score, b.place, b.score)
+        : b.score - a.score;
+    }
     if (cmp === 0) cmp = a.place.id.localeCompare(b.place.id);
     return cmp;
   });
@@ -134,4 +151,18 @@ function scorePlace(place: AnnotatedPlace, prefs: TripPreferences): number {
   if (place.savingsEur != null) score += place.savingsEur * 4;
   score -= place.detourKm;
   return score;
+}
+
+/**
+ * Euro to fill `liters` at a station `detourKm` off the road, counting the fuel
+ * burnt driving there and back at the same price. Null without a price.
+ */
+export function fillCostEur(
+  place: { priceAmount: number | null; detourKm: number },
+  liters: number,
+  consumptionPer100: number
+): number | null {
+  if (place.priceAmount == null || liters <= 0) return null;
+  const detourLiters = (2 * Math.max(0, place.detourKm) * Math.max(0, consumptionPer100)) / 100;
+  return place.priceAmount * (liters + detourLiters);
 }

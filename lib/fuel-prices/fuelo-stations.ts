@@ -123,6 +123,60 @@ function nearestStation(
   return best?.station ?? null;
 }
 
+/**
+ * What Fuelo last said about the account's day (`X-RateLimit-Remaining` /
+ * `X-RateLimit-Reset`) and any 429 back-off. Kept per server: the header is
+ * the account's real count, so one answer tells every caller how much is left.
+ */
+interface QuotaState {
+  remaining: number | null;
+  resetAtMs: number | null;
+  pausedUntilMs: number;
+}
+
+const quota: QuotaState = { remaining: null, resetAtMs: null, pausedUntilMs: 0 };
+
+/** Calls kept back for the planner: the station list stops below this. */
+export const FUELO_LIST_RESERVE = 300;
+/** The planner stops asking Fuelo below this many calls left today. */
+export const FUELO_PLAN_RESERVE = 100;
+
+export function noteFueloHeaders(headers: Headers, status: number, nowMs: number = Date.now()): void {
+  const remaining = Number(headers.get("x-ratelimit-remaining"));
+  const reset = Number(headers.get("x-ratelimit-reset"));
+  if (headers.has("x-ratelimit-remaining") && Number.isFinite(remaining)) {
+    quota.remaining = remaining;
+    quota.resetAtMs = Number.isFinite(reset) && reset > 0 ? reset * 1000 : null;
+  }
+  if (status === 429) {
+    const retry = Number(headers.get("retry-after"));
+    const waitMs = Number.isFinite(retry) && retry > 0 ? retry * 1000 : 60_000;
+    // A daily quota answer (remaining 0) waits for the reset, a minute limit for Retry-After.
+    quota.pausedUntilMs =
+      quota.remaining === 0 && quota.resetAtMs ? quota.resetAtMs : nowMs + waitMs;
+  }
+}
+
+/** True while Fuelo may still be asked with `reserve` calls kept back. */
+export function fueloHasQuota(reserve: number, nowMs: number = Date.now()): boolean {
+  if (nowMs < quota.pausedUntilMs) return false;
+  if (quota.remaining == null) return true;
+  // After the UTC reset the last count is stale: a new day starts full.
+  if (quota.resetAtMs != null && nowMs >= quota.resetAtMs) return true;
+  return quota.remaining > reserve;
+}
+
+/** For tests and `/api/config/status`-like views; never holds a key. */
+export function fueloQuotaSnapshot(): Readonly<QuotaState> {
+  return { ...quota };
+}
+
+export function resetFueloQuotaForTests(): void {
+  quota.remaining = null;
+  quota.resetAtMs = null;
+  quota.pausedUntilMs = 0;
+}
+
 export interface FueloDeps {
   fetchImpl?: typeof fetch;
   env?: Env;
@@ -142,6 +196,7 @@ async function getJson(
       signal: AbortSignal.timeout(10_000),
       next: { revalidate, tags: ["fuelo-station"] },
     });
+    noteFueloHeaders(response.headers, response.status);
     if (!response.ok) {
       if (response.status === 403 || response.status === 429) {
         console.warn(`[fuelo] ${response.status} on ${new URL(url).pathname}`);

@@ -636,7 +636,11 @@
     "nightHint": "Cu schimbare: cam 7 h la volan pe șofer, schimb la aproximativ 2,5 h, ceilalți se odihnesc.",
     "nightMode": "Noaptea",
     "nightSleep": "Dormim la hotel",
-    "nightSwap": "Continuăm noaptea cu schimbarea șoferilor"
+    "nightSwap": "Continuăm noaptea cu schimbarea șoferilor",
+    "fuelCheapest": "Cea mai ieftină din apropiere",
+    "fuelCheapestHint": "Comparăm prețurile până la aproximativ {km} km de drum și socotim și combustibilul pentru ocol.",
+    "fuelConvenient": "Cea mai la îndemână pe drum",
+    "fuelConvenientHint": "O stație chiar pe drum sau într-o zonă de servicii, fără ocoluri."
   },
   "checklist": {
     "prep": "Pregătirea pentru drum"
