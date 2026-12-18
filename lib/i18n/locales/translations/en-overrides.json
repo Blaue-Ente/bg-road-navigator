@@ -616,7 +616,8 @@
     "free": "Free flow",
     "heavy": "Heavy",
     "slow": "Slow",
-    "title": "Traffic flow"
+    "title": "Traffic flow",
+    "limited": "Today's traffic data allowance is used up. Roads will be coloured again tomorrow."
   },
   "prefs": {
     "breakCapped": "With a young child, breaks are at most every {minutes} min, even if you chose longer.",

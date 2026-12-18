@@ -2,19 +2,22 @@ import type { NextConfig } from "next";
 import { SECURITY_HEADERS } from "./lib/server/security-headers";
 
 /**
- * The traffic-flow tiles are fetched by the browser, so their key ends up in the
- * page whatever it is called. Accept the plain name too, then expose it under the
- * NEXT_PUBLIC_ one the client code reads. Keep this key domain-restricted at TomTom.
+ * Traffic-flow tiles come through our own route (/api/traffic/flow), so the
+ * TomTom key stays on the server. The page only learns whether the layer
+ * exists: NEXT_PUBLIC_TRAFFIC_FLOW is "1" when any tiles key is set.
  */
-const tilesKey = (
-  process.env.NEXT_PUBLIC_TOMTOM_TILES_KEY ||
-  process.env.NEXT_TOMTOM_TILES_KEY ||
-  ""
-).trim();
+const flowOn = Boolean(
+  (
+    process.env.TOMTOM_TILES_KEY ||
+    process.env.NEXT_PUBLIC_TOMTOM_TILES_KEY ||
+    process.env.NEXT_TOMTOM_TILES_KEY ||
+    ""
+  ).trim()
+);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  env: tilesKey ? { NEXT_PUBLIC_TOMTOM_TILES_KEY: tilesKey } : {},
+  env: { NEXT_PUBLIC_TRAFFIC_FLOW: flowOn ? "1" : "" },
   allowedDevOrigins: ["127.0.0.1"],
   images: {
     remotePatterns: [
