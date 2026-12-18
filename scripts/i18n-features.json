@@ -4990,5 +4990,17 @@
   "We compare prices up to about {km} km off the road and count the fuel for the detour too.",
   "Yoldan yaklaşık {km} km'ye kadar fiyatları karşılaştırıyor, sapma için yakıtı da hesaba katıyoruz.",
   "Comparăm prețurile până la aproximativ {km} km de drum și socotim și combustibilul pentru ocol."
+ ],
+ "fuel.sourceFueloAgo": [
+  "Данни: Fuelo.net · обновена преди {hours} ч",
+  "Data: Fuelo.net · updated {hours} h ago",
+  "Veri: Fuelo.net · {hours} sa önce güncellendi",
+  "Date: Fuelo.net · actualizat acum {hours} h"
+ ],
+ "fuel.approxNote": [
+  "Ориентировъчни цени; на колонката може да се различават.",
+  "Approximate prices; the pump may differ.",
+  "Yaklaşık fiyatlar; pompadaki fiyat farklı olabilir.",
+  "Prețuri orientative; la pompă pot diferi."
  ]
 }

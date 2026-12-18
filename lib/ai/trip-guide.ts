@@ -127,6 +127,8 @@ export const TripGuideInputSchema = z.object({
     )
     .max(14)
     .default([]),
+  /** Where quoted fuel prices come from; a listed source must be named in the text. */
+  price_sources: z.array(Text(40)).max(4).default([]),
   /** A rough estimate of what the trip costs, from the plan's own engine. */
   costs: z
     .object({
@@ -229,6 +231,7 @@ const SYSTEM = `You write the trip plan for a family driving across Europe. It w
 Rules:
 - Write plain words in the answer language. Never copy field names or English technical words into the text: not "verdict", "scenic", "via", "stops", "route", "optional", and never side markers of a rest area such as "(L)" or "(P)". Say "the station is recommended", "a more interesting road", "the place you asked to pass through".
 - Use ONLY the facts in the user JSON. Never invent a hotel, restaurant, price, rating, review, opening hour or road condition. A town or area named in the facts is fine.
+- Price sources: when "price_sources" lists "Fuelo.net" and you give a fuel price (a station's price, a country average or the fuel cost), name the source in that section in plain words, for example "according to Fuelo.net" in the answer language, and say the prices are approximate.
 - "title": short, with the route and the date, for example "Berlin to Bugun, 19-20 December".
 - "intro": 2 to 4 sentences: distance, driving time, how many days, who is travelling and the one thing that shapes this trip most.
 - "sections": 6 to 10 sections of flowing text (2 to 5 sentences each, no bullet lists, no markdown). Cover, in this order where the facts allow: the first day (leaving time, the legs, where the first break falls and why), each further day, the border crossing (the expected wait and what to bring), the weather that matters, fuel (name the planned stations and their prices, say which to prefer or skip using "verdict"), food and breaks (use food_spots with their times when they fit; the ones with "chosen" true are the meals the driver planned, so name them as the meal stops; say why for THIS group: children's ages, a pet, number of adults, how long since the last break), vignettes and tolls, and what to keep an eye on (use "warnings"). Use real times and kilometres from the facts. Name stops by their place and town.

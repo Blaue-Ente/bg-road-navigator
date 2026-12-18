@@ -346,7 +346,7 @@
     "unitPerLitre": "€/l",
     "unitPerKwh": "€/kWh",
     "estimateDisclaimer": "Estimare după consum mediu și preț de referință — nu este prețul de la stație.",
-    "attributionFuelo": "Date: Fuelo",
+    "attributionFuelo": "Date: Fuelo.net",
     "attributionNakordoni": "Data by nakordoni.eu",
     "eurSuffix": "€",
     "kwhec63": "€/kWh",
@@ -361,7 +361,9 @@
     "typeHvo": "HVO",
     "typeLpg": "GPL",
     "typePetrol95": "Benzină 95",
-    "typePetrol98": "Benzină 98+"
+    "typePetrol98": "Benzină 98+",
+    "approxNote": "Prețuri orientative; la pompă pot diferi.",
+    "sourceFueloAgo": "Date: Fuelo.net · actualizat acum {hours} h"
   },
   "tripHeuristic": {
     "restTitle": "Pauză",

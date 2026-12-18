@@ -90,6 +90,7 @@ describe("locale catalogs", () => {
     const hits: string[] = [];
     const allowBrandAttribution = new Set([
       "fuel.attributionFuelo",
+      "fuel.sourceFueloAgo",
       "fuel.attributionNakordoni",
     ]);
     for (const [path, value] of Object.entries(flatten(en))) {

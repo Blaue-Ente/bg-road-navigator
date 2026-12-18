@@ -1,5 +1,6 @@
 "use client";
 
+import { SourceCredit } from "@/components/fuel/SourceCredit";
 import { useState } from "react";
 import Link from "next/link";
 import { Star } from "lucide-react";
@@ -388,7 +389,8 @@ function PriceLine({
         )}
         {stop.price_source_label_bg && (
           <p className="text-xs text-[var(--waze-text-muted)]">
-            {stop.price_source_label_bg}
+            <SourceCredit text={stop.price_source_label_bg} />
+            {stop.price?.source === "fuelo" ? ` · ${m.fuel.approxNote}` : null}
           </p>
         )}
       </div>

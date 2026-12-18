@@ -1,5 +1,6 @@
 "use client";
 
+import { SourceCredit } from "@/components/fuel/SourceCredit";
 import { MapPin } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -643,7 +644,7 @@ function PlanFuelAveragesSection({ plan }: { plan: TripPlannerResult }) {
                   {row.price_eur_per_l != null && row.week_label_bg && (
                     <p className="text-xs text-[var(--waze-text-muted)]">
                       {m.sheet.fuelWeek} {row.week_label_bg} ·{" "}
-                      {row.source_label_bg}
+                      <SourceCredit text={row.source_label_bg} />
                     </p>
                   )}
                 </li>

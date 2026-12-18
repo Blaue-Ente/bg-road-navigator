@@ -114,7 +114,13 @@ export function stationSourceLabel(input: {
   if (input.source === "e-control") return "E-Control";
   if (input.source === "tankerkoenig") return "Tankerkönig";
   if (input.source === "nakordoni") return "nakordoni.eu";
-  if (input.source === "fuelo") return "Fuelo";
+  if (input.source === "fuelo") {
+    const fuelo = catalog(locale).fuel;
+    const age = communityHours(input.observedAt, input.now);
+    return age == null
+      ? fuelo.attributionFuelo
+      : formatTemplate(fuelo.sourceFueloAgo, { hours: String(age) });
+  }
   const hours = communityHours(input.observedAt, input.now);
   if (hours == null) return f.sourceCommunity;
   return formatTemplate(f.sourceCommunityAgo, { hours: String(hours) });

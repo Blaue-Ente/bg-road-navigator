@@ -4,6 +4,7 @@ import { Clock, Phone } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { FavoritePlaceButton } from "@/components/favorites/FavoritePlaceButton";
 import { NavigateButtons } from "@/components/ui/NavigateButtons";
+import { SourceCredit } from "@/components/fuel/SourceCredit";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { localeTag } from "@/lib/i18n/locale";
 import type { FuelStation } from "@/types/fuel.types";
@@ -17,7 +18,7 @@ const SOURCE_LABEL = {
   tankerkoenig: "Tankerk\u00f6nig",
   "e-control": "E-Control",
   nakordoni: "Nakordoni",
-  fuelo: "Fuelo",
+  fuelo: "Fuelo.net",
 } as const;
 
 export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
@@ -123,10 +124,13 @@ export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
           </div>
           {station.price_source ? (
             <p className="mt-1 text-xs text-[var(--waze-text-secondary)]">
-              {formatTemplate(m.fuel.priceFrom, {
-                source: SOURCE_LABEL[station.price_source],
-                time: observed ?? "",
-              }).replace(/,\s*$/, "")}
+              <SourceCredit
+                text={formatTemplate(m.fuel.priceFrom, {
+                  source: SOURCE_LABEL[station.price_source],
+                  time: observed ?? "",
+                }).replace(/,\s*$/, "")}
+              />
+              {station.price_source === "fuelo" ? ` · ${m.fuel.approxNote}` : null}
             </p>
           ) : null}
         </div>

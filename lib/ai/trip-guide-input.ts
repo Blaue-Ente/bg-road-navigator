@@ -18,6 +18,20 @@ function clock(iso: string): string {
   }).format(date);
 }
 
+/**
+ * Sources of the fuel prices the text may quote. Fuelo must be named next to
+ * its prices; Nakordoni prices never reach the model at all.
+ */
+export function priceSources(plan: {
+  stops: Array<{ price: { source: string } | null }>;
+  fuel_averages?: Array<{ source: string | null }>;
+}): string[] {
+  const fromFuelo =
+    plan.stops.some((stop) => stop.price?.source === "fuelo") ||
+    (plan.fuel_averages ?? []).some((row) => row.source === "fuelo");
+  return fromFuelo ? ["Fuelo.net"] : [];
+}
+
 export function stopFacts(stop: PlanStop): string[] {
   const facts: string[] = [];
   if (stop.reason) facts.push(stop.reason.slice(0, 160));
@@ -28,6 +42,8 @@ export function stopFacts(stop: PlanStop): string[] {
   // No price for the station itself: the country average is the price to expect.
   else if (stop.average_label_bg && !fromNakordoni) facts.push(`no station price; ${stop.average_label_bg}`.slice(0, 160));
   if (stop.price_delta_label_bg && !fromNakordoni) facts.push(stop.price_delta_label_bg.slice(0, 160));
+  // Fuelo allows its price in the text only with the source named (approval of 2026-12-18).
+  if (stop.price_label_bg && stop.price?.source === "fuelo") facts.push("station price source: Fuelo.net");
   for (const flag of stop.flags.slice(0, 3)) {
     facts.push(`drivers flagged: ${flag.flag}`);
   }
@@ -210,6 +226,7 @@ export function guideInputFromPlan(
       .slice(0, 8)
       .map((line) => line.slice(0, 220)),
     days,
+    price_sources: priceSources(plan),
     costs: plan.costs
       ? {
           round_trip: plan.costs.round_trip,
