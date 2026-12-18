@@ -423,6 +423,8 @@ function liveRowToQueue(
     wait_min?: number;
     queue_now?: number;
     wait_status?: string;
+    waitMin?: number | null;
+    queueNow?: number | null;
   };
   const crossingByPpid = Object.fromEntries(
     Object.entries(NAKORDONI_BY_CROSSING).map(([id, cfg]) => [cfg.ppid, id])
@@ -430,61 +432,34 @@ function liveRowToQueue(
   return {
     ppid,
     crossingId: crossingByPpid[ppid] ?? ppid,
-    waitMinutes: Math.round(record.wait_min ?? 0),
-    queueLength: Math.round(record.queue_now ?? 0),
+    waitMinutes: Math.round(record.wait_min ?? record.waitMin ?? 0),
+    queueLength: Math.round(record.queue_now ?? record.queueNow ?? 0),
     status: record.wait_status,
     updatedAt: fetchedAt.toISOString(),
   };
 }
 
-const LIVE_CACHE_MAX_AGE_MS = NAKORDONI_RESPONSE_CACHE_MS;
-
-/** Cache-first live queues; at most one throttled multi call on miss. */
+/**
+ * Live queues from the shared cache only. Page views never call Nakordoni:
+ * `scheduleLiveRefresh` (lib/nakordoni/live-refresh.ts) refreshes the rows at
+ * most once per interval for every server, inside the daily budget.
+ */
 export async function fetchNakordoniQueues(
   now = new Date()
 ): Promise<NakordoniQueueData[]> {
+  if (!isDatabaseConfigured()) return [];
   const ppids = [...NAKORDONI_PPIDS];
-  const keys = ppids.map((ppid) => `live:${ppid}`);
-  let fromDb: NakordoniQueueData[] = [];
-  if (isDatabaseConfigured() && keys.length > 0) {
-    try {
-      const rows = await readNakordoniCache(keys);
-      const freshBefore = now.getTime() - LIVE_CACHE_MAX_AGE_MS;
-      fromDb = rows
-        .filter(
-          (row) =>
-            row.fetchedAt.getTime() >= freshBefore &&
-            nakordoniRowUsable(row, now)
-        )
-        .map((row) => {
-          const ppid = row.key.slice("live:".length);
-          return liveRowToQueue(ppid, row.payload, row.fetchedAt);
-        })
-        .filter((row): row is NakordoniQueueData => row != null);
-    } catch {
-      fromDb = [];
-    }
+  try {
+    const rows = await readNakordoniCache(ppids.map((ppid) => `live:${ppid}`));
+    return rows
+      .filter((row) => nakordoniRowUsable(row, now))
+      .map((row) =>
+        liveRowToQueue(row.key.slice("live:".length), row.payload, row.observedAt ?? row.fetchedAt)
+      )
+      .filter((row): row is NakordoniQueueData => row != null);
+  } catch {
+    return [];
   }
-
-  const have = new Set(fromDb.map((row) => row.ppid));
-  const missing = ppids.filter((ppid) => !have.has(ppid));
-  if (missing.length === 0 && fromDb.length > 0) {
-    return fromDb;
-  }
-
-  const ppidList = missing.length > 0 ? missing.join(",") : ppids.join(",");
-  const path = `/api/v1/data/multi?ppids=${ppidList}&include=queue&lang=bg`;
-  const payload = await nakordoniMeteredFetch(path);
-  if (!payload.ok || !payload.json) {
-    return fromDb;
-  }
-  const live = mapMultiPayload(
-    payload.json as NakordoniMultiResponse,
-    now.toISOString()
-  );
-  const merged = new Map(fromDb.map((row) => [row.ppid, row]));
-  for (const row of live) merged.set(row.ppid, row);
-  return [...merged.values()];
 }
 
 export async function fetchNakordoniQueue(
@@ -492,39 +467,6 @@ export async function fetchNakordoniQueue(
 ): Promise<NakordoniQueueData | null> {
   const ppid = getNakordoniPpid(crossingId);
   if (!ppid) return null;
-
-  const now = new Date();
-  if (isDatabaseConfigured()) {
-    try {
-      const rows = await readNakordoniCache([`live:${ppid}`]);
-      const row = rows[0];
-      if (
-        row &&
-        row.fetchedAt.getTime() >= now.getTime() - LIVE_CACHE_MAX_AGE_MS &&
-        nakordoniRowUsable(row, now)
-      ) {
-        return liveRowToQueue(ppid, row.payload, row.fetchedAt);
-      }
-    } catch {
-      // fall through to live
-    }
-  }
-
-  const path = `/api/v1/data/queue?ppid=${ppid}&lang=bg`;
-  const payload = await nakordoniMeteredFetch(path);
-  if (!payload.ok || !payload.json) return null;
-
-  const body = payload.json as NakordoniQueueResponse;
-  if (!body?.ok || !body.data) return null;
-
-  const { waitMinutes, queueLength, status } = extractWait(body.data);
-
-  return {
-    ppid,
-    crossingId,
-    waitMinutes,
-    queueLength,
-    status,
-    updatedAt: now.toISOString(),
-  };
+  const rows = await fetchNakordoniQueues();
+  return rows.find((row) => row.ppid === ppid) ?? null;
 }

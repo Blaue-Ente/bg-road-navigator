@@ -206,7 +206,7 @@ async function licensedPpids(
   return filterLicensedPpids(listed, origins);
 }
 
-async function fetchOne(
+export async function fetchOne(
   call: PlannedRefresh,
   now: Date,
   get: (path: string) => Promise<NakordoniCallResult>,
