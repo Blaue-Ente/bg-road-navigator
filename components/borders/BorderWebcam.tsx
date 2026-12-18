@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import type { BorderWebcamFeed } from "@/types/border.types";
 import { isAllowedHttpsUrl, stripHtml } from "@/lib/geo/escape-html";
 import { Camera } from "lucide-react";
+import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
+import { officialCameraLink } from "@/lib/constants/border-official-links";
 
 const WINDY_HOSTS = ["webcams.windy.com", "windy.com"] as const;
 
@@ -14,12 +16,15 @@ interface BorderWebcamProps {
   crossingId: string;
   label: string;
   nakordoniUrl?: string;
+  /** "BG - RS" style pair; looked up from the Bulgarian table when left out. */
+  countryPair?: string;
 }
 
 export function BorderWebcam({
   crossingId,
   label,
   nakordoniUrl,
+  countryPair,
 }: BorderWebcamProps) {
   const m = useMessages();
   const cameraTitle = formatTemplate(m.bordersUi.cameraTitle, { name: label });
@@ -57,6 +62,13 @@ export function BorderWebcam({
   }, [feed?.image_url]);
 
   const livePageUrl = feed?.nakordoni_url ?? nakordoniUrl ?? null;
+  const pair =
+    countryPair ??
+    BORDER_CROSSINGS.find((c) => c.id === crossingId)?.country_pair ??
+    "";
+  const cameraLink = pair
+    ? officialCameraLink({ id: crossingId, country_pair: pair })
+    : null;
   const playerUrl =
     feed?.player_url && isAllowedHttpsUrl(feed.player_url, WINDY_HOSTS)
       ? feed.player_url
@@ -103,17 +115,27 @@ export function BorderWebcam({
         strokeWidth={2}
         aria-hidden
       />
-      <p className="text-sm text-[var(--waze-text)]">{liveCameraLine}</p>
-      {livePageUrl ? (
+      {cameraLink ? (
+        <>
+          <p className="text-sm text-[var(--waze-text)]">{liveCameraLine}</p>
+          <a
+            href={cameraLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tap="border-live"
+            className="inline-flex min-h-11 items-center rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
+          >{m.borders.officialCameras}</a>
+        </>
+      ) : (
+        <p className="text-sm text-[var(--waze-text-secondary)]">{m.borders.noCamera}</p>
+      )}
+      {livePageUrl && (
         <a
           href={livePageUrl}
           target="_blank"
           rel="noopener noreferrer"
-          data-tap="border-live"
-          className="inline-flex min-h-11 items-center rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
-        >{m.borders.msga9c0e3df40}</a>
-      ) : (
-        <p className="text-xs text-[var(--waze-text-secondary)]">{m.borders.msg9989398777}</p>
+          className="inline-flex min-h-11 items-center text-xs text-[var(--waze-accent-text)] underline"
+        >{m.borders.nakordoniQueue}</a>
       )}
       {feed?.attribution && (
         <p className="text-xs text-[var(--waze-text-secondary)]">
@@ -145,7 +167,7 @@ function WebcamFooter({
             rel="noopener noreferrer"
             data-tap="border-live"
             className="inline-flex min-h-11 items-center text-blue-200 hover:text-blue-100"
-          >{m.borders.msg4ad10631ba}</a>
+          >{m.borders.nakordoniQueue}</a>
         )}
         {feed?.windy_url && (
           <a

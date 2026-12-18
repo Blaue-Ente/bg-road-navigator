@@ -47,7 +47,10 @@
   },
   "borders": {
     "asOf": "la ora {time}, ora Bulgariei",
-    "quietWindow": "Cel mai liniștit între {from}:00 și {to}:00 - circa {minutes} min"
+    "quietWindow": "Cel mai liniștit între {from}:00 și {to}:00 - circa {minutes} min",
+    "nakordoniQueue": "Coada pe nakordoni.eu",
+    "noCamera": "Nu există cameră publică pentru acest punct",
+    "officialCameras": "Camerele punctului (site oficial)"
   },
   "localeOffer": {
     "keepBulgarian": "Rămâi la bulgară"

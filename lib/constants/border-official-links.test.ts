@@ -116,3 +116,19 @@ describe("camera links for Croatian and Hungarian crossings", () => {
     expect(huRs.map((link) => link.kind)).toEqual(["cameras", "camerasHu"]);
   });
 });
+
+describe("officialCameraLink", () => {
+  it("gives the Serbian police cameras for a Bulgaria–Serbia post", async () => {
+    const { officialCameraLink: pick, RS_BORDER_CAMERAS_URL: rs } = await import(
+      "./border-official-links"
+    );
+    expect(pick({ id: "kalotina", country_pair: "BG - RS" })?.href).toBe(rs);
+  });
+
+  it("gives nothing where no authority publishes cameras", async () => {
+    const { officialCameraLink: pick } = await import("./border-official-links");
+    expect(pick({ id: "kapitan-andreevo", country_pair: "BG - TR" })).toBeNull();
+    expect(pick({ id: "gyueshevo", country_pair: "BG - MK" })).toBeNull();
+    expect(pick({ id: "danube-bridge-ruse", country_pair: "BG - RO" })).toBeNull();
+  });
+});

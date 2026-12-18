@@ -43,7 +43,10 @@
   },
   "borders": {
     "asOf": "as of {time} Sofia time",
-    "quietWindow": "Quietest between {from}:00 and {to}:00 - about {minutes} min"
+    "quietWindow": "Quietest between {from}:00 and {to}:00 - about {minutes} min",
+    "nakordoniQueue": "Queue on nakordoni.eu",
+    "noCamera": "No public camera for this crossing",
+    "officialCameras": "Crossing cameras (official site)"
   },
   "localeOffer": {
     "keepBulgarian": "Keep Bulgarian"
