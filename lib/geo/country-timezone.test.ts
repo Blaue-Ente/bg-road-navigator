@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { timeZoneLabel, timeZoneLabelBg } from "@/lib/geo/country-timezone";
 
 describe("timeZoneLabel", () => {
-  it("keeps Bulgarian labels via timeZoneLabelBg", () => {
-    expect(timeZoneLabelBg("Europe/Belgrade")).toBe("Белград");
-    expect(timeZoneLabel("Europe/Belgrade", "bg")).toBe("Белград");
+  it("names the zone by country, not by a city the driver may not pass", () => {
+    expect(timeZoneLabel("Europe/Sofia", "bg")).toBe("време в България");
+    expect(timeZoneLabelBg("Europe/Belgrade")).toBe("време в Сърбия");
   });
 
-  it("returns localized city names", () => {
-    expect(timeZoneLabel("Europe/Belgrade", "tr")).toBe("Belgrad");
-    expect(timeZoneLabel("Europe/Vienna", "en")).toBe("Vienna");
-    expect(timeZoneLabel("Europe/Bucharest", "ro")).toBe("București");
+  it("is localized", () => {
+    expect(timeZoneLabel("Europe/Vienna", "en")).toBe("Austria time");
+    expect(timeZoneLabel("Europe/Belgrade", "tr")).toBe("Sırbistan saati");
+    expect(timeZoneLabel("Europe/Bucharest", "ro")).toBe("ora din România");
   });
 
   it("falls back to catalog local time label", () => {

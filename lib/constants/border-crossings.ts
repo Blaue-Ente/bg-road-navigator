@@ -28,6 +28,12 @@ export function noBorderControl(crossing: Pick<BorderCrossing, "country_pair">):
 export interface BorderCrossing {
   /** A small post: shown and offered as an alternative, but the planner prefers main crossings. */
   minor?: boolean;
+  /**
+   * false: drivers report pets are not let through here (no border vet on
+   * duty), even where an old EU list still names the post. A trip with a pet
+   * through it gets a warning; the crossing is not taken away.
+   */
+  pet_entry?: boolean;
   id: string;
   name_bg: string;
   name_en: string;
@@ -300,6 +306,8 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
   {
     id: "vrashka-chuka",
     minor: true,
+    // A driver reported on 2026-12-18 that pets are turned back here (no vet on duty).
+    pet_entry: false,
     name_bg: "Връшка чука",
     name_en: "Vrashka Chuka",
     country_pair: "BG - RS",

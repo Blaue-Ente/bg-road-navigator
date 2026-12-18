@@ -204,12 +204,12 @@ function OfficialBorderLinks({
           data-tap={
             link.kind === "bulletin"
               ? "border-link-bulletin"
-              : link.kind === "cameras"
+              : link.kind.startsWith("cameras")
                 ? "border-link-cameras"
                 : undefined
           }
           className={`block text-sm text-[var(--waze-accent-text)] underline ${
-            link.kind === "bulletin" || link.kind === "cameras"
+            link.kind === "bulletin" || link.kind.startsWith("cameras")
               ? "min-h-11 py-3"
               : "py-2"
           }`}

@@ -302,6 +302,13 @@ function danubeDirection(input: AssembleInput): "BG_RO" | "RO_BG" | null {
   return null;
 }
 
+/** The country of the route's last point: where the driver stays. */
+function stayCountryOf(input: AssembleInput): string | null {
+  const coords = input.geometry.coordinates as Array<[number, number]>;
+  const last = coords[coords.length - 1];
+  return last ? input.countryAt(last[0], last[1]) : null;
+}
+
 /** The trip's rough cost, from the route's countries, the stops and who travels. */
 function planCosts(
   input: AssembleInput,
@@ -342,6 +349,7 @@ function planCosts(
         ? prefs.children_ages
         : [6]
       : [],
+    stayCountry: stayCountryOf(input),
     departAt: input.departAt,
     returnAt: input.returnAt ?? null,
     borderId,

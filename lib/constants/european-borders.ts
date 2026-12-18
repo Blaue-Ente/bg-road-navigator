@@ -137,11 +137,12 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
   },
   {
     id: "batrovci",
-    name_bg: "Батровци — Безка",
-    name_en: "Batrovci — Bezka",
+    // Bajakovo (HR) – Batrovci (RS): the A3/A1 motorway crossing.
+    name_bg: "Баяково — Батровци",
+    name_en: "Bajakovo — Batrovci",
     country_pair: "HR - RS",
     region: "balkans",
-    coords: { lng: 19.071, lat: 45.045 },
+    coords: { lng: 19.1, lat: 45.047 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 10 && h <= 18 ? 40 : 20
@@ -155,12 +156,14 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     vehicle_codes: ["car","truck"],
   },
   {
+    // Tovarnik (HR) – Šid (RS) on the old road, north of the motorway. The id
+    // stays "bajakovo" so preferences saved under it keep working.
     id: "bajakovo",
-    name_bg: "Баяково — Шид",
-    name_en: "Bajakovo — Sid",
+    name_bg: "Товарник — Шид",
+    name_en: "Tovarnik — Šid",
     country_pair: "HR - RS",
     region: "balkans",
-    coords: { lng: 19.228, lat: 45.044 },
+    coords: { lng: 19.168, lat: 45.163 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 11 && h <= 19 ? 35 : 18
@@ -168,7 +171,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     working_hours: "00:00 - 24:00",
     accepted_documents: [],
     vehicle_types_allowed: [],
-    notes_bg: "Алтернатива на Батровци — по-бърз за Загреб.",
+    notes_bg: "Стар път, алтернатива на магистралата при опашка на Баяково.",
     notes: EUROPEAN_BORDER_NOTES["bajakovo"],
     document_codes: ["id_card","passport"],
     vehicle_codes: ["car","truck"],

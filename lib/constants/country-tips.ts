@@ -228,10 +228,10 @@ export const COUNTRY_TIPS: CountryTip[] = [
       ro: "Rovinietă și taxe de tunel",
     },
     {
-      bg: "В Австрия е нужна винетка (цифровата е свързана с номера). Някои тунели и планински участъци се плащат отделно.",
-      en: "Austria needs a vignette (the digital one is tied to your plate). Some tunnels and mountain sections are paid separately.",
-      tr: "Avusturya'da vinyet gerekir (dijital olan plakaya bağlıdır). Bazı tüneller ve dağ kesimleri ayrıca ücretlidir.",
-      ro: "Austria cere rovinietă (cea digitală este legată de număr). Unele tuneluri și sectoare montane se plătesc separat.",
+      bg: "В Австрия е нужна винетка (цифровата е свързана с номера). Купена онлайн от частно лице, цифровата важи от 18-ия ден след покупката, затова я купете поне 3 седмици преди пътуването или вземете стикер на бензиностанция. Някои тунели и планински участъци се плащат отделно.",
+      en: "Austria needs a vignette (the digital one is tied to your plate). Bought online by a private person, the digital one is valid only from the 18th day after purchase, so buy it at least 3 weeks ahead or get a sticker at a filling station. Some tunnels and mountain sections are paid separately.",
+      tr: "Avusturya'da vinyet gerekir (dijital olan plakaya bağlıdır). Bireysel olarak internetten alınan dijital vinyet satın alımdan sonraki 18. günden itibaren geçerlidir; en az 3 hafta önce alın veya benzin istasyonundan etiket alın. Bazı tüneller ve dağ kesimleri ayrıca ücretlidir.",
+      ro: "Austria cere rovinietă (cea digitală este legată de număr). Cumpărată online de o persoană fizică, cea digitală este valabilă abia din a 18-a zi după cumpărare, deci cumpărați-o cu cel puțin 3 săptămâni înainte sau luați un autocolant de la benzinărie. Unele tuneluri și sectoare montane se plătesc separat.",
     },
   ),
   tip(

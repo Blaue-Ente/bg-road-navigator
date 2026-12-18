@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyPreferredBorder } from "@/lib/planner/borders";
 import {
   allowsBorder,
+  petCrossingRisk,
   costingFromPreferences,
   DEFAULT_TRIP_PREFERENCES,
   detourLimitKm,
@@ -171,6 +172,13 @@ describe("departure and borders", () => {
     expect(resolveDeparture(saved, undefined, now).toISOString()).toBe(
       "2026-11-16T06:00:00.000Z"
     );
+  });
+
+  it("flags a crossing that may turn pets back, only on a trip with a pet", () => {
+    expect(petCrossingRisk("vrashka-chuka", prefs({ with_pet: true }))).toBe(true);
+    expect(petCrossingRisk("bregovo", prefs({ with_pet: true }))).toBe(false);
+    expect(petCrossingRisk("vrashka-chuka", prefs({}))).toBe(false);
+    expect(allowsBorder("vrashka-chuka", prefs({ with_pet: true }))).toBe(true);
   });
 
   it("drops an avoided border and keeps a preferred one chosen", () => {

@@ -69,6 +69,11 @@ export interface CostInput {
   departAt: Date;
   returnAt: Date | null;
   borderId: string | null;
+  /**
+   * The country the trip ends in. On a round trip the car is driven there for
+   * the whole stay, so its vignette covers every day, never one pass each way.
+   */
+  stayCountry?: string | null;
   /** Which way the outward trip crosses the Danube; null when unknown (taken as BG → RO). */
   bridgeDirection?: "BG_RO" | "RO_BG" | null;
 }
@@ -162,14 +167,22 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
     const products = VIGNETTES[code];
     if (!products || km < MIN_COUNTRY_KM) continue;
     const passDays = overnightCountries.has(code) ? 2 : 1;
-    const choice = vignetteChoice({ products, spanDays: roundTrip ? spanDays : passDays, passDays, roundTrip });
+    const staysHere = roundTrip && input.stayCountry === code;
+    const choice = staysHere
+      ? vignetteChoice({ products, spanDays, passDays: spanDays, roundTrip: false })
+      : vignetteChoice({ products, spanDays: roundTrip ? spanDays : passDays, passDays, roundTrip });
     lines.push({
       id: "vignette",
       country: code,
       eur: round(choice.total, 2),
       low: round(choice.total, 2),
       high: round(choice.total * 1.05, 2),
-      detail: { days: choice.days, count: choice.count, each_eur: round(choice.each, 2) },
+      detail: {
+        days: choice.days,
+        count: choice.count,
+        each_eur: round(choice.each, 2),
+        stay: staysHere ? 1 : 0,
+      },
     });
   }
 
@@ -186,7 +199,13 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
       eur: round(eurTotal, 1),
       low: round(eurTotal * 0.8, 1),
       high: round(eurTotal * 1.25, 1),
-      detail: { km: round(tolledKm), eur_per_km: rate },
+      detail: {
+        km: round(tolledKm),
+        eur_per_km: rate,
+        ways,
+        km_each: round(tolledKm / ways),
+        each_eur: round(eurTotal / ways, 1),
+      },
     });
   }
 
