@@ -28,8 +28,14 @@ describe("official border links", () => {
         label_bg: OFFICIAL_LINK_LABELS.cameras.bg,
         label: OFFICIAL_LINK_LABELS.cameras,
       },
+      {
+        kind: "camerasHu",
+        href: "https://www.police.hu/en/content/border-crossing",
+        label_bg: OFFICIAL_LINK_LABELS.camerasHu.bg,
+        label: OFFICIAL_LINK_LABELS.camerasHu,
+      },
     ]);
-    expect(links[0]?.href).toBe("https://www.mup.gov.rs/wps/portal/sr/kamere");
+    expect(links[0]?.href).toBe("https://www.mup.gov.rs/wps/portal/sr/kamer%D0%B5/");
   });
 
   it("gives a Bulgarian crossing the bulletin and, on the Serbian side, the cameras", () => {
@@ -99,5 +105,14 @@ describe("official border links", () => {
     expect(crossingIdForHatarinfoName("Kübekháza - Rabe (Rábé)")).toBe(
       "kubehaza"
     );
+  });
+});
+
+describe("camera links for Croatian and Hungarian crossings", () => {
+  it("adds HAK for a Croatian side and the Hungarian police for a Hungarian side", () => {
+    const hrRs = officialLinksForCrossing({ id: "batrovci", country_pair: "HR - RS" });
+    expect(hrRs.map((link) => link.kind)).toEqual(["cameras", "camerasHr"]);
+    const huRs = officialLinksForCrossing({ id: "horgos", country_pair: "HU - RS" });
+    expect(huRs.map((link) => link.kind)).toEqual(["cameras", "camerasHu"]);
   });
 });

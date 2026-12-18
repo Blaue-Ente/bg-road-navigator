@@ -10,8 +10,15 @@ import {
   HATARINFO_ATTRIBUTION_TEXT_BG,
 } from "@/lib/i18n/locales/border-official-urls";
 
+// The page name ends in a Cyrillic "е" (%D0%B5); the Latin spelling "kamere" opens nothing.
 export const RS_BORDER_CAMERAS_URL =
-  "https://www.mup.gov.rs/wps/portal/sr/kamere";
+  "https://www.mup.gov.rs/wps/portal/sr/kamer%D0%B5/";
+
+/** Croatian Auto Club (HAK): border-crossing cameras. */
+export const HR_BORDER_CAMERAS_URL = "https://m.hak.hr/kamera.asp?g=2";
+
+/** Hungarian Police: border-crossing waits and cameras. */
+export const HU_BORDER_CAMERAS_URL = "https://www.police.hu/en/content/border-crossing";
 
 export { BG_BORDER_BULLETIN_URL } from "@/lib/i18n/locales/border-official-urls";
 
@@ -161,10 +168,22 @@ export const OFFICIAL_LINK_LABELS = {
     tr: "Canlı trafik",
     ro: "Trafic online",
   },
-} satisfies Record<"cameras" | "bulletin" | "romania", Localized>;
+  camerasHr: {
+    bg: "Камери в Хърватия (HAK)",
+    en: "Croatian cameras (HAK)",
+    tr: "Hırvatistan kameraları (HAK)",
+    ro: "Camere în Croația (HAK)",
+  },
+  camerasHu: {
+    bg: "Унгарска полиция: граници",
+    en: "Hungarian Police: borders",
+    tr: "Macaristan Polisi: sınırlar",
+    ro: "Poliția Ungariei: frontiere",
+  },
+} satisfies Record<OfficialBorderLink["kind"], Localized>;
 
 export interface OfficialBorderLink {
-  kind: "cameras" | "bulletin" | "romania";
+  kind: "cameras" | "bulletin" | "romania" | "camerasHr" | "camerasHu";
   href: string;
   label_bg: string;
   label: Localized;
@@ -274,6 +293,14 @@ export function officialLinksForCrossing(crossing: {
   }
   if (sides.includes("RO")) {
     links.push(linkRecord("romania", RO_BORDER_TRAFFIC_URL));
+  }
+  // Only external Schengen borders have checks worth a camera (not HR–HU or HR–SI).
+  const outside = (codes: string[]) => sides.some((side) => codes.includes(side));
+  if (sides.includes("HR") && outside(["RS", "BA", "ME"])) {
+    links.push(linkRecord("camerasHr", HR_BORDER_CAMERAS_URL));
+  }
+  if (sides.includes("HU") && outside(["RS", "UA"])) {
+    links.push(linkRecord("camerasHu", HU_BORDER_CAMERAS_URL));
   }
   return links;
 }

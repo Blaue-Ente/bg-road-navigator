@@ -83,10 +83,10 @@ const VIGNETTE_ROWS: Omit<
     official_url: "https://shop.asfinag.at/",
     link_role: "shop",
     notes: {
-      bg: "Дигитална или стикер винетка + GO-Box за тежък трафик.",
-      en: "Digital or sticker vignette plus GO-Box for heavy traffic.",
-      tr: "Dijital veya yapışkan vinyet; ağır trafik için GO-Box.",
-      ro: "Vignetă digitală sau autocolant plus GO-Box pentru trafic greu.",
+      bg: "Дигитална или стикер винетка + GO-Box за тежък трафик. Дигиталната, купена онлайн от частно лице, важи от 18-ия ден след покупката (право на отказ); стикерът от бензиностанция важи веднага.",
+      en: "Digital or sticker vignette plus GO-Box for heavy traffic. A digital one bought online by a private person is valid from the 18th day after purchase (right of withdrawal); a sticker from a filling station is valid at once.",
+      tr: "Dijital veya yapışkan vinyet; ağır trafik için GO-Box. Bireysel olarak internetten alınan dijital vinyet satın alımdan sonraki 18. günden itibaren geçerlidir (cayma hakkı); benzin istasyonundan alınan etiket hemen geçerlidir.",
+      ro: "Vignetă digitală sau autocolant plus GO-Box pentru trafic greu. Cea digitală cumpărată online de o persoană fizică este valabilă din a 18-a zi după cumpărare (drept de retragere); autocolantul de la benzinărie este valabil imediat.",
     },
   },
   {
