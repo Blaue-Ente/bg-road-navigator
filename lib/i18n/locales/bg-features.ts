@@ -192,6 +192,9 @@ export const bgFeatures = {
     unsure: "Нямаше сигнал през част от времето, затова проверете числото.",
   },
   borders: {
+    nakordoniQueue: "Опашка на nakordoni.eu",
+    noCamera: "За този пункт няма публична камера",
+    officialCameras: "Камери на пункта (официален сайт)",
     quietWindow: "Най-тихо между {from}:00 и {to}:00 — около {minutes} мин",
   },
   brand: {

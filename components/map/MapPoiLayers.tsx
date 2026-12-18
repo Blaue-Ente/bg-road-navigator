@@ -18,6 +18,7 @@ import {
   restAreaName,
 } from "@/lib/constants/rest-areas";
 import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
+import { officialCameraLink } from "@/lib/constants/border-official-links";
 
 const DEFAULT_BBOX = { w: 22.0, s: 41.0, e: 29.0, n: 44.5 };
 /** Below this zoom the view is too wide for a useful station search. */
@@ -171,7 +172,7 @@ export function MapPoiLayers({ map }: { map: Map | null }) {
   const cameraPoints = useMemo(
     () =>
       BORDER_CROSSINGS.filter(
-        (c) => c.webcam_urls?.length || c.nakordoni_ppid
+        (c) => c.webcam_urls?.length || officialCameraLink(c)
       ).map((crossing) => ({
         id: `cam-${crossing.id}`,
         lng: crossing.coords.lng,

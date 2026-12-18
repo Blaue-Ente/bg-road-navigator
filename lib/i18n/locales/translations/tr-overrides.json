@@ -45,7 +45,10 @@
   },
   "borders": {
     "asOf": "Bulgaristan saatiyle {time}",
-    "quietWindow": "{from}:00 ile {to}:00 arası en sakin - yaklaşık {minutes} dk"
+    "quietWindow": "{from}:00 ile {to}:00 arası en sakin - yaklaşık {minutes} dk",
+    "nakordoniQueue": "nakordoni.eu'da kuyruk",
+    "noCamera": "Bu kapı için herkese açık kamera yok",
+    "officialCameras": "Kapı kameraları (resmî site)"
   },
   "localeOffer": {
     "keepBulgarian": "Bulgarca'da kal"

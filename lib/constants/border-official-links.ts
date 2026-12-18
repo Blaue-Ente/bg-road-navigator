@@ -304,3 +304,18 @@ export function officialLinksForCrossing(crossing: {
   }
   return links;
 }
+/**
+ * The official camera page for a crossing (Serbian MUP, Croatian HAK, Hungarian
+ * Police), or null when no authority on either side publishes one. Nakordoni's
+ * checkpoint page is a queue page, never offered as the camera.
+ */
+export function officialCameraLink(crossing: {
+  id: string;
+  country_pair: string;
+}): OfficialBorderLink | null {
+  return (
+    officialLinksForCrossing(crossing).find((link) =>
+      link.kind.startsWith("cameras")
+    ) ?? null
+  );
+}

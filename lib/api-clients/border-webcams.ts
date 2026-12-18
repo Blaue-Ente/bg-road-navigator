@@ -54,7 +54,7 @@ export async function getBorderWebcam(
       windyUrl: null,
       source: "nakordoni",
       attribution:
-        'Queues and cameras: <a href="https://nakordoni.eu/" target="_blank" rel="noopener noreferrer">nakordoni.eu</a>',
+        'Queues: <a href="https://nakordoni.eu/" target="_blank" rel="noopener noreferrer">nakordoni.eu</a>',
     };
   }
 

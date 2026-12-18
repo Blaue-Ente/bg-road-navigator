@@ -3293,6 +3293,24 @@
   "{from}:00 ile {to}:00 arası en sakin - yaklaşık {minutes} dk",
   "Cel mai liniștit între {from}:00 și {to}:00 - circa {minutes} min"
  ],
+ "borders.officialCameras": [
+  "Камери на пункта (официален сайт)",
+  "Crossing cameras (official site)",
+  "Kapı kameraları (resmî site)",
+  "Camerele punctului (site oficial)"
+ ],
+ "borders.noCamera": [
+  "За този пункт няма публична камера",
+  "No public camera for this crossing",
+  "Bu kapı için herkese açık kamera yok",
+  "Nu există cameră publică pentru acest punct"
+ ],
+ "borders.nakordoniQueue": [
+  "Опашка на nakordoni.eu",
+  "Queue on nakordoni.eu",
+  "nakordoni.eu'da kuyruk",
+  "Coada pe nakordoni.eu"
+ ],
  "home.waitEstimateNote": [
   "Чакането е оценка, провери на място",
   "Waits are estimates, check on site",
