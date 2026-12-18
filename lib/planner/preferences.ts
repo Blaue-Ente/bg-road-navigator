@@ -296,10 +296,11 @@ export function allowsBorder(
   borderId: string,
   prefs: TripPreferences
 ): boolean {
-  if (prefs.avoid_borders.includes(borderId)) return false;
-  if (prefs.with_pet && prefs.preferred_border !== borderId) {
-    const crossing = BORDER_CROSSINGS.find((row) => row.id === borderId);
-    if (crossing?.pet_entry === false) return false;
-  }
-  return true;
+  return !prefs.avoid_borders.includes(borderId);
+}
+
+/** True when a trip with a pet uses a crossing drivers say turns pets back. */
+export function petCrossingRisk(borderId: string | null, prefs: TripPreferences): boolean {
+  if (!borderId || !prefs.with_pet) return false;
+  return BORDER_CROSSINGS.find((row) => row.id === borderId)?.pet_entry === false;
 }

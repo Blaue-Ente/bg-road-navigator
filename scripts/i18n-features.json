@@ -2933,6 +2933,12 @@
   "Sadece bu",
   "Doar asta"
  ],
+ "planner.warnings.petCrossing": [
+  "С домашен любимец: на {name} може да има проблем при преминаване (шофьори съобщават, че няма ветеринарен контрол). Проверете предварително или изберете друг пункт.",
+  "With a pet: {name} may cause trouble at the crossing (drivers report no border vet). Check before you go or choose another crossing.",
+  "Evcil hayvanla: {name} geçişinde sorun çıkabilir (sürücüler veteriner kontrolü olmadığını bildiriyor). Önceden kontrol edin veya başka bir kapı seçin.",
+  "Cu animal de companie: la {name} pot apărea probleme la trecere (șoferii spun că nu există control veterinar). Verificați dinainte sau alegeți alt punct."
+ ],
  "planner.warnings.sleepShort": [
   "Сънят в нощувката е около {hours} ч. За добро възстановяване е най-добре 8 часа; под 6 часа не се препоръчва.",
   "Sleep at the overnight stop is about {hours} h. For good recovery 8 hours is best; under 6 hours is not advised.",

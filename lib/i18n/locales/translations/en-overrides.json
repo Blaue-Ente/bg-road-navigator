@@ -172,7 +172,8 @@
       "longDay": "One day is about {hours} h of driving, above the advised {limit} h. Plan extra breaks and swap drivers.",
       "nightAlone": "The start is at night with one driver. That is not advised: find a second driver or leave in the morning.",
       "nightSwap": "The start is in the evening or at night: drivers swap after about 5–6 hours, and a longer rest is planned by day.",
-      "sleepShort": "Sleep at the overnight stop is about {hours} h. For good recovery 8 hours is best; under 6 hours is not advised."
+      "sleepShort": "Sleep at the overnight stop is about {hours} h. For good recovery 8 hours is best; under 6 hours is not advised.",
+      "petCrossing": "With a pet: {name} may cause trouble at the crossing (drivers report no border vet). Check before you go or choose another crossing."
     }
   },
   "api": {

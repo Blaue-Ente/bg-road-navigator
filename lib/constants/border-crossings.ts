@@ -30,8 +30,8 @@ export interface BorderCrossing {
   minor?: boolean;
   /**
    * false: drivers report pets are not let through here (no border vet on
-   * duty), even where an old EU list still names the post. The planner then
-   * leaves it out for a trip with a pet unless the driver picks it.
+   * duty), even where an old EU list still names the post. A trip with a pet
+   * through it gets a warning; the crossing is not taken away.
    */
   pet_entry?: boolean;
   id: string;

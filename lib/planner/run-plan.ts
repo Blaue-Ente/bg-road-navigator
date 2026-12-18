@@ -73,7 +73,7 @@ import {
   localHourDecimal,
   windowedDayLimits,
 } from "@/lib/planner/day-window";
-import { borderDisplayName } from "@/lib/constants/border-crossings";
+import { BORDER_CROSSINGS, borderDisplayName } from "@/lib/constants/border-crossings";
 import {
   isHuRomaniaPreferenceId,
   isHungarySerbiaPlannerId,
@@ -100,6 +100,7 @@ import {
 } from "@/lib/planner/pick-place";
 import {
   allowsBorder,
+  petCrossingRisk,
   childAmenityTypes,
   costingFromPreferences,
   detourLimitKm,
@@ -679,6 +680,15 @@ export async function runTripPlan(input: TripPlanRequest) {
         : plannerCopy.warnings.nightAlone
     );
   }
+  const petWarning = (borderId: string | null) => {
+    if (!petCrossingRisk(borderId, prefs)) return;
+    const crossing = BORDER_CROSSINGS.find((row) => row.id === borderId);
+    const text = formatTemplate(plannerCopy.warnings.petCrossing, {
+      name: crossing ? borderDisplayName(locale, crossing) : String(borderId),
+    });
+    if (!warnings.includes(text)) warnings.push(text);
+  };
+  petWarning(chosen?.borderId ?? null);
   warnings.push(...hazardWarnings(roadHazards, locale));
   warnings.push(...hotspotWarnings(attentionSegments, locale));
 
@@ -793,6 +803,12 @@ export async function runTripPlan(input: TripPlanRequest) {
     via: input.via,
     locale,
   });
+  const altBorder = route_options.alternative?.border_id ?? null;
+  if (altBorder && petCrossingRisk(altBorder, prefs)) {
+    petWarning(altBorder);
+    const last = warnings[warnings.length - 1];
+    if (last && !plan.warnings.includes(last)) plan.warnings.push(last);
+  }
 
   const driver_plan = swapActive(prefs)
     ? buildDriverPlan({
