@@ -149,9 +149,9 @@ export const MAP_LAYERS: MapLayer[] = [
 
 export const DEFAULT_LAYER_VISIBILITY: Record<LayerKey, boolean> = {
   traffic: true,
-  trafficFlow: false,
+  trafficFlow: true,
   community: true,
-  borders: false,
+  borders: true,
   fuel: false,
   ev: false,
   rest: false,

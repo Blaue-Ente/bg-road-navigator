@@ -14,6 +14,12 @@ describe("map layers", () => {
     expect(layer?.visible).toBe(false);
   });
 
+  it("starts with traffic flow and border chips on", () => {
+    expect(DEFAULT_LAYER_VISIBILITY.trafficFlow).toBe(true);
+    expect(DEFAULT_LAYER_VISIBILITY.borders).toBe(true);
+    expect(DEFAULT_LAYER_VISIBILITY.fuel).toBe(false);
+  });
+
   it("offers Повишено внимание and leaves it on", () => {
     const layer = MAP_LAYERS.find((item) => item.key === "hotspots");
     expect(layer).toMatchObject({
