@@ -983,6 +983,12 @@
   "Kapalı",
   "Închis"
  ],
+ "trafficFlow.limited": [
+  "Днешният лимит за трафик данни е изчерпан. Пътищата ще се оцветят отново утре.",
+  "Today's traffic data allowance is used up. Roads will be coloured again tomorrow.",
+  "Bugünkü trafik verisi kotası doldu. Yollar yarın yeniden renklenecek.",
+  "Limita de azi pentru datele de trafic s-a epuizat. Drumurile vor fi colorate din nou mâine."
+ ],
  "prefs.breakCapped": [
   "С малко дете почивките са най-много на всеки {minutes} мин, дори да си избрал повече.",
   "With a young child, breaks are at most every {minutes} min, even if you chose longer.",

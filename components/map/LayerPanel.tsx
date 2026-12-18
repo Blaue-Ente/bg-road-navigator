@@ -7,7 +7,7 @@ import { MAP_LAYERS, type LayerKey } from "@/lib/constants/map-layers";
 import { useMapStore } from "@/lib/stores/map.store";
 import { useMapStyleStore } from "@/lib/stores/map-style.store";
 import { MAP_STYLE_CHOICES } from "@/lib/constants/map-style";
-import { flowTilesKey } from "@/components/map/TrafficFlowLayer";
+import { flowAvailable as flowOffered } from "@/components/map/TrafficFlowLayer";
 import { COMMUNITY_PIN_CATEGORIES, communityPinLabel } from "@/lib/constants/community-pins";
 import {
   CONNECTOR_GROUPS,
@@ -17,7 +17,7 @@ import {
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { TRAFFIC_GROUPS } from "@/lib/map/traffic-kinds";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /** One compact option inside a layer, looking like the main rows. */
 function SubCheck({
@@ -80,7 +80,8 @@ export function LayerPanel({
   const setFuelFilter = useMapStore((s) => s.setFuelFilter);
   const styleChoice = useMapStyleStore((s) => s.choice);
   const setStyleChoice = useMapStyleStore((s) => s.setChoice);
-  const flowAvailable = flowTilesKey() !== null;
+  const flowAvailable = flowOffered();
+  const flowLimited = useFlowLimited(flowAvailable && layers.trafficFlow);
   // One layer is open at a time, so the panel stays short.
   const [open, setOpen] = useState<LayerKey | null>(null);
   const hasSub = (key: LayerKey) =>
@@ -224,6 +225,11 @@ export function LayerPanel({
                   </SubGrid>
                 </>
               )}
+              {key === "trafficFlow" && on && flowLimited && (
+                <p className="px-2 pb-1 text-xs leading-snug text-[var(--waze-text-muted)]">
+                  {m.trafficFlow.limited}
+                </p>
+              )}
               {key === "speedCameras" && on && (
                 <p className="px-2 pb-1 text-xs leading-snug text-[var(--waze-text-muted)]">
                   {m.map.speedCameraLegal}
@@ -256,4 +262,22 @@ export function LayerPanel({
       </div>
     </section>
   );
+}
+/** Asks the server once per panel opening whether today's TomTom flow calls are used up. */
+function useFlowLimited(active: boolean): boolean {
+  const [limited, setLimited] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let live = true;
+    fetch("/api/traffic/flow/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { limited?: boolean } | null) => {
+        if (live) setLimited(Boolean(body?.limited));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [active]);
+  return active && limited;
 }

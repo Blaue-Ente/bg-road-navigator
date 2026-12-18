@@ -618,7 +618,8 @@
     "free": "Akıcı",
     "heavy": "Yoğun",
     "slow": "Yavaş",
-    "title": "Trafik yoğunluğu"
+    "title": "Trafik yoğunluğu",
+    "limited": "Bugünkü trafik verisi kotası doldu. Yollar yarın yeniden renklenecek."
   },
   "prefs": {
     "breakCapped": "Küçük çocukla molalar, daha uzun seçseniz bile en fazla {minutes} dk’da bir verilir.",
