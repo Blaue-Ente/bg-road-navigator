@@ -3311,6 +3311,36 @@
   "nakordoni.eu'da kuyruk",
   "Coada pe nakordoni.eu"
  ],
+ "planner.warnings.avoidCountryFailed": [
+  "Не намерихме път, който да не минава през: {countries}. Показваме най-добрия наличен; добавете междинна точка или предпочитан пункт.",
+  "We found no road that avoids: {countries}. Showing the best road available; add a stop or a preferred crossing.",
+  "Şu ülkelerden geçmeyen yol bulunamadı: {countries}. Mevcut en iyi yol gösteriliyor; bir ara nokta veya tercih edilen kapı ekleyin.",
+  "Nu am găsit niciun drum care să evite: {countries}. Arătăm cel mai bun drum disponibil; adăugați o oprire sau un punct de trecere preferat."
+ ],
+ "prefs.avoidCountries": [
+  "Не минавай през",
+  "Do not drive through",
+  "Şuradan geçme",
+  "Nu trece prin"
+ ],
+ "prefs.avoidCountriesHint": [
+  "Маршрутът заобикаля избраните държави, ако има път. Началната и крайната държава не се пропускат.",
+  "The route goes round the chosen countries when a road exists. The start and end countries are never skipped.",
+  "Rota, yol varsa seçilen ülkelerin etrafından geçer. Başlangıç ve varış ülkeleri atlanmaz.",
+  "Traseul ocolește țările alese, dacă există drum. Țara de plecare și cea de sosire nu sunt sărite."
+ ],
+ "prefs.noFerries": [
+  "Без фериботи",
+  "No ferries",
+  "Feribot yok",
+  "Fără feriboturi"
+ ],
+ "prefs.noUnpaved": [
+  "Без черни пътища",
+  "No unpaved roads",
+  "Toprak yol yok",
+  "Fără drumuri neasfaltate"
+ ],
  "home.waitEstimateNote": [
   "Чакането е оценка, провери на място",
   "Waits are estimates, check on site",

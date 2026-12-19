@@ -9,6 +9,13 @@ export const TripPreferencePatchSchema = z.object({
   with_pet: z.boolean().optional(),
   avoid_motorways: z.boolean().optional(),
   avoid_tolls: z.boolean().optional(),
+  avoid_ferries: z.boolean().optional(),
+  avoid_unpaved: z.boolean().optional(),
+  /** ISO codes of countries the road should not enter (never the trip's own ends). */
+  avoid_countries: z
+    .array(z.string().trim().regex(/^[A-Za-z]{2}$/).transform((code) => code.toUpperCase()))
+    .max(8)
+    .optional(),
   overnight: z.boolean().optional(),
   max_driving_hours: z.number().min(4).max(14).optional(),
   pace: z.enum(["fast", "scenic"]).optional(),
@@ -40,6 +47,9 @@ export interface TripPreferences {
   with_pet: boolean;
   avoid_motorways: boolean;
   avoid_tolls: boolean;
+  avoid_ferries: boolean;
+  avoid_unpaved: boolean;
+  avoid_countries: string[];
   overnight: boolean;
   max_driving_hours: number;
   pace: "fast" | "scenic";
@@ -69,6 +79,9 @@ export const DEFAULT_TRIP_PREFERENCES: TripPreferences = {
   with_pet: false,
   avoid_motorways: false,
   avoid_tolls: false,
+  avoid_ferries: false,
+  avoid_unpaved: false,
+  avoid_countries: [],
   overnight: true,
   max_driving_hours: 12,
   pace: "fast",
@@ -90,6 +103,8 @@ export const DEFAULT_TRIP_PREFERENCES: TripPreferences = {
 export interface ValhallaCosting {
   useHighways: boolean;
   useTolls: boolean;
+  useFerries?: boolean;
+  excludeUnpaved?: boolean;
   scenicStrength?: number;
 }
 
@@ -212,6 +227,8 @@ export function costingFromPreferences(
   return {
     useHighways: !prefs.avoid_motorways,
     useTolls: !prefs.avoid_tolls,
+    useFerries: !prefs.avoid_ferries,
+    excludeUnpaved: prefs.avoid_unpaved,
     scenicStrength: prefs.scenic_strength,
   };
 }

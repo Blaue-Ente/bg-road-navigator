@@ -16,6 +16,9 @@ function preferencesDiffer(prefs: TripPreferences): boolean {
     prefs.with_pet !== d.with_pet ||
     prefs.avoid_motorways !== d.avoid_motorways ||
     prefs.avoid_tolls !== d.avoid_tolls ||
+    prefs.avoid_ferries !== d.avoid_ferries ||
+    prefs.avoid_unpaved !== d.avoid_unpaved ||
+    (prefs.avoid_countries ?? []).length > 0 ||
     prefs.overnight !== d.overnight ||
     prefs.max_driving_hours !== d.max_driving_hours ||
     prefs.pace !== d.pace ||

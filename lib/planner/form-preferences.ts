@@ -37,6 +37,15 @@ export function normalizePlannerPreferences(
       .map((id) => id.trim())
       .filter((id) => id.length > 0 && id !== preferred)
       .slice(0, 12),
+    avoid_countries: [
+      ...new Set(
+        (prefs.avoid_countries ?? [])
+          .map((code) => code.trim().toUpperCase())
+          .filter((code) => /^[A-Z]{2}$/.test(code))
+      ),
+    ].slice(0, 8),
+    avoid_ferries: prefs.avoid_ferries === true,
+    avoid_unpaved: prefs.avoid_unpaved === true,
     preferred_border: preferred,
     depart_at: departAt,
   };
