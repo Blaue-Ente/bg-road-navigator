@@ -109,6 +109,10 @@ export interface ValhallaCosting {
   scenicStrength?: number;
   useHighways?: boolean;
   useTolls?: boolean;
+  /** false: keep off ferries (use_ferry 0). */
+  useFerries?: boolean;
+  /** true: never use unpaved roads. */
+  excludeUnpaved?: boolean;
 }
 
 export function buildValhallaRouteBody(
@@ -126,10 +130,12 @@ export function buildValhallaRouteBody(
     units: "kilometers",
     language: valhallaLanguage(locale),
   };
-  const auto: Record<string, number> = {};
+  const auto: Record<string, number | boolean> = {};
   if (costing?.useHighways === false) auto.use_highways = 0;
   else if (costing?.scenic) auto.use_highways = costing.scenicStrength ?? SCENIC_USE_HIGHWAYS;
   if (costing?.useTolls === false) auto.use_tolls = 0;
+  if (costing?.useFerries === false) auto.use_ferry = 0;
+  if (costing?.excludeUnpaved === true) auto.exclude_unpaved = true;
   if (Object.keys(auto).length > 0) {
     body.costing_options = { auto };
   }

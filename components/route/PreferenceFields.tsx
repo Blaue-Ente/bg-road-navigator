@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n/locale";
 import type { BorderCrossing } from "@/lib/constants/border-crossings";
 import { childBreakCapMin, detourLimitKm, type TripPreferences } from "@/lib/planner/preferences";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { countryName } from "@/lib/geo/country-name";
 
 export function PreferenceFields({
   value,
@@ -332,6 +333,19 @@ export function RouteStylePreferenceFields({
         checked={value.avoid_tolls}
         onChange={(checked) => patch({ avoid_tolls: checked })}
       />
+      <Checkbox
+        id="avoid-ferries"
+        label={m.prefs.noFerries}
+        checked={value.avoid_ferries}
+        onChange={(checked) => patch({ avoid_ferries: checked })}
+      />
+      <Checkbox
+        id="avoid-unpaved"
+        label={m.prefs.noUnpaved}
+        checked={value.avoid_unpaved}
+        onChange={(checked) => patch({ avoid_unpaved: checked })}
+      />
+      <AvoidCountriesField value={value} onChange={onChange} />
 
       <fieldset>
         <legend className="text-sm font-medium text-[var(--waze-text)]">
@@ -392,6 +406,61 @@ export function RouteStylePreferenceFields({
         )}
       </fieldset>
     </>
+  );
+}
+
+/** Transit countries drivers to and from Bulgaria most often want to skip. */
+export const AVOIDABLE_COUNTRIES = [
+  "RS", "RO", "HU", "HR", "SI", "AT", "SK", "CZ",
+  "MK", "GR", "TR", "BA", "ME", "AL", "XK", "IT",
+] as const;
+
+function AvoidCountriesField({
+  value,
+  onChange,
+}: {
+  value: TripPreferences;
+  onChange: (next: TripPreferences) => void;
+}) {
+  const m = useMessages();
+  const locale = useLocale();
+  const chosen = value.avoid_countries ?? [];
+  const toggle = (code: string) =>
+    onChange({
+      ...value,
+      avoid_countries: chosen.includes(code)
+        ? chosen.filter((item) => item !== code)
+        : [...chosen, code].slice(0, 8),
+    });
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-[var(--waze-text)]">
+        {m.prefs.avoidCountries}
+      </legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {AVOIDABLE_COUNTRIES.map((code) => {
+          const on = chosen.includes(code);
+          return (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggle(code)}
+              className={`waze-chip min-h-11 px-3 text-sm ${
+                on
+                  ? "border-red-500 bg-red-500/10 text-[var(--waze-text)] line-through decoration-red-500"
+                  : ""
+              }`}
+            >
+              {countryName(code, locale)}
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-1.5 text-xs text-[var(--waze-text-muted)]">
+        {m.prefs.avoidCountriesHint}
+      </p>
+    </fieldset>
   );
 }
 

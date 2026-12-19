@@ -186,3 +186,20 @@ function encodeSigned(value: number): string {
   output += String.fromCharCode(current + 63);
   return output;
 }
+
+describe("buildValhallaRouteBody avoid options", () => {
+  it("keeps off ferries and unpaved roads when asked", async () => {
+    const { buildValhallaRouteBody: build } = await import("./valhalla");
+    const body = build(
+      [
+        { lng: 17.1, lat: 48.1 },
+        { lng: 22.9, lat: 44 },
+      ],
+      { useFerries: false, excludeUnpaved: true }
+    ) as { costing_options?: { auto?: Record<string, unknown> } };
+    expect(body.costing_options?.auto).toMatchObject({
+      use_ferry: 0,
+      exclude_unpaved: true,
+    });
+  });
+});

@@ -176,7 +176,8 @@
       "nightAlone": "The start is at night with one driver. That is not advised: find a second driver or leave in the morning.",
       "nightSwap": "The start is in the evening or at night: drivers swap after about 5–6 hours, and a longer rest is planned by day.",
       "sleepShort": "Sleep at the overnight stop is about {hours} h. For good recovery 8 hours is best; under 6 hours is not advised.",
-      "petCrossing": "With a pet: {name} may cause trouble at the crossing (drivers report no border vet). Check before you go or choose another crossing."
+      "petCrossing": "With a pet: {name} may cause trouble at the crossing (drivers report no border vet). Check before you go or choose another crossing.",
+      "avoidCountryFailed": "We found no road that avoids: {countries}. Showing the best road available; add a stop or a preferred crossing."
     }
   },
   "api": {
@@ -642,7 +643,11 @@
     "fuelCheapest": "Cheapest nearby",
     "fuelCheapestHint": "We compare prices up to about {km} km off the road and count the fuel for the detour too.",
     "fuelConvenient": "Handiest on the road",
-    "fuelConvenientHint": "A station on the road itself or at a service area, no detours."
+    "fuelConvenientHint": "A station on the road itself or at a service area, no detours.",
+    "avoidCountries": "Do not drive through",
+    "avoidCountriesHint": "The route goes round the chosen countries when a road exists. The start and end countries are never skipped.",
+    "noFerries": "No ferries",
+    "noUnpaved": "No unpaved roads"
   },
   "checklist": {
     "prep": "Getting ready for the road"

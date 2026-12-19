@@ -178,7 +178,8 @@
       "nightAlone": "Yola gece tek sürücüyle çıkılıyor. Bu önerilmez: ikinci bir sürücü bulun veya sabah çıkın.",
       "nightSwap": "Yola akşam veya gece çıkılıyor: sürücüler yaklaşık 5–6 saatte bir değişir ve gündüz daha uzun bir mola planlanır.",
       "sleepShort": "Gecelemede uyku yaklaşık {hours} saat. İyi dinlenmek için en iyisi 8 saattir; 6 saatin altı önerilmez.",
-      "petCrossing": "Evcil hayvanla: {name} geçişinde sorun çıkabilir (sürücüler veteriner kontrolü olmadığını bildiriyor). Önceden kontrol edin veya başka bir kapı seçin."
+      "petCrossing": "Evcil hayvanla: {name} geçişinde sorun çıkabilir (sürücüler veteriner kontrolü olmadığını bildiriyor). Önceden kontrol edin veya başka bir kapı seçin.",
+      "avoidCountryFailed": "Şu ülkelerden geçmeyen yol bulunamadı: {countries}. Mevcut en iyi yol gösteriliyor; bir ara nokta veya tercih edilen kapı ekleyin."
     }
   },
   "api": {
@@ -644,7 +645,11 @@
     "fuelCheapest": "Yakındaki en ucuz",
     "fuelCheapestHint": "Yoldan yaklaşık {km} km'ye kadar fiyatları karşılaştırıyor, sapma için yakıtı da hesaba katıyoruz.",
     "fuelConvenient": "Yol üzerinde en kolay",
-    "fuelConvenientHint": "Yolun üzerinde veya dinlenme tesisinde bir istasyon, sapma yok."
+    "fuelConvenientHint": "Yolun üzerinde veya dinlenme tesisinde bir istasyon, sapma yok.",
+    "avoidCountries": "Şuradan geçme",
+    "avoidCountriesHint": "Rota, yol varsa seçilen ülkelerin etrafından geçer. Başlangıç ve varış ülkeleri atlanmaz.",
+    "noFerries": "Feribot yok",
+    "noUnpaved": "Toprak yol yok"
   },
   "checklist": {
     "prep": "Yola hazırlık"

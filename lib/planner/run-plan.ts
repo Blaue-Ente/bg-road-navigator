@@ -1,4 +1,5 @@
 import { getEVStations } from "@/lib/api-clients/opencharge";
+import { countryName } from "@/lib/geo/country-name";
 import {
   countryCodeAtPoint,
   countriesAlongRoute,
@@ -119,6 +120,12 @@ import { catalog, type Locale } from "@/lib/i18n/locale";
 import { buildRouteOptions } from "@/lib/planner/route-options";
 import { routeThroughPoints } from "@/lib/planner/via-points";
 import {
+  avoidedOnRoute,
+  crossingTouches,
+  effectiveAvoid,
+  routeAvoidingCountries,
+} from "@/lib/planner/avoid-countries";
+import {
   fetchDirectRoute,
   fetchRouteThrough,
   withScenic,
@@ -206,9 +213,15 @@ export async function runTripPlan(input: TripPlanRequest) {
   const askedBorder =
     input.routeChoice?.kind === "border" || Boolean(prefs.preferred_border);
   const viaDecidesRoad = hasVia && !askedBorder;
-  let bgCandidates = selectCandidateBorders(borderEnds).filter((candidate) =>
-    allowsBorder(candidate.id, prefs)
+  const avoidCountries = effectiveAvoid(
+    prefs.avoid_countries,
+    originCountry,
+    destinationCountry
   );
+  const allowedCrossing = (candidate: { id: string; countryPair: string }) =>
+    allowsBorder(candidate.id, prefs) &&
+    !crossingTouches(candidate.countryPair, avoidCountries);
+  let bgCandidates = selectCandidateBorders(borderEnds).filter(allowedCrossing);
   if (!mayCrossBg || viaDecidesRoad) bgCandidates = [];
   const crossesHuRs = tripMayCrossHungarySerbia(borderEnds);
   const huRsIsRouteChoice =
@@ -217,9 +230,7 @@ export async function runTripPlan(input: TripPlanRequest) {
     crossesHuRs &&
     tripMustForceHungarySerbiaBorderChoice(borderEnds);
   const baseCandidates = huRsIsRouteChoice
-    ? selectHungarySerbiaBorders(borderEnds).filter((candidate) =>
-        allowsBorder(candidate.id, prefs)
-      )
+    ? selectHungarySerbiaBorders(borderEnds).filter(allowedCrossing)
     : bgCandidates;
   const candidateIds = new Set(baseCandidates.map((row) => row.id));
   const preferredExtra =
@@ -232,14 +243,15 @@ export async function runTripPlan(input: TripPlanRequest) {
           input.destination.coords
         )
       : null;
-  const candidates = preferredExtra
-    ? [...baseCandidates, preferredExtra]
-  : baseCandidates;
+  const candidates =
+    preferredExtra && !crossingTouches(preferredExtra.countryPair, avoidCountries)
+      ? [...baseCandidates, preferredExtra]
+      : baseCandidates;
 
   const viaCoords = (input.via ?? [])
     .slice(0, MAX_VIA)
     .map((point) => point.coords);
-  const [direct, viaList, pins, waits, traffic, hatarinfo] = await Promise.all([
+  const [fastestDirect, viaListRaw, pins, waits, traffic, hatarinfo] = await Promise.all([
     viaCoords.length === 0
       ? withScenic(
           scenicPace,
@@ -291,7 +303,32 @@ export async function runTripPlan(input: TripPlanRequest) {
     borderTraffic(candidates),
     crossesHuRs ? loadHatarinfo(now.getTime()) : Promise.resolve(null),
   ]);
-  if (!direct || direct.geometry.coordinates.length < 2) return null;
+  if (!fastestDirect || fastestDirect.geometry.coordinates.length < 2) return null;
+
+  // "Do not drive through": steer the road round the avoided countries, and
+  // drop any border road that still enters one.
+  const avoidance =
+    avoidCountries.length > 0
+      ? await routeAvoidingCountries({
+          direct: fastestDirect,
+          origin: input.origin.coords,
+          destination: input.destination.coords,
+          avoid: avoidCountries,
+          fetchThrough: (crossings) =>
+            fetchRouteThrough(
+              routeThroughPoints(
+                input.origin.coords,
+                [...viaCoords, ...crossings],
+                input.destination.coords
+              ),
+              costing
+            ),
+        })
+      : null;
+  const direct = avoidance?.route ?? fastestDirect;
+  const viaList = viaListRaw.filter(
+    (entry) => avoidedOnRoute(entry[1], avoidCountries).length === 0
+  );
 
   const viaRoutes = new Map(
     viaList.filter((entry): entry is [string, ProvidedRoadRoute] =>
@@ -689,6 +726,15 @@ export async function runTripPlan(input: TripPlanRequest) {
     if (!warnings.includes(text)) warnings.push(text);
   };
   petWarning(chosen?.borderId ?? null);
+  if (avoidance?.status === "failed") {
+    warnings.push(
+      formatTemplate(plannerCopy.warnings.avoidCountryFailed, {
+        countries: avoidance.entered
+          .map((code) => countryName(code, locale))
+          .join(", "),
+      })
+    );
+  }
   warnings.push(...hazardWarnings(roadHazards, locale));
   warnings.push(...hotspotWarnings(attentionSegments, locale));
 
