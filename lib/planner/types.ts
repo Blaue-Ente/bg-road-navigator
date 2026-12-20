@@ -361,6 +361,14 @@ export interface TripPlannerResult {
     /** Turn list for the beta "next turn" view. Absent on older plans. */
     maneuvers?: RouteManeuver[];
     border_waypoint: { label: string; lng: number; lat: number } | null;
+    /**
+     * Set when trip mode replanned the road from the driver's position
+     * (`lib/trip/reroute.ts`): kilometres then count from that point, and these
+     * carry the driving since the last rest and since the last night.
+     */
+    rest_carry_km?: number;
+    day_carry_km?: number;
+    reroute_count?: number;
   };
   border: {
     chosen: BorderChoice | null;

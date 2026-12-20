@@ -5,6 +5,7 @@ import type { Map } from "maplibre-gl";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { isMapReady } from "@/lib/map/is-map-ready";
 import { useMapStore } from "@/lib/stores/map.store";
+import { followThrottled } from "@/lib/map/follow-events";
 
 export function HotspotAttributionButton({ map }: { map: Map | null }) {
   const m = useMessages();
@@ -39,11 +40,13 @@ export function HotspotAttributionButton({ map }: { map: Map | null }) {
 
     if (map.isStyleLoaded()) load();
     else map.once("load", load);
-    map.on("moveend", load);
+    const onMoveEnd = followThrottled(load, 10_000);
+    map.on("moveend", onMoveEnd.handler);
 
     return () => {
       cancelled = true;
-      map.off("moveend", load);
+      onMoveEnd.cancel();
+      map.off("moveend", onMoveEnd.handler);
     };
   }, [map, enabled]);
 
