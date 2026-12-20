@@ -66,7 +66,9 @@ export function tripNotices(input: {
   const passed = real
     .filter((stop) => stop.distance_from_start_km <= along)
     .map((stop) => stop.distance_from_start_km);
-  const lastStopKm = passed.length ? Math.max(...passed) : 0;
+  const lastStopKm = passed.length
+    ? Math.max(...passed)
+    : -(plan.route.rest_carry_km ?? 0);
   const sinceMin = ((along - lastStopKm) / speedKmh) * 60;
   const every = effectiveBreakEveryMin(plan.preferences);
   const next = progress.next;
@@ -97,7 +99,9 @@ export function tripNotices(input: {
   const nights = real
     .filter((stop) => stop.kinds.includes("overnight") && stop.distance_from_start_km <= along)
     .map((stop) => stop.distance_from_start_km);
-  const dayStartKm = nights.length ? Math.max(...nights) : 0;
+  const dayStartKm = nights.length
+    ? Math.max(...nights)
+    : -(plan.route.day_carry_km ?? 0);
   const dayHours = (along - dayStartKm) / speedKmh;
   const limitH = healthDayLimitH(plan.preferences);
   if (along > 1 && dayHours >= limitH - 1) {

@@ -25,7 +25,20 @@ export type LocateStatus =
 interface MapState {
   isLocating: boolean;
   locateStatus: LocateStatus;
-  userLocation: (GeoPoint & { accuracy?: number }) | null;
+  userLocation:
+    | (GeoPoint & {
+        accuracy?: number;
+        /** Metres per second, when the device reports it. */
+        speed?: number | null;
+        /** Degrees from north, when the device reports it. */
+        heading?: number | null;
+        /** When the fix was taken (epoch ms). */
+        at?: number;
+      })
+    | null;
+  /** Trip mode: the camera follows the driver until the map is dragged. */
+  tripFollow: boolean;
+  setTripFollow: (follow: boolean) => void;
   layers: Record<LayerKey, boolean>;
   /** Which kinds of road events are shown while the incidents layer is on. */
   trafficGroups: Record<TrafficGroup, boolean>;
@@ -63,6 +76,8 @@ export const useMapStore = create<MapState>((set) => ({
   isLocating: false,
   locateStatus: "idle",
   userLocation: null,
+  tripFollow: true,
+  setTripFollow: (tripFollow) => set({ tripFollow }),
   layers: { ...DEFAULT_LAYER_VISIBILITY },
   trafficGroups: Object.fromEntries(
     TRAFFIC_GROUPS.map((group) => [group, true])

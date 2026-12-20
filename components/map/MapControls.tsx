@@ -14,6 +14,7 @@ import {
 } from "@/lib/hooks/useGeolocation";
 import { CloseIcon, LocateIcon, PlusIcon, MinusIcon } from "@/components/icons/NavIcons";
 import { LayerPanel } from "@/components/map/LayerPanel";
+import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { useMapStore } from "@/lib/stores/map.store";
 import { usePresence } from "@/lib/hooks/usePresence";
 
@@ -92,6 +93,11 @@ export function MapControls({ map }: MapControlsProps) {
 
   const locate = useCallback(async () => {
     if (!map) return;
+    // In trip mode the button brings the camera back to the driver.
+    if (useTripSessionStore.getState().active && useMapStore.getState().userLocation) {
+      useMapStore.getState().setTripFollow(true);
+      return;
+    }
     setAttempt((value) => value + 1);
     const position = await getCurrentLocation();
     if (position) {

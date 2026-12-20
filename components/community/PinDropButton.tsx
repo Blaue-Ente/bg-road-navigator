@@ -7,6 +7,8 @@ import Link from "next/link";
 import { useUserStore } from "@/lib/stores/user.store";
 import { useCommunityStore } from "@/lib/stores/community.store";
 import { useMapStore } from "@/lib/stores/map.store";
+import { useRouteStore } from "@/lib/stores/route.store";
+import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { LoaderCircle, Plus, X } from "lucide-react";
 
 const FALLBACK_COORDS = { lng: 23.3219, lat: 42.6977 };
@@ -42,6 +44,10 @@ export function PinDropButton({ mode = "list" }: PinDropButtonProps) {
   const beginDrop = useCommunityStore((s) => s.beginDrop);
   const cancelDrop = useCommunityStore((s) => s.cancelDrop);
   const [locating, setLocating] = useState(false);
+  // On a phone the driving panel takes this corner during a trip.
+  const tripOn = useTripSessionStore((s) => s.active);
+  const hasPlan = useRouteStore((s) => s.tripPlan != null);
+  const tripHide = mode === "map" && tripOn && hasPlan ? " max-md:hidden" : "";
 
   if (mode === "map" && layersPanelOpen) {
     return null;
@@ -51,7 +57,7 @@ export function PinDropButton({ mode = "list" }: PinDropButtonProps) {
     return (
       <Link
         href="/login"
-        className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] text-[var(--waze-accent-text)] shadow-sm md:bottom-6 ${
+        className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] text-[var(--waze-accent-text)] shadow-sm md:bottom-6${tripHide} ${
           mode === "map"
             ? "max-md:bottom-[calc(13.5rem+env(safe-area-inset-bottom,0px))]"
             : "max-md:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"
@@ -90,7 +96,7 @@ export function PinDropButton({ mode = "list" }: PinDropButtonProps) {
       type="button"
       onClick={() => void onClick()}
       disabled={locating}
-      className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--waze-accent)] text-white shadow-sm transition active:scale-95 disabled:opacity-60 md:bottom-6 ${
+      className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--waze-accent)] text-white shadow-sm transition active:scale-95 disabled:opacity-60 md:bottom-6${tripHide} ${
         mode === "map"
           ? "max-md:bottom-[calc(13.5rem+env(safe-area-inset-bottom,0px))]"
           : "max-md:bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]"

@@ -12,6 +12,7 @@ import type { Hotspot } from "@/lib/hotspots/types";
 import { isMapReady } from "@/lib/map/is-map-ready";
 import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 import { useMapStore } from "@/lib/stores/map.store";
+import { followThrottled } from "@/lib/map/follow-events";
 
 /** Pin colour per rank: high, medium, other. */
 const HOTSPOT_COLORS = [
@@ -233,7 +234,9 @@ export function HotspotLayer({ map }: { map: Map | null }) {
 
     if (map.isStyleLoaded()) load();
     else map.once("load", load);
-    map.on("moveend", load);
+    // Following the driver moves the map every frame; reload every few seconds.
+    const onMoveEnd = followThrottled(load, 5_000);
+    map.on("moveend", onMoveEnd.handler);
     map.on("click", LAYER, onClick);
     map.on("click", CLUSTERS, onClusterClick);
     for (const id of [LAYER, CLUSTERS]) {
@@ -244,7 +247,8 @@ export function HotspotLayer({ map }: { map: Map | null }) {
     return () => {
       cancelled = true;
       popup.remove();
-      map.off("moveend", load);
+      onMoveEnd.cancel();
+      map.off("moveend", onMoveEnd.handler);
       map.off("click", LAYER, onClick);
       map.off("click", CLUSTERS, onClusterClick);
       for (const id of [LAYER, CLUSTERS]) {

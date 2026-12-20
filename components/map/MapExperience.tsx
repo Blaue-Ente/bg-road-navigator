@@ -23,6 +23,7 @@ import { HotspotAttributionButton } from "@/components/map/HotspotAttributionBut
 import { MapAttributionButton } from "@/components/map/MapAttributionButton";
 import { RouteBottomSheet } from "@/components/map/RouteBottomSheet";
 import { TripDashboard } from "@/components/trip/TripDashboard";
+import { TripMotionLayer } from "@/components/trip/TripMotionLayer";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { TripProximity } from "@/components/location/TripProximity";
 import { BorderTimeWatcher } from "@/components/borders/BorderTimeWatcher";
@@ -163,19 +164,10 @@ export function MapExperience() {
     ]
   );
 
-  // While the driving view is up, keep the driver in the visible part of the map.
-  const userLocation = useMapStore((s) => s.userLocation);
+  // While driving, TripMotionLayer moves the camera with the driver; a new road
+  // from a reroute must not zoom the map out to the whole trip.
   useEffect(() => {
-    if (!mapInstance || !showTripDashboard || !userLocation) return;
-    mapInstance.easeTo({
-      center: [userLocation.lng, userLocation.lat],
-      zoom: Math.max(mapInstance.getZoom(), 9),
-      padding: { top: 90, bottom: 340, left: 0, right: 0 },
-      duration: 800,
-    });
-  }, [mapInstance, showTripDashboard, userLocation]);
-
-  useEffect(() => {
+    if (showTripDashboard) return;
     if (!mapInstance || !activeRoute?.geometry?.coordinates?.length) return;
     const merged: [number, number][] = [
       ...(activeRoute.geometry.coordinates as [number, number][]),
@@ -200,6 +192,8 @@ export function MapExperience() {
           }
         : { top: 96, bottom: planOpen ? 96 : 210, left: 28, right: 28 }
     );
+    // showTripDashboard is read, not a trigger: ending a trip keeps the view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapInstance, activeRoute, alternativeRoutes, onHome, planOpen]);
 
   return (
@@ -267,7 +261,11 @@ export function MapExperience() {
       <HotspotLayer map={mapInstance} />
       <TripProximity />
       <BorderTimeWatcher />
-      <UserLocationMarker map={mapInstance} />
+      {showTripDashboard && tripPlan ? (
+        <TripMotionLayer map={mapInstance} plan={tripPlan} />
+      ) : (
+        <UserLocationMarker map={mapInstance} />
+      )}
     </div>
   );
 }

@@ -9,20 +9,17 @@ import {
 } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  BedDouble,
   Bell,
-  Coffee,
+  ChevronDown,
+  ChevronUp,
+  Crosshair,
   Flag,
   Fuel,
+  Loader2,
   MapPinOff,
   Navigation,
-  RotateCw,
-  Undo2,
+  Route as RouteIcon,
   X,
-  Zap,
 } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { timeZoneLabel } from "@/lib/geo/country-timezone";
@@ -31,7 +28,7 @@ import { localeTag } from "@/lib/i18n/locale";
 import { unitsFrom } from "@/lib/i18n/units";
 import { useWakeLock } from "@/lib/hooks/useWakeLock";
 import { formatClockDuration } from "@/lib/planner/itinerary";
-import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
+import type { TripPlannerResult } from "@/lib/planner/types";
 import { useMapStore } from "@/lib/stores/map.store";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
@@ -46,13 +43,11 @@ import {
 } from "@/lib/push/client";
 import { lineLengthKm } from "@/lib/planner/line";
 import { tripNotices, type TripNotice } from "@/lib/trip/notices";
-import {
-  nextTurn,
-  placeManeuvers,
-  turnArrow,
-  type TurnArrow,
-} from "@/lib/trip/next-turn";
+import { placeManeuvers } from "@/lib/trip/next-turn";
 import { OFF_ROUTE_KM, tripProgress } from "@/lib/trip/progress";
+import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
+import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
+import { useAutoReroute } from "@/components/trip/useAutoReroute";
 import { wazeNavigateUrl } from "@/lib/utils/maps-handoff";
 
 function pushFailureHint(
@@ -83,21 +78,7 @@ function pushFailureHint(
   return `${hint} (${code})`;
 }
 
-function StopIcon({ stop }: { stop: PlanStop | null }) {
-  const className = "h-7 w-7";
-  if (!stop) return <Flag className={className} aria-hidden />;
-  if (stop.kinds.includes("overnight"))
-    return <BedDouble className={className} aria-hidden />;
-  if (stop.kinds.includes("charge"))
-    return <Zap className={className} aria-hidden />;
-  if (stop.kinds.includes("fuel"))
-    return <Fuel className={className} aria-hidden />;
-  return <Coffee className={className} aria-hidden />;
-}
-
 const TURN_BETA_KEY = "bg-road-turn-beta";
-/** Closer than this (metres) the turn is shown as a big tile. */
-const TURN_NEAR_M = 600;
 
 function subscribeTurnBeta(onChange: () => void) {
   window.addEventListener("storage", onChange);
@@ -108,34 +89,22 @@ function subscribeTurnBeta(onChange: () => void) {
   };
 }
 
-function readTurnBeta(): boolean {
+/** "1" on, "0" declined, null not asked yet. */
+function readTurnBeta(): string | null {
   try {
-    return localStorage.getItem(TURN_BETA_KEY) === "1";
+    return localStorage.getItem(TURN_BETA_KEY);
   } catch {
-    return false;
+    return null;
   }
 }
 
-function writeTurnBeta(on: boolean) {
+function writeTurnBeta(choice: "1" | "0") {
   try {
-    if (on) localStorage.setItem(TURN_BETA_KEY, "1");
-    else localStorage.removeItem(TURN_BETA_KEY);
+    localStorage.setItem(TURN_BETA_KEY, choice);
   } catch {
     // Private mode: the choice then only lasts until the page reloads.
   }
   window.dispatchEvent(new Event("bg-turn-beta"));
-}
-
-function TurnIcon({ arrow, small }: { arrow: TurnArrow; small?: boolean }) {
-  const className = small ? "h-5 w-5" : "h-9 w-9";
-  if (arrow === "left") return <ArrowLeft className={className} aria-hidden />;
-  if (arrow === "right")
-    return <ArrowRight className={className} aria-hidden />;
-  if (arrow === "uturn") return <Undo2 className={className} aria-hidden />;
-  if (arrow === "roundabout")
-    return <RotateCw className={className} aria-hidden />;
-  if (arrow === "arrive") return <Flag className={className} aria-hidden />;
-  return <ArrowUp className={className} aria-hidden />;
 }
 
 function showSystemNotice(
@@ -171,10 +140,13 @@ function navigateUrl(point: { lng: number; lat: number }): string {
     : `https://www.google.com/maps/dir/?api=1&destination=${target}&travelmode=driving`;
 }
 
+
 /**
- * Big, high-contrast driving view: the next stop, how far and when, and the
- * arrival. It follows the position while the trip is on, keeps the screen on,
- * and works from the plan alone when there is no GPS fix.
+ * The driving view: a small stack of cards (the next turn when it is near,
+ * the next stop, what follows) that spreads out on a tap and folds back so the
+ * map stays visible. It follows the position, keeps the screen on, finds a new
+ * road when the driver leaves the planned one, and works from the plan alone
+ * when there is no GPS fix.
  */
 export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const m = useMessages();
@@ -184,6 +156,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const setPlanDetailOpen = useRouteStore((state) => state.setPlanDetailOpen);
   const position = useMapStore((state) => state.userLocation);
   const setUserLocation = useMapStore((state) => state.setUserLocation);
+  const following = useMapStore((state) => state.tripFollow);
+  const setTripFollow = useMapStore((state) => state.setTripFollow);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [gpsDenied, setGpsDenied] = useState(false);
   // Only shown once the trip is on, so this never runs during server rendering.
@@ -191,13 +165,14 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     typeof navigator !== "undefined" && "geolocation" in navigator;
   const gpsFailed = gpsDenied || !geoSupported;
   const awake = useWakeLock(true);
-  const turnBetaOn = useSyncExternalStore(
+  const turnChoice = useSyncExternalStore(
     subscribeTurnBeta,
     readTurnBeta,
-    () => false
+    () => null
   );
+  const turnBetaOn = turnChoice === "1";
   const [showConsent, setShowConsent] = useState(false);
-  // Slim by default so the map stays visible; "More" opens every control.
+  // Slim by default so the map stays visible; the chevron opens every control.
   const [compact, setCompact] = useState(true);
   const [dismissed, setDismissed] = useState<Set<string>>(() => new Set());
   const [notifyPermission, setNotifyPermission] = useState<
@@ -212,6 +187,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const [pushFailure, setPushFailure] = useState<PushFailure | null>(null);
   const pushEndpoint = useRef<string | null>(null);
   const tripStartedAt = useRef(new Date());
+  const pushPlan = useRef(plan);
 
   // Starting the trip is the opt-in: follow the position until it ends.
   useEffect(() => {
@@ -223,10 +199,14 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           lng: fix.coords.longitude,
           lat: fix.coords.latitude,
           accuracy: fix.coords.accuracy,
+          speed: fix.coords.speed,
+          heading: fix.coords.heading,
+          at: fix.timestamp || Date.now(),
         });
       },
       () => setGpsDenied(true),
-      { enableHighAccuracy: true, maximumAge: 5_000, timeout: 20_000 }
+      // Fresh fixes only: an old one makes the marker jump back.
+      { enableHighAccuracy: true, maximumAge: 1_000, timeout: 20_000 }
     );
     return () => navigator.geolocation.clearWatch(watch);
   }, [geoSupported, setUserLocation]);
@@ -236,15 +216,18 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     return () => window.clearInterval(timer);
   }, []);
 
+  // A fix is newer than the half-minute clock; use whichever is later.
+  const effectiveNow = Math.max(nowMs, position?.at ?? 0);
   const progress = useMemo(
     () =>
       tripProgress({
         plan,
         position: position ? { lng: position.lng, lat: position.lat } : null,
-        nowMs,
+        nowMs: effectiveNow,
       }),
-    [plan, position, nowMs]
+    [plan, position, effectiveNow]
   );
+  const reroute = useAutoReroute({ plan, progress, position, locale });
 
   const clock = (ms: number, timeZone?: string | null) =>
     new Intl.DateTimeFormat(localeTag(locale), {
@@ -257,13 +240,18 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const next = progress.next;
 
   // Already allowed on this phone: schedule this trip's notices right away.
+  // A new road during the trip keeps the same trip and its schedule.
+  const tripKey = plan.generated_at;
+  useEffect(() => {
+    if (plan.generated_at !== pushPlan.current.generated_at) pushPlan.current = plan;
+  }, [plan]);
   useEffect(() => {
     let cancelled = false;
     void existingSubscription().then(async (subscription) => {
       if (cancelled || !subscription) return;
       const failure = await startTripPush({
         endpoint: subscription.endpoint,
-        plan,
+        plan: pushPlan.current,
         startedAt: tripStartedAt.current,
         locale,
       });
@@ -274,7 +262,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     return () => {
       cancelled = true;
     };
-  }, [plan, locale]);
+  }, [tripKey, locale]);
 
   const turnPushOn = async () => {
     // Push keys not set up on the server: fall back to notices while the page is open.
@@ -360,147 +348,191 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       ),
     [plan]
   );
+  const hasManeuvers = Boolean(plan.route.maneuvers?.length);
   const turns = useMemo(() => {
     if (!turnBetaOn || !plan.route.maneuvers?.length) return null;
     const geometryKm = lineLengthKm(line);
     const scale = geometryKm > 0 ? plan.route.distance_km / geometryKm : 1;
     return placeManeuvers(plan.route.maneuvers, line, scale);
   }, [turnBetaOn, plan, line]);
-  const upcomingTurn = turns ? nextTurn(turns, progress.alongKm) : null;
-  // The big turn tile only appears when the turn is close; far away it is one line.
-  const turnNear =
-    upcomingTurn != null && upcomingTurn.distanceM <= TURN_NEAR_M;
-  const turnDistanceText = upcomingTurn
-    ? upcomingTurn.distanceM >= 1000
-      ? formatTemplate(m.trip.turnInKm, {
-          distance: (upcomingTurn.distanceM / 1000).toFixed(1),
-        })
-      : formatTemplate(m.trip.turnInM, {
-          distance: String(Math.round(upcomingTurn.distanceM / 10) * 10),
-        })
-    : "";
+
   const destination = plan.route.destination;
   const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const arrivalZone =
     destination.time_zone && destination.time_zone !== deviceZone
       ? destination.time_zone
       : null;
+  const plannedKmh = Math.max(
+    20,
+    plan.route.distance_km / Math.max(1, plan.route.duration_min / 60)
+  );
+  const speedMps =
+    position?.speed != null && Number.isFinite(position.speed)
+      ? position.speed
+      : null;
+  const cards = buildDeck({
+    turns,
+    stops: plan.stops,
+    alongKm: progress.alongKm,
+    totalKm: plan.route.distance_km,
+    destinationLabel: destination.label,
+    nowMs: effectiveNow,
+    plannedKmh,
+    // Without a speed from the device, time the turns by the planned average.
+    speedMps: speedMps ?? (plannedKmh * 1000) / 3600,
+  });
+
+  const kmText = (metres: number) => {
+    const km = metres / 1000;
+    return `${km < 10 ? km.toFixed(1) : Math.round(km)} ${m.units.km}`;
+  };
+  const deckFormat: DeckFormat = {
+    turnDistance: (metres) =>
+      metres >= 1000
+        ? formatTemplate(m.trip.turnInKm, {
+            distance:
+              metres >= 10_000
+                ? String(Math.round(metres / 1000))
+                : (metres / 1000).toFixed(1),
+          })
+        : formatTemplate(m.trip.turnInM, {
+            distance: String(
+              metres <= 300
+                ? Math.round(metres / 10) * 10
+                : Math.round(metres / 50) * 50
+            ),
+          }),
+    distance: kmText,
+    clock: (ms: number, card: DeckCard) =>
+      clock(ms, card.kind === "destination" ? arrivalZone : null),
+    inTime: (ms) =>
+      formatTemplate(m.trip.inTime, {
+        duration: formatClockDuration((ms - effectiveNow) / 60_000, units),
+      }),
+    navigateUrl: (card) =>
+      card.kind === "stop"
+        ? navigateUrl(card.stop.coords)
+        : card.kind === "destination"
+          ? navigateUrl(destination)
+          : null,
+  };
+
   const offRoute =
     progress.offRouteKm != null && progress.offRouteKm > OFF_ROUTE_KM;
   const target = next?.stop.coords ?? destination;
+  const offRouteKm = progress.offRouteKm ?? 0;
+
+  const turnOffer =
+    turnChoice == null && hasManeuvers && !showConsent ? (
+      <div className="mt-2 rounded-2xl border border-dashed border-[var(--waze-border)] px-3 py-2 text-[var(--waze-text)]">
+        <p className="text-sm font-semibold">{m.trip.turnAsk}</p>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => setShowConsent(true)}
+            className="min-h-11 rounded-2xl bg-[var(--waze-accent)] px-3 text-sm font-bold text-white"
+          >
+            {m.trip.turnAskYes}
+          </button>
+          <button
+            type="button"
+            onClick={() => writeTurnBeta("0")}
+            className="min-h-11 rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold"
+          >
+            {m.trip.turnAskLater}
+          </button>
+        </div>
+      </div>
+    ) : null;
 
   return (
     <section
       aria-label={m.trip.title}
       data-trip-dashboard
-      className="pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]"
+      className="pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]"
     >
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--waze-accent-text)]">
-          {next ? m.trip.nextStop : m.trip.toDestination}
-        </p>
-        <p className="text-xs text-[var(--waze-text-muted)]" role="status">
-          {gpsFailed
-            ? m.trip.gpsOff
-            : position
-              ? awake
-                ? m.trip.keepAwake
-                : m.trip.following
-              : m.trip.waitingGps}
-        </p>
-      </div>
-
-      <div className="mt-2 flex items-start gap-3">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--waze-accent)] text-white">
-          <StopIcon stop={next ? next.stop : null} />
-        </span>
-        <div className="min-w-0">
-          <p className="break-words text-2xl font-bold leading-tight text-[var(--waze-text)]">
-            {next ? next.stop.title : destination.label}
-          </p>
-          {next?.stop.place_name && next.stop.place_name !== next.stop.title ? (
-            <p className="truncate text-base text-[var(--waze-text-secondary)]">
-              {next.stop.place_name}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
       {visibleNotices.map((notice) => (
         <div
           key={notice.id}
           role="status"
-          className="mt-3 flex items-start gap-2 rounded-2xl bg-[#fff7ed] px-3 py-2 text-base font-medium text-[#7c2d12]"
+          className="mb-2 flex items-start gap-2 rounded-2xl bg-[#fff7ed] px-3 py-1.5 text-sm font-medium text-[#7c2d12]"
         >
-          <p className="min-w-0 flex-1">{noticeText(notice)}</p>
+          <p className="min-w-0 flex-1 py-1">{noticeText(notice)}</p>
           <button
             type="button"
             aria-label={m.trip.noticeDismiss}
             onClick={() =>
               setDismissed((current) => new Set(current).add(notice.id))
             }
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
       ))}
 
-      {turnBetaOn && upcomingTurn && !turnNear ? (
-        <div className="mt-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-2 text-[var(--waze-text)]">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--waze-accent)] text-white">
-            <TurnIcon arrow={turnArrow(upcomingTurn.turn.maneuver)} small />
+      {reroute.kind === "rerouting" ? (
+        <p
+          className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-warning-bg,#fef3c7)] px-3 py-2 text-sm font-medium text-[#7c2d12]"
+          role="status"
+        >
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden />
+          {m.trip.rerouting}
+        </p>
+      ) : reroute.kind === "done" ? (
+        <p
+          className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-2 text-sm font-medium text-[var(--waze-text)]"
+          role="status"
+        >
+          <RouteIcon
+            className="h-4 w-4 shrink-0 text-[var(--waze-accent-text)]"
+            aria-hidden
+          />
+          <span className="min-w-0 truncate">
+            {formatTemplate(m.trip.rerouted, { target: reroute.target })}
           </span>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold">
-            {turnDistanceText}
-            <span className="font-normal text-[var(--waze-text-secondary)]">
-              {" · "}
-              {upcomingTurn.turn.maneuver.instruction_bg}
-            </span>
-          </p>
+        </p>
+      ) : offRoute ? (
+        <p
+          className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-warning-bg,#fef3c7)] px-3 py-2 text-sm font-medium text-[#7c2d12]"
+          role="alert"
+        >
+          <MapPinOff className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="min-w-0">
+            {formatTemplate(m.trip.offRoute, {
+              km:
+                offRouteKm < 10
+                  ? offRouteKm.toFixed(1)
+                  : String(Math.round(offRouteKm)),
+              unit: m.units.km,
+            })}
+            {reroute.kind === "failed" ? ` · ${m.trip.rerouteFailed}` : ""}
+          </span>
+        </p>
+      ) : null}
+
+      {!following && position ? (
+        <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-0.5 text-sm text-[var(--waze-text-secondary)]">
+          <p className="min-w-0 flex-1 truncate">{m.trip.followPaused}</p>
           <button
             type="button"
-            onClick={() => writeTurnBeta(false)}
-            className="min-h-11 shrink-0 text-xs text-[var(--waze-text-muted)] underline"
+            onClick={() => setTripFollow(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[var(--waze-accent-text)]"
           >
-            {m.trip.turnOff}
+            <Crosshair className="h-4 w-4" aria-hidden />
+            {m.trip.followResume}
           </button>
         </div>
-      ) : turnBetaOn ? (
-        <div className="mt-3 rounded-2xl bg-[var(--waze-surface-elevated)] px-3 py-3 text-[var(--waze-text)]">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--waze-accent-text)]">
-              {m.trip.turnBeta}
-            </p>
-            <button
-              type="button"
-              onClick={() => writeTurnBeta(false)}
-              className="min-h-11 text-xs text-[var(--waze-text-muted)] underline"
-            >
-              {m.trip.turnOff}
-            </button>
-          </div>
-          {!plan.route.maneuvers?.length ? (
-            <p className="text-sm">{m.trip.turnUnavailable}</p>
-          ) : upcomingTurn ? (
-            <div className="flex items-center gap-3">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--waze-accent)] text-white">
-                <TurnIcon arrow={turnArrow(upcomingTurn.turn.maneuver)} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-2xl font-bold leading-tight">
-                  {turnDistanceText}
-                </p>
-                <p className="text-base text-[var(--waze-text-secondary)]">
-                  {upcomingTurn.turn.maneuver.instruction_bg}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm">{m.trip.turnNone}</p>
-          )}
-        </div>
-      ) : showConsent ? (
+      ) : null}
+
+      <TripDeck
+        cards={cards}
+        format={deckFormat}
+        onOpenPlan={() => setPlanDetailOpen(true)}
+        footer={turnOffer}
+      />
+
+      {showConsent ? (
         <div
           className="mt-3 rounded-2xl border border-[var(--waze-border)] px-3 py-3 text-[var(--waze-text)]"
           role="dialog"
@@ -512,7 +544,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
             <button
               type="button"
               onClick={() => {
-                writeTurnBeta(true);
+                writeTurnBeta("1");
                 setShowConsent(false);
               }}
               className="min-h-12 rounded-2xl bg-[var(--waze-accent)] px-3 text-sm font-bold text-white"
@@ -521,7 +553,10 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
             </button>
             <button
               type="button"
-              onClick={() => setShowConsent(false)}
+              onClick={() => {
+                writeTurnBeta("0");
+                setShowConsent(false);
+              }}
               className="min-h-12 rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold"
             >
               {m.trip.turnDecline}
@@ -530,187 +565,183 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         </div>
       ) : null}
 
-      {compact ? (
-        <p className="mt-2 text-base font-semibold text-[var(--waze-text)]">
-          {Math.round(next ? next.distanceKm : progress.remainingKm)}{" "}
-          {m.units.km}
-          {" · "}
-          {clock(
-            next ? next.etaMs : progress.arriveMs,
-            next ? null : arrivalZone
-          )}
-          <span className="font-normal text-[var(--waze-text-secondary)]">
-            {" · "}
-            {formatTemplate(m.trip.inTime, {
-              duration: formatClockDuration(
-                ((next ? next.etaMs : progress.arriveMs) - nowMs) / 60_000,
-                units
-              ),
+      <div className="mt-2 flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <p
+            className="flex items-center gap-1 text-sm font-semibold text-[var(--waze-text)]"
+            aria-label={formatTemplate(m.trip.remaining, {
+              km: String(Math.round(progress.remainingKm)),
+              unit: m.units.km,
+              time: clock(progress.arriveMs, arrivalZone),
             })}
-          </span>
-        </p>
-      ) : null}
-
-      <div
-        className={`mt-3 grid grid-cols-2 gap-2 text-[var(--waze-text)] ${compact ? "hidden" : ""}`}
-      >
-        <div className="rounded-2xl bg-[var(--waze-surface-elevated)] px-3 py-2">
-          <p className="text-3xl font-bold leading-none">
-            {Math.round(next ? next.distanceKm : progress.remainingKm)}
-            <span className="ml-1 text-base font-semibold">{m.units.km}</span>
+          >
+            <Flag className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span className="min-w-0 truncate">
+            {formatTemplate(m.trip.summary, {
+              km: String(Math.round(progress.remainingKm)),
+              unit: m.units.km,
+              time: clock(progress.arriveMs, arrivalZone),
+            })}
+            </span>
           </p>
-          <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
-            {m.trip.distance}
+          <p
+            className="truncate text-xs text-[var(--waze-text-muted)]"
+            role="status"
+          >
+            {gpsFailed
+              ? m.trip.gpsOff
+              : position
+                ? awake
+                  ? m.trip.keepAwake
+                  : m.trip.following
+                : m.trip.waitingGps}
           </p>
         </div>
-        <div className="rounded-2xl bg-[var(--waze-surface-elevated)] px-3 py-2">
-          <p className="text-3xl font-bold leading-none">
-            {clock(
-              next ? next.etaMs : progress.arriveMs,
-              next ? null : arrivalZone
-            )}
-          </p>
-          <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
-            {formatTemplate(m.trip.inTime, {
-              duration: formatClockDuration(
-                ((next ? next.etaMs : progress.arriveMs) - nowMs) / 60_000,
-                units
-              ),
-            })}
-          </p>
-        </div>
-      </div>
-
-      <p
-        className={`mt-3 text-base text-[var(--waze-text)] ${compact ? "hidden" : ""}`}
-      >
-        {formatTemplate(m.trip.remaining, {
-          km: String(Math.round(progress.remainingKm)),
-          unit: m.units.km,
-          time: clock(progress.arriveMs, arrivalZone),
-        })}
-        {arrivalZone ? ` (${timeZoneLabel(arrivalZone, locale)})` : ""}
-      </p>
-
-      {offRoute && (
-        <p
-          className="mt-2 flex items-center gap-2 rounded-xl bg-[var(--waze-warning-bg,#fef3c7)] px-3 py-2 text-sm font-medium text-[#7c2d12]"
-          role="alert"
-        >
-          <MapPinOff className="h-4 w-4 shrink-0" aria-hidden />
-          {formatTemplate(m.trip.offRoute, {
-            km: String(Math.round(progress.offRouteKm ?? 0)),
-            unit: m.units.km,
-          })}
-        </p>
-      )}
-
-      {pushState === "on" && (
-        <p
-          className="mt-3 text-sm text-[var(--waze-text-secondary)]"
-          role="status"
-        >
-          {m.trip.pushActive}
-        </p>
-      )}
-      {pushState === "unsupported" && (
-        <p
-          className="mt-3 text-sm text-[var(--waze-text-secondary)]"
-          role="status"
-        >
-          {m.trip.pushUnsupported}
-        </p>
-      )}
-      {pushState === "failed" && (
-        <p className="mt-3 text-sm text-[var(--waze-danger)]" role="alert">
-          {m.trip.pushFailed}
-          {pushFailure ? ` ${pushFailureHint(pushFailure, m.trip)}` : ""}
-        </p>
-      )}
-
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        {!turnBetaOn && !showConsent && !compact && (
-          <button
-            type="button"
-            onClick={() => setShowConsent(true)}
-            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
-          >
-            {m.trip.turnBeta}
-          </button>
-        )}
-        {pushState !== "on" && notifyPermission !== "none" && !compact && (
-          <button
-            type="button"
-            onClick={() => void turnPushOn()}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
-          >
-            <Bell className="h-4 w-4" aria-hidden />
-            {m.trip.pushOn}
-          </button>
-        )}
         <a
           href={navigateUrl(target)}
           target="_blank"
           rel="noopener noreferrer"
-          className="col-span-2 inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[var(--waze-accent)] px-4 text-base font-bold text-white"
+          aria-label={next ? m.trip.navigateStop : m.trip.navigateDestination}
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-2xl bg-[var(--waze-accent)] px-3 text-sm font-bold text-white"
         >
-          <Navigation className="h-5 w-5" aria-hidden />
-          {next ? m.trip.navigateStop : m.trip.navigateDestination}
+          <Navigation className="h-4 w-4" aria-hidden />
+          {/* On the narrowest phones the icon alone leaves room for the arrival. */}
+          <span className="max-[359px]:sr-only">{m.trip.navigateShort}</span>
         </a>
         <button
           type="button"
           onClick={() => setCompact((value) => !value)}
           aria-expanded={!compact}
-          className="col-span-2 inline-flex min-h-11 items-center justify-center rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
+          aria-label={compact ? m.trip.panelMore : m.trip.panelLess}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--waze-border)] text-[var(--waze-text)]"
         >
-          {compact ? m.trip.panelMore : m.trip.panelLess}
-        </button>
-        <Link
-          href="/fuel?route=1"
-          className={
-            compact
-              ? "hidden"
-              : "inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
-          }
-        >
-          <Fuel className="h-5 w-5" aria-hidden />
-          {m.trip.fuelNearby}
-        </Link>
-        <a
-          href={wazeNavigateUrl(target)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={
-            compact
-              ? "hidden"
-              : "inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
-          }
-        >
-          Waze
-        </a>
-        <button
-          type="button"
-          onClick={() => setPlanDetailOpen(true)}
-          className={
-            compact
-              ? "hidden"
-              : "inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
-          }
-        >
-          {m.trip.openPlan}
-        </button>
-        <button
-          type="button"
-          onClick={endTrip}
-          className={
-            compact
-              ? "hidden"
-              : "inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-danger)] px-3 text-base font-semibold text-[var(--waze-danger)]"
-          }
-        >
-          {m.trip.end}
+          {compact ? (
+            <ChevronUp className="h-5 w-5" aria-hidden />
+          ) : (
+            <ChevronDown className="h-5 w-5" aria-hidden />
+          )}
         </button>
       </div>
+
+      {compact ? null : (
+        <>
+          <div className="mt-3 grid grid-cols-2 gap-2 text-[var(--waze-text)]">
+            <div className="rounded-2xl bg-[var(--waze-surface-elevated)] px-3 py-2">
+              <p className="text-3xl font-bold leading-none">
+                {Math.round(next ? next.distanceKm : progress.remainingKm)}
+                <span className="ml-1 text-base font-semibold">
+                  {m.units.km}
+                </span>
+              </p>
+              <p className="mt-1 truncate text-sm text-[var(--waze-text-secondary)]">
+                {next ? next.stop.title : m.trip.distance}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[var(--waze-surface-elevated)] px-3 py-2">
+              <p className="text-3xl font-bold leading-none">
+                {clock(
+                  next ? next.etaMs : progress.arriveMs,
+                  next ? null : arrivalZone
+                )}
+              </p>
+              <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
+                {formatTemplate(m.trip.inTime, {
+                  duration: formatClockDuration(
+                    ((next ? next.etaMs : progress.arriveMs) - effectiveNow) /
+                      60_000,
+                    units
+                  ),
+                })}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-3 text-base text-[var(--waze-text)]">
+            {formatTemplate(m.trip.remaining, {
+              km: String(Math.round(progress.remainingKm)),
+              unit: m.units.km,
+              time: clock(progress.arriveMs, arrivalZone),
+            })}
+            {arrivalZone ? ` (${timeZoneLabel(arrivalZone, locale)})` : ""}
+          </p>
+
+          {pushState === "on" && (
+            <p
+              className="mt-3 text-sm text-[var(--waze-text-secondary)]"
+              role="status"
+            >
+              {m.trip.pushActive}
+            </p>
+          )}
+          {pushState === "unsupported" && (
+            <p
+              className="mt-3 text-sm text-[var(--waze-text-secondary)]"
+              role="status"
+            >
+              {m.trip.pushUnsupported}
+            </p>
+          )}
+          {pushState === "failed" && (
+            <p className="mt-3 text-sm text-[var(--waze-danger)]" role="alert">
+              {m.trip.pushFailed}
+              {pushFailure ? ` ${pushFailureHint(pushFailure, m.trip)}` : ""}
+            </p>
+          )}
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {hasManeuvers && !showConsent ? (
+              <button
+                type="button"
+                onClick={() =>
+                  turnBetaOn ? writeTurnBeta("0") : setShowConsent(true)
+                }
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
+              >
+                {turnBetaOn ? m.trip.turnOff : m.trip.turnBeta}
+              </button>
+            ) : null}
+            {pushState !== "on" && notifyPermission !== "none" && (
+              <button
+                type="button"
+                onClick={() => void turnPushOn()}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
+              >
+                <Bell className="h-4 w-4" aria-hidden />
+                {m.trip.pushOn}
+              </button>
+            )}
+            <Link
+              href="/fuel?route=1"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
+            >
+              <Fuel className="h-5 w-5" aria-hidden />
+              {m.trip.fuelNearby}
+            </Link>
+            <a
+              href={wazeNavigateUrl(target)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
+            >
+              Waze
+            </a>
+            <button
+              type="button"
+              onClick={() => setPlanDetailOpen(true)}
+              className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-base font-semibold text-[var(--waze-text)]"
+            >
+              {m.trip.openPlan}
+            </button>
+            <button
+              type="button"
+              onClick={endTrip}
+              className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-danger)] px-3 text-base font-semibold text-[var(--waze-danger)]"
+            >
+              {m.trip.end}
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 }

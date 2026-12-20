@@ -19,6 +19,7 @@ import {
 } from "@/lib/constants/rest-areas";
 import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
 import { officialCameraLink } from "@/lib/constants/border-official-links";
+import { followThrottled } from "@/lib/map/follow-events";
 
 const DEFAULT_BBOX = { w: 22.0, s: 41.0, e: 29.0, n: 44.5 };
 /** Below this zoom the view is too wide for a useful station search. */
@@ -56,9 +57,11 @@ function useMapView(map: Map | null, enabled: boolean): MapView | null {
     if (!map || !enabled) return;
     const update = () => setView(readView(map));
     update();
-    map.on("moveend", update);
+    const onMoveEnd = followThrottled(update, 5_000);
+    map.on("moveend", onMoveEnd.handler);
     return () => {
-      map.off("moveend", update);
+      onMoveEnd.cancel();
+      map.off("moveend", onMoveEnd.handler);
     };
   }, [map, enabled]);
   return view;

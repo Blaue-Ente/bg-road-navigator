@@ -128,7 +128,25 @@ export function MapCanvas({
         bounds: { w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() },
       });
     };
-    map.on("moveend", syncView);
+    // At most once a second: in trip mode the camera follows the driver every
+    // frame, and each step ends with a moveend.
+    let lastSync = 0;
+    let syncTimer: number | null = null;
+    const throttledSync = () => {
+      const wait = lastSync + 1000 - Date.now();
+      if (wait <= 0) {
+        lastSync = Date.now();
+        syncView();
+        return;
+      }
+      if (syncTimer != null) return;
+      syncTimer = window.setTimeout(() => {
+        syncTimer = null;
+        lastSync = Date.now();
+        syncView();
+      }, wait);
+    };
+    map.on("moveend", throttledSync);
     // The first view counts too: no move happens before a driver touches the map.
     map.once("load", syncView);
 
@@ -178,6 +196,7 @@ export function MapCanvas({
     return () => {
       window.clearTimeout(loadTimer);
       window.clearTimeout(holdTimer);
+      if (syncTimer != null) window.clearTimeout(syncTimer);
       canvas.removeEventListener("contextmenu", blockMenu);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);

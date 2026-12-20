@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import maplibregl, { type Map } from "maplibre-gl";
 import { useMapStore } from "@/lib/stores/map.store";
 import { FLOW_MAX_ZOOM, FLOW_MIN_ZOOM } from "@/lib/traffic/flow-tiles";
+import { isFollowEvent } from "@/lib/map/follow-events";
 
 const SOURCE_ID = "tomtom-flow";
 const LAYER_ID = "tomtom-flow-layer";
@@ -117,8 +118,13 @@ export function TrafficFlowLayer({ map }: { map: Map | null }) {
     if (!map || !enabled || !flowAvailable()) return;
     ensureProtocol();
 
-    const onStart = () => gate.start();
-    const onEnd = () => gate.stop();
+    // Follow steps while driving are not a pan: tiles keep loading.
+    const onStart = (event: unknown) => {
+      if (!isFollowEvent(event)) gate.start();
+    };
+    const onEnd = (event: unknown) => {
+      if (!isFollowEvent(event)) gate.stop();
+    };
     map.on("movestart", onStart);
     map.on("moveend", onEnd);
     if (map.isMoving()) gate.start();

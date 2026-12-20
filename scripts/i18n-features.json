@@ -5074,5 +5074,101 @@
   "Approximate prices; the pump may differ.",
   "Yaklaşık fiyatlar; pompadaki fiyat farklı olabilir.",
   "Prețuri orientative; la pompă pot diferi."
+ ],
+ "trip.deckTitle": [
+  "Следващи ходове",
+  "Coming up",
+  "Sıradakiler",
+  "Urmează"
+ ],
+ "trip.deckHide": [
+  "Скрий",
+  "Hide",
+  "Gizle",
+  "Ascunde"
+ ],
+ "trip.deckShow": [
+  "Покажи всички",
+  "Show all",
+  "Tümünü göster",
+  "Arată tot"
+ ],
+ "trip.turnAt": [
+  "около {time}",
+  "at about {time}",
+  "yaklaşık {time}",
+  "pe la {time}"
+ ],
+ "trip.destinationCard": [
+  "Крайна точка",
+  "Destination",
+  "Varış noktası",
+  "Destinație"
+ ],
+ "trip.arriveAt": [
+  "пристигане {time}",
+  "arrive {time}",
+  "varış {time}",
+  "sosire {time}"
+ ],
+ "trip.rerouting": [
+  "Извън маршрута. Търся нов път оттук…",
+  "Off route. Finding a new road from here…",
+  "Rota dışı. Buradan yeni yol aranıyor…",
+  "În afara rutei. Caut un drum nou de aici…"
+ ],
+ "trip.rerouted": [
+  "Нов маршрут до {target}",
+  "New route to {target}",
+  "{target} için yeni rota",
+  "Rută nouă spre {target}"
+ ],
+ "trip.rerouteFailed": [
+  "Не успях да намеря нов път. Ще опитам пак след малко.",
+  "Couldn't find a new road. Trying again shortly.",
+  "Yeni yol bulunamadı. Birazdan tekrar denenecek.",
+  "Nu am găsit un drum nou. Încerc din nou în curând."
+ ],
+ "trip.followPaused": [
+  "Картата не следва позицията",
+  "The map is not following you",
+  "Harita konumunuzu takip etmiyor",
+  "Harta nu îți urmărește poziția"
+ ],
+ "trip.followResume": [
+  "Следвай",
+  "Follow",
+  "Takip et",
+  "Urmărește"
+ ],
+ "trip.navigateShort": [
+  "Навигирай",
+  "Navigate",
+  "Yol tarifi",
+  "Navighează"
+ ],
+ "trip.turnAsk": [
+  "Да показвам ли завоите като малки карти навреме?",
+  "Show the turns as small cards at the right time?",
+  "Dönüşler zamanında küçük kartlarla gösterilsin mi?",
+  "Arăt virajele ca mici carduri la momentul potrivit?"
+ ],
+ "trip.turnAskYes": [
+  "Покажи (бета)",
+  "Show (beta)",
+  "Göster (beta)",
+  "Arată (beta)"
+ ],
+ "trip.turnAskLater": [
+  "Не сега",
+  "Not now",
+  "Şimdi değil",
+  "Nu acum"
+ ],
+ "trip.summary": [
+  "{km} {unit} · {time}",
+  "{km} {unit} · {time}",
+  "{km} {unit} · {time}",
+  "{km} {unit} · {time}"
  ]
 }
