@@ -33,9 +33,11 @@ export function EVChargerCard({ station, onSelect }: EVChargerCardProps) {
           <h3 className="font-semibold text-[var(--waze-text)]">
             {station.name}
           </h3>
-          <p className="text-sm text-[var(--waze-text-secondary)]">
-            {station.operator}
-          </p>
+          {station.operator ? (
+            <p className="text-sm text-[var(--waze-text-secondary)]">
+              {station.operator}
+            </p>
+          ) : null}
         </div>
         <span
           className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${availability.style}`}

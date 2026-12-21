@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearSharedCacheForTests } from "@/lib/cache/shared-cache";
-import { getEVStations } from "@/lib/api-clients/opencharge";
+import { getEVStations, mergeChargerTwins } from "@/lib/api-clients/opencharge";
+import type { EVStation } from "@/types/fuel.types";
 
 const station = (id: number, lat: number, lng: number) => ({
   ID: id,
@@ -57,5 +58,48 @@ describe("getEVStations", () => {
     vi.stubEnv("OPENCHARGE_API_KEY", "");
     expect(await getEVStations(21.9, 43.3, 10)).toEqual([]);
     expect(calls).toHaveLength(0);
+  });
+
+  it("asks for the full answer and calls a missing status unknown", async () => {
+    const full = {
+      ...station(7, 43.3, 21.9),
+      OperatorInfo: { Title: "Eldrive" },
+      StatusType: { IsOperational: false },
+      Connections: [{ PowerKW: 50, ConnectionType: { Title: "CCS (Type 2) " } }],
+    };
+    const bare = {
+      ...station(8, 43.31, 21.9),
+      OperatorInfo: { Title: "(Unknown Operator)" },
+      StatusType: null,
+      Connections: null,
+    };
+    const answer = vi.fn(async (url: string) => {
+      calls.push(url);
+      return new Response(JSON.stringify([full, bare]), { status: 200 });
+    });
+    vi.stubGlobal("fetch", answer);
+    const [first, second] = await getEVStations(21.9, 43.3, 10);
+    expect(calls[0]).toContain("compact=false");
+    expect(first).toMatchObject({
+      operator: "Eldrive", availability: "unavailable", connector_types: ["CCS (Type 2)"],
+    });
+    expect(second).toMatchObject({ operator: "", availability: "unknown", connector_types: [] });
+  });
+
+  it("joins a charger entered twice, not two of different power or operator", () => {
+    const row = (id: string, over: Partial<EVStation> = {}): EVStation => ({
+      id, name: "West Mall", operator: "", coords: { lng: 23.27, lat: 42.71 }, power_kw: 22,
+      connector_types: [], availability: "unknown", price_kwh: null, distance_km: 1, ...over,
+    });
+    expect(
+      mergeChargerTwins([
+        row("a", { availability: "unavailable" }),
+        row("b", { operator: "Kome", connector_types: ["CHAdeMO"] }),
+      ])
+    ).toEqual([row("a", { operator: "Kome", connector_types: ["CHAdeMO"] })]);
+    expect(mergeChargerTwins([row("a"), row("b", { power_kw: 150 })])).toHaveLength(2);
+    expect(
+      mergeChargerTwins([row("a", { operator: "X" }), row("b", { operator: "Y" })])
+    ).toHaveLength(2);
   });
 });

@@ -5111,6 +5111,12 @@
   "Veri: Fuelo.net · {hours} sa önce güncellendi",
   "Date: Fuelo.net · actualizat acum {hours} h"
  ],
+ "fuel.priceDateUnknown": [
+  "датата не е известна",
+  "date not known",
+  "tarihi bilinmiyor",
+  "data nu este cunoscută"
+ ],
  "fuel.approxNote": [
   "Ориентировъчни цени; на колонката може да се различават.",
   "Approximate prices; the pump may differ.",

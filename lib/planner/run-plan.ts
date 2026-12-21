@@ -1189,7 +1189,8 @@ async function chargersAlong(
       }
     })
   );
-  return batches.flat().map((station) => ({
+  const working = batches.flat().filter((station) => station.availability !== "unavailable");
+  return working.map((station) => ({
     id: station.id.startsWith("ocm-") ? station.id : `ocm-${station.id}`,
     name: station.name,
     brand: station.operator || null,

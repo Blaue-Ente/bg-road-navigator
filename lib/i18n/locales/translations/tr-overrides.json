@@ -385,7 +385,8 @@
     "typePetrol95": "Benzin 95",
     "typePetrol98": "Benzin 98+",
     "approxNote": "Yaklaşık fiyatlar; pompadaki fiyat farklı olabilir.",
-    "sourceFueloAgo": "Veri: Fuelo.net · {hours} sa önce güncellendi"
+    "sourceFueloAgo": "Veri: Fuelo.net · {hours} sa önce güncellendi",
+    "priceDateUnknown": "tarihi bilinmiyor"
   },
   "tripHeuristic": {
     "restTitle": "Mola",

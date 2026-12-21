@@ -388,7 +388,8 @@
     "typePetrol95": "Benzină 95",
     "typePetrol98": "Benzină 98+",
     "approxNote": "Prețuri orientative; la pompă pot diferi.",
-    "sourceFueloAgo": "Date: Fuelo.net · actualizat acum {hours} h"
+    "sourceFueloAgo": "Date: Fuelo.net · actualizat acum {hours} h",
+    "priceDateUnknown": "data nu este cunoscută"
   },
   "tripHeuristic": {
     "restTitle": "Pauză",

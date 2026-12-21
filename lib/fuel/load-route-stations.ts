@@ -19,7 +19,8 @@ export async function loadFuelStationsAt(
       lon: lng,
       radiusM: Math.round(radiusKm * 1000),
       types: ["fuel"],
-      limit: 30,
+      // Some places come twice and are joined afterwards.
+      limit: 50,
     });
     if (collection?.items.length) {
       return poiItemsToStations(collection.items, lat, lng);
