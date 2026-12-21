@@ -14,28 +14,27 @@ const CAMERA_STEP_MS = 33;
 /** Following starts at least this close in, so the road can be read. */
 const FOLLOW_MIN_ZOOM = 13;
 
-function markerElement(): { root: HTMLDivElement; arrow: HTMLDivElement; dot: HTMLDivElement } {
+/**
+ * The app's logo as the driver's marker: the dark disc, the blue ring and the
+ * light-blue arrow, turned with the travel direction. A white rim and a
+ * shadow keep it visible on dark and light maps.
+ */
+function markerElement(): HTMLDivElement {
   const root = document.createElement("div");
   root.setAttribute("aria-hidden", "true");
-  root.style.width = "34px";
-  root.style.height = "34px";
-  root.style.display = "grid";
-  root.style.placeItems = "center";
+  root.style.width = "44px";
+  root.style.height = "44px";
   root.style.pointerEvents = "none";
-
-  const dot = document.createElement("div");
-  dot.className = "h-4 w-4 rounded-full border-2 border-white shadow-md";
-  dot.style.background = "#1e40af";
-  dot.style.gridArea = "1 / 1";
-
-  const arrow = document.createElement("div");
-  arrow.style.gridArea = "1 / 1";
-  arrow.style.display = "none";
-  arrow.innerHTML =
-    '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#1e40af" stroke="#fff" stroke-width="3"/><path d="M17 7 L24.5 25 L17 21 L9.5 25 Z" fill="#fff"/></svg>';
-
-  root.append(dot, arrow);
-  return { root, arrow, dot };
+  root.style.filter = "drop-shadow(0 2px 4px rgba(0,0,0,0.35))";
+  // Same geometry as public/icons/icon-512x512.png, scaled from 512 to 44.
+  root.innerHTML =
+    '<svg width="44" height="44" viewBox="0 0 512 512">' +
+    '<circle cx="256" cy="256" r="236" fill="#ffffff"/>' +
+    '<circle cx="256" cy="256" r="214" fill="#0b0f14"/>' +
+    '<circle cx="256" cy="256" r="166" fill="none" stroke="#1a9fd4" stroke-width="40"/>' +
+    '<path d="M256 143 L341 318 L256 273 L171 318 Z" fill="#33ccff"/>' +
+    "</svg>";
+  return root;
 }
 
 function cameraPadding(): maplibregl.PaddingOptions {
@@ -108,7 +107,7 @@ export function TripMotionLayer({
 
   useEffect(() => {
     if (!map) return;
-    const { root, arrow, dot } = markerElement();
+    const root = markerElement();
     const marker = new maplibregl.Marker({
       element: root,
       rotationAlignment: "map",
@@ -149,10 +148,8 @@ export function TripMotionLayer({
         marker.addTo(map);
         added = true;
       }
-      const moving = frame.bearing != null;
-      arrow.style.display = moving ? "block" : "none";
-      dot.style.display = moving ? "none" : "block";
-      if (moving) marker.setRotation(frame.bearing!);
+      // Without a direction (standing still off the road) it keeps the last one.
+      if (frame.bearing != null) marker.setRotation(frame.bearing);
 
       const follow = useMapStore.getState().tripFollow;
       if (!follow) {

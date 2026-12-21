@@ -7,6 +7,7 @@ import type { RoutePoint } from "@/types/route.types";
 import { searchCuratedCities } from "@/lib/constants/european-cities";
 import { useMapStore } from "@/lib/stores/map.store";
 import { CountryFlag } from "@/components/ui/CountryFlag";
+import { LocateIcon } from "@/components/icons/NavIcons";
 
 interface LocationSearchInputProps {
   id: string;
@@ -15,10 +16,22 @@ interface LocationSearchInputProps {
   onSelect: (place: RoutePoint) => void;
   onQueryChange: (query: string) => void;
   placeholder: string;
+  /** Shows a button that fills the field with the device's position. */
+  myLocation?: boolean;
 }
 
 interface PlacesResponse {
   places: RoutePoint[];
+}
+
+function readPosition(): Promise<GeolocationPosition> {
+  return new Promise((resolve, reject) =>
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      enableHighAccuracy: true,
+      timeout: 15_000,
+      maximumAge: 30_000,
+    })
+  );
 }
 
 function cityToPoint(
@@ -59,8 +72,12 @@ export function LocationSearchInput({
   onSelect,
   onQueryChange,
   placeholder,
+  myLocation = false,
 }: LocationSearchInputProps) {
   const m = useMessages();
+  const [locating, setLocating] = useState(false);
+  const geoSupported =
+    typeof navigator !== "undefined" && "geolocation" in navigator;
   const [query, setQuery] = useState(value?.label ?? "");
   const listId = `${id}-suggestions`;
 
@@ -183,6 +200,58 @@ export function LocationSearchInput({
     setOpen(false);
   };
 
+  // The device's position as the start: the exact point goes to the planner,
+  // the town name (when the geocoder finds one) only makes the label readable.
+  const fillMyLocation = async () => {
+    if (locating) return;
+    setLocating(true);
+    setMessage(null);
+    setOpen(false);
+    try {
+      const fix = await readPosition();
+      const lat = fix.coords.latitude;
+      const lng = fix.coords.longitude;
+      useMapStore.getState().setUserLocation({
+        lng,
+        lat,
+        accuracy: fix.coords.accuracy,
+        at: fix.timestamp || Date.now(),
+      });
+      let near: RoutePoint | null = null;
+      try {
+        const lang = document.documentElement.lang || "bg";
+        const params = new URLSearchParams({
+          lat: lat.toFixed(5),
+          lng: lng.toFixed(5),
+          lang,
+        });
+        const response = await fetch(`/api/places/reverse?${params}`);
+        if (response.ok) {
+          near = ((await response.json()) as { place: RoutePoint | null }).place;
+        }
+      } catch {
+        // No name is fine: the point itself is what matters.
+      }
+      choosePlace({
+        id: `gps-${lat.toFixed(5)},${lng.toFixed(5)}`,
+        label: near?.label ?? m.planning.myLocation,
+        subtitle: near?.subtitle,
+        coords: { lng, lat },
+        source: "user",
+        countryCode: near?.countryCode,
+      });
+    } catch (error) {
+      const denied =
+        typeof error === "object" &&
+        error != null &&
+        (error as GeolocationPositionError).code === 1;
+      setMessage(denied ? m.planning.locationDenied : m.planning.locationFailed);
+      setOpen(true);
+    } finally {
+      setLocating(false);
+    }
+  };
+
   const scheduleClose = () => {
     if (blurCloseTimer.current) window.clearTimeout(blurCloseTimer.current);
     blurCloseTimer.current = window.setTimeout(() => setOpen(false), 150);
@@ -228,16 +297,39 @@ export function LocationSearchInput({
           aria-expanded={open && showSuggestions}
           aria-controls={listId}
           aria-autocomplete="list"
-          className={`focus-ring min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] py-3 pr-10 text-sm text-[var(--waze-text)] placeholder:text-[var(--waze-text-muted)] focus:border-[var(--waze-accent)] ${
+          className={`focus-ring min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] py-3 ${myLocation && geoSupported ? "pr-12" : "pr-10"} text-sm text-[var(--waze-text)] placeholder:text-[var(--waze-text-muted)] focus:border-[var(--waze-accent)] ${
             value?.countryCode && query === value.label ? "pl-10" : "px-3"
           }`}
         />
+        {myLocation && geoSupported ? (
+          <button
+            type="button"
+            onClick={() => void fillMyLocation()}
+            disabled={locating}
+            aria-label={m.planning.useMyLocation}
+            title={m.planning.useMyLocation}
+            className="absolute right-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xl text-[var(--waze-accent-text)] disabled:opacity-60"
+          >
+            <LocateIcon size={20} className={locating ? "animate-pulse" : ""} />
+          </button>
+        ) : null}
       </div>
+      {!locating && value?.id.startsWith("gps-") && query === value.label ? (
+        <p className="mt-1 flex items-center gap-1 text-xs text-[var(--waze-accent-text)]">
+          <LocateIcon size={12} />
+          {m.planning.myLocationSet}
+        </p>
+      ) : null}
+      {locating && (
+        <p className="mt-1 text-xs text-[var(--waze-accent-text)]" role="status">
+          {m.planning.locating}
+        </p>
+      )}
       {isSearching && (
         <span className="absolute right-3 top-9 text-xs text-[var(--waze-accent-text)]">{m.emergencyPage.msg463a0f99c5}</span>
       )}
 
-      {open && showSuggestions && (results.length > 0 || message) && (
+      {open && (showSuggestions ? results.length > 0 || Boolean(message) : Boolean(message)) && (
         <div
           id={listId}
           ref={listRef}

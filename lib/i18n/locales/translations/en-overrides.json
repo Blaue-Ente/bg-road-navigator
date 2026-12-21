@@ -16,7 +16,13 @@
     "carNoGarage": "Add a car in your profile for a more accurate plan.",
     "addVia": "Add a through-point",
     "returnAt": "Return date (optional)",
-    "returnHint": "With it we pick the best vignette (daily, weekly or monthly) and count the costs of the way back on the same road."
+    "returnHint": "With it we pick the best vignette (daily, weekly or monthly) and count the costs of the way back on the same road.",
+    "locating": "Finding your location…",
+    "locationDenied": "Location access is blocked. Allow it in the browser settings.",
+    "locationFailed": "Couldn't find your location. Please try again.",
+    "myLocation": "My location",
+    "useMyLocation": "Start from my location",
+    "myLocationSet": "Start: your current location"
   },
   "sheet": {
     "waitAtArrival": "On arrival (~{time}, {place}): {minutes} min",

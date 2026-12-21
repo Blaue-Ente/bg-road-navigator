@@ -16,7 +16,13 @@
     "carNoGarage": "Adaugă o mașină în profil pentru un plan mai precis.",
     "addVia": "Adaugă un punct intermediar",
     "returnAt": "Data întoarcerii (opțional)",
-    "returnHint": "Cu ea alegem cea mai potrivită rovinietă (zilnică, săptămânală sau lunară) și socotim costurile și pentru întoarcerea pe același drum."
+    "returnHint": "Cu ea alegem cea mai potrivită rovinietă (zilnică, săptămânală sau lunară) și socotim costurile și pentru întoarcerea pe același drum.",
+    "locating": "Caut locația…",
+    "locationDenied": "Accesul la locație este blocat. Permite-l din setările browserului.",
+    "locationFailed": "Nu am găsit locația. Încearcă din nou.",
+    "myLocation": "Locația mea",
+    "useMyLocation": "Pornește de la locația mea",
+    "myLocationSet": "Start: locația ta curentă"
   },
   "sheet": {
     "waitAtArrival": "La sosire (~{time}, {place}): {minutes} min",
