@@ -6,6 +6,7 @@ import { FavoritePlaceButton } from "@/components/favorites/FavoritePlaceButton"
 import { NavigateButtons } from "@/components/ui/NavigateButtons";
 import { SourceCredit } from "@/components/fuel/SourceCredit";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { priceDateLabel } from "@/lib/fuel/price-date";
 import { localeTag } from "@/lib/i18n/locale";
 import type { FuelStation } from "@/types/fuel.types";
 
@@ -64,15 +65,8 @@ export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
   const unpricedTypes = (station.fuel_types ?? []).filter(
     (code) => !priced.has(code)
   );
-  const observed = station.price_observed_at
-    ? new Date(station.price_observed_at).toLocaleTimeString(
-        localeTag(locale),
-        {
-          hour: "2-digit",
-          minute: "2-digit",
-        }
-      )
-    : null;
+  const observed =
+    priceDateLabel(station.price_observed_at, localeTag(locale)) ?? m.fuel.priceDateUnknown;
 
   return (
     <div
@@ -127,8 +121,8 @@ export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
               <SourceCredit
                 text={formatTemplate(m.fuel.priceFrom, {
                   source: SOURCE_LABEL[station.price_source],
-                  time: observed ?? "",
-                }).replace(/,\s*$/, "")}
+                  time: observed,
+                })}
               />
               {station.price_source === "fuelo" ? ` · ${m.fuel.approxNote}` : null}
             </p>

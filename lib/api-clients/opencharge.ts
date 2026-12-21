@@ -2,11 +2,11 @@ import { cachedValue, minutesFromEnv, snapToGrid } from "@/lib/cache/shared-cach
 import { haversineKm } from "@/lib/geo/haversine";
 import type { EVStation } from "@/types/fuel.types";
 
-const BASE_URL = "https://api.openchargemap.io/v2";
+const BASE_URL = "https://api.openchargemap.io/v3";
 
 interface OpenChargeConnection {
-  PowerKW?: number;
-  ConnectionType?: { Title?: string };
+  PowerKW?: number | null;
+  ConnectionType?: { Title?: string } | null;
 }
 
 interface OpenChargePoi {
@@ -19,9 +19,9 @@ interface OpenChargePoi {
     Longitude?: number;
     Distance?: number;
   };
-  OperatorInfo?: { Title?: string };
-  StatusType?: { IsOperational?: boolean };
-  Connections?: OpenChargeConnection[];
+  OperatorInfo?: { Title?: string } | null;
+  StatusType?: { IsOperational?: boolean | null } | null;
+  Connections?: OpenChargeConnection[] | null;
 }
 
 /** Cells of about 5 km: drivers on similar routes share one stored answer. */
@@ -47,7 +47,7 @@ export async function getEVStations(
   const cellLat = snapToGrid(lat, CELL_DEG);
   const reach = Math.ceil(radius_km) + CELL_MARGIN_KM;
   const { value } = await cachedValue<EVStation[]>({
-    key: `ocm|${cellLat.toFixed(2)}|${cellLng.toFixed(2)}|${reach}`,
+    key: `ocm3|${cellLat.toFixed(2)}|${cellLng.toFixed(2)}|${reach}`,
     kind: "opencharge",
     ttlMs: minutesFromEnv(process.env.OPENCHARGE_CACHE_MINUTES, 360) * 60_000,
     persist: true,
@@ -60,6 +60,39 @@ export async function getEVStations(
     }))
     .filter((station) => station.distance_km <= radius_km)
     .sort((a, b) => a.distance_km - b.distance_km);
+}
+
+/** OpenChargeMap writes "(Unknown Operator)" when nobody filled it in. */
+function operatorName(title: string | undefined): string {
+  return title && !/unknown operator/i.test(title) ? title : "";
+}
+
+/** The same charger entered twice: name and power agree within 50 m. */
+export function mergeChargerTwins(stations: EVStation[]): EVStation[] {
+  const out: EVStation[] = [];
+  for (const station of stations) {
+    const at = out.findIndex(
+      (kept) =>
+        kept.name.trim().toLowerCase() === station.name.trim().toLowerCase() &&
+        kept.power_kw === station.power_kw &&
+        (!kept.operator || !station.operator || kept.operator === station.operator) &&
+        haversineKm(kept.coords, station.coords) <= 0.05
+    );
+    if (at < 0) {
+      out.push(station);
+      continue;
+    }
+    const kept = out[at]!;
+    out[at] = {
+      ...kept,
+      operator: kept.operator || station.operator,
+      connector_types: [...new Set([...kept.connector_types, ...station.connector_types])],
+      // One entry still in service is enough to keep the charger on offer.
+      availability:
+        kept.availability === "unavailable" ? station.availability : kept.availability,
+    };
+  }
+  return out;
 }
 
 /** One live call. Null when the service failed, so a failure is never kept. */
@@ -76,8 +109,9 @@ async function fetchEVStations(
     distance: String(radius_km),
     distanceunit: "KM",
     maxresults: "50",
-    compact: "true",
-    verbose: "false",
+    // The compact form leaves out the operator, the status and the plug types.
+    compact: "false",
+    verbose: "true",
   });
 
   try {
@@ -88,7 +122,7 @@ async function fetchEVStations(
     if (!response.ok) return null;
 
     const stations = (await response.json()) as OpenChargePoi[];
-    return stations.flatMap((station) => {
+    const rows = stations.flatMap((station): EVStation[] => {
       const address = station.AddressInfo;
       const stationLat = address?.Latitude;
       const stationLng = address?.Longitude;
@@ -120,19 +154,20 @@ async function fetchEVStations(
         {
           id: `ocm-${station.ID}`,
           name: address.Title ?? "EV charging station",
-          operator: station.OperatorInfo?.Title ?? "Unknown operator",
+          operator: operatorName(station.OperatorInfo?.Title),
           coords: { lng: stationLng, lat: stationLat },
           address: addressLabel,
           power_kw: maxPower,
           connector_types: connectorTypes,
-          availability: station.StatusType?.IsOperational
-            ? "unknown"
-            : "unavailable",
+          // A status nobody reported is unknown, not "out of order".
+          availability:
+            station.StatusType?.IsOperational === false ? "unavailable" : "unknown",
           price_kwh: null,
           distance_km: address.Distance ?? 0,
         },
       ];
     });
+    return mergeChargerTwins(rows);
   } catch {
     return null;
   }

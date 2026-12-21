@@ -369,6 +369,7 @@ export const bgFeatures = {
     kwhec63: "€/kWh",
     navigate: "Навигирай",
     noPrices: "Няма данни за цени на тази станция.",
+    priceDateUnknown: "датата не е известна",
     priceFrom: "Цени от {source}, {time}",
     sourceFueloAgo: "Данни: Fuelo.net · обновена преди {hours} ч",
     typeAdblue: "AdBlue",

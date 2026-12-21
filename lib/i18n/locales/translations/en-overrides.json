@@ -383,7 +383,8 @@
     "typePetrol95": "Petrol 95",
     "typePetrol98": "Petrol 98+",
     "approxNote": "Approximate prices; the pump may differ.",
-    "sourceFueloAgo": "Data: Fuelo.net · updated {hours} h ago"
+    "sourceFueloAgo": "Data: Fuelo.net · updated {hours} h ago",
+    "priceDateUnknown": "date not known"
   },
   "tripHeuristic": {
     "restTitle": "Rest break",

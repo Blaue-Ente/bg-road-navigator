@@ -3,6 +3,7 @@ import { isInEurope } from "@/lib/geo/bounds";
 import type { Locale } from "@/lib/i18n/locale";
 import { catalog } from "@/lib/i18n/locale";
 import type { PoiConfig } from "@/lib/poi/config";
+import { mergeTwins } from "@/lib/poi/twins";
 import {
   CONTRACT_POI_TYPES,
   type PoiCollection,
@@ -93,7 +94,7 @@ export function parsePoiCollection(payload: unknown): PoiCollection | null {
     if (item) items.push(item);
   }
   return {
-    items,
+    items: mergeTwins(items),
     source: typeof record.source === "string" ? record.source : "poi",
     osm_timestamp:
       typeof record.osm_timestamp === "string" ? record.osm_timestamp : null,
