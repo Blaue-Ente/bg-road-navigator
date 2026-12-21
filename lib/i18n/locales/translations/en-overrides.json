@@ -1350,5 +1350,14 @@
     "width": "Width (m)",
     "dailyRest": "Daily rest",
     "handoff": "Google Maps, Apple Maps and Waze lead a car. They do not take the lorry's height and weight into account."
+  },
+  "fuelSort": {
+    "distance": "Distance",
+    "fuel": "Price of",
+    "noPrices": "No prices for this fuel here. Stations are sorted by distance.",
+    "price": "Price",
+    "pricedOf": "{n} of {total} stations have a price. The rest are at the bottom.",
+    "straightLine": "Distances are in a straight line from you.",
+    "title": "Sort by"
   }
 }

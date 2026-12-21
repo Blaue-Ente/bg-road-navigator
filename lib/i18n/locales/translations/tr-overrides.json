@@ -1352,5 +1352,14 @@
     "width": "Genişlik (m)",
     "dailyRest": "Günlük dinlenme",
     "handoff": "Google Maps, Apple Maps ve Waze otomobil için yol gösterir. Tırın yüksekliğini ve ağırlığını hesaba katmaz."
+  },
+  "fuelSort": {
+    "distance": "Mesafe",
+    "fuel": "Yakıt",
+    "noPrices": "Burada bu yakıtın fiyatı yok. İstasyonlar mesafeye göre sıralandı.",
+    "price": "Fiyat",
+    "pricedOf": "{total} istasyondan {n} tanesinin fiyatı var. Diğerleri en altta.",
+    "straightLine": "Mesafeler bulunduğun yerden kuş uçuşudur.",
+    "title": "Sırala"
   }
 }

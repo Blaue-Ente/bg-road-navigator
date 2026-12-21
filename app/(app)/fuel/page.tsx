@@ -1,6 +1,18 @@
 "use client";
 
 import { FuelFilterBar, EMPTY_FUEL_FILTER, type FuelFilterState } from "@/components/fuel/FuelFilterBar";
+import { FuelSortBar } from "@/components/fuel/FuelSortBar";
+import {
+  countPriced,
+  sortByDistance,
+  sortByPrice,
+  sortFuelChoices,
+  sortFuelFor,
+  withDistanceFrom,
+} from "@/lib/fuel/sort";
+import { useSettingsStore } from "@/lib/stores/settings.store";
+import { useUserStore } from "@/lib/stores/user.store";
+import { useVehicles } from "@/lib/hooks/useVehicles";
 import { filterChargers, filterStationsByFuel } from "@/lib/fuel/filters";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 
@@ -86,10 +98,9 @@ function FuelPageContent() {
     if (wantRoute || useMapStore.getState().userLocation) return;
     void getCurrentLocation({ coarse: true });
   }, [wantRoute, getCurrentLocation]);
-  const nearUser =
-    userLocation && isInEurope(userLocation.lng, userLocation.lat)
-      ? boxAround(userLocation.lng, userLocation.lat)
-      : null;
+  const driver =
+    userLocation && isInEurope(userLocation.lng, userLocation.lat) ? userLocation : null;
+  const nearUser = driver ? boxAround(driver.lng, driver.lat) : null;
   const bbox = routePolyline ? undefined : (nearUser ?? SOFIA_BBOX);
   const areaSubtitle = routePolyline
     ? m.fuelPage.subtitleRoute
@@ -100,6 +111,13 @@ function FuelPageContent() {
   const locateNote =
     locateCode && locateCode !== "locating" ? m.location.geo[locateCode] : null;
   const [filter, setFilter] = useState<FuelFilterState>(EMPTY_FUEL_FILTER);
+  const sortBy = useSettingsStore((s) => s.fuelSortBy);
+  const pickedFuel = useSettingsStore((s) => s.fuelSortFuel);
+  const setSortBy = useSettingsStore((s) => s.setFuelSortBy);
+  const setSortFuel = useSettingsStore((s) => s.setFuelSortFuel);
+  const profileFuel = useUserStore((s) => s.profile?.fuel_type);
+  const signedIn = useUserStore((s) => Boolean(s.session));
+  const { activeVehicle } = useVehicles(signedIn);
   const { data, isLoading, isError, refetch, isFetching } = useFuelStations(
     bbox,
     {
@@ -142,8 +160,20 @@ function FuelPageContent() {
     );
   }
 
-  const shownStations = filterStationsByFuel(data.fuelStations, filter.fuels);
-  const shownChargers = filterChargers(data.evStations, filter);
+  const sortFuel = sortFuelFor({
+    picked: pickedFuel,
+    filtered: filter.fuels,
+    vehicle: activeVehicle?.fuel_type ?? profileFuel,
+  });
+  const matching = withDistanceFrom(
+    filterStationsByFuel(data.fuelStations, filter.fuels),
+    driver
+  );
+  const shownStations =
+    sortBy === "price" ? sortByPrice(matching, sortFuel) : sortByDistance(matching);
+  const shownChargers = sortByDistance(
+    withDistanceFrom(filterChargers(data.evStations, filter), driver)
+  );
   const view = fuelPageViewModel({
     fetchStatus: "ok",
     stationCount: data.fuelStations.length,
@@ -218,6 +248,18 @@ function FuelPageContent() {
                     }),
             })}
           </h2>
+          {shownStations.length > 1 ? (
+            <FuelSortBar
+              by={sortBy}
+              fuel={sortFuel}
+              fuels={sortFuelChoices(filter.fuels)}
+              priced={countPriced(shownStations, sortFuel)}
+              total={shownStations.length}
+              fromDriver={driver != null}
+              onBy={setSortBy}
+              onFuel={setSortFuel}
+            />
+          ) : null}
           <div className="space-y-3">
             {data.fuelStations.length > 0 && shownStations.length === 0 ? (
               <p className="text-sm text-[var(--waze-text-secondary)]">{m.fuelFilter.noMatch}</p>

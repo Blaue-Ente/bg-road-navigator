@@ -1,5 +1,6 @@
 "use client";
 
+import { Chip } from "@/components/fuel/Chip";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import {
   CONNECTOR_GROUPS,
@@ -17,31 +18,6 @@ export interface FuelFilterState {
 }
 
 export const EMPTY_FUEL_FILTER: FuelFilterState = { fuels: [], minKw: 0, connectors: [] };
-
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`min-h-11 rounded-full px-4 text-sm font-medium ${
-        active
-          ? "bg-[var(--waze-accent)] text-white"
-          : "bg-[var(--waze-surface-elevated)] text-[var(--waze-text)] ring-1 ring-[var(--waze-border)]"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
 
 function toggle<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
