@@ -16,7 +16,13 @@
     "carNoGarage": "Daha doğru bir plan için profilinize araç ekleyin.",
     "addVia": "Ara nokta ekle",
     "returnAt": "Dönüş tarihi (isteğe bağlı)",
-    "returnHint": "Bununla en uygun vinyeti (günlük, haftalık veya aylık) seçer ve aynı yoldan dönüşün maliyetini de hesaplarız."
+    "returnHint": "Bununla en uygun vinyeti (günlük, haftalık veya aylık) seçer ve aynı yoldan dönüşün maliyetini de hesaplarız.",
+    "locating": "Konum aranıyor…",
+    "locationDenied": "Konum erişimi engellendi. Tarayıcı ayarlarından izin verin.",
+    "locationFailed": "Konum bulunamadı. Lütfen tekrar deneyin.",
+    "myLocation": "Konumum",
+    "useMyLocation": "Konumumdan başla",
+    "myLocationSet": "Başlangıç: mevcut konumunuz"
   },
   "sheet": {
     "waitAtArrival": "Varışta (~{time}, {place}): {minutes} dk",

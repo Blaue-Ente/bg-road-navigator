@@ -369,6 +369,7 @@ export function PlanningForm({
         placeholder={m.planning.fromPlaceholder}
         onSelect={(place) => onChange({ origin: place, corridorId: null })}
         onQueryChange={onOriginQueryChange}
+        myLocation
       />
       <LocationSearchInput
         id="destination"

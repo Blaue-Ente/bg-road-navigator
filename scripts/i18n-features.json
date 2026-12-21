@@ -5170,5 +5170,41 @@
   "{km} {unit} · {time}",
   "{km} {unit} · {time}",
   "{km} {unit} · {time}"
+ ],
+ "planning.myLocation": [
+  "Моето местоположение",
+  "My location",
+  "Konumum",
+  "Locația mea"
+ ],
+ "planning.useMyLocation": [
+  "Тръгни от моето местоположение",
+  "Start from my location",
+  "Konumumdan başla",
+  "Pornește de la locația mea"
+ ],
+ "planning.locating": [
+  "Търся местоположението…",
+  "Finding your location…",
+  "Konum aranıyor…",
+  "Caut locația…"
+ ],
+ "planning.locationDenied": [
+  "Достъпът до местоположението е отказан. Разрешете го в настройките на браузъра.",
+  "Location access is blocked. Allow it in the browser settings.",
+  "Konum erişimi engellendi. Tarayıcı ayarlarından izin verin.",
+  "Accesul la locație este blocat. Permite-l din setările browserului."
+ ],
+ "planning.locationFailed": [
+  "Не успях да намеря местоположението. Опитайте пак.",
+  "Couldn't find your location. Please try again.",
+  "Konum bulunamadı. Lütfen tekrar deneyin.",
+  "Nu am găsit locația. Încearcă din nou."
+ ],
+ "planning.myLocationSet": [
+  "Начало: текущото ви местоположение",
+  "Start: your current location",
+  "Başlangıç: mevcut konumunuz",
+  "Start: locația ta curentă"
  ]
 }
