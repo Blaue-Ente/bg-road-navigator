@@ -5206,5 +5206,203 @@
   "Start: your current location",
   "Başlangıç: mevcut konumunuz",
   "Start: locația ta curentă"
+ ],
+ "planner.stops.truckRest": [
+  "Дневна почивка в кабината (11 ч): паркинг за камиони или крайпътен обект. Проверете свободните места и охраната.",
+  "Daily rest in the cab (11 h): a lorry park or motorway services. Check free spaces and security.",
+  "Kabinde günlük dinlenme (11 sa): tır parkı veya otoyol tesisi. Boş yer ve güvenliği kontrol edin.",
+  "Repaus zilnic în cabină (11 h): parcare pentru camioane sau zonă de servicii. Verifică locurile libere și paza."
+ ],
+ "costs.truckTolls": [
+  "Тол такса за камион, {country}: около {km} км × {rate} €/км (груба оценка)",
+  "Lorry toll, {country}: about {km} km × {rate} €/km (rough guide)",
+  "Tır geçiş ücreti, {country}: yaklaşık {km} km × {rate} €/km (kaba tahmin)",
+  "Taxă de drum camion, {country}: circa {km} km × {rate} €/km (estimare aproximativă)"
+ ],
+ "costs.truckTimeCharge": [
+  "{country}: камионите плащат такса за период (по тегло) — сумата не е включена",
+  "{country}: lorries pay a time-based charge (by weight); the amount is not included",
+  "{country}: tırlar süreye göre ücret öder (ağırlığa göre); tutar dahil değil",
+  "{country}: camioanele plătesc o taxă pe perioadă (după greutate); suma nu este inclusă"
+ ],
+ "planner.warnings.truckRules": [
+  "Режим „Камион“ (бета): почивка 45 мин след 4 ч 30 мин каране, до 9 ч каране на ден и 11 ч дневна почивка (Регламент (ЕО) № 561/2006). Планирано е за един шофьор.",
+  "Truck mode (beta): a 45-minute break after 4 h 30 of driving, at most 9 h of driving a day and an 11-hour daily rest (Regulation (EC) No 561/2006). Planned for one driver.",
+  "Tır modu (beta): 4 sa 30 dk sürüşten sonra 45 dk mola, günde en fazla 9 sa sürüş ve 11 sa günlük dinlenme ((AT) 561/2006 sayılı Tüzük). Tek sürücü için planlandı.",
+  "Mod camion (beta): pauză de 45 min după 4 h 30 de condus, cel mult 9 h de condus pe zi și 11 h repaus zilnic (Regulamentul (CE) nr. 561/2006). Planificat pentru un singur șofer."
+ ],
+ "planner.warnings.truckUnchecked": [
+  "Пътят е изчислен без данни за ограничения на тегло, височина и оси (резервен маршрутизатор). Проверете мостове, тунели и забранителни знаци.",
+  "The road was found without weight, height and axle limits (fallback router). Check bridges, tunnels and prohibition signs.",
+  "Yol ağırlık, yükseklik ve dingil sınırları olmadan bulundu (yedek yönlendirici). Köprüleri, tünelleri ve yasak levhalarını kontrol edin.",
+  "Drumul a fost găsit fără limite de greutate, înălțime și osie (rutare de rezervă). Verifică podurile, tunelurile și indicatoarele de interdicție."
+ ],
+ "planner.warnings.truckBan": [
+  "Забрана за камиони в {country} ({rule}): по план карате там {from}–{to} (местно време). Проверете официалния календар.",
+  "Lorry ban in {country} ({rule}): the plan drives there {from}–{to} (local time). Check the official calendar.",
+  "{country} tır yasağı ({rule}): plana göre orada {from}–{to} arası sürüyorsunuz (yerel saat). Resmi takvimi kontrol edin.",
+  "Interdicție pentru camioane în {country} ({rule}): conform planului circulați acolo {from}–{to} (ora locală). Verifică calendarul oficial."
+ ],
+ "planner.warnings.truckBanNotice": [
+  "В {countries} има забрани за камиони само по някои пътища, сезони или около празници. Проверете преди тръгване.",
+  "{countries} restrict lorries only on some roads, in some seasons or around holidays. Check before you set off.",
+  "{countries} tırları yalnızca bazı yollarda, mevsimlerde veya bayramlarda kısıtlar. Yola çıkmadan kontrol edin.",
+  "{countries} restricționează camioanele doar pe unele drumuri, în unele sezoane sau de sărbători. Verifică înainte de plecare."
+ ],
+ "planner.warnings.truckWeekly": [
+  "Карането по план е {hours} ч, над седмичния лимит от 56 ч. Планирайте седмична почивка (45 ч).",
+  "The plan drives {hours} h, over the weekly limit of 56 h. Plan a weekly rest (45 h).",
+  "Plan {hours} sa sürüş içeriyor, haftalık 56 sa sınırının üstünde. Haftalık dinlenme (45 sa) planlayın.",
+  "Planul are {hours} h de condus, peste limita săptămânală de 56 h. Planifică un repaus săptămânal (45 h)."
+ ],
+ "planner.warnings.truckWeeklyRest": [
+  "Пътуването е повече от 6 дни: нужна е седмична почивка (45 ч или намалена 24 ч).",
+  "The trip takes more than 6 days: a weekly rest is needed (45 h, or 24 h reduced).",
+  "Yolculuk 6 günden uzun: haftalık dinlenme gerekir (45 sa veya azaltılmış 24 sa).",
+  "Călătoria durează peste 6 zile: e nevoie de un repaus săptămânal (45 h sau redus 24 h)."
+ ],
+ "truck.ruleWeekend": [
+  "почивни дни",
+  "weekend",
+  "hafta sonu",
+  "weekend"
+ ],
+ "truck.ruleHoliday": [
+  "празник",
+  "public holiday",
+  "resmî tatil",
+  "sărbătoare"
+ ],
+ "truck.ruleNight": [
+  "нощна забрана",
+  "night ban",
+  "gece yasağı",
+  "interdicție de noapte"
+ ],
+ "truck.ruleSummer": [
+  "лятна забрана",
+  "summer ban",
+  "yaz yasağı",
+  "interdicție de vară"
+ ],
+ "truck.title": [
+  "Камион (бета)",
+  "Truck (beta)",
+  "Tır (beta)",
+  "Camion (beta)"
+ ],
+ "truck.lead": [
+  "Тест: маршрут и правила за тежкотоварен автомобил. Видимо само на това устройство.",
+  "Test: road and rules for a heavy goods vehicle. Shown on this device only.",
+  "Test: ağır vasıta için yol ve kurallar. Yalnızca bu cihazda görünür.",
+  "Test: drum și reguli pentru un vehicul greu. Vizibil doar pe acest dispozitiv."
+ ],
+ "truck.enable": [
+  "Планирай като камион",
+  "Plan as a truck",
+  "Tır olarak planla",
+  "Planifică drept camion"
+ ],
+ "truck.weight": [
+  "Общо тегло (т)",
+  "Gross weight (t)",
+  "Toplam ağırlık (t)",
+  "Greutate totală (t)"
+ ],
+ "truck.axleLoad": [
+  "Натоварване на ос (т)",
+  "Axle load (t)",
+  "Dingil yükü (t)",
+  "Sarcină pe osie (t)"
+ ],
+ "truck.height": [
+  "Височина (м)",
+  "Height (m)",
+  "Yükseklik (m)",
+  "Înălțime (m)"
+ ],
+ "truck.width": [
+  "Ширина (м)",
+  "Width (m)",
+  "Genişlik (m)",
+  "Lățime (m)"
+ ],
+ "truck.length": [
+  "Дължина (м)",
+  "Length (m)",
+  "Uzunluk (m)",
+  "Lungime (m)"
+ ],
+ "truck.axles": [
+  "Брой оси",
+  "Axles",
+  "Dingil sayısı",
+  "Număr de osii"
+ ],
+ "truck.hazmat": [
+  "Опасни товари (ADR)",
+  "Dangerous goods (ADR)",
+  "Tehlikeli madde (ADR)",
+  "Mărfuri periculoase (ADR)"
+ ],
+ "truck.consumption": [
+  "Разход (л/100 км)",
+  "Consumption (l/100 km)",
+  "Tüketim (l/100 km)",
+  "Consum (l/100 km)"
+ ],
+ "truck.planBadge": [
+  "План за камион (бета)",
+  "Truck plan (beta)",
+  "Tır planı (beta)",
+  "Plan pentru camion (beta)"
+ ],
+ "truck.betaOn": [
+  "Тестов режим „Камион“ е включен на това устройство.",
+  "Truck test mode is on for this device.",
+  "Bu cihazda tır test modu açık.",
+  "Modul de test „Camion” este activ pe acest dispozitiv."
+ ],
+ "truck.betaOff": [
+  "Изключи теста",
+  "Turn the test off",
+  "Testi kapat",
+  "Oprește testul"
+ ],
+ "truck.bansTitle": [
+  "Забрани за камиони по пътя",
+  "Lorry bans on the way",
+  "Yoldaki tır yasakları",
+  "Interdicții pentru camioane pe drum"
+ ],
+ "truck.bansNone": [
+  "Не засякохме седмични, празнични или нощни забрани по плана.",
+  "No weekend, holiday or night bans found on the plan.",
+  "Planda hafta sonu, bayram veya gece yasağı bulunmadı.",
+  "Nu am găsit interdicții de weekend, sărbători sau noapte în plan."
+ ],
+ "truck.bansChecked": [
+  "Таблица към {date}. Часовете се различават между източниците, а изключенията не са включени — проверете официалния календар на всяка страна.",
+  "Table as of {date}. Sources differ on the hours and exemptions are not included; check each country's official calendar.",
+  "{date} itibarıyla tablo. Kaynaklar saatlerde farklıdır ve muafiyetler dahil değildir; her ülkenin resmi takvimini kontrol edin.",
+  "Tabel la {date}. Sursele diferă la ore, iar excepțiile nu sunt incluse; verifică calendarul oficial al fiecărei țări."
+ ],
+ "truck.weighStations": [
+  "Кантари за камиони",
+  "Truck weigh stations",
+  "Tır kantarları",
+  "Cântare pentru camioane"
+ ],
+ "planner.warnings.truckDayExtended": [
+  "Ден {day}: {hours} каране — ползва удължението до 10 ч (разрешено най-много 2 пъти седмично).",
+  "Day {day}: {hours} of driving uses the 10-hour extension (allowed at most twice a week).",
+  "{day}. gün: {hours} sürüş 10 saatlik uzatmayı kullanır (haftada en fazla 2 kez).",
+  "Ziua {day}: {hours} de condus folosește extinderea la 10 h (permisă de cel mult 2 ori pe săptămână)."
+ ],
+ "planner.warnings.truckDayOver": [
+  "Ден {day}: {hours} каране — над допустимото (9 ч, 10 ч два пъти седмично). Добавете почивка или спирка за нощувка.",
+  "Day {day}: {hours} of driving is over the limit (9 h, 10 h twice a week). Add a rest or an overnight stop.",
+  "{day}. gün: {hours} sürüş sınırın üstünde (9 sa, haftada iki kez 10 sa). Dinlenme veya gece molası ekleyin.",
+  "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte."
  ]
 }

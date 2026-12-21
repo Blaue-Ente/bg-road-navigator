@@ -10,6 +10,7 @@ import { nearestBgBorder } from "@/lib/geo/border-on-route";
 import { parseLocale, type Locale } from "@/lib/i18n/locale";
 import type { RoutePoint } from "@/types/route.types";
 import { limitOr429 } from "@/lib/server/rate-limit";
+import { resolveTruck, TruckProfileSchema } from "@/lib/planner/truck";
 
 const EuropePointSchema = z.object({
   id: z.string().min(1).max(240),
@@ -29,6 +30,8 @@ const RouteBodySchema = z.object({
   destination_id: z.string().max(80).optional(),
   points: z.array(EuropePointSchema).min(2).max(12).optional(),
   locale: z.enum(["bg", "en", "tr", "ro"]).optional(),
+  /** Truck mode (beta): ask for a road this lorry may use. */
+  truck: TruckProfileSchema.optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -79,7 +82,24 @@ export async function POST(request: NextRequest) {
 
     const coords = points.map((point) => point.coords);
     const locale: Locale = parseLocale(parsed.data.locale);
-    const routed = await fetchDrivingRoute(coords, undefined, locale);
+    const truck = parsed.data.truck ? resolveTruck(parsed.data.truck) : null;
+    const routed = await fetchDrivingRoute(
+      coords,
+      truck
+        ? {
+            truck: {
+              weight_t: truck.weight_t,
+              axle_load_t: truck.axle_load_t,
+              height_m: truck.height_m,
+              width_m: truck.width_m,
+              length_m: truck.length_m,
+              axles: truck.axles,
+              hazmat: truck.hazmat,
+            },
+          }
+        : undefined,
+      locale
+    );
 
     const input = {
       points,

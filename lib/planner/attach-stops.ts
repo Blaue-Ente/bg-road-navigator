@@ -19,6 +19,7 @@ import type {
 import type { ResolvedVehicle } from "@/lib/planner/vehicle";
 import { catalog, type Locale } from "@/lib/i18n/locale";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { timingRules } from "@/lib/planner/timing-rules";
 
 const FUEL_LOOKBACK_KM = 40;
 
@@ -70,7 +71,18 @@ export function attachStops(input: {
       });
     }
 
-    if (hotel) {
+    if (hotel && timingRules().kind === "truck") {
+      // A lorry driver takes the daily rest in the cab: a lorry park or
+      // motorway services, not a hotel.
+      const parking = pickPlace(priced, input.preferences, {
+        kinds: ["rest_area", "fuel"],
+        windowStartKm: Math.max(0, stop.distanceKm - 25),
+        windowEndKm: stop.distanceKm + 10,
+        looseDetourKm: 3,
+      });
+      if (!place && parking) place = parking;
+      lodgingNote = stopCopy.truckRest;
+    } else if (hotel) {
       const stay = pickPlace(priced, input.preferences, {
         kinds: ["hotel"],
         windowStartKm: Math.max(0, stop.distanceKm - 15),

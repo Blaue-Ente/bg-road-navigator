@@ -136,3 +136,38 @@ export const DANUBE_BRIDGE_TOLLS: Record<string, { BG_RO: number; RO_BG: number 
   "danube-bridge-ruse": { BG_RO: 2, RO_BG: 0 },
   "danube-bridge-vidin": { BG_RO: 6, RO_BG: eur(30 / RON_PER_EUR) },
 };
+
+/**
+ * Truck mode (beta): rough distance tolls for a 40 t, 5-axle Euro VI lorry,
+ * euro per km on tolled roads. A guide from the published 2026 tariff levels,
+ * not a quote: rates depend on axles, emission class, CO2 class and road type,
+ * and lorries pay on far more roads than cars (Germany: every federal road).
+ * Romania charges lorries by time (rovinieta by weight), so it has no rate.
+ */
+export const TRUCK_TOLL_EUR_PER_KM: Record<string, number> = {
+  DE: 0.35,
+  AT: 0.47,
+  CH: 0.75,
+  HU: 0.33,
+  CZ: 0.24,
+  SK: 0.24,
+  SI: 0.3,
+  HR: 0.25,
+  IT: 0.2,
+  FR: 0.28,
+  PL: 0.15,
+  BG: 0.09,
+  RS: 0.14,
+  MK: 0.12,
+  GR: 0.15,
+  TR: 0.1,
+  BE: 0.2,
+  NL: 0.17,
+  DK: 0.16,
+  ES: 0.15,
+  PT: 0.2,
+};
+/** Share of a lorry's kilometres that are tolled. */
+export const TRUCK_TOLLED_SHARE = 0.85;
+/** Charged by time, not distance: the estimate leaves the amount open. */
+export const TRUCK_TIME_CHARGE = new Set(["RO"]);

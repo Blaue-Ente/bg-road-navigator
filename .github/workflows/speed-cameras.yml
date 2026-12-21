@@ -25,8 +25,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- lib/data/speed-cameras.json; then
-            echo "No change in the camera data."
+          if git diff --quiet -- lib/data/speed-cameras.json lib/data/weigh-stations.json; then
+            echo "No change in the camera or weigh-station data."
             exit 0
           fi
           # The run id keeps two runs on the same day from colliding on the branch name.
@@ -34,10 +34,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add lib/data/speed-cameras.json
-          git commit -m "data: refresh speed cameras from OpenStreetMap"
+          git add lib/data/speed-cameras.json lib/data/weigh-stations.json
+          git commit -m "data: refresh speed cameras and weigh stations from OpenStreetMap"
           git push origin "$branch"
           gh pr create --draft --base "${GITHUB_REF_NAME}" --head "$branch" \
             --title "Refresh speed camera data" \
-            --body "Speed cameras from OpenStreetMap (ODbL), built by scripts/speed-cameras/build.py. France and Switzerland are left out on purpose." \
+            --body "Speed cameras and lorry weigh stations from OpenStreetMap (ODbL), built by scripts/speed-cameras/build.py. France and Switzerland are left out of the cameras on purpose." \
             || echo "::warning::The data is pushed to $branch, but no pull request was opened (Settings > Actions > General > Allow GitHub Actions to create pull requests). Open one from that branch."

@@ -212,6 +212,76 @@ describe("runTripPlan", () => {
     expect(blob).not.toContain("Калотина");
   });
 
+  it("plans a truck with the EU driving times, lorry speeds and bans", async () => {
+    vi.stubEnv("OCI_GEO_BASE_URL", "");
+    vi.stubEnv("DATABASE_URL", "");
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("open-meteo.com")) {
+        return Response.json({
+          hourly: { time: [], temperature_2m: [], weather_code: [], wind_speed_10m: [], precipitation: [] },
+        });
+      }
+      if (url.includes("meteoalarm.org")) return Response.json({ warnings: [] });
+      if (url.includes("/route/v1/driving/")) {
+        return Response.json({
+          code: "Ok",
+          routes: [
+            {
+              distance: 1_450_000,
+              duration: 14 * 3600,
+              geometry: {
+                type: "LineString",
+                coordinates: [
+                  [MUNICH.lng, MUNICH.lat],
+                  [16.37, 48.21],
+                  [19.04, 47.5],
+                  [20.75, 46.07],
+                  [BUCHAREST.lng, BUCHAREST.lat],
+                ],
+              },
+              legs: [{ steps: [] }],
+            },
+          ],
+        });
+      }
+      return new Response("no", { status: 404 });
+    });
+
+    const plan = await runTripPlan({
+      origin: { label: "München", coords: MUNICH, countryCode: "DE" },
+      destination: { label: "București", coords: BUCHAREST, countryCode: "RO" },
+      // Saturday 19 December 2026, 10:00 in Munich.
+      departAt: new Date("2026-12-19T09:00:00.000Z"),
+      vehicle: resolveVehicle({ vehicle_type: "truck", fuel_type: "diesel" }),
+      fromProfile: false,
+      preferences: { ...DEFAULT_TRIP_PREFERENCES, drivers: 2, with_children: true },
+      locale: "bg",
+      truck: { weight_t: 40, height_m: 4 },
+    });
+    expect(plan).not.toBeNull();
+    // 1,450 km at about 80 km/h, not the car's 14 hours.
+    expect(plan!.route.duration_min).toBeGreaterThanOrEqual(Math.round((1450 / 80) * 60));
+    expect(plan!.truck).toMatchObject({ weight_t: 40, height_m: 4, axles: 5 });
+    expect(plan!.preferences).toMatchObject({ drivers: 1, with_children: false, break_every_min: 270 });
+    expect(plan!.warnings[0]).toContain("561/2006");
+    expect(plan!.warnings.some((text) => text.includes("резервен маршрутизатор"))).toBe(true);
+    // Breaks of 45 minutes, never more than 4 h 30 of driving between them.
+    const stops = plan!.stops.filter((stop) => !stop.optional);
+    expect(stops.some((stop) => stop.dwell_min === 45)).toBe(true);
+    const night = stops.find((stop) => stop.kinds.includes("overnight"));
+    expect(night?.sleep_min).toBe(660);
+    // Saturday afternoon in Austria meets the weekend ban (from 15:00).
+    expect(plan!.truck_bans?.some((ban) => ban.country === "AT")).toBe(true);
+    expect(plan!.warnings.some((text) => text.includes("Забрана за камиони"))).toBe(true);
+    // No car vignettes, no hotel nights.
+    expect(plan!.costs?.lines.some((line) => line.id === "vignette")).toBe(false);
+    expect(plan!.costs?.lines.some((line) => line.id === "lodging")).toBe(false);
+    // Day two drives 9 h 38: the 10-hour extension, said as such.
+    expect(plan!.warnings.some((text) => text.includes("Ден 2") && text.includes("удължението"))).toBe(true);
+    expect(plan!.warnings.some((text) => text.includes("Оценки на местата за нощувка"))).toBe(false);
+  });
+
   it("labels a via point at Nădlac without naming Bulgaria", async () => {
     vi.stubEnv("OCI_GEO_BASE_URL", "");
     vi.stubEnv("DATABASE_URL", "");

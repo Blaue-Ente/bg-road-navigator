@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
 Builds lib/data/speed-cameras.json: every fixed speed camera (OpenStreetMap
-highway=speed_camera) in the countries the app covers.
+highway=speed_camera) in the countries the app covers, and, from the same
+downloads, lib/data/weigh-stations.json: lorry weigh stations
+(amenity=weighbridge, highway=weigh_station and the rarer amenity=weigh_station
+/ weight_station), without private ones, for truck mode.
 
 Needs `osmium` (osmium-tool) and internet access to download.geofabrik.de.
 Data: (c) OpenStreetMap contributors, ODbL. France and Switzerland are left out
@@ -42,6 +45,13 @@ COUNTRIES = {
 }
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "lib", "data", "speed-cameras.json")
+WEIGH_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "lib", "data", "weigh-stations.json")
+WEIGH_FILTERS = [
+    "nwr/amenity=weighbridge",
+    "nwr/highway=weigh_station",
+    "nwr/amenity=weigh_station",
+    "nwr/amenity=weight_station",
+]
 
 
 def download(path: str, dest: str) -> None:
@@ -83,17 +93,75 @@ def cameras_in(pbf: str, work: str, code: str) -> list:
     return points
 
 
+def centre(geometry: dict):
+    """A point for any geometry: the point itself, else the mean of its vertices."""
+    kind = geometry.get("type")
+    coords = geometry.get("coordinates")
+    if kind == "Point":
+        return coords[:2]
+    flat = []
+
+    def walk(item):
+        if isinstance(item, (list, tuple)) and item and isinstance(item[0], (int, float)):
+            flat.append(item[:2])
+        elif isinstance(item, (list, tuple)):
+            for sub in item:
+                walk(sub)
+
+    walk(coords)
+    if not flat:
+        return None
+    return [sum(p[0] for p in flat) / len(flat), sum(p[1] for p in flat) / len(flat)]
+
+
+def weigh_stations_in(pbf: str, work: str, code: str) -> list:
+    filtered = os.path.join(work, f"{code}-weigh.osm.pbf")
+    seq = os.path.join(work, f"{code}-weigh.geojsonseq")
+    subprocess.run(
+        ["osmium", "tags-filter", "-o", filtered, "--overwrite", pbf, *WEIGH_FILTERS],
+        check=True,
+    )
+    subprocess.run(
+        ["osmium", "export", "-f", "geojsonseq", "-o", seq, "--overwrite", filtered],
+        check=True,
+    )
+    points = []
+    with open(seq, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip().lstrip("\x1e")
+            if not line:
+                continue
+            feature = json.loads(line)
+            tags = feature.get("properties", {}) or {}
+            if str(tags.get("access", "")).lower() in ("private", "no"):
+                continue
+            at = centre(feature.get("geometry") or {})
+            if not at:
+                continue
+            name = str(tags.get("name") or tags.get("operator") or "")[:80]
+            points.append([round(at[0], 5), round(at[1], 5), name])
+    return points
+
+
 def main() -> None:
     work = sys.argv[1] if len(sys.argv) > 1 else "/tmp/speed-cameras"
     os.makedirs(work, exist_ok=True)
     seen = set()
     points = []
     built = []
+    weigh_seen = set()
+    weigh = []
     for code, path in COUNTRIES.items():
         pbf = os.path.join(work, f"{code}.osm.pbf")
         print(f"{code}: downloading {path}", flush=True)
         download(path, pbf)
         found = cameras_in(pbf, work, code)
+        for station in weigh_stations_in(pbf, work, code):
+            key = (station[0], station[1])
+            if key in weigh_seen:
+                continue
+            weigh_seen.add(key)
+            weigh.append(station)
         os.remove(pbf)
         added = 0
         for point in found:
@@ -116,6 +184,21 @@ def main() -> None:
         json.dump(payload, out, separators=(",", ":"))
         out.write("\n")
     print(f"wrote {len(points)} cameras from {len(built)} countries to {os.path.normpath(OUT)}")
+    weigh.sort()
+    with open(WEIGH_OUT, "w", encoding="utf-8") as out:
+        json.dump(
+            {
+                "generated": payload["generated"],
+                "source": "OpenStreetMap contributors, ODbL",
+                "countries": built,
+                "points": weigh,
+            },
+            out,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        out.write("\n")
+    print(f"wrote {len(weigh)} weigh stations to {os.path.normpath(WEIGH_OUT)}")
 
 
 if __name__ == "__main__":

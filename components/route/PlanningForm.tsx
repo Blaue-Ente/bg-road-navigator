@@ -7,6 +7,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useVehicles } from "@/lib/hooks/useVehicles";
 import { ChevronDown, Star } from "lucide-react";
 import { LocationSearchInput } from "@/components/route/LocationSearchInput";
+import { TruckFields } from "@/components/truck/TruckFields";
+import { activeTruck } from "@/lib/stores/truck.store";
+import type { TruckProfile } from "@/lib/planner/truck";
 import {
   BorderPreferenceFields,
   RouteStylePreferenceFields,
@@ -50,6 +53,8 @@ export interface PlanningSubmit {
   fuelLevel: number;
   /** Garage car for this trip. Omitted: the server uses the default car. */
   vehicleId?: string;
+  /** Truck mode (beta): the lorry, when the test is on and chosen. */
+  truck?: TruckProfile | null;
 }
 
 export function PlanningForm({
@@ -313,6 +318,7 @@ export function PlanningForm({
         : null,
       fuelLevel: fuel / 100,
       ...(tripVehicle ? { vehicleId: tripVehicle.id } : {}),
+      truck: activeTruck(),
     });
   const calculateControls = (idSuffix: string) => (
     <>
@@ -382,6 +388,7 @@ export function PlanningForm({
       <p className="text-xs leading-relaxed text-[var(--waze-text-muted)]">
         {m.planning.searchHint}
       </p>
+      <TruckFields />
 
       <label className="block text-sm text-[var(--waze-text)]" htmlFor="depart-at">
         {m.planning.depart}

@@ -411,4 +411,8 @@ export interface TripPlannerResult {
   route_options?: RouteOptionsBlock;
   /** Who drives when; only with several drivers who chose to swap at night. */
   driver_plan?: import("@/lib/planner/driver-plan").DriverPlan | null;
+  /** Truck mode (beta): the lorry the plan was made for (resent by replans). */
+  truck?: Required<import("@/lib/planner/truck").TruckProfile> | null;
+  /** Truck mode: where the planned driving meets a weekend, holiday or night ban. */
+  truck_bans?: import("@/lib/truck/ban-check").BanHit[];
 }

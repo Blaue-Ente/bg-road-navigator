@@ -29,6 +29,15 @@ export function costLineText(
         each: text("each_eur"),
       });
     case "tolls":
+      if (d.truck === 1) {
+        return d.time_based === 1
+          ? formatTemplate(m.costs.truckTimeCharge, { country })
+          : formatTemplate(m.costs.truckTolls, {
+              country,
+              km: text("km"),
+              rate: text("eur_per_km"),
+            });
+      }
       return Number(d.ways) === 2
         ? formatTemplate(m.costs.tollsBoth, {
             country,

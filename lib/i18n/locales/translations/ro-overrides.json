@@ -85,7 +85,8 @@
   "planner": {
     "stops": {
       "lodgingNearby": "În apropiere: {name}. Încă nu există evaluări.",
-      "lodgingNoMapHotel": "Niciun hotel încărcat de pe hartă. Încă nu există evaluări."
+      "lodgingNoMapHotel": "Niciun hotel încărcat de pe hartă. Încă nu există evaluări.",
+      "truckRest": "Repaus zilnic în cabină (11 h): parcare pentru camioane sau zonă de servicii. Verifică locurile libere și paza."
     },
     "weather": {
       "noForecast": "Nu există prognoză pentru această oră.",
@@ -188,7 +189,15 @@
       "nightSwap": "Plecarea este seara sau noaptea: șoferii se schimbă după circa 5–6 ore, iar ziua este planificată o pauză mai lungă.",
       "sleepShort": "Somnul la oprire este de circa {hours} h. Pentru o bună refacere ideal sunt 8 ore; sub 6 ore nu se recomandă.",
       "petCrossing": "Cu animal de companie: la {name} pot apărea probleme la trecere (șoferii spun că nu există control veterinar). Verificați dinainte sau alegeți alt punct.",
-      "avoidCountryFailed": "Nu am găsit niciun drum care să evite: {countries}. Arătăm cel mai bun drum disponibil; adăugați o oprire sau un punct de trecere preferat."
+      "avoidCountryFailed": "Nu am găsit niciun drum care să evite: {countries}. Arătăm cel mai bun drum disponibil; adăugați o oprire sau un punct de trecere preferat.",
+      "truckBan": "Interdicție pentru camioane în {country} ({rule}): conform planului circulați acolo {from}–{to} (ora locală). Verifică calendarul oficial.",
+      "truckBanNotice": "{countries} restricționează camioanele doar pe unele drumuri, în unele sezoane sau de sărbători. Verifică înainte de plecare.",
+      "truckRules": "Mod camion (beta): pauză de 45 min după 4 h 30 de condus, cel mult 9 h de condus pe zi și 11 h repaus zilnic (Regulamentul (CE) nr. 561/2006). Planificat pentru un singur șofer.",
+      "truckUnchecked": "Drumul a fost găsit fără limite de greutate, înălțime și osie (rutare de rezervă). Verifică podurile, tunelurile și indicatoarele de interdicție.",
+      "truckWeekly": "Planul are {hours} h de condus, peste limita săptămânală de 56 h. Planifică un repaus săptămânal (45 h).",
+      "truckWeeklyRest": "Călătoria durează peste 6 zile: e nevoie de un repaus săptămânal (45 h sau redus 24 h).",
+      "truckDayExtended": "Ziua {day}: {hours} de condus folosește extinderea la 10 h (permisă de cel mult 2 ori pe săptămână).",
+      "truckDayOver": "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte."
     }
   },
   "api": {
@@ -781,7 +790,9 @@
     "bridgeBack": ", {back} la întors",
     "bridgeFree": "gratuit",
     "tollsBoth": "Taxă de drum {country}: circa {km} km de autostradă cu taxă pe sens, {each} € pe sens × 2 (dus-întors)",
-    "vignetteStay": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare), pentru tot sejurul"
+    "vignetteStay": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare), pentru tot sejurul",
+    "truckTimeCharge": "{country}: camioanele plătesc o taxă pe perioadă (după greutate); suma nu este inclusă",
+    "truckTolls": "Taxă de drum camion, {country}: circa {km} km × {rate} €/km (estimare aproximativă)"
   },
   "ledger": {
     "add": "Adaugă o cheltuială",
@@ -1315,5 +1326,29 @@
     "usage": "Usage",
     "users": "Users",
     "verified": "Confirmed"
+  },
+  "truck": {
+    "axleLoad": "Sarcină pe osie (t)",
+    "axles": "Număr de osii",
+    "bansChecked": "Tabel la {date}. Sursele diferă la ore, iar excepțiile nu sunt incluse; verifică calendarul oficial al fiecărei țări.",
+    "bansNone": "Nu am găsit interdicții de weekend, sărbători sau noapte în plan.",
+    "bansTitle": "Interdicții pentru camioane pe drum",
+    "betaOff": "Oprește testul",
+    "betaOn": "Modul de test „Camion” este activ pe acest dispozitiv.",
+    "consumption": "Consum (l/100 km)",
+    "enable": "Planifică drept camion",
+    "hazmat": "Mărfuri periculoase (ADR)",
+    "height": "Înălțime (m)",
+    "lead": "Test: drum și reguli pentru un vehicul greu. Vizibil doar pe acest dispozitiv.",
+    "length": "Lungime (m)",
+    "planBadge": "Plan pentru camion (beta)",
+    "ruleHoliday": "sărbătoare",
+    "ruleNight": "interdicție de noapte",
+    "ruleSummer": "interdicție de vară",
+    "ruleWeekend": "weekend",
+    "title": "Camion (beta)",
+    "weighStations": "Cântare pentru camioane",
+    "weight": "Greutate totală (t)",
+    "width": "Lățime (m)"
   }
 }

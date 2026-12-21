@@ -534,6 +534,7 @@ function postPlan(
       fuel_level: draft.fuelLevel,
       preferences: draft.preferences,
       ...(draft.vehicleId ? { vehicle_id: draft.vehicleId } : {}),
+      ...(draft.truck ? { truck: draft.truck } : {}),
     }),
   })
     .then(async (response) => {

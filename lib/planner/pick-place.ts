@@ -8,6 +8,7 @@ import {
 } from "@/lib/planner/preferences";
 import type { CorridorPlace } from "@/lib/poi/types";
 import { GENERIC_PLACE_NAMES_BG } from "@/lib/i18n/locales/pick-place-generic";
+import { timingRules } from "@/lib/planner/timing-rules";
 
 const GENERIC = new Set([...GENERIC_PLACE_NAMES_BG, "fuel", "hotel"]);
 
@@ -84,7 +85,13 @@ export function pickPlace(
   const limit = options.looseDetourKm ?? detourLimitKm(prefs);
   const ranked = places
     .filter((place) => options.kinds.includes(place.kind))
-    .filter((place) => place.kind !== "fuel" || !isTruckOnlyStation(place))
+    // Lorry-only depots suit a truck plan; a car cannot always use them.
+    .filter(
+      (place) =>
+        place.kind !== "fuel" ||
+        timingRules().kind === "truck" ||
+        !isTruckOnlyStation(place)
+    )
     .filter(
       (place) =>
         place.alongKm >= options.windowStartKm - 8 &&

@@ -2,6 +2,7 @@
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { TruckBetaCard } from "@/components/truck/TruckBetaCard";
 import {
   AboutCard,
   AccountCard,
@@ -19,6 +20,7 @@ export default function SettingsPage() {
     <div className="waze-page">
       <div className="mx-auto max-w-2xl space-y-4">
         <PageHeader title={m.settings.title} subtitle={m.settings.subtitle} />
+        <TruckBetaCard />
         <AppearanceCard />
         <LocationCard />
         <NotificationsCard />

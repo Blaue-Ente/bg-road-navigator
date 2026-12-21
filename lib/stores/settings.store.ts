@@ -38,6 +38,7 @@ export const LOCAL_DATA_KEYS = [
   "bg-road-location",
   "bg-road-locale-offer",
   "bg-road-turn-beta",
+  "bg-road-truck",
   "bg-road-settings",
   "bg-road-border-pins",
 ] as const;

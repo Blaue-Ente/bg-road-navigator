@@ -9,6 +9,7 @@ import { AuthGuard } from "@/components/auth/AuthGuard";
 import { MenuProvider } from "@/components/layout/MenuContext";
 import { MapHost } from "@/components/map/MapHost";
 import { HistoryRecorder } from "@/components/profile/HistoryRecorder";
+import { TruckBetaFlag } from "@/components/truck/TruckBetaFlag";
 import { PlanDetailSheet } from "@/components/plan/PlanDetailSheet";
 import { isReadingRoute } from "@/lib/constants/reading-routes";
 import { useUserStore } from "@/lib/stores/user.store";
@@ -48,6 +49,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <BottomNav />
           <PlanDetailSheet />
           <HistoryRecorder />
+          <TruckBetaFlag />
           <Sidebar />
           <OfflineBanner />
         </div>

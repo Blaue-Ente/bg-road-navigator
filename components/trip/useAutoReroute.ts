@@ -32,13 +32,15 @@ interface Fix {
 async function fetchDetour(
   from: Fix,
   to: { point: { lng: number; lat: number }; label: string },
-  locale: Locale
+  locale: Locale,
+  truck: TripPlannerResult["truck"]
 ): Promise<DetourRoute | null> {
   const response = await fetch("/api/route", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       locale,
+      ...(truck ? { truck } : {}),
       points: [
         { id: "here", label: "GPS", coords: { lng: from.lng, lat: from.lat }, source: "user" },
         {
@@ -98,7 +100,7 @@ export function useAutoReroute(input: {
     void (async () => {
       let detour: DetourRoute | null = null;
       try {
-        detour = await fetchDetour(position, target, locale);
+        detour = await fetchDetour(position, target, locale, startPlan.truck);
       } catch {
         detour = null;
       }
