@@ -1355,5 +1355,14 @@
     "width": "Lățime (m)",
     "dailyRest": "Repaus zilnic",
     "handoff": "Google Maps, Apple Maps și Waze ghidează un autoturism. Nu țin cont de înălțimea și greutatea camionului."
+  },
+  "fuelSort": {
+    "distance": "Distanță",
+    "fuel": "Preț la",
+    "noPrices": "Nu sunt prețuri pentru acest carburant aici. Stațiile sunt sortate după distanță.",
+    "price": "Preț",
+    "pricedOf": "{n} din {total} stații au preț. Restul sunt la final.",
+    "straightLine": "Distanțele sunt în linie dreaptă de la tine.",
+    "title": "Sortează după"
   }
 }

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { FuelSortBy, SortFuel } from "@/lib/fuel/sort";
 
 /** Switches kept on this device only. */
 interface SettingsState {
@@ -9,9 +10,15 @@ interface SettingsState {
   borderWatch: boolean;
   /** The home map shows only the map, the locate button and the show button. */
   mapOverlaysHidden: boolean;
+  /** Order of the fuel station list. */
+  fuelSortBy: FuelSortBy;
+  /** Whose price orders it; null until the driver picks one. */
+  fuelSortFuel: SortFuel | null;
   setHistoryRecording: (value: boolean) => void;
   setBorderWatch: (value: boolean) => void;
   setMapOverlaysHidden: (value: boolean) => void;
+  setFuelSortBy: (value: FuelSortBy) => void;
+  setFuelSortFuel: (value: SortFuel) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -20,6 +27,10 @@ export const useSettingsStore = create<SettingsState>()(
       historyRecording: true,
       borderWatch: true,
       mapOverlaysHidden: false,
+      fuelSortBy: "distance",
+      fuelSortFuel: null,
+      setFuelSortBy: (fuelSortBy) => set({ fuelSortBy }),
+      setFuelSortFuel: (fuelSortFuel) => set({ fuelSortFuel }),
       setMapOverlaysHidden: (mapOverlaysHidden) => set({ mapOverlaysHidden }),
       setHistoryRecording: (historyRecording) => set({ historyRecording }),
       setBorderWatch: (borderWatch) => set({ borderWatch }),
