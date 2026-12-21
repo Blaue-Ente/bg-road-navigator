@@ -65,7 +65,7 @@ describe("getEVStations", () => {
       ...station(7, 43.3, 21.9),
       OperatorInfo: { Title: "Eldrive" },
       StatusType: { IsOperational: false },
-      Connections: [{ PowerKW: 50, ConnectionType: { Title: "CCS (Type 2)" } }],
+      Connections: [{ PowerKW: 50, ConnectionType: { Title: "CCS (Type 2) " } }],
     };
     const bare = {
       ...station(8, 43.31, 21.9),

@@ -138,7 +138,7 @@ async function fetchEVStations(
       const connectorTypes = Array.from(
         new Set(
           connections
-            .map((connection) => connection.ConnectionType?.Title)
+            .map((connection) => connection.ConnectionType?.Title?.trim())
             .filter((type): type is string => Boolean(type))
         )
       );
