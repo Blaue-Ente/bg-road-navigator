@@ -61,6 +61,7 @@ export function RouteHistoryPanel() {
       preferences: resolveTripPreferences(row.inputs.preferences),
       departAt: row.inputs.depart_at,
       fuelLevel: row.inputs.fuel_level,
+      truck: row.inputs.truck ?? null,
       favoriteId: null,
       favoriteName: null,
     });
@@ -82,6 +83,7 @@ export function RouteHistoryPanel() {
             via: row.inputs.via,
             depart_at: row.inputs.depart_at,
             fuel_level: row.inputs.fuel_level,
+            truck: row.inputs.truck ?? null,
           },
           null
         ),

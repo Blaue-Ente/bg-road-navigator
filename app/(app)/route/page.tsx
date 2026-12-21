@@ -38,6 +38,8 @@ import { WazeCard } from "@/components/ui/WazeCard";
 import { SaveRouteButton } from "@/components/route/SaveRouteButton";
 import { MapsHandoffButtons } from "@/components/route/MapsHandoffButtons";
 import { RouteTollsCard } from "@/components/route/RouteTollsCard";
+import { formPreferencesFromTruck } from "@/lib/planner/truck";
+import { useTruckStore } from "@/lib/stores/truck.store";
 import { PlanningForm, type PlanningSubmit } from "@/components/route/PlanningForm";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { committedPlace } from "@/lib/route/place-commit";
@@ -148,12 +150,19 @@ export default function RoutePage() {
       return;
     }
     appliedReplan.current = replanDraft.token;
+    const saved = resolveTripPreferences(replanDraft.preferences);
+    useTruckStore.getState().applySaved(replanDraft.truck ?? null);
     setStoredDraft(
       createPlannerDraft({
         origin: replanDraft.origin,
         destination: replanDraft.destination,
         via: replanDraft.via,
-        preferences: resolveTripPreferences(replanDraft.preferences),
+        preferences: replanDraft.truck
+          ? formPreferencesFromTruck(
+              saved,
+              resolveTripPreferences(undefined, profilePrefs)
+            )
+          : saved,
         departLocal: toDatetimeLocalValue(replanDraft.departAt),
         fuelPercent: Math.round(replanDraft.fuelLevel * 100),
         favoriteId: replanDraft.favoriteId ?? null,
@@ -161,7 +170,7 @@ export default function RoutePage() {
       })
     );
     setReplanDraft(null);
-  }, [ready, replanDraft, setReplanDraft, setStoredDraft]);
+  }, [ready, replanDraft, setReplanDraft, setStoredDraft, profilePrefs]);
 
   const commit = (partial: Partial<PlannerDraft>) => {
     const base = usePlannerDraftStore.getState().draft ?? blank;
@@ -455,7 +464,8 @@ export default function RoutePage() {
               </div>
             </WazeCard>
 
-            <RouteTollsCard route={activeRoute} />
+            {/* Car vignettes; a truck plan lists its own road charges. */}
+            {tripPlan?.truck ? null : <RouteTollsCard route={activeRoute} />}
 
             {activeRoute.alternatives.length > 0 && (
               <WazeCard>

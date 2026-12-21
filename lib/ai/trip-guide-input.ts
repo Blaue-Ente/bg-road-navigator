@@ -189,6 +189,14 @@ export function guideInputFromPlan(
       drivers: prefs.drivers,
     },
     vehicle: plan.vehicle.vehicle_type,
+    truck: plan.truck
+      ? {
+          weight_t: plan.truck.weight_t,
+          height_m: plan.truck.height_m,
+          axles: plan.truck.axles,
+          hazmat: plan.truck.hazmat,
+        }
+      : null,
     countries: countries.slice(0, 12),
     border: chosen
       ? {
@@ -223,7 +231,8 @@ export function guideInputFromPlan(
       ...plan.weather.warnings.map((warning) => `${warning.title}: ${warning.detail}`),
       ...hazards,
     ]
-      .slice(0, 8)
+      // A truck plan leads with its rules and bans, which must all reach the text.
+      .slice(0, plan.truck ? 14 : 8)
       .map((line) => line.slice(0, 220)),
     days,
     price_sources: priceSources(plan),

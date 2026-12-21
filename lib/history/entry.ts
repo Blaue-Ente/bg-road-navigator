@@ -46,6 +46,7 @@ export function historyEntryFromPlan(input: {
       depart_at: plan.depart_at,
       return_at: plan.return_at ?? null,
       fuel_level: Math.min(1, Math.max(0.05, input.fuelLevel)),
+      ...(plan.truck ? { truck: plan.truck } : {}),
     },
     summary: {
       distance_km: route.distance_km,

@@ -3,10 +3,22 @@ import { buildValhallaRouteBody } from "@/lib/api-clients/valhalla";
 import { countryRanges } from "@/lib/costs/country-km";
 import { estimatePlanCosts } from "@/lib/costs/estimate";
 import { dwellMinForKinds, wakeAt } from "@/lib/planner/breaks";
-import { DEFAULT_TRIP_PREFERENCES } from "@/lib/planner/preferences";
+import {
+  DEFAULT_TRIP_PREFERENCES,
+  TripPreferencePatchSchema,
+} from "@/lib/planner/preferences";
+import {
+  buildFavoriteEnvelope,
+  readFavoriteEnvelope,
+} from "@/lib/planner/favorite-envelope";
+import { buildChecklist } from "@/lib/planner/checklist";
 import { withTimingRules } from "@/lib/planner/timing-context";
 import { TRUCK_TIMING } from "@/lib/planner/timing-rules";
-import { resolveTruck, truckPreferences } from "@/lib/planner/truck";
+import {
+  formPreferencesFromTruck,
+  resolveTruck,
+  truckPreferences,
+} from "@/lib/planner/truck";
 import { findTruckBans, legsFromPlan, zonedInstant } from "@/lib/truck/ban-check";
 import { isPublicHoliday, orthodoxEaster, westernEaster } from "@/lib/truck/driving-bans";
 
@@ -262,5 +274,43 @@ describe("countryRanges", () => {
     expect(ranges[0]!.fromKm).toBe(0);
     expect(ranges[1]!.toKm).toBe(200);
     expect(ranges[0]!.toKm).toBeCloseTo(80, -1);
+  });
+});
+
+describe("saved and replanned truck trips", () => {
+  const own = { ...DEFAULT_TRIP_PREFERENCES, drivers: 2, break_every_min: 120, avoid_tolls: true };
+
+  it("sends a plan's own preferences back without being refused", () => {
+    // Picking the alternative road and the history both post plan.preferences.
+    const parsed = TripPreferencePatchSchema.safeParse(truckPreferences(own));
+    expect(parsed.success).toBe(true);
+  });
+
+  it("gives the form the driver's own car choices back", () => {
+    const form = formPreferencesFromTruck(truckPreferences(own), own);
+    expect(form).toEqual(own);
+  });
+
+  it("keeps the lorry in a favourite, and none for a car", () => {
+    const inputs = { via: [], depart_at: null, fuel_level: 0.8 };
+    const truck = resolveTruck({ weight_t: 18, height_m: 3.6 });
+    expect(readFavoriteEnvelope(buildFavoriteEnvelope({ ...inputs, truck }, null)).inputs?.truck).toEqual(truck);
+    expect(readFavoriteEnvelope(buildFavoriteEnvelope(inputs, null)).inputs?.truck).toBeUndefined();
+  });
+
+  it("lists lorry charges and papers, not car vignettes", () => {
+    const base = {
+      countries: ["BG", "RO", "HU"],
+      departAt: new Date("2026-12-21T06:00:00Z"),
+      withPet: false,
+      withChildren: false,
+      childrenAges: [],
+      tolls: [],
+    };
+    const list = buildChecklist({ ...base, truck: { hazmat: true } });
+    expect(list.vignettes).toEqual([]);
+    expect(list.toll_sections.map((item) => item.country_code)).toEqual(["BG", "RO", "HU"]);
+    expect(list.documents.find((item) => item.id === "truck-papers")?.detail).toContain("ADR");
+    expect(buildChecklist(base).documents.some((item) => item.id === "truck-papers")).toBe(false);
   });
 });

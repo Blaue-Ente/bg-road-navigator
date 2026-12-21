@@ -73,6 +73,19 @@ const EU_CODES = new Set([
 
 const CITIZENSHIP_NOTE_MARKETS = new Set(["TR", "RS", "MK"]);
 
+/** How each country charges lorries over 3.5 t; names only, tariffs change. */
+const TRUCK_CHARGES: Record<string, string> = {
+  BG: "BG TOLL",
+  RO: "Rovinieta",
+  HU: "HU-GO",
+  AT: "GO-Maut",
+  DE: "Toll Collect",
+  CZ: "Myto CZ",
+  SK: "Emyto",
+  SI: "DarsGo",
+  PL: "e-TOLL",
+};
+
 const PET_PASSPORT_URL =
   "https://food.ec.europa.eu/animals/movement-pets_en";
 
@@ -86,13 +99,28 @@ export function buildChecklist(input: {
   tolls: VignetteLink[];
   /** True when the plan has a night away, so a booking is part of the preparation. */
   hasOvernight?: boolean;
+  /** Truck mode (beta): lorry road charges and papers instead of car vignettes. */
+  truck?: { hazmat: boolean } | null;
 }): PlanChecklist {
   const locale = input.locale ?? "bg";
   const c = catalog(locale).planner.checklist;
   const month = input.departAt.getUTCMonth() + 1;
   const vignettes: ChecklistItem[] = [];
   const tolls: ChecklistItem[] = [];
-  for (const link of input.tolls) {
+  if (input.truck) {
+    for (const code of input.countries) {
+      const system = TRUCK_CHARGES[code];
+      if (!system) continue;
+      tolls.push({
+        id: `truck-toll-${code}`,
+        title: formatTemplate(c.truckToll, { system }),
+        detail: c.truckTollDetail,
+        country_code: code,
+        href: null,
+      });
+    }
+  }
+  for (const link of input.truck ? [] : input.tolls) {
     const validity = formatVignetteValidity(link, locale);
     const name = pickText(locale, link.name);
     const notes = link.notes
@@ -133,6 +161,17 @@ export function buildChecklist(input: {
       href: null,
     },
   ];
+  if (input.truck) {
+    documents.push({
+      id: "truck-papers",
+      title: c.truckPapers,
+      detail: input.truck.hazmat
+        ? `${c.truckPapersDetail} ${c.truckPapersAdr}`
+        : c.truckPapersDetail,
+      country_code: null,
+      href: null,
+    });
+  }
   if (input.countries.includes("TR")) {
     documents.push({
       id: "tr-documents",

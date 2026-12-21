@@ -59,6 +59,7 @@ export function FavoritesPanel() {
       preferences: resolveTripPreferences(route.preferences),
       departAt: stored.inputs?.depart_at ?? route.preferences.depart_at ?? null,
       fuelLevel: stored.inputs?.fuel_level ?? 0.8,
+      truck: stored.inputs?.truck ?? null,
       favoriteId: route.id,
       favoriteName: route.name,
     });

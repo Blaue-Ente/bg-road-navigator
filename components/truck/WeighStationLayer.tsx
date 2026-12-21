@@ -18,12 +18,11 @@ const LAYER = "weigh-stations-points";
 const MIN_ZOOM = 7;
 
 /**
- * Lorry weigh stations (OpenStreetMap) in truck mode: shown when the truck
- * test is on and a truck is chosen, or while the shown plan is a truck plan.
+ * Lorry weigh stations (OpenStreetMap) in truck mode: shown while a
+ * truck is chosen, or while the shown plan is a truck plan.
  */
 export function WeighStationLayer({ map }: { map: Map | null }) {
   const m = useMessages();
-  const beta = useTruckStore((state) => state.beta);
   const chosen = useTruckStore((state) => state.enabled);
   const truckPlan = useRouteStore((state) => Boolean(state.tripPlan?.truck));
   const routeLine = useRouteStore((state) =>
@@ -33,7 +32,7 @@ export function WeighStationLayer({ map }: { map: Map | null }) {
   );
   const bounds = useMapStore((state) => state.view.bounds);
   const zoom = useMapStore((state) => state.view.zoom);
-  const on = (beta && chosen) || truckPlan;
+  const on = chosen || truckPlan;
   const [stations, setStations] = useState<WeighStation[]>([]);
 
   const box = useMemo(

@@ -53,7 +53,7 @@ export interface PlanningSubmit {
   fuelLevel: number;
   /** Garage car for this trip. Omitted: the server uses the default car. */
   vehicleId?: string;
-  /** Truck mode (beta): the lorry, when the test is on and chosen. */
+  /** Truck mode (beta): the lorry, when chosen. */
   truck?: TruckProfile | null;
 }
 
@@ -187,6 +187,7 @@ export function PlanningForm({
           })),
           depart_at: preferences.depart_at,
           fuel_level: fuel / 100,
+          truck: activeTruck(),
         },
         tripPlan
       ),
@@ -253,6 +254,7 @@ export function PlanningForm({
               })),
               depart_at: preferences.depart_at,
               fuel_level: fuel / 100,
+              truck: activeTruck(),
             },
             tripPlan
           ),

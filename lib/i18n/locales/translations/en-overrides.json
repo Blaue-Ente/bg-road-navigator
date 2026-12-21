@@ -175,7 +175,12 @@
       "prepPhone": "Charger, phone mount and offline maps",
       "prepPhoneDetail": "Car cable, power bank, maps downloaded for the countries on the way.",
       "prepWipes": "Wet and dry wipes, rubbish bags",
-      "prepWipesDetail": "For hands, spills and toilets without paper. Bags for rubbish in the car."
+      "prepWipesDetail": "For hands, spills and toilets without paper. Bags for rubbish in the car.",
+      "truckPapers": "Lorry papers",
+      "truckPapersAdr": "For dangerous goods: ADR certificate and written instructions.",
+      "truckPapersDetail": "Tachograph card, licence C/CE with code 95, transport licence, consignment note (CMR), registration and insurance.",
+      "truckToll": "Lorry road charge: {system}",
+      "truckTollDetail": "Registration, the on-board unit or the route ticket must be in place before you enter the country."
     },
     "warnings": {
       "badRoadSegment": "Bad road reported by drivers from km {from} to km {to}: drive slower and with care.",
@@ -1326,15 +1331,13 @@
     "axleLoad": "Axle load (t)",
     "axles": "Axles",
     "bansChecked": "Table as of {date}. Sources differ on the hours and exemptions are not included; check each country's official calendar.",
-    "bansNone": "No weekend, holiday or night bans found on the plan.",
+    "bansNone": "No weekend, holiday or night bans found. We have no hours for Bulgaria, Romania, Croatia and Greece.",
     "bansTitle": "Lorry bans on the way",
-    "betaOff": "Turn the test off",
-    "betaOn": "Truck test mode is on for this device.",
     "consumption": "Consumption (l/100 km)",
     "enable": "Plan as a truck",
     "hazmat": "Dangerous goods (ADR)",
     "height": "Height (m)",
-    "lead": "Test: road and rules for a heavy goods vehicle. Shown on this device only.",
+    "lead": "Beta: road, rests and bans for a heavy goods vehicle. The data may be incomplete. Follow the road signs and the official rules.",
     "length": "Length (m)",
     "planBadge": "Truck plan (beta)",
     "ruleHoliday": "public holiday",
@@ -1344,6 +1347,8 @@
     "title": "Truck (beta)",
     "weighStations": "Truck weigh stations",
     "weight": "Gross weight (t)",
-    "width": "Width (m)"
+    "width": "Width (m)",
+    "dailyRest": "Daily rest",
+    "handoff": "Google Maps, Apple Maps and Waze lead a car. They do not take the lorry's height and weight into account."
   }
 }

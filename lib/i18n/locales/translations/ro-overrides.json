@@ -180,7 +180,12 @@
       "prepPhone": "Încărcător, suport de telefon și hărți offline",
       "prepPhoneDetail": "Cablu auto, baterie externă, hărți descărcate pentru țările de pe traseu.",
       "prepWipes": "Șervețele umede și uscate, saci de gunoi",
-      "prepWipesDetail": "Pentru mâini, scurgeri și toalete fără hârtie. Saci de gunoi în mașină."
+      "prepWipesDetail": "Pentru mâini, scurgeri și toalete fără hârtie. Saci de gunoi în mașină.",
+      "truckPapers": "Documente pentru camion",
+      "truckPapersAdr": "Pentru mărfuri periculoase: certificat ADR și instrucțiuni scrise.",
+      "truckPapersDetail": "Card tahograf, permis C/CE cu cod 95, licență de transport, scrisoare de trăsură (CMR), talon și asigurări.",
+      "truckToll": "Taxă de drum camion: {system}",
+      "truckTollDetail": "Înregistrarea, dispozitivul de bord sau tichetul de rută trebuie rezolvate înainte de intrarea în țară."
     },
     "warnings": {
       "badRoadSegment": "Drum prost raportat de șoferi de la km {from} la km {to}: conduceți mai încet și cu grijă.",
@@ -1331,15 +1336,13 @@
     "axleLoad": "Sarcină pe osie (t)",
     "axles": "Număr de osii",
     "bansChecked": "Tabel la {date}. Sursele diferă la ore, iar excepțiile nu sunt incluse; verifică calendarul oficial al fiecărei țări.",
-    "bansNone": "Nu am găsit interdicții de weekend, sărbători sau noapte în plan.",
+    "bansNone": "Nu am găsit interdicții de weekend, sărbători sau noapte. Pentru Bulgaria, România, Croația și Grecia nu avem ore.",
     "bansTitle": "Interdicții pentru camioane pe drum",
-    "betaOff": "Oprește testul",
-    "betaOn": "Modul de test „Camion” este activ pe acest dispozitiv.",
     "consumption": "Consum (l/100 km)",
     "enable": "Planifică drept camion",
     "hazmat": "Mărfuri periculoase (ADR)",
     "height": "Înălțime (m)",
-    "lead": "Test: drum și reguli pentru un vehicul greu. Vizibil doar pe acest dispozitiv.",
+    "lead": "Beta: drum, pauze și interdicții pentru vehicule grele. Datele pot fi incomplete. Respectă indicatoarele și regulile oficiale.",
     "length": "Lungime (m)",
     "planBadge": "Plan pentru camion (beta)",
     "ruleHoliday": "sărbătoare",
@@ -1349,6 +1352,8 @@
     "title": "Camion (beta)",
     "weighStations": "Cântare pentru camioane",
     "weight": "Greutate totală (t)",
-    "width": "Lățime (m)"
+    "width": "Lățime (m)",
+    "dailyRest": "Repaus zilnic",
+    "handoff": "Google Maps, Apple Maps și Waze ghidează un autoturism. Nu țin cont de înălțimea și greutatea camionului."
   }
 }

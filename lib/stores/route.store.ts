@@ -4,6 +4,7 @@ import { clearRouteTripSession, tripSessionStorage } from "@/lib/stores/route-tr
 import type { TripPreferences } from "@/lib/planner/preferences";
 import type { PlaceFlagSummary, TripPlannerResult } from "@/lib/planner/types";
 import type { GeoPoint, Route, RoutePoint } from "@/types/route.types";
+import type { TruckProfile } from "@/lib/planner/truck";
 
 export interface ReplanDraft {
   token: number;
@@ -13,6 +14,8 @@ export interface ReplanDraft {
   preferences: TripPreferences;
   departAt: string | null;
   fuelLevel: number;
+  /** Truck mode (beta): the saved trip's lorry; none means it was a car. */
+  truck?: TruckProfile | null;
   favoriteId?: string | null;
   favoriteName?: string | null;
 }

@@ -5292,10 +5292,10 @@
   "Camion (beta)"
  ],
  "truck.lead": [
-  "Тест: маршрут и правила за тежкотоварен автомобил. Видимо само на това устройство.",
-  "Test: road and rules for a heavy goods vehicle. Shown on this device only.",
-  "Test: ağır vasıta için yol ve kurallar. Yalnızca bu cihazda görünür.",
-  "Test: drum și reguli pentru un vehicul greu. Vizibil doar pe acest dispozitiv."
+  "Бета: маршрут, почивки и забрани за тежкотоварен автомобил. Данните може да са непълни. Следвайте пътните знаци и официалните правила.",
+  "Beta: road, rests and bans for a heavy goods vehicle. The data may be incomplete. Follow the road signs and the official rules.",
+  "Beta: ağır vasıta için yol, molalar ve yasaklar. Veriler eksik olabilir. Yol levhalarına ve resmi kurallara uyun.",
+  "Beta: drum, pauze și interdicții pentru vehicule grele. Datele pot fi incomplete. Respectă indicatoarele și regulile oficiale."
  ],
  "truck.enable": [
   "Планирай като камион",
@@ -5357,18 +5357,6 @@
   "Tır planı (beta)",
   "Plan pentru camion (beta)"
  ],
- "truck.betaOn": [
-  "Тестов режим „Камион“ е включен на това устройство.",
-  "Truck test mode is on for this device.",
-  "Bu cihazda tır test modu açık.",
-  "Modul de test „Camion” este activ pe acest dispozitiv."
- ],
- "truck.betaOff": [
-  "Изключи теста",
-  "Turn the test off",
-  "Testi kapat",
-  "Oprește testul"
- ],
  "truck.bansTitle": [
   "Забрани за камиони по пътя",
   "Lorry bans on the way",
@@ -5376,10 +5364,10 @@
   "Interdicții pentru camioane pe drum"
  ],
  "truck.bansNone": [
-  "Не засякохме седмични, празнични или нощни забрани по плана.",
-  "No weekend, holiday or night bans found on the plan.",
-  "Planda hafta sonu, bayram veya gece yasağı bulunmadı.",
-  "Nu am găsit interdicții de weekend, sărbători sau noapte în plan."
+  "Не засякохме седмични, празнични или нощни забрани. За България, Румъния, Хърватия и Гърция нямаме часове.",
+  "No weekend, holiday or night bans found. We have no hours for Bulgaria, Romania, Croatia and Greece.",
+  "Hafta sonu, bayram veya gece yasağı bulunmadı. Bulgaristan, Romanya, Hırvatistan ve Yunanistan için saat bilgimiz yok.",
+  "Nu am găsit interdicții de weekend, sărbători sau noapte. Pentru Bulgaria, România, Croația și Grecia nu avem ore."
  ],
  "truck.bansChecked": [
   "Таблица към {date}. Часовете се различават между източниците, а изключенията не са включени — проверете официалния календар на всяка страна.",
@@ -5404,5 +5392,47 @@
   "Day {day}: {hours} of driving is over the limit (9 h, 10 h twice a week). Add a rest or an overnight stop.",
   "{day}. gün: {hours} sürüş sınırın üstünde (9 sa, haftada iki kez 10 sa). Dinlenme veya gece molası ekleyin.",
   "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte."
+ ],
+ "truck.handoff": [
+  "Google Maps, Apple Maps и Waze водят като за лек автомобил. Не отчитат височината и теглото на камиона.",
+  "Google Maps, Apple Maps and Waze lead a car. They do not take the lorry's height and weight into account.",
+  "Google Maps, Apple Maps ve Waze otomobil için yol gösterir. Tırın yüksekliğini ve ağırlığını hesaba katmaz.",
+  "Google Maps, Apple Maps și Waze ghidează un autoturism. Nu țin cont de înălțimea și greutatea camionului."
+ ],
+ "truck.dailyRest": [
+  "Дневна почивка",
+  "Daily rest",
+  "Günlük dinlenme",
+  "Repaus zilnic"
+ ],
+ "planner.checklist.truckToll": [
+  "Пътна такса за камион: {system}",
+  "Lorry road charge: {system}",
+  "Tır yol ücreti: {system}",
+  "Taxă de drum camion: {system}"
+ ],
+ "planner.checklist.truckTollDetail": [
+  "Регистрацията, бордовото устройство или маршрутната карта трябва да са уредени преди влизане в страната.",
+  "Registration, the on-board unit or the route ticket must be in place before you enter the country.",
+  "Kayıt, araç içi cihaz veya güzergâh bileti ülkeye girmeden önce hazır olmalıdır.",
+  "Înregistrarea, dispozitivul de bord sau tichetul de rută trebuie rezolvate înainte de intrarea în țară."
+ ],
+ "planner.checklist.truckPapers": [
+  "Документи за камиона",
+  "Lorry papers",
+  "Tır belgeleri",
+  "Documente pentru camion"
+ ],
+ "planner.checklist.truckPapersDetail": [
+  "Карта за тахограф, категория C/CE и код 95, лиценз за превоз, товарителница (CMR), талон и застраховки.",
+  "Tachograph card, licence C/CE with code 95, transport licence, consignment note (CMR), registration and insurance.",
+  "Takograf kartı, kod 95'li C/CE ehliyeti, taşıma lisansı, CMR belgesi, ruhsat ve sigorta.",
+  "Card tahograf, permis C/CE cu cod 95, licență de transport, scrisoare de trăsură (CMR), talon și asigurări."
+ ],
+ "planner.checklist.truckPapersAdr": [
+  "За опасни товари: ADR свидетелство и писмени инструкции.",
+  "For dangerous goods: ADR certificate and written instructions.",
+  "Tehlikeli madde için: ADR sertifikası ve yazılı talimatlar.",
+  "Pentru mărfuri periculoase: certificat ADR și instrucțiuni scrise."
  ]
 }

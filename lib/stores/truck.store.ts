@@ -1,32 +1,32 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { DEFAULT_TRUCK, type TruckProfile } from "@/lib/planner/truck";
+import {
+  DEFAULT_TRUCK,
+  TruckProfileSchema,
+  type TruckProfile,
+} from "@/lib/planner/truck";
 
-/**
- * Truck mode is a test: it shows only on a device where someone opened a page
- * with `?beta=truck` (and goes away with `?beta=off` or the switch in
- * Settings). Kept on this device only.
- */
+/** Truck mode (beta): the driver's choice and lorry, kept on this device only. */
 interface TruckState {
-  beta: boolean;
   /** Plan the next trips as a truck. */
   enabled: boolean;
   profile: TruckProfile;
-  setBeta: (beta: boolean) => void;
   setEnabled: (enabled: boolean) => void;
   setProfile: (patch: Partial<TruckProfile>) => void;
+  /** Reopening a saved trip: its lorry, or a car when it had none. */
+  applySaved: (truck: TruckProfile | null) => void;
 }
 
 export const useTruckStore = create<TruckState>()(
   persist(
     (set) => ({
-      beta: false,
       enabled: false,
       profile: { ...DEFAULT_TRUCK },
-      setBeta: (beta) => set(beta ? { beta } : { beta, enabled: false }),
       setEnabled: (enabled) => set({ enabled }),
       setProfile: (patch) =>
         set((state) => ({ profile: { ...state.profile, ...patch } })),
+      applySaved: (truck) =>
+        set(truck ? { enabled: true, profile: { ...truck } } : { enabled: false }),
     }),
     { name: "bg-road-truck" }
   )
@@ -35,5 +35,8 @@ export const useTruckStore = create<TruckState>()(
 /** The truck to send with a plan request, or null for a car. */
 export function activeTruck(): TruckProfile | null {
   const state = useTruckStore.getState();
-  return state.beta && state.enabled ? state.profile : null;
+  if (!state.enabled) return null;
+  // Storage written by an older version must not make every plan fail.
+  const parsed = TruckProfileSchema.safeParse(state.profile);
+  return parsed.success ? parsed.data : { ...DEFAULT_TRUCK };
 }

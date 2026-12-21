@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Truck } from "lucide-react";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import type { TruckProfile } from "@/lib/planner/truck";
@@ -18,18 +19,59 @@ const FIELDS: Array<{ key: NumberKey; step: number; min: number; max: number }> 
 ];
 
 /**
- * Truck mode (beta) in the route form: shown only on a device where the test
- * is on. The size and weight go with the plan; the planner then uses the
- * truck road, the EU driving and rest times and the lorry bans.
+ * A number the driver can type freely ("38" passes through "3"): the text is
+ * kept while typing, valid values are saved at once, and an empty or
+ * out-of-range one is put right when the field is left.
+ */
+function NumberField(props: {
+  value: number | undefined;
+  step: number;
+  min: number;
+  max: number;
+  onCommit: (value: number) => void;
+}) {
+  const { value, step, min, max, onCommit } = props;
+  const [text, setText] = useState<string | null>(null);
+  return (
+    <input
+      type="number"
+      inputMode="decimal"
+      step={step}
+      min={min}
+      max={max}
+      value={text ?? value ?? ""}
+      onChange={(event) => {
+        const raw = event.target.value;
+        setText(raw);
+        const next = Number(raw);
+        if (raw !== "" && Number.isFinite(next) && next >= min && next <= max) {
+          onCommit(step === 1 ? Math.round(next) : next);
+        }
+      }}
+      onBlur={() => {
+        const next = Number(text);
+        if (text != null && text !== "" && Number.isFinite(next)) {
+          const inside = Math.min(max, Math.max(min, next));
+          onCommit(step === 1 ? Math.round(inside) : inside);
+        }
+        setText(null);
+      }}
+      className="mt-1 min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-sm text-[var(--waze-text)]"
+    />
+  );
+}
+
+/**
+ * Truck mode (beta) in the route form. The size and weight go with the plan;
+ * the planner then uses the truck road, the EU driving and rest times and the
+ * lorry bans.
  */
 export function TruckFields() {
   const m = useMessages();
-  const beta = useTruckStore((state) => state.beta);
   const enabled = useTruckStore((state) => state.enabled);
   const profile = useTruckStore((state) => state.profile);
   const setEnabled = useTruckStore((state) => state.setEnabled);
   const setProfile = useTruckStore((state) => state.setProfile);
-  if (!beta) return null;
 
   const label: Record<NumberKey, string> = {
     weight_t: m.truck.weight,
@@ -62,25 +104,18 @@ export function TruckFields() {
         {m.truck.enable}
       </label>
       {enabled ? (
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid grid-cols-2 items-end gap-2">
           {FIELDS.map((field) => (
             <label key={field.key} className="block text-xs text-[var(--waze-text-secondary)]">
               {label[field.key]}
-              <input
-                type="number"
-                inputMode="decimal"
+              <NumberField
+                value={profile[field.key]}
                 step={field.step}
                 min={field.min}
                 max={field.max}
-                value={profile[field.key] ?? ""}
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  if (!Number.isFinite(value)) return;
-                  setProfile({
-                    [field.key]: Math.min(field.max, Math.max(field.min, value)),
-                  } as Partial<TruckProfile>);
-                }}
-                className="mt-1 min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] px-3 text-sm text-[var(--waze-text)]"
+                onCommit={(value) =>
+                  setProfile({ [field.key]: value } as Partial<TruckProfile>)
+                }
               />
             </label>
           ))}

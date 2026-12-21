@@ -792,7 +792,10 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
   warnings.push(...hazardWarnings(roadHazards, locale));
   warnings.push(...hotspotWarnings(attentionSegments, locale));
   if (truck) {
-    warnings.unshift(plannerCopy.warnings.truckRules);
+    warnings.unshift(
+      plannerCopy.warnings.truckRules,
+      catalog(locale).truck.handoff
+    );
     if (chosenRoute.provider !== "valhalla") {
       warnings.push(plannerCopy.warnings.truckUnchecked);
     }
@@ -874,7 +877,10 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
       withChildren: prefs.with_children,
       childrenAges: prefs.children_ages,
       tolls,
-      hasOvernight: merged.some((stop) => stop.kinds.includes("overnight")),
+      // The daily rest is taken in the cab: nothing to book.
+      hasOvernight:
+        !truck && merged.some((stop) => stop.kinds.includes("overnight")),
+      truck: truck ? { hazmat: truck.hazmat } : null,
     }),
     weather,
     fuelAverages: fuelAveragesForCountries({

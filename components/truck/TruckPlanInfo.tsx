@@ -58,6 +58,11 @@ export function TruckPlanInfo({ plan }: { plan: TripPlannerResult }) {
         {m.truck.axles}: {truck.axles}
         {truck.hazmat ? " · ADR" : ""}
       </p>
+      {plan.route.routing_source !== "valhalla" ? (
+        <p role="alert" className="rounded-xl bg-[#fef2f2] px-3 py-2 text-sm font-medium text-[#991b1b]">
+          {m.planner.warnings.truckUnchecked}
+        </p>
+      ) : null}
       <h4 className="pt-1 text-sm font-semibold text-[var(--waze-text)]">{m.truck.bansTitle}</h4>
       {bans.length === 0 ? (
         <p className="text-sm text-[var(--waze-text-secondary)]">{m.truck.bansNone}</p>

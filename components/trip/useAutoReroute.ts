@@ -33,8 +33,9 @@ async function fetchDetour(
   from: Fix,
   to: { point: { lng: number; lat: number }; label: string },
   locale: Locale,
-  truck: TripPlannerResult["truck"]
+  plan: TripPlannerResult
 ): Promise<DetourRoute | null> {
+  const truck = plan.truck;
   const response = await fetch("/api/route", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -56,6 +57,11 @@ async function fetchDetour(
   const route = (await response.json()) as Route;
   // A straight-line estimate is no road to follow.
   if (route.routing_source === "estimate" || (route.geometry?.coordinates?.length ?? 0) < 2) {
+    return null;
+  }
+  // The fallback router knows only cars. A lorry is not sent down such a road
+  // without a word, unless its plan came from there and already says so.
+  if (truck && route.routing_source !== "valhalla" && plan.route.routing_source === "valhalla") {
     return null;
   }
   return {
@@ -100,7 +106,7 @@ export function useAutoReroute(input: {
     void (async () => {
       let detour: DetourRoute | null = null;
       try {
-        detour = await fetchDetour(position, target, locale, startPlan.truck);
+        detour = await fetchDetour(position, target, locale, startPlan);
       } catch {
         detour = null;
       }

@@ -277,6 +277,9 @@ describe("runTripPlan", () => {
     // No car vignettes, no hotel nights.
     expect(plan!.costs?.lines.some((line) => line.id === "vignette")).toBe(false);
     expect(plan!.costs?.lines.some((line) => line.id === "lodging")).toBe(false);
+    expect(plan!.checklist.vignettes).toEqual([]);
+    expect(plan!.checklist.toll_sections.some((item) => item.title.includes("HU-GO"))).toBe(true);
+    expect(plan!.warnings.some((text) => text.includes("Waze"))).toBe(true);
     // Day two drives 9 h 38: the 10-hour extension, said as such.
     expect(plan!.warnings.some((text) => text.includes("Ден 2") && text.includes("удължението"))).toBe(true);
     expect(plan!.warnings.some((text) => text.includes("Оценки на местата за нощувка"))).toBe(false);

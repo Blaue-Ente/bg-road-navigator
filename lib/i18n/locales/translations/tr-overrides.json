@@ -177,7 +177,12 @@
       "prepPhone": "Şarj aleti, telefon tutucu ve çevrimdışı haritalar",
       "prepPhoneDetail": "Araç kablosu, powerbank, güzergâhtaki ülkeler için indirilmiş haritalar.",
       "prepWipes": "Islak ve kuru mendiller, çöp torbaları",
-      "prepWipesDetail": "Eller, dökülmeler ve kâğıtsız tuvaletler için. Arabada çöp torbaları."
+      "prepWipesDetail": "Eller, dökülmeler ve kâğıtsız tuvaletler için. Arabada çöp torbaları.",
+      "truckPapers": "Tır belgeleri",
+      "truckPapersAdr": "Tehlikeli madde için: ADR sertifikası ve yazılı talimatlar.",
+      "truckPapersDetail": "Takograf kartı, kod 95'li C/CE ehliyeti, taşıma lisansı, CMR belgesi, ruhsat ve sigorta.",
+      "truckToll": "Tır yol ücreti: {system}",
+      "truckTollDetail": "Kayıt, araç içi cihaz veya güzergâh bileti ülkeye girmeden önce hazır olmalıdır."
     },
     "warnings": {
       "badRoadSegment": "Sürücülerin bildirdiği kötü yol km {from} ile km {to} arası: yavaş ve dikkatli gidin.",
@@ -1328,15 +1333,13 @@
     "axleLoad": "Dingil yükü (t)",
     "axles": "Dingil sayısı",
     "bansChecked": "{date} itibarıyla tablo. Kaynaklar saatlerde farklıdır ve muafiyetler dahil değildir; her ülkenin resmi takvimini kontrol edin.",
-    "bansNone": "Planda hafta sonu, bayram veya gece yasağı bulunmadı.",
+    "bansNone": "Hafta sonu, bayram veya gece yasağı bulunmadı. Bulgaristan, Romanya, Hırvatistan ve Yunanistan için saat bilgimiz yok.",
     "bansTitle": "Yoldaki tır yasakları",
-    "betaOff": "Testi kapat",
-    "betaOn": "Bu cihazda tır test modu açık.",
     "consumption": "Tüketim (l/100 km)",
     "enable": "Tır olarak planla",
     "hazmat": "Tehlikeli madde (ADR)",
     "height": "Yükseklik (m)",
-    "lead": "Test: ağır vasıta için yol ve kurallar. Yalnızca bu cihazda görünür.",
+    "lead": "Beta: ağır vasıta için yol, molalar ve yasaklar. Veriler eksik olabilir. Yol levhalarına ve resmi kurallara uyun.",
     "length": "Uzunluk (m)",
     "planBadge": "Tır planı (beta)",
     "ruleHoliday": "resmî tatil",
@@ -1346,6 +1349,8 @@
     "title": "Tır (beta)",
     "weighStations": "Tır kantarları",
     "weight": "Toplam ağırlık (t)",
-    "width": "Genişlik (m)"
+    "width": "Genişlik (m)",
+    "dailyRest": "Günlük dinlenme",
+    "handoff": "Google Maps, Apple Maps ve Waze otomobil için yol gösterir. Tırın yüksekliğini ve ağırlığını hesaba katmaz."
   }
 }

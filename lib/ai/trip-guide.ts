@@ -31,6 +31,16 @@ export const TripGuideInputSchema = z.object({
     drivers: z.number().int().min(1).max(4),
   }),
   vehicle: Text(60).optional(),
+  /** Truck mode (beta): present only for a truck plan. */
+  truck: z
+    .object({
+      weight_t: z.number().finite(),
+      height_m: z.number().finite(),
+      axles: z.number().int(),
+      hazmat: z.boolean(),
+    })
+    .nullable()
+    .optional(),
   /** How roomy the car is, from the form. */
   car_comfort: z.enum(["roomy", "standard", "compact"]).optional(),
   /** True when the first leg starts in the evening or at night (18:00-05:59). */
@@ -246,6 +256,16 @@ Rules:
 - "closing": one warm sentence to end on.
 - If a fact is missing, leave it out. Do not apologise for missing data. No legal or safety guarantees.`;
 
+/** Added for a truck plan; where it disagrees with the rules above, it wins. */
+const TRUCK_RULES_TEXT = `
+
+This trip is driven with a heavy goods vehicle ("truck"), by one professional driver. These rules replace the ones above where they differ:
+- Write to a lorry driver at work, not to a family. No sights, no children, no car vignettes, no hotels.
+- The driving and rest times follow Regulation (EC) No 561/2006: a 45-minute break after at most 4 h 30 of driving, normally 9 hours of driving a day, an 11-hour daily rest. Use the times in the facts. Do not speak of a 22:00 to 05:00 window, eight hours of sleep, naps instead of breaks, or driver swaps.
+- "overnight": the daily rest is taken in the cab. "where" is the stop's place or town as the area for a lorry park or motorway services; never a hotel. "check" lists free spaces, security and facilities.
+- Say plainly every driving ban and every road-limit warning found in "warnings", with its times, and that the official calendar of the country must be checked. Never say that the road is suitable, allowed or checked for this vehicle: ask the driver to follow the signs for weight, height and width.
+- Road charges for lorries are rough estimates here.`;
+
 /** The first JSON object in the model's answer, validated. */
 export function parseGuide(text: string): TripGuide | null {
   const cleaned = text.replace(/```(?:json)?/gi, "");
@@ -273,7 +293,7 @@ export async function tripGuide(
 ): Promise<TripGuide | null> {
   const text = await chatText(
     {
-      system: `${SYSTEM}\nWrite in ${LANGUAGE[input.locale]}.`,
+      system: `${SYSTEM}${input.truck ? TRUCK_RULES_TEXT : ""}\nWrite in ${LANGUAGE[input.locale]}.`,
       user: JSON.stringify(input),
       maxTokens: 4_200,
       timeoutMs: 50_000,

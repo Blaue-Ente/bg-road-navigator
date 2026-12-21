@@ -1,6 +1,7 @@
 "use client";
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
+import { TruckHandoffNote } from "@/components/truck/TruckHandoffNote";
 import { formatTemplate } from "@/lib/i18n/format-template";
 
 import type { Route } from "@/types/route.types";
@@ -86,6 +87,7 @@ export function MapsHandoffButtons({ route }: MapsHandoffButtonsProps) {
 
   return (
     <>
+      <TruckHandoffNote />
       <div className="contents max-md:hidden">
         <HandoffLinks plan={desktop} m={m} />
       </div>

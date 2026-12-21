@@ -107,3 +107,33 @@ export function drivingPerDay(
   }
   return days;
 }
+
+/** Preferences a truck plan replaces; the rest (tolls, ferries, borders…) stay. */
+const REPLACED = [
+  "break_every_min",
+  "break_exact",
+  "max_driving_hours",
+  "overnight",
+  "with_children",
+  "children_ages",
+  "car_comfort",
+  "drivers",
+  "night_mode",
+  "pace",
+  "with_pet",
+] as const satisfies ReadonlyArray<keyof TripPreferences>;
+
+/**
+ * A saved truck trip's preferences for the form: the choices the truck rules
+ * replaced come from `base` (the driver's own), so switching the truck off
+ * does not leave the car with 4 h 30 between breaks.
+ */
+export function formPreferencesFromTruck(
+  saved: TripPreferences,
+  base: TripPreferences
+): TripPreferences {
+  return {
+    ...saved,
+    ...Object.fromEntries(REPLACED.map((key) => [key, base[key]])),
+  } as TripPreferences;
+}

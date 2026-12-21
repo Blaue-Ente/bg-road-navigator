@@ -29,6 +29,7 @@ import {
 } from "@/lib/utils/maps-handoff";
 import { formatPlanInstant } from "@/lib/planner/plan-time";
 import { useRouteStore } from "@/lib/stores/route.store";
+import { TruckHandoffNote } from "@/components/truck/TruckHandoffNote";
 
 export function PlanItineraryView({
   plan,
@@ -295,6 +296,7 @@ export function PlanItineraryView({
         <h3 className="mb-2 text-sm font-semibold text-[var(--waze-text)]">
           {m.itinerary.export}
         </h3>
+        <TruckHandoffNote className="mb-2" />
         <div className="flex flex-wrap gap-2 max-md:hidden">
           <HandoffLinks plan={desktop} m={m} />
         </div>
