@@ -1,3 +1,4 @@
+import { timingRules } from "@/lib/planner/timing-rules";
 export type BreakKind = "fuel" | "charge" | "rest" | "overnight";
 
 export const DWELL_MIN = {
@@ -13,11 +14,12 @@ export function dwellMinForKinds(
   withChildren: boolean
 ): number {
   if (kinds.includes("overnight")) return DWELL_MIN.overnight;
+  const rules = timingRules();
   const hasEnergy = kinds.includes("fuel") || kinds.includes("charge");
   const hasRest = kinds.includes("rest");
-  if (hasEnergy && hasRest) return DWELL_MIN.combined;
-  if (hasEnergy) return DWELL_MIN.fuel;
-  if (hasRest) return withChildren ? 20 : DWELL_MIN.rest;
+  if (hasEnergy && hasRest) return rules.combinedMin;
+  if (hasEnergy) return rules.fuelMin;
+  if (hasRest) return withChildren ? Math.max(20, rules.restMin) : rules.restMin;
   return 0;
 }
 
@@ -222,6 +224,11 @@ export function wakeAt(
   arrival: Date,
   timeZone: string = SOFIA_TZ
 ): Date {
+  const rules = timingRules();
+  // A truck's daily rest is a fixed stretch, whenever it starts.
+  if (!rules.nightWindow) {
+    return new Date(arrival.getTime() + rules.sleepAimMin * 60_000);
+  }
   const aim = new Date(arrival.getTime() + SLEEP_AIM_MIN * 60_000);
   const least = new Date(arrival.getTime() + SLEEP_LEAST_MIN * 60_000);
   const local = localYmdHm(arrival, timeZone);

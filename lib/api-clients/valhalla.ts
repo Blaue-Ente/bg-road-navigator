@@ -113,6 +113,16 @@ export interface ValhallaCosting {
   useFerries?: boolean;
   /** true: never use unpaved roads. */
   excludeUnpaved?: boolean;
+  /** Truck mode (beta): Valhalla's truck costing with the vehicle's size. */
+  truck?: {
+    weight_t: number;
+    axle_load_t: number;
+    height_m: number;
+    width_m: number;
+    length_m: number;
+    axles: number;
+    hazmat: boolean;
+  };
 }
 
 export function buildValhallaRouteBody(
@@ -126,18 +136,32 @@ export function buildValhallaRouteBody(
       lat: point.lat,
       type: point.type ?? "break",
     })),
-    costing: "auto",
+    costing: costing?.truck ? "truck" : "auto",
     units: "kilometers",
     language: valhallaLanguage(locale),
   };
   const auto: Record<string, number | boolean> = {};
+  if (costing?.truck) {
+    // Valhalla keeps the lorry off roads, bridges and tunnels whose OSM
+    // maxweight / maxheight / maxwidth / maxlength / maxaxleload / hazmat
+    // limits it breaks; top_speed keeps its times at lorry speeds.
+    const truck = costing.truck;
+    auto.weight = truck.weight_t;
+    auto.axle_load = truck.axle_load_t;
+    auto.height = truck.height_m;
+    auto.width = truck.width_m;
+    auto.length = truck.length_m;
+    auto.axle_count = truck.axles;
+    auto.hazmat = truck.hazmat;
+    auto.top_speed = 90;
+  }
   if (costing?.useHighways === false) auto.use_highways = 0;
   else if (costing?.scenic) auto.use_highways = costing.scenicStrength ?? SCENIC_USE_HIGHWAYS;
   if (costing?.useTolls === false) auto.use_tolls = 0;
   if (costing?.useFerries === false) auto.use_ferry = 0;
   if (costing?.excludeUnpaved === true) auto.exclude_unpaved = true;
   if (Object.keys(auto).length > 0) {
-    body.costing_options = { auto };
+    body.costing_options = costing?.truck ? { truck: auto } : { auto };
   }
   // Valhalla only returns alternates for a single origin/destination pair.
   if (coords.length === 2) body.alternates = MAX_ALTERNATES;

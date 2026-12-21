@@ -161,7 +161,9 @@ function Body({ plan }: { plan: TripPlannerResult }) {
       </WazeCard>
 
       <WazeCard>
-        <h2 className="text-base font-semibold text-[var(--waze-text)]">{m.aiPlan.hotels}</h2>
+        <h2 className="text-base font-semibold text-[var(--waze-text)]">
+          {plan.truck ? m.truck.dailyRest : m.aiPlan.hotels}
+        </h2>
         {nights.length === 0 ? (
           <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">{m.aiPlan.hotelsNone}</p>
         ) : (
@@ -182,7 +184,7 @@ function Body({ plan }: { plan: TripPlannerResult }) {
                     ))}
                   </ul>
                 ) : null}
-                <StayOptions stop={stop} autoLoad />
+                {plan.truck ? null : <StayOptions stop={stop} autoLoad />}
               </div>
             );
           })

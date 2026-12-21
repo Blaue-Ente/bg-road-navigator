@@ -1,3 +1,5 @@
+import { TruckProfileSchema, type TruckProfile } from "@/lib/planner/truck";
+
 /**
  * Favorite routes keep origin, destination, and preferences in columns.
  * `plan` may be a previous TripPlannerResult or this envelope, which also
@@ -9,6 +11,8 @@ export interface FavoritePlanInputs {
   via: Array<{ label: string; lng: number; lat: number }>;
   depart_at: string | null;
   fuel_level: number;
+  /** Truck mode (beta): absent for a car. */
+  truck?: TruckProfile | null;
 }
 
 export interface FavoritePlanEnvelope {
@@ -27,6 +31,7 @@ export function buildFavoriteEnvelope(
       via: sanitizeVia(inputs.via),
       depart_at: inputs.depart_at,
       fuel_level: clampFuel(inputs.fuel_level),
+      ...(inputs.truck ? { truck: inputs.truck } : {}),
     },
     result: stripRouteOptionGeometry(result),
   };
@@ -90,10 +95,12 @@ function readInputs(value: unknown): FavoritePlanInputs | null {
   const record = value as Record<string, unknown>;
   const depart = record.depart_at;
   const fuel = record.fuel_level;
+  const truck = TruckProfileSchema.safeParse(record.truck);
   return {
     via: sanitizeVia(record.via),
     depart_at: typeof depart === "string" ? depart : null,
     fuel_level: typeof fuel === "number" ? clampFuel(fuel) : 0.8,
+    ...(truck.success ? { truck: truck.data } : {}),
   };
 }
 

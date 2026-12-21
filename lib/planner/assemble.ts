@@ -73,6 +73,7 @@ export interface StopAttachment {
 import type { FoodSpotDraft } from "@/lib/planner/food-spots";
 import { estimatePlanCosts, type PlanCosts } from "@/lib/costs/estimate";
 import { kmByCountry } from "@/lib/costs/country-km";
+import { timingRules } from "@/lib/planner/timing-rules";
 
 export interface AssembleInput {
   now: Date;
@@ -160,7 +161,11 @@ export function assembleTripPlan(input: AssembleInput): TripPlannerResult {
   );
 
   const warnings = [...input.warnings];
-  if (stops.some((stop) => stop.kinds.includes("overnight"))) {
+  // A lorry driver sleeps in the cab; hotel ratings say nothing to them.
+  if (
+    timingRules().kind !== "truck" &&
+    stops.some((stop) => stop.kinds.includes("overnight"))
+  ) {
     warnings.push(p.warnings.hotelRatings);
   }
   if (input.durationMin > 630) {
@@ -354,6 +359,7 @@ function planCosts(
     returnAt: input.returnAt ?? null,
     borderId,
     bridgeDirection: danubeDirection(input),
+    truck: timingRules().kind === "truck",
   });
 }
 

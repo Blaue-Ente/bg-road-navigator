@@ -83,7 +83,8 @@
   "planner": {
     "stops": {
       "lodgingNearby": "Yakınlarda: {name}. Henüz puan yok.",
-      "lodgingNoMapHotel": "Haritadan otel yüklenmedi. Henüz puan yok."
+      "lodgingNoMapHotel": "Haritadan otel yüklenmedi. Henüz puan yok.",
+      "truckRest": "Kabinde günlük dinlenme (11 sa): tır parkı veya otoyol tesisi. Boş yer ve güvenliği kontrol edin."
     },
     "weather": {
       "noForecast": "Bu saat için tahmin yok.",
@@ -176,7 +177,12 @@
       "prepPhone": "Şarj aleti, telefon tutucu ve çevrimdışı haritalar",
       "prepPhoneDetail": "Araç kablosu, powerbank, güzergâhtaki ülkeler için indirilmiş haritalar.",
       "prepWipes": "Islak ve kuru mendiller, çöp torbaları",
-      "prepWipesDetail": "Eller, dökülmeler ve kâğıtsız tuvaletler için. Arabada çöp torbaları."
+      "prepWipesDetail": "Eller, dökülmeler ve kâğıtsız tuvaletler için. Arabada çöp torbaları.",
+      "truckPapers": "Tır belgeleri",
+      "truckPapersAdr": "Tehlikeli madde için: ADR sertifikası ve yazılı talimatlar.",
+      "truckPapersDetail": "Takograf kartı, kod 95'li C/CE ehliyeti, taşıma lisansı, CMR belgesi, ruhsat ve sigorta.",
+      "truckToll": "Tır yol ücreti: {system}",
+      "truckTollDetail": "Kayıt, araç içi cihaz veya güzergâh bileti ülkeye girmeden önce hazır olmalıdır."
     },
     "warnings": {
       "badRoadSegment": "Sürücülerin bildirdiği kötü yol km {from} ile km {to} arası: yavaş ve dikkatli gidin.",
@@ -185,7 +191,15 @@
       "nightSwap": "Yola akşam veya gece çıkılıyor: sürücüler yaklaşık 5–6 saatte bir değişir ve gündüz daha uzun bir mola planlanır.",
       "sleepShort": "Gecelemede uyku yaklaşık {hours} saat. İyi dinlenmek için en iyisi 8 saattir; 6 saatin altı önerilmez.",
       "petCrossing": "Evcil hayvanla: {name} geçişinde sorun çıkabilir (sürücüler veteriner kontrolü olmadığını bildiriyor). Önceden kontrol edin veya başka bir kapı seçin.",
-      "avoidCountryFailed": "Şu ülkelerden geçmeyen yol bulunamadı: {countries}. Mevcut en iyi yol gösteriliyor; bir ara nokta veya tercih edilen kapı ekleyin."
+      "avoidCountryFailed": "Şu ülkelerden geçmeyen yol bulunamadı: {countries}. Mevcut en iyi yol gösteriliyor; bir ara nokta veya tercih edilen kapı ekleyin.",
+      "truckBan": "{country} tır yasağı ({rule}): plana göre orada {from}–{to} arası sürüyorsunuz (yerel saat). Resmi takvimi kontrol edin.",
+      "truckBanNotice": "{countries} tırları yalnızca bazı yollarda, mevsimlerde veya bayramlarda kısıtlar. Yola çıkmadan kontrol edin.",
+      "truckRules": "Tır modu (beta): 4 sa 30 dk sürüşten sonra 45 dk mola, günde en fazla 9 sa sürüş ve 11 sa günlük dinlenme ((AT) 561/2006 sayılı Tüzük). Tek sürücü için planlandı.",
+      "truckUnchecked": "Yol ağırlık, yükseklik ve dingil sınırları olmadan bulundu (yedek yönlendirici). Köprüleri, tünelleri ve yasak levhalarını kontrol edin.",
+      "truckWeekly": "Plan {hours} sa sürüş içeriyor, haftalık 56 sa sınırının üstünde. Haftalık dinlenme (45 sa) planlayın.",
+      "truckWeeklyRest": "Yolculuk 6 günden uzun: haftalık dinlenme gerekir (45 sa veya azaltılmış 24 sa).",
+      "truckDayExtended": "{day}. gün: {hours} sürüş 10 saatlik uzatmayı kullanır (haftada en fazla 2 kez).",
+      "truckDayOver": "{day}. gün: {hours} sürüş sınırın üstünde (9 sa, haftada iki kez 10 sa). Dinlenme veya gece molası ekleyin."
     }
   },
   "api": {
@@ -778,7 +792,9 @@
     "bridgeBack": ", dönüşte {back}",
     "bridgeFree": "ücretsiz",
     "tollsBoth": "{country} yol ücreti: her yönde yaklaşık {km} km ücretli otoyol, yön başına {each} € × 2 (gidiş-dönüş)",
-    "vignetteStay": "{country} vinyeti: {count} × {days} gün (her biri {each} €), tüm kalış için"
+    "vignetteStay": "{country} vinyeti: {count} × {days} gün (her biri {each} €), tüm kalış için",
+    "truckTimeCharge": "{country}: tırlar süreye göre ücret öder (ağırlığa göre); tutar dahil değil",
+    "truckTolls": "Tır geçiş ücreti, {country}: yaklaşık {km} km × {rate} €/km (kaba tahmin)"
   },
   "ledger": {
     "add": "Harcama ekle",
@@ -1312,5 +1328,29 @@
     "usage": "Usage",
     "users": "Users",
     "verified": "Confirmed"
+  },
+  "truck": {
+    "axleLoad": "Dingil yükü (t)",
+    "axles": "Dingil sayısı",
+    "bansChecked": "{date} itibarıyla tablo. Kaynaklar saatlerde farklıdır ve muafiyetler dahil değildir; her ülkenin resmi takvimini kontrol edin.",
+    "bansNone": "Hafta sonu, bayram veya gece yasağı bulunmadı. Bulgaristan, Romanya, Hırvatistan ve Yunanistan için saat bilgimiz yok.",
+    "bansTitle": "Yoldaki tır yasakları",
+    "consumption": "Tüketim (l/100 km)",
+    "enable": "Tır olarak planla",
+    "hazmat": "Tehlikeli madde (ADR)",
+    "height": "Yükseklik (m)",
+    "lead": "Beta: ağır vasıta için yol, molalar ve yasaklar. Veriler eksik olabilir. Yol levhalarına ve resmi kurallara uyun.",
+    "length": "Uzunluk (m)",
+    "planBadge": "Tır planı (beta)",
+    "ruleHoliday": "resmî tatil",
+    "ruleNight": "gece yasağı",
+    "ruleSummer": "yaz yasağı",
+    "ruleWeekend": "hafta sonu",
+    "title": "Tır (beta)",
+    "weighStations": "Tır kantarları",
+    "weight": "Toplam ağırlık (t)",
+    "width": "Genişlik (m)",
+    "dailyRest": "Günlük dinlenme",
+    "handoff": "Google Maps, Apple Maps ve Waze otomobil için yol gösterir. Tırın yüksekliğini ve ağırlığını hesaba katmaz."
   }
 }

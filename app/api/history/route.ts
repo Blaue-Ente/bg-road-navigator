@@ -8,6 +8,7 @@ import { requestLocale } from "@/lib/i18n/request-locale";
 import { TripPreferencePatchSchema, resolveTripPreferences } from "@/lib/planner/preferences";
 import { rateLimitedResponse, toDbResponse } from "@/lib/server/db-http";
 import { clientIpFromHeaders, rateLimit } from "@/lib/server/rate-limit";
+import { TruckProfileSchema } from "@/lib/planner/truck";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,7 @@ const RecordSchema = z.object({
     depart_at: z.string().datetime().nullable(),
     return_at: z.string().datetime().nullable(),
     fuel_level: z.number().finite().min(0.05).max(1),
+    truck: TruckProfileSchema.nullable().optional(),
   }),
   summary: z.object({
     distance_km: z.number().finite().min(0).max(30_000),

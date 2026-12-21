@@ -116,7 +116,7 @@ import { weatherAlongRoute } from "@/lib/planner/route-weather";
 import type { ResolvedVehicle } from "@/lib/planner/vehicle";
 import { expectedWait, type CurrentQueue } from "@/lib/planner/wait";
 import { whyThisRoute } from "@/lib/planner/why-route";
-import { catalog, type Locale } from "@/lib/i18n/locale";
+import { catalog, localeTag, type Locale } from "@/lib/i18n/locale";
 import { buildRouteOptions } from "@/lib/planner/route-options";
 import { routeThroughPoints } from "@/lib/planner/via-points";
 import {
@@ -135,6 +135,26 @@ import { getRouteTolls } from "@/lib/utils/route-tolls";
 import type { CommunityPin } from "@/types/community.types";
 import type { GeoPoint } from "@/types/route.types";
 import type { ProvidedRoadRoute } from "@/lib/api-clients/road-route";
+import {
+  CAR_TIMING,
+  timingRules,
+  TRUCK_TIMING,
+} from "@/lib/planner/timing-rules";
+import { withTimingRules } from "@/lib/planner/timing-context";
+import {
+  drivingPerDay,
+  EXTENDED_DAY_MIN,
+  resolveTruck,
+  TRUCK_RULES,
+  truckPreferences,
+  type TruckProfile,
+} from "@/lib/planner/truck";
+import { countryRanges } from "@/lib/costs/country-km";
+import { formatClockDuration } from "@/lib/planner/itinerary";
+import { unitsFrom } from "@/lib/i18n/units";
+import { findTruckBans, legsFromPlan, type BanHit } from "@/lib/truck/ban-check";
+import { TRUCK_BAN_NOTICE } from "@/lib/truck/driving-bans";
+import { timeZoneForCountry as zoneForCountry } from "@/lib/geo/country-timezone";
 
 const ON_PATH_KM = 12;
 const MAX_VIA = 3;
@@ -165,9 +185,23 @@ export interface TripPlanRequest {
   now?: Date;
   routeChoice?: RouteChoice | null;
   locale?: Locale;
+  /** Truck mode (beta): the lorry's size and weight. */
+  truck?: TruckProfile | null;
 }
 
-export async function runTripPlan(input: TripPlanRequest) {
+/**
+ * Plans a trip. A truck plan runs with the EU driving and rest times (45-minute
+ * breaks, 11-hour rests), which every stop and wake time below reads through
+ * `timingRules()` for this plan only.
+ */
+export function runTripPlan(input: TripPlanRequest) {
+  return withTimingRules(input.truck ? TRUCK_TIMING : CAR_TIMING, () =>
+    runTripPlanWithRules(input)
+  );
+}
+
+async function runTripPlanWithRules(input: TripPlanRequest) {
+  const truck = input.truck ? resolveTruck(input.truck) : null;
   const locale = input.locale ?? "bg";
   const plannerCopy = catalog(locale).planner;
   const now = input.now ?? new Date();
@@ -178,17 +212,36 @@ export async function runTripPlan(input: TripPlanRequest) {
   const startHour = localHourDecimal(input.departAt, departZone);
   const nightStart = startHour != null && isNightStart(startHour);
   // A night start with two or more drivers keeps going and swaps; the kids sleep in the car.
-  const prefs: TripPreferences =
-    nightStart && input.preferences.drivers >= 2 && input.preferences.night_mode === "sleep"
+  const prefs: TripPreferences = truck
+    ? truckPreferences(input.preferences)
+    : nightStart && input.preferences.drivers >= 2 && input.preferences.night_mode === "sleep"
       ? { ...input.preferences, night_mode: "swap" }
       : input.preferences;
-  const costing = costingFromPreferences(prefs);
+  const costing = {
+    ...costingFromPreferences(prefs),
+    ...(truck
+      ? {
+          truck: {
+            weight_t: truck.weight_t,
+            axle_load_t: truck.axle_load_t,
+            height_m: truck.height_m,
+            width_m: truck.width_m,
+            length_m: truck.length_m,
+            axles: truck.axles,
+            hazmat: truck.hazmat,
+          },
+        }
+      : {}),
+  };
   const scenicPace = prefs.pace === "scenic";
-  const day = windowedDayLimits({
-    departAt: input.departAt,
-    timeZone: departZone,
-    limits: drivingDayLimits(prefs),
-  });
+  // A lorry drives its 9 hours whenever they fall; the 22:00 evening is a car's.
+  const day = truck
+    ? { ...drivingDayLimits(prefs), nightStart: false }
+    : windowedDayLimits({
+        departAt: input.departAt,
+        timeZone: departZone,
+        limits: drivingDayLimits(prefs),
+      });
 
   const originCountry =
     input.origin.countryCode ??
@@ -220,7 +273,8 @@ export async function runTripPlan(input: TripPlanRequest) {
   );
   const allowedCrossing = (candidate: { id: string; countryPair: string }) =>
     allowsBorder(candidate.id, prefs) &&
-    !crossingTouches(candidate.countryPair, avoidCountries);
+    !crossingTouches(candidate.countryPair, avoidCountries) &&
+    (!truck || crossingTakesTrucks(candidate.id));
   let bgCandidates = selectCandidateBorders(borderEnds).filter(allowedCrossing);
   if (!mayCrossBg || viaDecidesRoad) bgCandidates = [];
   const crossesHuRs = tripMayCrossHungarySerbia(borderEnds);
@@ -737,6 +791,15 @@ export async function runTripPlan(input: TripPlanRequest) {
   }
   warnings.push(...hazardWarnings(roadHazards, locale));
   warnings.push(...hotspotWarnings(attentionSegments, locale));
+  if (truck) {
+    warnings.unshift(
+      plannerCopy.warnings.truckRules,
+      catalog(locale).truck.handoff
+    );
+    if (chosenRoute.provider !== "valhalla") {
+      warnings.push(plannerCopy.warnings.truckUnchecked);
+    }
+  }
 
   const tolls = getRouteTolls({
     geometry: chosenRoute.geometry,
@@ -814,7 +877,10 @@ export async function runTripPlan(input: TripPlanRequest) {
       withChildren: prefs.with_children,
       childrenAges: prefs.children_ages,
       tolls,
-      hasOvernight: merged.some((stop) => stop.kinds.includes("overnight")),
+      // The daily rest is taken in the cab: nothing to book.
+      hasOvernight:
+        !truck && merged.some((stop) => stop.kinds.includes("overnight")),
+      truck: truck ? { hazmat: truck.hazmat } : null,
     }),
     weather,
     fuelAverages: fuelAveragesForCountries({
@@ -874,7 +940,107 @@ export async function runTripPlan(input: TripPlanRequest) {
       })
     : null;
 
-  return { ...plan, route_options, driver_plan };
+  if (!truck) return { ...plan, route_options, driver_plan };
+
+  // Lorry bans: the planned driving in each country against its weekend,
+  // holiday and night windows.
+  const ranges = countryRanges(
+    plan.route.geometry.coordinates as Array<[number, number]>,
+    plan.route.distance_km,
+    (lng, lat) => countryCodeAtPoint(lng, lat)
+  );
+  const truck_bans = findTruckBans({
+    legs: legsFromPlan(plan),
+    ranges,
+    weightT: truck.weight_t,
+    timeZoneFor: zoneForCountry,
+  });
+  plan.warnings.push(...truckBanWarnings(truck_bans, locale));
+  const noticeCountries = [...new Set(ranges.map((range) => range.country))].filter(
+    (code) => TRUCK_BAN_NOTICE[code] != null && truck.weight_t > TRUCK_BAN_NOTICE[code]!
+  );
+  if (noticeCountries.length > 0) {
+    plan.warnings.push(
+      formatTemplate(plannerCopy.warnings.truckBanNotice, {
+        countries: noticeCountries.map((code) => countryLabel(code, locale)).join(", "),
+      })
+    );
+  }
+  // Daily driving: 9 h, 10 h at most twice a week.
+  const days = drivingPerDay(plan.route.duration_min, plan.stops);
+  const extended = days.filter(
+    (min) => min > TRUCK_RULES.dailyDrivingMin && min <= EXTENDED_DAY_MIN
+  ).length;
+  days.forEach((min, index) => {
+    if (min <= TRUCK_RULES.dailyDrivingMin) return;
+    plan.warnings.push(
+      formatTemplate(
+        min > EXTENDED_DAY_MIN || extended > 2
+          ? plannerCopy.warnings.truckDayOver
+          : plannerCopy.warnings.truckDayExtended,
+        {
+          day: String(index + 1),
+          hours: formatClockDuration(min, unitsFrom(catalog(locale))),
+        }
+      )
+    );
+  });
+  if (plan.route.duration_min > TRUCK_RULES.weeklyDrivingMin) {
+    plan.warnings.push(
+      formatTemplate(plannerCopy.warnings.truckWeekly, {
+        hours: String(Math.round(plan.route.duration_min / 60)),
+      })
+    );
+  }
+  const tripDays =
+    (Date.parse(plan.route.arrive_at ?? plan.depart_at) - Date.parse(plan.depart_at)) /
+    86_400_000;
+  if (tripDays > TRUCK_RULES.daysBeforeWeeklyRest) {
+    plan.warnings.push(plannerCopy.warnings.truckWeeklyRest);
+  }
+  return { ...plan, route_options, driver_plan, truck, truck_bans };
+}
+
+/** Border posts whose table says lorries cross there; unknown posts are allowed. */
+function crossingTakesTrucks(id: string): boolean {
+  const row = BORDER_CROSSINGS.find((crossing) => crossing.id === id);
+  return !row?.vehicle_codes || row.vehicle_codes.includes("truck");
+}
+
+function countryLabel(code: string, locale: Locale): string {
+  try {
+    return new Intl.DisplayNames([localeTag(locale)], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+function truckBanWarnings(hits: BanHit[], locale: Locale): string[] {
+  const copy = catalog(locale);
+  const ruleLabel = {
+    weekend: copy.truck.ruleWeekend,
+    holiday: copy.truck.ruleHoliday,
+    night: copy.truck.ruleNight,
+    summer: copy.truck.ruleSummer,
+  } as const;
+  return hits.map((hit) => {
+    const zone = zoneForCountry(hit.country);
+    const format = new Intl.DateTimeFormat(localeTag(locale), {
+      timeZone: zone,
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    return formatTemplate(copy.planner.warnings.truckBan, {
+      country: countryLabel(hit.country, locale),
+      rule: ruleLabel[hit.type],
+      from: format.format(new Date(hit.from)),
+      to: format.format(new Date(hit.to)),
+    });
+  });
 }
 
 function applyPrice(
@@ -941,7 +1107,8 @@ export function fuelStopStations(
           place.alongKm <= stop.distanceKm &&
           // Stations the stop could never pick are not worth a metered call.
           place.detourKm <= maxDetourKm &&
-          !isTruckOnlyStation({ name: place.name ?? "", brand: place.brand })
+          (timingRules().kind === "truck" ||
+            !isTruckOnlyStation({ name: place.name ?? "", brand: place.brand }))
       )
       .sort((a, b) => a.detourKm - b.detourKm)
       .slice(0, perStop);

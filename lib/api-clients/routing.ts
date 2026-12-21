@@ -16,6 +16,7 @@ import {
   type ValhallaCosting,
 } from "@/lib/api-clients/valhalla";
 import type { Locale } from "@/lib/i18n/locale";
+import { TRUCK_SPEED_KMH } from "@/lib/planner/truck";
 
 export async function fetchDrivingRoute(
   coords: Array<{ lng: number; lat: number }>,
@@ -60,5 +61,28 @@ export async function fetchDrivingRoute(
     return null;
   }
   logGeo("routing", { provider: "osrm", outcome: "ok" });
+  // OSRM knows only cars: a truck gets the same road (its limits unchecked;
+  // the planner warns) at lorry speeds.
+  if (costing?.truck) return { provider: "osrm", ...slowToTruck(osrm) };
   return { provider: "osrm", ...osrm };
+}
+
+/** A car road's times at about 80 km/h, never faster than the car. */
+function slowToTruck<T extends { distance_km: number; duration_min: number; alternatives?: Array<{ distance_km: number; duration_min: number }> }>(
+  route: T
+): T {
+  const slow = (distanceKm: number, durationMin: number) =>
+    Math.round(Math.max(durationMin * 1.1, (distanceKm / TRUCK_SPEED_KMH) * 60));
+  return {
+    ...route,
+    duration_min: slow(route.distance_km, route.duration_min),
+    ...(route.alternatives
+      ? {
+          alternatives: route.alternatives.map((alt) => ({
+            ...alt,
+            duration_min: slow(alt.distance_km, alt.duration_min),
+          })),
+        }
+      : {}),
+  };
 }

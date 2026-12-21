@@ -48,6 +48,7 @@ import { OFF_ROUTE_KM, tripProgress } from "@/lib/trip/progress";
 import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
+import { TruckHandoffNote } from "@/components/truck/TruckHandoffNote";
 import { wazeNavigateUrl } from "@/lib/utils/maps-handoff";
 
 function pushFailureHint(
@@ -564,6 +565,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           </div>
         </div>
       ) : null}
+
+      {plan.truck ? <TruckHandoffNote className="mt-2" /> : null}
 
       <div className="mt-2 flex items-center gap-2">
         <div className="min-w-0 flex-1">

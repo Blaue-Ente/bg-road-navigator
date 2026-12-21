@@ -48,6 +48,7 @@ export async function replanTrip(
         consumption_per_100: plan.vehicle.consumption_per_100,
       },
       ...(routeChoice ? { route_choice: routeChoice } : {}),
+      ...(plan.truck ? { truck: plan.truck } : {}),
     }),
   });
   if (!response.ok) return null;

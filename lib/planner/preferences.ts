@@ -4,7 +4,8 @@ import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
 export const TripPreferencePatchSchema = z.object({
   fuel_stop: z.enum(["on_route", "detour"]).optional(),
   max_detour_min: z.number().int().min(0).max(45).optional(),
-  break_every_min: z.number().int().min(45).max(240).optional(),
+  // 270: a truck plan's own interval (4 h 30), sent back by replans and history.
+  break_every_min: z.number().int().min(45).max(270).optional(),
   break_exact: z.boolean().optional(),
   with_pet: z.boolean().optional(),
   avoid_motorways: z.boolean().optional(),

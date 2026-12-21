@@ -15,6 +15,9 @@ import {
   TOLLED_SHARE_BY_COUNTRY,
   VIGNETTES,
   type VignetteProduct,
+  TRUCK_TIME_CHARGE,
+  TRUCK_TOLL_EUR_PER_KM,
+  TRUCK_TOLLED_SHARE,
 } from "@/lib/costs/price-tables";
 
 export type CostLineId =
@@ -76,6 +79,8 @@ export interface CostInput {
   stayCountry?: string | null;
   /** Which way the outward trip crosses the Danube; null when unknown (taken as BG → RO). */
   bridgeDirection?: "BG_RO" | "RO_BG" | null;
+  /** Truck mode (beta): lorry tolls instead of car vignettes, no hotel nights. */
+  truck?: boolean;
 }
 
 const DAY_MS = 86_400_000;
@@ -165,7 +170,8 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
   );
   for (const [code, km] of Object.entries(input.countryKm)) {
     const products = VIGNETTES[code];
-    if (!products || km < MIN_COUNTRY_KM) continue;
+    // Car vignettes do not apply to a lorry; it pays by distance below.
+    if (input.truck || !products || km < MIN_COUNTRY_KM) continue;
     const passDays = overnightCountries.has(code) ? 2 : 1;
     const staysHere = roundTrip && input.stayCountry === code;
     const choice = staysHere
@@ -188,9 +194,23 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
 
   // Pay-per-distance motorways.
   for (const [code, km] of Object.entries(input.countryKm)) {
-    const rate = DISTANCE_TOLL_EUR_PER_KM[code];
+    if (input.truck && TRUCK_TIME_CHARGE.has(code) && km >= MIN_COUNTRY_KM) {
+      lines.push({
+        id: "tolls",
+        country: code,
+        eur: null,
+        low: null,
+        high: null,
+        detail: { km: round(km * ways), eur_per_km: null, ways, truck: 1, time_based: 1 },
+      });
+      continue;
+    }
+    const rate = input.truck ? TRUCK_TOLL_EUR_PER_KM[code] : DISTANCE_TOLL_EUR_PER_KM[code];
     if (rate == null || km < MIN_COUNTRY_KM) continue;
-    const tolledKm = km * (TOLLED_SHARE_BY_COUNTRY[code] ?? TOLLED_SHARE) * ways;
+    const tolledKm =
+      km *
+      (input.truck ? TRUCK_TOLLED_SHARE : TOLLED_SHARE_BY_COUNTRY[code] ?? TOLLED_SHARE) *
+      ways;
     const eurTotal = tolledKm * rate;
     if (eurTotal < 0.5) continue;
     lines.push({
@@ -205,6 +225,7 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
         ways,
         km_each: round(tolledKm / ways),
         each_eur: round(eurTotal / ways, 1),
+        truck: input.truck ? 1 : 0,
       },
     });
   }
@@ -234,7 +255,8 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
 
   // Nights on the road.
   const nightsOneWay = input.stops.filter((stop) => stop.kinds.includes("overnight")).length;
-  if (nightsOneWay > 0) {
+  // A lorry driver sleeps in the cab: no room is counted.
+  if (nightsOneWay > 0 && !input.truck) {
     const rooms = Math.max(1, Math.ceil(input.adults / 2));
     const stopRoom = input.stops
       .filter((stop) => stop.kinds.includes("overnight"))

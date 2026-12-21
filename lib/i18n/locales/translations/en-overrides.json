@@ -81,7 +81,8 @@
   "planner": {
     "stops": {
       "lodgingNearby": "Nearby: {name}. No ratings yet.",
-      "lodgingNoMapHotel": "No hotel loaded from the map. No ratings yet."
+      "lodgingNoMapHotel": "No hotel loaded from the map. No ratings yet.",
+      "truckRest": "Daily rest in the cab (11 h): a lorry park or motorway services. Check free spaces and security."
     },
     "weather": {
       "noForecast": "No forecast for this hour.",
@@ -174,7 +175,12 @@
       "prepPhone": "Charger, phone mount and offline maps",
       "prepPhoneDetail": "Car cable, power bank, maps downloaded for the countries on the way.",
       "prepWipes": "Wet and dry wipes, rubbish bags",
-      "prepWipesDetail": "For hands, spills and toilets without paper. Bags for rubbish in the car."
+      "prepWipesDetail": "For hands, spills and toilets without paper. Bags for rubbish in the car.",
+      "truckPapers": "Lorry papers",
+      "truckPapersAdr": "For dangerous goods: ADR certificate and written instructions.",
+      "truckPapersDetail": "Tachograph card, licence C/CE with code 95, transport licence, consignment note (CMR), registration and insurance.",
+      "truckToll": "Lorry road charge: {system}",
+      "truckTollDetail": "Registration, the on-board unit or the route ticket must be in place before you enter the country."
     },
     "warnings": {
       "badRoadSegment": "Bad road reported by drivers from km {from} to km {to}: drive slower and with care.",
@@ -183,7 +189,15 @@
       "nightSwap": "The start is in the evening or at night: drivers swap after about 5–6 hours, and a longer rest is planned by day.",
       "sleepShort": "Sleep at the overnight stop is about {hours} h. For good recovery 8 hours is best; under 6 hours is not advised.",
       "petCrossing": "With a pet: {name} may cause trouble at the crossing (drivers report no border vet). Check before you go or choose another crossing.",
-      "avoidCountryFailed": "We found no road that avoids: {countries}. Showing the best road available; add a stop or a preferred crossing."
+      "avoidCountryFailed": "We found no road that avoids: {countries}. Showing the best road available; add a stop or a preferred crossing.",
+      "truckBan": "Lorry ban in {country} ({rule}): the plan drives there {from}–{to} (local time). Check the official calendar.",
+      "truckBanNotice": "{countries} restrict lorries only on some roads, in some seasons or around holidays. Check before you set off.",
+      "truckRules": "Truck mode (beta): a 45-minute break after 4 h 30 of driving, at most 9 h of driving a day and an 11-hour daily rest (Regulation (EC) No 561/2006). Planned for one driver.",
+      "truckUnchecked": "The road was found without weight, height and axle limits (fallback router). Check bridges, tunnels and prohibition signs.",
+      "truckWeekly": "The plan drives {hours} h, over the weekly limit of 56 h. Plan a weekly rest (45 h).",
+      "truckWeeklyRest": "The trip takes more than 6 days: a weekly rest is needed (45 h, or 24 h reduced).",
+      "truckDayExtended": "Day {day}: {hours} of driving uses the 10-hour extension (allowed at most twice a week).",
+      "truckDayOver": "Day {day}: {hours} of driving is over the limit (9 h, 10 h twice a week). Add a rest or an overnight stop."
     }
   },
   "api": {
@@ -776,7 +790,9 @@
     "bridgeBack": ", {back} coming back",
     "bridgeFree": "free",
     "tollsBoth": "{country} road toll: about {km} km of tolled motorway each way, {each} € each way × 2 (there and back)",
-    "vignetteStay": "{country} vignette: {count} × {days} days ({each} € each), for the whole stay"
+    "vignetteStay": "{country} vignette: {count} × {days} days ({each} € each), for the whole stay",
+    "truckTimeCharge": "{country}: lorries pay a time-based charge (by weight); the amount is not included",
+    "truckTolls": "Lorry toll, {country}: about {km} km × {rate} €/km (rough guide)"
   },
   "ledger": {
     "add": "Add an expense",
@@ -1310,5 +1326,29 @@
     "usage": "Usage",
     "users": "Users",
     "verified": "Confirmed"
+  },
+  "truck": {
+    "axleLoad": "Axle load (t)",
+    "axles": "Axles",
+    "bansChecked": "Table as of {date}. Sources differ on the hours and exemptions are not included; check each country's official calendar.",
+    "bansNone": "No weekend, holiday or night bans found. We have no hours for Bulgaria, Romania, Croatia and Greece.",
+    "bansTitle": "Lorry bans on the way",
+    "consumption": "Consumption (l/100 km)",
+    "enable": "Plan as a truck",
+    "hazmat": "Dangerous goods (ADR)",
+    "height": "Height (m)",
+    "lead": "Beta: road, rests and bans for a heavy goods vehicle. The data may be incomplete. Follow the road signs and the official rules.",
+    "length": "Length (m)",
+    "planBadge": "Truck plan (beta)",
+    "ruleHoliday": "public holiday",
+    "ruleNight": "night ban",
+    "ruleSummer": "summer ban",
+    "ruleWeekend": "weekend",
+    "title": "Truck (beta)",
+    "weighStations": "Truck weigh stations",
+    "weight": "Gross weight (t)",
+    "width": "Width (m)",
+    "dailyRest": "Daily rest",
+    "handoff": "Google Maps, Apple Maps and Waze lead a car. They do not take the lorry's height and weight into account."
   }
 }

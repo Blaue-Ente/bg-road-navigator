@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { TruckProfileSchema } from "@/lib/planner/truck";
 import { auth } from "@/lib/auth";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getProfile } from "@/lib/db/profiles";
@@ -47,6 +48,8 @@ const PlanSchema = z.object({
   /** A car from the signed-in driver's garage. Omitted: the default car. */
   vehicle_id: z.string().uuid().optional(),
   preferences: TripPreferencePatchSchema.optional(),
+  /** Truck mode (beta): plan for this lorry instead of the car. */
+  truck: TruckProfileSchema.optional(),
   locale: z.enum(["bg", "en", "tr", "ro"]).optional(),
   route_choice: z
     .union([
@@ -111,8 +114,19 @@ export async function POST(request: NextRequest) {
     profile?.trip_preferences
   );
   const departAt = resolveDeparture(preferences, body.depart_at, new Date());
-  const garageCar = await signedInVehicle(profile, body.vehicle_id);
-  const vehicle = resolveVehicle({
+  const garageCar = body.truck
+    ? null
+    : await signedInVehicle(profile, body.vehicle_id);
+  const vehicle = body.truck
+    ? resolveVehicle({
+        vehicle_type: "truck",
+        fuel_type: "diesel",
+        tank_capacity_liters: body.truck.tank_l ?? null,
+        consumption_per_100: body.truck.consumption_per_100,
+        level: body.fuel_level,
+        reserve: body.reserve_margin,
+      })
+    : resolveVehicle({
     vehicle_type:
       garageCar?.vehicle_type ??
       profile?.vehicle_type ??
@@ -159,6 +173,7 @@ export async function POST(request: NextRequest) {
       })),
       routeChoice: body.route_choice as RouteChoice | undefined,
       locale: requestLocale,
+      truck: body.truck ?? null,
     });
     if (!plan) {
       return NextResponse.json(

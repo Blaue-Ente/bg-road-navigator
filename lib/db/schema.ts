@@ -165,6 +165,8 @@ export interface HistoryInputs {
   depart_at: string | null;
   return_at: string | null;
   fuel_level: number;
+  /** Truck mode (beta): the lorry the trip was planned for. */
+  truck?: import("@/lib/planner/truck").TruckProfile | null;
 }
 
 export interface HistorySummary {

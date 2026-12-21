@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import { readApiError } from "@/lib/client/read-api-error";
 import { PRICE_BAND_COLOR } from "@/lib/fuel-prices/bands";
-import { wakeAt, formatWakeLabel } from "@/lib/planner/breaks";
+import { formatWakeLabel } from "@/lib/planner/breaks";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { timeZoneLabel } from "@/lib/geo/country-timezone";
 import { unitsFrom } from "@/lib/i18n/units";
@@ -113,9 +113,11 @@ export function StopTimeline({
                         <p className="text-sm font-medium text-[var(--waze-text)]">
                           {m.sheet.stopWake}{" "}
                           {formatWakeLabel(
-                            wakeAt(
-                              new Date(stop.eta),
-                              stop.wake_time_zone ?? "Europe/Sofia"
+                            // The planned sleep already holds the wake time
+                            // (a truck's 11-hour rest, a car's night window).
+                            new Date(
+                              new Date(stop.eta).getTime() +
+                                (stop.sleep_min ?? 0) * 60_000
                             ),
                             stop.wake_time_zone ?? "Europe/Sofia"
                           )}{" "}

@@ -24,6 +24,7 @@ import { MapAttributionButton } from "@/components/map/MapAttributionButton";
 import { RouteBottomSheet } from "@/components/map/RouteBottomSheet";
 import { TripDashboard } from "@/components/trip/TripDashboard";
 import { TripMotionLayer } from "@/components/trip/TripMotionLayer";
+import { WeighStationLayer } from "@/components/truck/WeighStationLayer";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { TripProximity } from "@/components/location/TripProximity";
 import { BorderTimeWatcher } from "@/components/borders/BorderTimeWatcher";
@@ -254,6 +255,7 @@ export function MapExperience() {
             pins={communityData?.pins ?? localPins}
           />
           <MapPoiLayers map={mapInstance} />
+          <WeighStationLayer map={mapInstance} />
         </>
       )}
       {showTripDashboard && tripPlan ? <TripDashboard plan={tripPlan} /> : null}
