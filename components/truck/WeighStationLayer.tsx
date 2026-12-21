@@ -11,6 +11,7 @@ import { useRouteStore } from "@/lib/stores/route.store";
 import { useTruckStore } from "@/lib/stores/truck.store";
 import { snapOutward } from "@/lib/traffic/tiles";
 import type { WeighStation } from "@/lib/truck/weigh-stations";
+import { stationsToShow } from "@/lib/truck/weigh-filter";
 
 const SOURCE = "weigh-stations";
 const LAYER = "weigh-stations-points";
@@ -25,6 +26,11 @@ export function WeighStationLayer({ map }: { map: Map | null }) {
   const beta = useTruckStore((state) => state.beta);
   const chosen = useTruckStore((state) => state.enabled);
   const truckPlan = useRouteStore((state) => Boolean(state.tripPlan?.truck));
+  const routeLine = useRouteStore((state) =>
+    state.tripPlan?.truck
+      ? (state.tripPlan.route.geometry.coordinates as unknown as Array<[number, number]>)
+      : null
+  );
   const bounds = useMapStore((state) => state.view.bounds);
   const zoom = useMapStore((state) => state.view.zoom);
   const on = (beta && chosen) || truckPlan;
@@ -51,12 +57,15 @@ export function WeighStationLayer({ map }: { map: Map | null }) {
     return () => controller.abort();
   }, [key]);
 
+  // Road-control stations always; any other weighbridge only on the planned road.
+  const shown = useMemo(() => stationsToShow(stations, routeLine), [stations, routeLine]);
+
   useEffect(() => {
     if (!map) return;
     const visible = Boolean(key);
     const data: GeoJSON.FeatureCollection = {
       type: "FeatureCollection",
-      features: (visible ? stations : []).map((station) => ({
+      features: (visible ? shown : []).map((station) => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: [station.lng, station.lat] },
         properties: { name: station.name },
@@ -84,7 +93,7 @@ export function WeighStationLayer({ map }: { map: Map | null }) {
     };
     if (map.isStyleLoaded()) apply();
     else map.once("load", apply);
-  }, [map, stations, key]);
+  }, [map, shown, key]);
 
   useEffect(() => {
     if (!map) return;

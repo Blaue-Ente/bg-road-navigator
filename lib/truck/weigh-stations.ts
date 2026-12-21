@@ -4,10 +4,12 @@ export interface WeighStation {
   lng: number;
   lat: number;
   name: string;
+  /** Road control (weigh station tag or a toll, road or police operator). */
+  official: boolean;
 }
 
-const POINTS = (data.points as Array<[number, number, string]>).map(
-  ([lng, lat, name]) => ({ lng, lat, name })
+const POINTS = (data.points as Array<[number, number, string, number?]>).map(
+  ([lng, lat, name, official]) => ({ lng, lat, name, official: official === 1 })
 );
 
 /** When the file was built from OpenStreetMap, or null while it is still empty. */
@@ -16,7 +18,7 @@ export const WEIGH_STATIONS_GENERATED: string | null = data.generated ?? null;
 /** Lorry weigh stations (OpenStreetMap, ODbL) inside a box, at most `max`. */
 export function weighStationsIn(
   box: { w: number; s: number; e: number; n: number },
-  max = 2000
+  max = 4000
 ): WeighStation[] {
   const out: WeighStation[] = [];
   for (const point of POINTS) {

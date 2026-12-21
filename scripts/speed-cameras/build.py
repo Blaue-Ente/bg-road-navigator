@@ -46,6 +46,16 @@ COUNTRIES = {
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "lib", "data", "speed-cameras.json")
 WEIGH_OUT = os.path.join(os.path.dirname(__file__), "..", "..", "lib", "data", "weigh-stations.json")
+# Road-control stations, as opposed to the many farm, municipal and company
+# weighbridges that share amenity=weighbridge: tagged as a weigh station, or
+# run by a toll, road or police authority (name or operator).
+OFFICIAL_WEIGH = re.compile(
+    r"útdíj|nemzeti|\btoll\b|maut|\bbag\b|bundesamt|polizei|police|polic[ií]a|polizia|policja|"
+    r"guardia civil|gendarm|inspekcja|\bitd\b|\bgitd\b|asfinag|autobahn|autostrad|\banas\b|\bdgt\b|"
+    r"carabinieri|rijkswaterstaat|\bdars\b|cnair|putevi|hrvatske ceste|ceste|пътн|агенция|"
+    r"weigh station|weigh-in-motion|\bwim\b|kontrol|ellenőrz|controllo|control de pesos",
+    re.I,
+)
 WEIGH_FILTERS = [
     "nwr/amenity=weighbridge",
     "nwr/highway=weigh_station",
@@ -139,7 +149,13 @@ def weigh_stations_in(pbf: str, work: str, code: str) -> list:
             if not at:
                 continue
             name = str(tags.get("name") or tags.get("operator") or "")[:80]
-            points.append([round(at[0], 5), round(at[1], 5), name])
+            words = f"{tags.get('name') or ''} {tags.get('operator') or ''}"
+            official = (
+                tags.get("highway") == "weigh_station"
+                or tags.get("amenity") in ("weigh_station", "weight_station")
+                or bool(OFFICIAL_WEIGH.search(words))
+            )
+            points.append([round(at[0], 5), round(at[1], 5), name, 1 if official else 0])
     return points
 
 
