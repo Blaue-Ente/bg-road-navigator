@@ -8,6 +8,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { getMapStyleUrl } from "@/lib/constants/map-style";
 import { useMapStyleStore } from "@/lib/stores/map-style.store";
 import { isFatalMapError } from "@/lib/map/map-error";
+import { visibleBounds } from "@/lib/map/visible-bounds";
 import { useThemeStore } from "@/lib/stores/theme.store";
 import { useMapStore } from "@/lib/stores/map.store";
 
@@ -121,11 +122,10 @@ export function MapCanvas({
     });
     const syncView = () => {
       const c = map.getCenter();
-      const b = map.getBounds();
       setView({
         center: [c.lng, c.lat],
         zoom: map.getZoom(),
-        bounds: { w: b.getWest(), s: b.getSouth(), e: b.getEast(), n: b.getNorth() },
+        bounds: visibleBounds(map),
       });
     };
     // At most once a second: in trip mode the camera follows the driver every

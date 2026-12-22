@@ -225,6 +225,8 @@ export async function startTripPush(input: {
   plan: TripPlannerResult;
   startedAt: Date;
   locale: Locale;
+  /** Replaces the border worked out from the plan. */
+  border?: TripPushPlan["border"];
 }): Promise<PushFailure | null> {
   try {
     const response = await fetch("/api/push/trip", {
@@ -235,7 +237,10 @@ export async function startTripPush(input: {
         trip_id: tripId(input.plan),
         started_at: input.startedAt.toISOString(),
         locale: input.locale,
-        plan: pushPlanFromPlan(input.plan, input.locale),
+        plan: {
+          ...pushPlanFromPlan(input.plan, input.locale),
+          ...(input.border !== undefined ? { border: input.border } : {}),
+        },
       }),
     });
     return response.ok ? null : await serverFailure("trip", response);

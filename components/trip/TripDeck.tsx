@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
-import type { PlanStop } from "@/lib/planner/types";
+import { SkipStopButton } from "@/components/trip/SkipStopButton";
+import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
 import { turnArrow, type TurnArrow } from "@/lib/trip/next-turn";
 import type { DeckCard } from "@/lib/trip/turn-deck";
 
@@ -76,11 +77,15 @@ function cardSubtitle(card: DeckCard): string | null {
  * visible.
  */
 export function TripDeck({
+  plan,
+  alongKm,
   cards,
   format,
   onOpenPlan,
   footer,
 }: {
+  plan: TripPlannerResult;
+  alongKm: number;
   cards: DeckCard[];
   format: DeckFormat;
   onOpenPlan: () => void;
@@ -283,6 +288,14 @@ export function TripDeck({
                         >
                           {m.trip.openPlan}
                         </button>
+                        {card.kind === "stop" ? (
+                          <SkipStopButton
+                            plan={plan}
+                            stop={card.stop}
+                            alongKm={alongKm}
+                            className="col-span-2"
+                          />
+                        ) : null}
                       </div>
                     </>
                   )}

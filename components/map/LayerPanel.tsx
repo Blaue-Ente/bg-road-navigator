@@ -5,6 +5,7 @@ import { pickText } from "@/lib/i18n/localized-field";
 
 import { MAP_LAYERS, type LayerKey } from "@/lib/constants/map-layers";
 import { useMapStore } from "@/lib/stores/map.store";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useMapStyleStore } from "@/lib/stores/map-style.store";
 import { MAP_STYLE_CHOICES } from "@/lib/constants/map-style";
 import { flowAvailable as flowOffered } from "@/components/map/TrafficFlowLayer";
@@ -80,6 +81,10 @@ export function LayerPanel({
   const setFuelFilter = useMapStore((s) => s.setFuelFilter);
   const styleChoice = useMapStyleStore((s) => s.choice);
   const setStyleChoice = useMapStyleStore((s) => s.setChoice);
+  const buildings3d = useSettingsStore((s) => s.buildings3d);
+  const setBuildings3d = useSettingsStore((s) => s.setBuildings3d);
+  const relief3d = useSettingsStore((s) => s.relief3d);
+  const setRelief3d = useSettingsStore((s) => s.setRelief3d);
   const flowAvailable = flowOffered();
   const flowLimited = useFlowLimited(flowAvailable && layers.trafficFlow);
   // One layer is open at a time, so the panel stays short.
@@ -239,6 +244,22 @@ export function LayerPanel({
           );
         })}
       </ul>
+      <p className="mt-2 px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-secondary)]">
+        {m.threeD.title}
+      </p>
+      <div className="px-2 pb-1" data-tap="three-d">
+        <SubCheck
+          checked={buildings3d}
+          onChange={() => setBuildings3d(!buildings3d)}
+          label={m.threeD.buildings}
+        />
+        <SubCheck
+          checked={relief3d}
+          onChange={() => setRelief3d(!relief3d)}
+          label={m.threeD.relief}
+        />
+        <p className="px-1 text-xs leading-snug text-[var(--waze-text-muted)]">{m.threeD.hint}</p>
+      </div>
       <p className="mt-2 px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-[var(--waze-text-secondary)]">
         {m.mapStyle.title}
       </p>

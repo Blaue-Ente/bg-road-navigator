@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   REROUTE_COOLDOWN_MS,
   RerouteWatch,
+  offLimitM,
   rerouteTarget,
   spliceDetour,
+  targetRefused,
+  type RerouteObservation,
 } from "@/lib/trip/reroute";
 import { tripNotices } from "@/lib/trip/notices";
 import { tripProgress } from "@/lib/trip/progress";
@@ -12,68 +15,106 @@ import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
 const T0 = 1_000_000;
 
 describe("RerouteWatch", () => {
-  const off = (watch: RerouteWatch, atMs: number, offRouteM = 600) =>
-    watch.observe({ offRouteM, atMs, accuracyM: 15, remainingKm: 100 });
+  const see = (
+    watch: RerouteWatch,
+    atMs: number,
+    offRouteM: number,
+    extra: Partial<RerouteObservation> = {}
+  ) => watch.observe({ offRouteM, atMs, accuracyM: 10, remainingKm: 100, ...extra });
 
-  it("waits for several fixes over some seconds", () => {
+  it("waits a few seconds when the driver is only a little off", () => {
     const watch = new RerouteWatch();
-    expect(off(watch, T0)).toBe("watching");
-    expect(off(watch, T0 + 5_000)).toBe("watching");
-    expect(off(watch, T0 + 9_000)).toBe("watching");
-    expect(off(watch, T0 + 13_000)).toBe("reroute");
+    expect(see(watch, T0, 100)).toBe("watching");
+    expect(see(watch, T0 + 2_000, 110)).toBe("watching");
+    expect(see(watch, T0 + 4_000, 120)).toBe("watching");
+    expect(see(watch, T0 + 6_000, 130)).toBe("reroute");
     // One request at a time.
-    expect(off(watch, T0 + 14_000)).toBe("waiting");
+    expect(see(watch, T0 + 7_000, 140)).toBe("waiting");
+  });
+
+  it("is quicker when the driver clearly turned off, or is far away", () => {
+    const turned = new RerouteWatch();
+    expect(see(turned, T0, 70, { headingOffDeg: 90, speedMps: 10 })).toBe("watching");
+    expect(see(turned, T0 + 3_000, 90, { headingOffDeg: 90, speedMps: 10 })).toBe("reroute");
+    const far = new RerouteWatch();
+    see(far, T0, 600);
+    expect(see(far, T0 + 3_000, 600)).toBe("reroute");
+  });
+
+  it("is tighter in town than on a motorway", () => {
+    expect(offLimitM(8, 5)).toBe(45);
+    expect(offLimitM(16, 5)).toBe(60);
+    expect(offLimitM(33, 5)).toBe(80);
+    expect(offLimitM(33, 60)).toBe(150);
+  });
+
+  it("does not take a stop, parking or a queue for another road", () => {
+    const parked = new RerouteWatch();
+    const pullingIn = new RerouteWatch();
+    for (let i = 0; i < 8; i++) {
+      expect(see(parked, T0 + i * 3_000, 200, { speedMps: 0.4 })).toBe("watching");
+      expect(see(pullingIn, T0 + i * 3_000, 200, { speedMps: 6, nearStopM: 150 })).toBe("watching");
+    }
   });
 
   it("forgets a stray fix once the driver is back on the line", () => {
     const watch = new RerouteWatch();
-    off(watch, T0);
-    off(watch, T0 + 5_000);
-    expect(off(watch, T0 + 9_000, 40)).toBe("on");
-    expect(off(watch, T0 + 13_000)).toBe("watching");
+    see(watch, T0, 600);
+    expect(see(watch, T0 + 1_000, 20)).toBe("on");
+    expect(see(watch, T0 + 5_000, 600)).toBe("watching");
   });
 
-  it("ignores imprecise fixes and small offsets", () => {
+  it("ignores imprecise fixes, and asks for more distance when the GPS error is large", () => {
     const watch = new RerouteWatch();
     for (let i = 0; i < 6; i++) {
-      expect(
-        watch.observe({ offRouteM: 900, atMs: T0 + i * 5_000, accuracyM: 400, remainingKm: 100 })
-      ).toBe("on");
-    }
-    for (let i = 0; i < 6; i++) {
-      expect(off(watch, T0 + i * 5_000, 200)).toBe("on");
+      expect(see(watch, T0 + i * 5_000, 900, { accuracyM: 400 })).toBe("on");
+      expect(see(watch, T0 + i * 5_000 + 1, 330, { accuracyM: 140 })).toBe("on");
     }
   });
 
-  it("needs more distance when the GPS error is large", () => {
+  it("asks again soon after a new road, and ever more slowly after failures", () => {
     const watch = new RerouteWatch();
-    for (let i = 0; i < 6; i++) {
-      expect(
-        watch.observe({ offRouteM: 330, atMs: T0 + i * 5_000, accuracyM: 140, remainingKm: 100 })
-      ).toBe("on");
-    }
+    see(watch, T0, 600);
+    expect(see(watch, T0 + 3_000, 600)).toBe("reroute");
+    watch.settle(false, T0 + 4_000);
+    expect(see(watch, T0 + 10_000, 600)).toBe("waiting");
+    expect(see(watch, T0 + 19_000, 600)).toBe("reroute");
+    watch.settle(false, T0 + 20_000);
+    expect(see(watch, T0 + 40_000, 600)).toBe("waiting");
+    expect(see(watch, T0 + 50_000, 600)).toBe("reroute");
+    watch.settle(true, T0 + 51_000);
+    expect(see(watch, T0 + 55_000, 600)).toBe("waiting");
+    expect(see(watch, T0 + 51_000 + REROUTE_COOLDOWN_MS, 600)).toBe("reroute");
   });
 
-  it("spaces out requests after a success and after a failure", () => {
+  it("stays well under the server's 30 requests a minute", () => {
     const watch = new RerouteWatch();
-    for (let i = 0; i < 4; i++) off(watch, T0 + i * 5_000);
-    watch.settle(false, T0 + 16_000);
-    expect(off(watch, T0 + 30_000)).toBe("waiting");
-    expect(off(watch, T0 + 62_000)).toBe("reroute");
-    watch.settle(true, T0 + 63_000);
-    for (let i = 1; i <= 4; i++) {
-      expect(off(watch, T0 + 63_000 + i * 5_000)).toBe("waiting");
+    let asked = 0;
+    for (let ms = 0; ms < 60_000; ms += 1_000) {
+      if (see(watch, T0 + ms, 900) === "reroute") {
+        asked += 1;
+        watch.settle(true, T0 + ms);
+      }
     }
-    expect(off(watch, T0 + 63_000 + REROUTE_COOLDOWN_MS + 20_000)).toBe("reroute");
+    expect(asked).toBeGreaterThan(2);
+    expect(asked).toBeLessThanOrEqual(6);
   });
 
   it("does not replan right at the end of the trip", () => {
     const watch = new RerouteWatch();
     for (let i = 0; i < 6; i++) {
-      expect(
-        watch.observe({ offRouteM: 600, atMs: T0 + i * 5_000, accuracyM: 10, remainingKm: 0.3 })
-      ).toBe("watching");
+      expect(see(watch, T0 + i * 5_000, 600, { remainingKm: 0.3 })).toBe("watching");
     }
+  });
+
+  it("can be told to ask at once, but only once at a time", () => {
+    const watch = new RerouteWatch();
+    expect(watch.force(T0)).toBe(true);
+    expect(watch.force(T0 + 1)).toBe(false);
+    watch.drop();
+    expect(watch.force(T0 + 2)).toBe(true);
+    watch.settle(false, T0 + 3);
+    expect(watch.force(T0 + 1_000)).toBe(false);
   });
 });
 
@@ -187,6 +228,15 @@ describe("spliceDetour", () => {
     });
     // 45 km since the last rest at about 100 km/h is well under two hours.
     expect(notices.find((n) => n.kind === "rest")).toBeUndefined();
+  });
+
+  it("remembers which stop the new road leads to, and how much was driven on the tank", () => {
+    expect(next.route.leads_to).toBe("next");
+    // The fuel stop at km 10 is behind: 15 km since a full tank.
+    expect(next.route.fuel_carry).toEqual({ km: 15, level: 1 });
+    expect(targetRefused(next)).toBe(false);
+    expect(targetRefused({ ...next, stops: next.stops.slice(1) })).toBe(true);
+    expect(targetRefused(plan)).toBe(false);
   });
 
   it("goes straight to the destination when no stop is left", () => {

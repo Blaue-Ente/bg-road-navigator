@@ -14,6 +14,7 @@ import {
 } from "@/lib/hooks/useGeolocation";
 import { CloseIcon, LocateIcon, PlusIcon, MinusIcon } from "@/components/icons/NavIcons";
 import { LayerPanel } from "@/components/map/LayerPanel";
+import { MapViewButton } from "@/components/map/MapViewButton";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { useMapStore } from "@/lib/stores/map.store";
 import { usePresence } from "@/lib/hooks/usePresence";
@@ -23,6 +24,8 @@ const MESSAGE_MS = 8_000;
 
 export interface MapControlsProps {
   map: Map | null;
+  /** The driving view is up: the 3D button changes how the map follows. */
+  inTrip?: boolean;
 }
 
 function ControlButton({
@@ -32,6 +35,7 @@ function ControlButton({
   accent,
   busy,
   expanded,
+  className = "",
   "data-tap": dataTap,
 }: {
   onClick: () => void;
@@ -40,6 +44,7 @@ function ControlButton({
   accent?: boolean;
   busy?: boolean;
   expanded?: boolean;
+  className?: string;
   "data-tap"?: string;
 }) {
   return (
@@ -51,7 +56,7 @@ function ControlButton({
         accent
           ? "border-transparent bg-[var(--waze-accent)] text-white"
           : "border-[var(--waze-border)] bg-[var(--waze-surface)] text-[var(--waze-text)]"
-      }`}
+      } ${className}`}
       aria-label={label}
       aria-busy={busy || undefined}
       aria-expanded={expanded}
@@ -61,7 +66,7 @@ function ControlButton({
   );
 }
 
-export function MapControls({ map }: MapControlsProps) {
+export function MapControls({ map, inTrip = false }: MapControlsProps) {
   const m = useMessages();
   const locale = useLocale();
   const { getCurrentLocation } = useGeolocation();
@@ -112,6 +117,10 @@ export function MapControls({ map }: MapControlsProps) {
     setLayersPanelOpen(!layersOpen);
   }, [layersOpen, setLayersPanelOpen]);
 
+  // On a short phone the trip panel would cover the last buttons; the map zooms
+  // by itself there, and two fingers still work.
+  const zoomClass = inTrip ? "max-md:[@media(max-height:700px)]:hidden" : "";
+
   const layersPresence = usePresence(layersOpen, 150);
   const onHome = usePathname() === "/";
   const storedHidden = useSettingsStore((s) => s.mapOverlaysHidden);
@@ -150,10 +159,10 @@ export function MapControls({ map }: MapControlsProps) {
         ) : null}
         {hidden ? null : (
           <>
-            <ControlButton onClick={zoomIn} label={m.mapControls.zoomIn}>
+            <ControlButton onClick={zoomIn} label={m.mapControls.zoomIn} className={zoomClass}>
               <PlusIcon size={20} />
             </ControlButton>
-            <ControlButton onClick={zoomOut} label={m.mapControls.zoomOut}>
+            <ControlButton onClick={zoomOut} label={m.mapControls.zoomOut} className={zoomClass}>
               <MinusIcon size={20} />
             </ControlButton>
           </>
@@ -166,6 +175,7 @@ export function MapControls({ map }: MapControlsProps) {
         >
           <LocateIcon size={20} />
         </ControlButton>
+        {hidden && !inTrip ? null : <MapViewButton map={map} inTrip={inTrip} />}
         {hidden ? null : (
           <ControlButton
             onClick={toggleLayers}

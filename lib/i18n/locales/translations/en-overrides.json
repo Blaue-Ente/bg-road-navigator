@@ -1360,5 +1360,36 @@
     "pricedOf": "{n} of {total} stations have a price. The rest are at the bottom.",
     "straightLine": "Distances are in a straight line from you.",
     "title": "Sort by"
+  },
+  "skipStop": {
+    "action": "Skip this stop",
+    "anyway": "Skip it anyway",
+    "done": "Skipped: {title}",
+    "keep": "Keep it",
+    "list": "Skipped stops",
+    "restore": "Undo",
+    "riskCharge": "Without this charge the battery should reach reserve in about {reach} km, and the next charging stop in the plan is in {next} km.",
+    "riskChargeLast": "Without this charge the battery should reach reserve in about {reach} km. The end is {next} km away and the plan has no other charging stop.",
+    "riskFuel": "Without this fill-up the tank should reach reserve in about {reach} km, and the next fuel stop in the plan is in {next} km.",
+    "riskFuelLast": "Without this fill-up the tank should reach reserve in about {reach} km. The end is {next} km away and the plan has no other fuel stop.",
+    "riskNight": "This drops the night's sleep: about {drive} of driving without it. The times after it move, and border waits are not worked out again. Planning the route again is safer.",
+    "riskRest": "Without this rest you drive for about {drive} without stopping; you chose a break every {every}.",
+    "riskTruck": "For a lorry the 45-minute break after 4.5 hours of driving and the daily rest are mandatory. The driving bans in the plan were checked with this stop and are not worked out again."
+  },
+  "threeD": {
+    "buildings": "Buildings",
+    "flat": "Flat map (2D, north up)",
+    "hint": "Buildings show close up, on a tilted map.",
+    "relief": "Relief (uses more data)",
+    "reliefCredit": "Relief:",
+    "tilt": "Tilt the map (3D)",
+    "title": "3D map"
+  },
+  "tripView": {
+    "button": "View: {name}. Change the view",
+    "chase": "3D behind the car",
+    "heading": "Driving direction, from above",
+    "north": "North up",
+    "overview": "Whole route"
   }
 }

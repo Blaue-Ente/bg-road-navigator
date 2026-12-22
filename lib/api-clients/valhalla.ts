@@ -125,8 +125,17 @@ export interface ValhallaCosting {
   };
 }
 
+/** How far the road may point away from the driver's heading at the start. */
+const HEADING_TOLERANCE_DEG = 60;
+
 export function buildValhallaRouteBody(
-  coords: Array<{ lng: number; lat: number; type?: "break" | "through" }>,
+  coords: Array<{
+    lng: number;
+    lat: number;
+    type?: "break" | "through";
+    /** Travel direction in degrees: the road should not start with a U-turn. */
+    heading?: number;
+  }>,
   costing?: ValhallaCosting,
   locale: Locale = "bg"
 ): Record<string, unknown> {
@@ -135,6 +144,9 @@ export function buildValhallaRouteBody(
       lon: point.lng,
       lat: point.lat,
       type: point.type ?? "break",
+      ...(point.heading != null
+        ? { heading: Math.round(point.heading) % 360, heading_tolerance: HEADING_TOLERANCE_DEG }
+        : {}),
     })),
     costing: costing?.truck ? "truck" : "auto",
     units: "kilometers",
@@ -185,7 +197,7 @@ export function mapValhallaResponse(
 }
 
 export async function fetchValhallaRoute(
-  coords: Array<{ lng: number; lat: number }>,
+  coords: Array<{ lng: number; lat: number; heading?: number }>,
   config: OciGeoConfig,
   costing?: ValhallaCosting,
   locale: Locale = "bg"

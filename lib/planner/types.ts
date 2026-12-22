@@ -369,6 +369,10 @@ export interface TripPlannerResult {
     rest_carry_km?: number;
     day_carry_km?: number;
     reroute_count?: number;
+    /** Kilometres driven since the tank (or battery) was last at `level`. */
+    fuel_carry?: { km: number; level: number };
+    /** The stop the last new road leads to; refusing it asks for another road. */
+    leads_to?: string | null;
   };
   border: {
     chosen: BorderChoice | null;

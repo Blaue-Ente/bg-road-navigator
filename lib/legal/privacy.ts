@@ -1,7 +1,7 @@
 import type { LegalDoc, LegalLanguage } from "@/lib/legal/types";
 
 /** Change together with the text below. */
-export const PRIVACY_UPDATED = "2026-12-16";
+export const PRIVACY_UPDATED = "2026-12-22";
 
 /**
  * Written from what the app really stores and sends (see AGENTS.md and the
@@ -95,6 +95,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Resend: изпращане на имейли за профила (потвърждение на адреса, нова парола, съобщения); получава имейл адреса, името и текста на писмото.",
               "Oracle Cloud: нашите сървъри за маршрути, адреси и места по пътя.",
               "CARTO и OpenFreeMap: картата. Браузърът ви я тегли директно от тях, затова виждат IP адреса и района на картата.",
+              "Amazon Web Services: височините за релефа на картата, само ако сте го включили. Браузърът ги тегли директно, затова се виждат IP адресът и районът.",
               "TomTom и HERE: пътни събития. Слоят „Интензивност на трафика“ се тегли директно от TomTom.",
               "OpenStreetMap (Nominatim, Overpass, OSRM): резервни услуги за адреси, места и маршрути.",
               "Open-Meteo: прогноза за времето по точки от маршрута.",
@@ -267,6 +268,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Resend: sending account e-mails (address confirmation, new password, notices); it receives the e-mail address, the name and the text of the message.",
               "Oracle Cloud: our servers for routing, addresses and places along the road.",
               "CARTO and OpenFreeMap: the map. Your browser loads it from them directly, so they see your IP address and the map area.",
+              "Amazon Web Services: heights for the map relief, only if you switched it on. Your browser loads them directly, so it sees your IP address and the area.",
               "TomTom and HERE: road incidents. The traffic intensity layer loads directly from TomTom.",
               "OpenStreetMap (Nominatim, Overpass, OSRM): fallback services for addresses, places and routing.",
               "Open-Meteo: weather forecast for points along the route.",

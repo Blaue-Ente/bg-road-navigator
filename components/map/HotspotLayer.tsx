@@ -12,6 +12,7 @@ import type { Hotspot } from "@/lib/hotspots/types";
 import { isMapReady } from "@/lib/map/is-map-ready";
 import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 import { useMapStore } from "@/lib/stores/map.store";
+import { visibleBounds } from "@/lib/map/visible-bounds";
 import { followThrottled } from "@/lib/map/follow-events";
 
 /** Pin colour per rank: high, medium, other. */
@@ -175,12 +176,12 @@ export function HotspotLayer({ map }: { map: Map | null }) {
       if (!isMapReady(map)) return;
       // Hidden below this zoom, so there is nothing to fetch.
       if (map.getZoom() < HOTSPOT_MIN_ZOOM) return;
-      const bounds = map.getBounds();
+      const bounds = visibleBounds(map);
       const params = new URLSearchParams({
-        west: String(bounds.getWest()),
-        south: String(bounds.getSouth()),
-        east: String(bounds.getEast()),
-        north: String(bounds.getNorth()),
+        west: String(bounds.w),
+        south: String(bounds.s),
+        east: String(bounds.e),
+        north: String(bounds.n),
       });
       void fetch(`/api/hotspots?${params.toString()}`)
         .then((response) => (response.ok ? response.json() : null))

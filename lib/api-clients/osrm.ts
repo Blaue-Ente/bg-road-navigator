@@ -52,18 +52,42 @@ export function buildOsrmCoordinateString(
   return coords.map((c) => `${c.lng},${c.lat}`).join(";");
 }
 
+/** OSRM `bearings`: one entry per point, empty where the direction is free. */
+export function buildOsrmBearings(
+  coords: Array<{ lng: number; lat: number; heading?: number }>
+): string | null {
+  if (coords.every((point) => point.heading == null)) return null;
+  return coords
+    .map((point) => (point.heading == null ? "" : `${Math.round(point.heading) % 360},60`))
+    .join(";");
+}
+
 export async function fetchOsrmRoute(
-  coords: Array<{ lng: number; lat: number }>,
+  coords: Array<{ lng: number; lat: number; heading?: number }>,
   options?: { alternatives?: boolean }
 ): Promise<OsrmRouteResult | null> {
   if (coords.length < 2) return null;
+  const bearings = buildOsrmBearings(coords);
+  if (bearings) {
+    const directed = await requestOsrm(coords, options, bearings);
+    // No road in that direction nearby: any road is better than none.
+    if (directed) return directed;
+  }
+  return requestOsrm(coords, options, null);
+}
 
+async function requestOsrm(
+  coords: Array<{ lng: number; lat: number }>,
+  options: { alternatives?: boolean } | undefined,
+  bearings: string | null
+): Promise<OsrmRouteResult | null> {
   const coordinateString = buildOsrmCoordinateString(coords);
   const wantAlts = options?.alternatives ?? true;
   const url =
     `${getOsrmBaseUrl()}/route/v1/driving/${coordinateString}` +
     `?overview=full&geometries=geojson&steps=true` +
-    (wantAlts ? "&alternatives=true" : "");
+    (wantAlts ? "&alternatives=true" : "") +
+    (bearings ? `&bearings=${encodeURIComponent(bearings)}` : "");
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);

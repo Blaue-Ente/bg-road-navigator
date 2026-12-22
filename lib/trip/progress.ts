@@ -19,10 +19,11 @@ export interface TripProgress {
 }
 
 /**
- * Further from the line than this and the driver has left the route; the
- * same distance at which trip mode looks for a new road (`lib/trip/reroute.ts`).
+ * Further from the line than this and trip mode says "off the route". The
+ * search for a new road starts earlier, by speed and direction
+ * (`offLimitM` in `lib/trip/reroute.ts`).
  */
-export const OFF_ROUTE_KM = 0.3;
+export const OFF_ROUTE_KM = 0.15;
 /** A stop this close behind the position counts as reached. */
 const REACHED_KM = 0.4;
 

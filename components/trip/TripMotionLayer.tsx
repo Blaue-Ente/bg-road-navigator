@@ -4,15 +4,27 @@ import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
 import type { Map } from "maplibre-gl";
 import type { TripPlannerResult } from "@/lib/planner/types";
-import { FOLLOW_EVENT_DATA } from "@/lib/map/follow-events";
+import { FOLLOW_EVENT_DATA, isFollowEvent } from "@/lib/map/follow-events";
+import { isMapReady } from "@/lib/map/is-map-ready";
 import { useMapStore } from "@/lib/stores/map.store";
-import { routeTrack } from "@/lib/trip/route-track";
+import { useSettingsStore } from "@/lib/stores/settings.store";
+import {
+  chosenTripView,
+  samePose,
+  stepPose,
+  wantedPose,
+  type CameraPose,
+  type TripView,
+} from "@/lib/trip/camera";
+import { indexAtKm, locateOnTrack, routeTrack } from "@/lib/trip/route-track";
 import { SmoothMotion } from "@/lib/trip/smooth-motion";
 
 /** The camera moves at most this often (ms); the marker moves every frame. */
 const CAMERA_STEP_MS = 33;
 /** Following starts at least this close in, so the road can be read. */
 const FOLLOW_MIN_ZOOM = 13;
+/** The whole-route view is framed again this often as the trip goes on. */
+const OVERVIEW_EVERY_MS = 15_000;
 
 /**
  * The app's logo as the driver's marker: the dark disc, the blue ring and the
@@ -37,27 +49,30 @@ function markerElement(): HTMLDivElement {
   return root;
 }
 
-function cameraPadding(): maplibregl.PaddingOptions {
+/** How far down the free part of the map the driver sits when looking ahead. */
+const AHEAD_SHARE = 0.45;
+
+function cameraPadding(view: TripView): maplibregl.PaddingOptions {
   const panel = document.querySelector<HTMLElement>("[data-trip-dashboard]");
   const desktop = window.matchMedia("(min-width: 768px)").matches;
-  if (desktop) {
-    return {
-      top: 90,
-      bottom: 40,
-      left: panel ? panel.offsetWidth + 36 : 440,
-      right: 60,
-    };
-  }
   const covered = panel
     ? Math.max(0, window.innerHeight - panel.getBoundingClientRect().top)
     : 300;
-  return { top: 90, bottom: covered + 24, left: 0, right: 0 };
+  const bottom = desktop ? 40 : covered + 24;
+  // Looking ahead, most of the free map shows the road in front of the car.
+  const free = Math.max(0, window.innerHeight - 90 - bottom);
+  const top = view === "chase" || view === "heading" ? 90 + free * AHEAD_SHARE : 90;
+  return desktop
+    ? { top, bottom, left: panel ? panel.offsetWidth + 36 : 440, right: 60 }
+    : { top, bottom, left: 0, right: 0 };
 }
 
 /**
  * The driver's marker in trip mode: it moves every frame along the planned
  * road between GPS fixes (and through short gaps), turns with the direction
- * of travel, and the camera follows it until the driver drags the map.
+ * of travel, and the camera follows it in the chosen view (from behind and
+ * tilted, from above in the driving direction, north up, or the whole rest of
+ * the route) until the driver moves the map themselves.
  */
 export function TripMotionLayer({
   map,
@@ -67,6 +82,7 @@ export function TripMotionLayer({
   plan: TripPlannerResult;
 }) {
   const motionRef = useRef<SmoothMotion | null>(null);
+  const roadRef = useRef<{ coords: Array<[number, number]>; km: number } | null>(null);
   const userLocation = useMapStore((state) => state.userLocation);
   const setTripFollow = useMapStore((state) => state.setTripFollow);
 
@@ -78,6 +94,7 @@ export function TripMotionLayer({
   // One motion model for the trip; a new road is handed to it, not a new model.
   useEffect(() => {
     const track = coordinates.length >= 2 ? routeTrack(coordinates, roadKm) : null;
+    roadRef.current = { coords: coordinates, km: roadKm };
     if (!motionRef.current) motionRef.current = new SmoothMotion(track);
     else motionRef.current.setTrack(track);
   }, [coordinates, roadKm]);
@@ -99,9 +116,18 @@ export function TripMotionLayer({
     if (!map) return;
     setTripFollow(true);
     const pause = () => setTripFollow(false);
+    // Turning or tilting by hand is looking around too; camera steps carry no
+    // original event.
+    const pauseByHand = (event: { originalEvent?: unknown }) => {
+      if (event.originalEvent) setTripFollow(false);
+    };
     map.on("dragstart", pause);
+    map.on("rotatestart", pauseByHand);
+    map.on("pitchstart", pauseByHand);
     return () => {
       map.off("dragstart", pause);
+      map.off("rotatestart", pauseByHand);
+      map.off("pitchstart", pauseByHand);
     };
   }, [map, setTripFollow]);
 
@@ -125,16 +151,40 @@ export function TripMotionLayer({
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
     let lastCamera = 0;
-    let wasFollowing = false;
+    let lastStep = 0;
+    let shownView: TripView | null = null;
+    let overviewAt = 0;
+    let overviewRoad: unknown = null;
+    // The driver's own zoom (pinch, wheel, buttons) stays until the view changes.
+    let ownZoom = false;
+    const onZoom = (event: unknown) => {
+      if (!isFollowEvent(event)) ownZoom = true;
+    };
+    map.on("zoomstart", onZoom);
     let padding: maplibregl.PaddingOptions | null = null;
     let paddingAt = 0;
     // Reading the panel's size forces a layout, so it is read twice a second.
-    const currentPadding = (now: number) => {
+    const currentPadding = (now: number, view: TripView) => {
       if (!padding || now - paddingAt > 500) {
-        padding = cameraPadding();
+        padding = cameraPadding(view);
         paddingAt = now;
       }
       return padding;
+    };
+    const showOverview = (now: number, at: { lng: number; lat: number }) => {
+      const road = roadRef.current;
+      const bounds = new maplibregl.LngLatBounds([at.lng, at.lat], [at.lng, at.lat]);
+      if (road && road.coords.length >= 2) {
+        const track = routeTrack(road.coords, road.km);
+        const from = indexAtKm(track, locateOnTrack(track, at).alongKm);
+        for (const point of road.coords.slice(from)) bounds.extend(point);
+      }
+      map.jumpTo({ padding: currentPadding(now, "overview") }, FOLLOW_EVENT_DATA);
+      map.fitBounds(
+        bounds,
+        { padding: 28, bearing: 0, pitch: 0, maxZoom: 15, duration: 700 },
+        FOLLOW_EVENT_DATA
+      );
     };
 
     const tick = () => {
@@ -153,39 +203,76 @@ export function TripMotionLayer({
 
       const follow = useMapStore.getState().tripFollow;
       if (!follow) {
-        wasFollowing = false;
+        shownView = null;
         return;
       }
       if (now - lastCamera < CAMERA_STEP_MS) return;
       lastCamera = now;
       // A pinch, a wheel or a zoom button is not a drag; follow at the new zoom.
       if (pointers.size > 0 || map.isZooming() || map.isRotating()) return;
-      if (!wasFollowing) {
-        wasFollowing = true;
+      const view = chosenTripView(useSettingsStore.getState().tripView);
+      const entering = shownView !== view;
+      if (entering) {
+        shownView = view;
+        ownZoom = false;
+        padding = null;
+      }
+      if (view === "overview") {
+        // Framed on entry, for a new road, and now and then as the rest shrinks.
+        const newRoad = overviewRoad !== roadRef.current;
+        if (entering || newRoad || (!ownZoom && now - overviewAt > OVERVIEW_EVERY_MS)) {
+          overviewAt = now;
+          overviewRoad = roadRef.current;
+          showOverview(now, frame);
+          lastCamera = now + 700;
+        }
+        return;
+      }
+      const current: CameraPose = {
+        bearing: map.getBearing(),
+        pitch: map.getPitch(),
+        zoom: map.getZoom(),
+      };
+      const wanted = wantedPose({
+        view,
+        current,
+        travelBearing: frame.bearing,
+        speedMps: motion?.speed ?? 0,
+        keepZoom: ownZoom,
+        minZoom: FOLLOW_MIN_ZOOM,
+      });
+      const nextPadding = currentPadding(now, view);
+      if (entering) {
         map.easeTo(
-          {
-            center: [frame.lng, frame.lat],
-            zoom: Math.max(map.getZoom(), FOLLOW_MIN_ZOOM),
-            padding: currentPadding(now),
-            duration: 600,
-          },
+          { center: [frame.lng, frame.lat], ...wanted, padding: nextPadding, duration: 600 },
           FOLLOW_EVENT_DATA
         );
         lastCamera = now + 600;
+        lastStep = now + 600;
         return;
       }
-      const nextPadding = currentPadding(now);
+      const pose = stepPose(current, wanted, now - lastStep);
+      lastStep = now;
       // Standing still: no camera step, so the map does not redraw for nothing.
       const shown = map.project([frame.lng, frame.lat]);
-      const current = map.getPadding();
+      const set = map.getPadding();
       const centre = map.project(map.getCenter());
       const samePadding =
-        current.top === nextPadding.top &&
-        current.bottom === nextPadding.bottom &&
-        current.left === nextPadding.left &&
-        current.right === nextPadding.right;
-      if (samePadding && Math.hypot(shown.x - centre.x, shown.y - centre.y) < 0.3) return;
-      map.jumpTo({ center: [frame.lng, frame.lat], padding: nextPadding }, FOLLOW_EVENT_DATA);
+        set.top === nextPadding.top &&
+        set.bottom === nextPadding.bottom &&
+        set.left === nextPadding.left &&
+        set.right === nextPadding.right;
+      if (
+        samePadding &&
+        samePose(current, wanted) &&
+        Math.hypot(shown.x - centre.x, shown.y - centre.y) < 0.3
+      ) {
+        return;
+      }
+      map.jumpTo(
+        { center: [frame.lng, frame.lat], ...pose, padding: nextPadding },
+        FOLLOW_EVENT_DATA
+      );
     };
     frameId = window.requestAnimationFrame(tick);
 
@@ -194,7 +281,13 @@ export function TripMotionLayer({
       container.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
+      map.off("zoomstart", onZoom);
       marker.remove();
+      // The trip is over (or the plan is open): north up and flat again. A map
+      // that is being replaced (another style) has nothing to put back.
+      if (isMapReady(map)) {
+        map.jumpTo({ bearing: 0, pitch: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+      }
     };
   }, [map]);
 

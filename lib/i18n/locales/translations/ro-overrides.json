@@ -1365,5 +1365,36 @@
     "pricedOf": "{n} din {total} stații au preț. Restul sunt la final.",
     "straightLine": "Distanțele sunt în linie dreaptă de la tine.",
     "title": "Sortează după"
+  },
+  "skipStop": {
+    "action": "Renunță la oprire",
+    "anyway": "Renunț oricum",
+    "done": "Renunțat: {title}",
+    "keep": "O păstrez",
+    "list": "Opriri la care ai renunțat",
+    "restore": "Anulează",
+    "riskCharge": "Fără această încărcare, bateria ajunge la rezervă în circa {reach} km, iar următoarea încărcare din plan este peste {next} km.",
+    "riskChargeLast": "Fără această încărcare, bateria ajunge la rezervă în circa {reach} km. Până la final sunt {next} km și planul nu mai are altă încărcare.",
+    "riskFuel": "Fără această alimentare, rezervorul ajunge la rezervă în circa {reach} km, iar următoarea alimentare din plan este peste {next} km.",
+    "riskFuelLast": "Fără această alimentare, rezervorul ajunge la rezervă în circa {reach} km. Până la final sunt {next} km și planul nu mai are altă alimentare.",
+    "riskNight": "Renunți la noaptea de somn: circa {drive} de condus fără ea. Orele de după se mută, iar așteptările la graniță nu se recalculează. E mai sigur să recalculezi ruta.",
+    "riskRest": "Fără această pauză conduci circa {drive} fără oprire; ai ales o pauză la fiecare {every}.",
+    "riskTruck": "Pentru camion, pauza de 45 de minute după 4,5 ore de condus și odihna zilnică sunt obligatorii. Restricțiile din plan au fost verificate cu această oprire și nu se recalculează."
+  },
+  "threeD": {
+    "buildings": "Clădiri",
+    "flat": "Hartă plană (2D, nordul sus)",
+    "hint": "Clădirile se văd de aproape, pe harta înclinată.",
+    "relief": "Relief (consumă mai multe date)",
+    "reliefCredit": "Relief:",
+    "tilt": "Înclină harta (3D)",
+    "title": "Hartă 3D"
+  },
+  "tripView": {
+    "button": "Vedere: {name}. Schimbă vederea",
+    "chase": "3D din spatele mașinii",
+    "heading": "Direcția de mers, de sus",
+    "north": "Nordul sus",
+    "overview": "Toată ruta"
   }
 }

@@ -15,7 +15,8 @@ import {
   PLACE_FLAG_VALUES,
   type PlaceFlagKind,
 } from "@/lib/planner/flag-score";
-import type { PlanStop, StopKind } from "@/lib/planner/types";
+import type { PlanStop, StopKind, TripPlannerResult } from "@/lib/planner/types";
+import { SkipStopButton } from "@/components/trip/SkipStopButton";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { useUserStore } from "@/lib/stores/user.store";
 import { formatClockDuration } from "@/lib/planner/itinerary";
@@ -32,12 +33,12 @@ const KIND_COLOR: Record<StopKind, string> = {
 };
 
 export function StopTimeline({
-  stops,
+  plan,
   included,
   onToggle,
   focusedStopId,
 }: {
-  stops: PlanStop[];
+  plan: TripPlannerResult;
   included: Record<string, boolean>;
   onToggle: (id: string, included: boolean) => void;
   focusedStopId: string | null;
@@ -46,6 +47,11 @@ export function StopTimeline({
   const locale = useLocale();
   const units = unitsFrom(m);
   const session = useUserStore((state) => state.session);
+  const stops = plan.stops;
+  const skipBase = useRouteStore((state) => state.skipBase);
+  const skippedIds = useRouteStore((state) => state.skippedIds);
+  const restoreStop = useRouteStore((state) => state.restoreStop);
+  const skipped = (skipBase?.stops ?? []).filter((stop) => skippedIds.includes(stop.id));
   const addLocalFlag = useRouteStore((state) => state.addLocalFlag);
   const [flagFor, setFlagFor] = useState<string | null>(null);
   const [savedPlaces, setSavedPlaces] = useState<Record<string, boolean>>({});
@@ -169,6 +175,11 @@ export function StopTimeline({
                         />
                         {m.sheet.include}
                       </label>
+                      <SkipStopButton
+                        plan={plan}
+                        stop={stop}
+                        className="plan-no-print mt-3 w-full"
+                      />
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button
                           type="button"
@@ -222,6 +233,27 @@ export function StopTimeline({
           })}
         </ol>
       )}
+      {skipped.length > 0 ? (
+        <div className="plan-no-print mt-4" data-skipped-stops>
+          <h4 className="text-sm font-semibold text-[var(--waze-text)]">{m.skipStop.list}</h4>
+          <ul className="mt-1 divide-y divide-[var(--waze-border)]">
+            {skipped.map((stop) => (
+              <li key={stop.id} className="flex items-center gap-2 text-sm">
+                <span className="min-w-0 flex-1 truncate text-[var(--waze-text-secondary)]">
+                  {stop.place_name ?? stop.title} · {stop.distance_from_start_km} {m.planning.km}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => restoreStop(stop.id)}
+                  className="min-h-11 shrink-0 px-2 font-semibold text-[var(--waze-accent-text)]"
+                >
+                  {m.skipStop.restore}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 

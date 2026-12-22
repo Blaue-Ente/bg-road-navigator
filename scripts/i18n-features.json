@@ -5482,5 +5482,155 @@
   "For dangerous goods: ADR certificate and written instructions.",
   "Tehlikeli madde için: ADR sertifikası ve yazılı talimatlar.",
   "Pentru mărfuri periculoase: certificat ADR și instrucțiuni scrise."
+ ],
+ "skipStop.action": [
+  "Откажи спирката",
+  "Skip this stop",
+  "Bu durağı atla",
+  "Renunță la oprire"
+ ],
+ "skipStop.anyway": [
+  "Откажи я все пак",
+  "Skip it anyway",
+  "Yine de atla",
+  "Renunț oricum"
+ ],
+ "skipStop.keep": [
+  "Остави я",
+  "Keep it",
+  "Kalsın",
+  "O păstrez"
+ ],
+ "skipStop.restore": [
+  "Върни",
+  "Undo",
+  "Geri al",
+  "Anulează"
+ ],
+ "skipStop.done": [
+  "Отказана: {title}",
+  "Skipped: {title}",
+  "Atlandı: {title}",
+  "Renunțat: {title}"
+ ],
+ "skipStop.list": [
+  "Отказани спирки",
+  "Skipped stops",
+  "Atlanan duraklar",
+  "Opriri la care ai renunțat"
+ ],
+ "skipStop.riskFuel": [
+  "Без това зареждане резервоарът по сметка стига до резервата след около {reach} км, а следващото зареждане в плана е след {next} км.",
+  "Without this fill-up the tank should reach reserve in about {reach} km, and the next fuel stop in the plan is in {next} km.",
+  "Bu yakıt alınmazsa depo yaklaşık {reach} km sonra yedeğe düşer; plandaki sonraki yakıt durağı {next} km sonra.",
+  "Fără această alimentare, rezervorul ajunge la rezervă în circa {reach} km, iar următoarea alimentare din plan este peste {next} km."
+ ],
+ "skipStop.riskFuelLast": [
+  "Без това зареждане резервоарът по сметка стига до резервата след около {reach} км, а до края остават {next} км и в плана няма друго зареждане.",
+  "Without this fill-up the tank should reach reserve in about {reach} km. The end is {next} km away and the plan has no other fuel stop.",
+  "Bu yakıt alınmazsa depo yaklaşık {reach} km sonra yedeğe düşer. Varışa {next} km var ve planda başka yakıt durağı yok.",
+  "Fără această alimentare, rezervorul ajunge la rezervă în circa {reach} km. Până la final sunt {next} km și planul nu mai are altă alimentare."
+ ],
+ "skipStop.riskCharge": [
+  "Без това зареждане батерията по сметка стига до резервата след около {reach} км, а следващото зареждане в плана е след {next} км.",
+  "Without this charge the battery should reach reserve in about {reach} km, and the next charging stop in the plan is in {next} km.",
+  "Bu şarj yapılmazsa batarya yaklaşık {reach} km sonra yedeğe düşer; plandaki sonraki şarj durağı {next} km sonra.",
+  "Fără această încărcare, bateria ajunge la rezervă în circa {reach} km, iar următoarea încărcare din plan este peste {next} km."
+ ],
+ "skipStop.riskChargeLast": [
+  "Без това зареждане батерията по сметка стига до резервата след около {reach} км, а до края остават {next} км и в плана няма друго зареждане.",
+  "Without this charge the battery should reach reserve in about {reach} km. The end is {next} km away and the plan has no other charging stop.",
+  "Bu şarj yapılmazsa batarya yaklaşık {reach} km sonra yedeğe düşer. Varışa {next} km var ve planda başka şarj durağı yok.",
+  "Fără această încărcare, bateria ajunge la rezervă în circa {reach} km. Până la final sunt {next} km și planul nu mai are altă încărcare."
+ ],
+ "skipStop.riskRest": [
+  "Без тази почивка карате около {drive} без спиране, а сте избрали почивка на всеки {every}.",
+  "Without this rest you drive for about {drive} without stopping; you chose a break every {every}.",
+  "Bu mola olmadan yaklaşık {drive} durmadan sürersiniz; her {every} bir mola seçmiştiniz.",
+  "Fără această pauză conduci circa {drive} fără oprire; ai ales o pauză la fiecare {every}."
+ ],
+ "skipStop.riskNight": [
+  "Отпада нощувката: около {drive} шофиране без сън. Часовете след нея се изместват, а изчакването на границите не се смята наново. По-сигурно е да изчислите маршрута отново.",
+  "This drops the night's sleep: about {drive} of driving without it. The times after it move, and border waits are not worked out again. Planning the route again is safer.",
+  "Gece uykusu kalkar: uykusuz yaklaşık {drive} sürüş. Sonraki saatler kayar, sınır beklemeleri yeniden hesaplanmaz. Rotayı yeniden planlamak daha güvenlidir.",
+  "Renunți la noaptea de somn: circa {drive} de condus fără ea. Orele de după se mută, iar așteptările la graniță nu se recalculează. E mai sigur să recalculezi ruta."
+ ],
+ "skipStop.riskTruck": [
+  "За камион паузата от 45 минути след 4:30 часа каране и дневната почивка са задължителни. Забраните за движение в плана са проверени с тази спирка и не се смятат наново.",
+  "For a lorry the 45-minute break after 4.5 hours of driving and the daily rest are mandatory. The driving bans in the plan were checked with this stop and are not worked out again.",
+  "Kamyon için 4,5 saat sürüşten sonra 45 dakikalık mola ve günlük dinlenme zorunludur. Plandaki sürüş yasakları bu durakla kontrol edildi ve yeniden hesaplanmaz.",
+  "Pentru camion, pauza de 45 de minute după 4,5 ore de condus și odihna zilnică sunt obligatorii. Restricțiile din plan au fost verificate cu această oprire și nu se recalculează."
+ ],
+ "tripView.chase": [
+  "3D зад колата",
+  "3D behind the car",
+  "3D aracın arkasından",
+  "3D din spatele mașinii"
+ ],
+ "tripView.heading": [
+  "По посоката, отгоре",
+  "Driving direction, from above",
+  "Sürüş yönü, üstten",
+  "Direcția de mers, de sus"
+ ],
+ "tripView.north": [
+  "Север нагоре",
+  "North up",
+  "Kuzey yukarıda",
+  "Nordul sus"
+ ],
+ "tripView.overview": [
+  "Целият маршрут",
+  "Whole route",
+  "Tüm rota",
+  "Toată ruta"
+ ],
+ "tripView.button": [
+  "Изглед: {name}. Смени изгледа",
+  "View: {name}. Change the view",
+  "Görünüm: {name}. Görünümü değiştir",
+  "Vedere: {name}. Schimbă vederea"
+ ],
+ "threeD.title": [
+  "3D карта",
+  "3D map",
+  "3D harita",
+  "Hartă 3D"
+ ],
+ "threeD.tilt": [
+  "Наклони картата (3D)",
+  "Tilt the map (3D)",
+  "Haritayı eğ (3D)",
+  "Înclină harta (3D)"
+ ],
+ "threeD.flat": [
+  "Изправи картата (2D, север нагоре)",
+  "Flat map (2D, north up)",
+  "Düz harita (2D, kuzey yukarıda)",
+  "Hartă plană (2D, nordul sus)"
+ ],
+ "threeD.buildings": [
+  "Сгради",
+  "Buildings",
+  "Binalar",
+  "Clădiri"
+ ],
+ "threeD.relief": [
+  "Релеф (тегли повече данни)",
+  "Relief (uses more data)",
+  "Kabartma (daha çok veri kullanır)",
+  "Relief (consumă mai multe date)"
+ ],
+ "threeD.hint": [
+  "Сградите се виждат отблизо, когато картата е наклонена.",
+  "Buildings show close up, on a tilted map.",
+  "Binalar yakından, harita eğikken görünür.",
+  "Clădirile se văd de aproape, pe harta înclinată."
+ ],
+ "threeD.reliefCredit": [
+  "Релеф:",
+  "Relief:",
+  "Kabartma:",
+  "Relief:"
  ]
 }

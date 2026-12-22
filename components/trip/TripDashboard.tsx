@@ -19,6 +19,7 @@ import {
   MapPinOff,
   Navigation,
   Route as RouteIcon,
+  Undo2,
   X,
 } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
@@ -35,12 +36,14 @@ import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import {
   enablePush,
   existingSubscription,
+  pushPlanFromPlan,
   pushSupported,
   startTripPush,
   vapidPublicKey,
   stopTripPush,
   type PushFailure,
 } from "@/lib/push/client";
+import type { TripPushPlan } from "@/lib/push/schedule";
 import { lineLengthKm } from "@/lib/planner/line";
 import { tripNotices, type TripNotice } from "@/lib/trip/notices";
 import { placeManeuvers } from "@/lib/trip/next-turn";
@@ -78,6 +81,9 @@ function pushFailureHint(
   } else if (failure.detail?.startsWith("INVALID_PLAN")) hint = t.pushHintPlan;
   return `${hint} (${code})`;
 }
+
+/** How long "skipped · undo" stays in the driving view. */
+const UNDO_MS = 15_000;
 
 const TURN_BETA_KEY = "bg-road-turn-beta";
 
@@ -189,6 +195,10 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const pushEndpoint = useRef<string | null>(null);
   const tripStartedAt = useRef(new Date());
   const pushPlan = useRef(plan);
+  const pushBorder = useRef<TripPushPlan["border"]>(null);
+  useEffect(() => {
+    pushBorder.current ??= pushPlanFromPlan(pushPlan.current, locale).border;
+  }, [locale]);
 
   // Starting the trip is the opt-in: follow the position until it ends.
   useEffect(() => {
@@ -240,12 +250,34 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   const next = progress.next;
 
-  // Already allowed on this phone: schedule this trip's notices right away.
-  // A new road during the trip keeps the same trip and its schedule.
-  const tripKey = plan.generated_at;
+  // The stop refused last can be put back from here for a while; the plan
+  // sheet keeps the whole list.
+  const skipBase = useRouteStore((state) => state.skipBase);
+  const lastSkippedId = useRouteStore((state) => state.skippedIds.at(-1) ?? null);
+  const skipRevision = useRouteStore((state) => state.skipRevision);
+  const restoreStop = useRouteStore((state) => state.restoreStop);
+  const lastSkipped = skipBase?.stops.find((stop) => stop.id === lastSkippedId) ?? null;
+  const [undoClosed, setUndoClosed] = useState(skipRevision);
   useEffect(() => {
-    if (plan.generated_at !== pushPlan.current.generated_at) pushPlan.current = plan;
-  }, [plan]);
+    if (undoClosed === skipRevision) return;
+    const timer = window.setTimeout(() => setUndoClosed(skipRevision), UNDO_MS);
+    return () => window.clearTimeout(timer);
+  }, [undoClosed, skipRevision]);
+  const undoStop = undoClosed !== skipRevision ? lastSkipped : null;
+
+  // Already allowed on this phone: schedule this trip's notices right away.
+  // A new road during the trip keeps the same trip and its schedule; a refused
+  // or restored stop sends the schedule again without (or with) it.
+  const tripKey = `${plan.generated_at}|${skipRevision}`;
+  const pushedKey = useRef(tripKey);
+  useEffect(() => {
+    if (tripKey === pushedKey.current) return;
+    if (plan.generated_at !== pushPlan.current.generated_at) {
+      pushBorder.current = pushPlanFromPlan(plan, locale).border;
+    }
+    pushedKey.current = tripKey;
+    pushPlan.current = plan;
+  }, [plan, tripKey, locale]);
   useEffect(() => {
     let cancelled = false;
     void existingSubscription().then(async (subscription) => {
@@ -253,6 +285,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       const failure = await startTripPush({
         endpoint: subscription.endpoint,
         plan: pushPlan.current,
+        // Kilometres count from another point after a new road, the border's do not.
+        border: pushPlan.current.route.reroute_count ? pushBorder.current : undefined,
         startedAt: tripStartedAt.current,
         locale,
       });
@@ -512,6 +546,29 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         </p>
       ) : null}
 
+      {undoStop ? (
+        <div
+          className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-0.5 text-sm text-[var(--waze-text)]"
+          role="status"
+          data-skip-undo
+        >
+          <p className="min-w-0 flex-1 truncate">
+            {formatTemplate(m.skipStop.done, { title: undoStop.place_name ?? undoStop.title })}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              restoreStop(undoStop.id);
+              setUndoClosed(skipRevision + 1);
+            }}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[var(--waze-accent-text)]"
+          >
+            <Undo2 className="h-4 w-4" aria-hidden />
+            {m.skipStop.restore}
+          </button>
+        </div>
+      ) : null}
+
       {!following && position ? (
         <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-0.5 text-sm text-[var(--waze-text-secondary)]">
           <p className="min-w-0 flex-1 truncate">{m.trip.followPaused}</p>
@@ -527,6 +584,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       ) : null}
 
       <TripDeck
+        plan={plan}
+        alongKm={progress.alongKm}
         cards={cards}
         format={deckFormat}
         onOpenPlan={() => setPlanDetailOpen(true)}

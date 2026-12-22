@@ -19,7 +19,7 @@ import type { Locale } from "@/lib/i18n/locale";
 import { TRUCK_SPEED_KMH } from "@/lib/planner/truck";
 
 export async function fetchDrivingRoute(
-  coords: Array<{ lng: number; lat: number }>,
+  coords: Array<{ lng: number; lat: number; heading?: number }>,
   costing?: ValhallaCosting,
   locale: Locale = "bg"
 ): Promise<ProvidedRoadRoute | null> {

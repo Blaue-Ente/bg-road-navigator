@@ -1362,5 +1362,36 @@
     "pricedOf": "{total} istasyondan {n} tanesinin fiyatı var. Diğerleri en altta.",
     "straightLine": "Mesafeler bulunduğun yerden kuş uçuşudur.",
     "title": "Sırala"
+  },
+  "skipStop": {
+    "action": "Bu durağı atla",
+    "anyway": "Yine de atla",
+    "done": "Atlandı: {title}",
+    "keep": "Kalsın",
+    "list": "Atlanan duraklar",
+    "restore": "Geri al",
+    "riskCharge": "Bu şarj yapılmazsa batarya yaklaşık {reach} km sonra yedeğe düşer; plandaki sonraki şarj durağı {next} km sonra.",
+    "riskChargeLast": "Bu şarj yapılmazsa batarya yaklaşık {reach} km sonra yedeğe düşer. Varışa {next} km var ve planda başka şarj durağı yok.",
+    "riskFuel": "Bu yakıt alınmazsa depo yaklaşık {reach} km sonra yedeğe düşer; plandaki sonraki yakıt durağı {next} km sonra.",
+    "riskFuelLast": "Bu yakıt alınmazsa depo yaklaşık {reach} km sonra yedeğe düşer. Varışa {next} km var ve planda başka yakıt durağı yok.",
+    "riskNight": "Gece uykusu kalkar: uykusuz yaklaşık {drive} sürüş. Sonraki saatler kayar, sınır beklemeleri yeniden hesaplanmaz. Rotayı yeniden planlamak daha güvenlidir.",
+    "riskRest": "Bu mola olmadan yaklaşık {drive} durmadan sürersiniz; her {every} bir mola seçmiştiniz.",
+    "riskTruck": "Kamyon için 4,5 saat sürüşten sonra 45 dakikalık mola ve günlük dinlenme zorunludur. Plandaki sürüş yasakları bu durakla kontrol edildi ve yeniden hesaplanmaz."
+  },
+  "threeD": {
+    "buildings": "Binalar",
+    "flat": "Düz harita (2D, kuzey yukarıda)",
+    "hint": "Binalar yakından, harita eğikken görünür.",
+    "relief": "Kabartma (daha çok veri kullanır)",
+    "reliefCredit": "Kabartma:",
+    "tilt": "Haritayı eğ (3D)",
+    "title": "3D harita"
+  },
+  "tripView": {
+    "button": "Görünüm: {name}. Görünümü değiştir",
+    "chase": "3D aracın arkasından",
+    "heading": "Sürüş yönü, üstten",
+    "north": "Kuzey yukarıda",
+    "overview": "Tüm rota"
   }
 }

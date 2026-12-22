@@ -5,6 +5,7 @@ import type { TripPreferences } from "@/lib/planner/preferences";
 import type { PlaceFlagSummary, TripPlannerResult } from "@/lib/planner/types";
 import type { GeoPoint, Route, RoutePoint } from "@/types/route.types";
 import type { TruckProfile } from "@/lib/planner/truck";
+import { planWithoutStops } from "@/lib/trip/skip-stop";
 
 export interface ReplanDraft {
   token: number;
@@ -42,6 +43,14 @@ interface RouteState {
   /** Populated from OSRM alternatives when available. */
   alternativeRoutes: Route[];
   tripPlan: TripPlannerResult | null;
+  /** The plan before any stop was refused; null while none is. */
+  skipBase: TripPlannerResult | null;
+  /** Stops the driver refused, in the order they were refused. */
+  skippedIds: string[];
+  /** Goes up with every refused or restored stop (the push schedule follows it). */
+  skipRevision: number;
+  skipStop: (id: string) => void;
+  restoreStop: (id: string) => void;
   routeStatus: "idle" | "loading" | "success" | "error";
   routeError: string | null;
   planDetailOpen: boolean;
@@ -82,6 +91,33 @@ export const useRouteStore = create<RouteState>((set) => ({
   activeRoute: null,
   alternativeRoutes: [],
   tripPlan: null,
+  skipBase: null,
+  skippedIds: [],
+  skipRevision: 0,
+  skipStop: (id) =>
+    set((state) => {
+      if (!state.tripPlan?.stops.some((stop) => stop.id === id)) return {};
+      const base = state.skipBase ?? state.tripPlan;
+      const skippedIds = [...state.skippedIds, id];
+      return {
+        skipBase: base,
+        skippedIds,
+        skipRevision: state.skipRevision + 1,
+        tripPlan: planWithoutStops(base, skippedIds),
+        focusedStopId: state.focusedStopId === id ? null : state.focusedStopId,
+      };
+    }),
+  restoreStop: (id) =>
+    set((state) => {
+      if (!state.skipBase || !state.skippedIds.includes(id)) return {};
+      const skippedIds = state.skippedIds.filter((item) => item !== id);
+      return {
+        skipBase: skippedIds.length ? state.skipBase : null,
+        skippedIds,
+        skipRevision: state.skipRevision + 1,
+        tripPlan: planWithoutStops(state.skipBase, skippedIds),
+      };
+    }),
   routeStatus: "idle",
   routeError: null,
   planDetailOpen: false,
@@ -124,6 +160,9 @@ export const useRouteStore = create<RouteState>((set) => ({
   setTripPlan: (plan) =>
     set((state) => ({
       tripPlan: plan,
+      // A new plan or a new road starts from its own stops.
+      skipBase: null,
+      skippedIds: [],
       focusedStopId: null,
       // A new plan has new places; what was chosen for the old one no longer fits.
       ...(plan?.generated_at === state.tripPlan?.generated_at ? {} : { foodChosen: [] }),
@@ -144,15 +183,17 @@ export const useRouteStore = create<RouteState>((set) => ({
   addLocalFlag: (stopId, flag) =>
     set((state) => {
       if (!state.tripPlan) return {};
+      const flagged = (plan: TripPlannerResult): TripPlannerResult => ({
+        ...plan,
+        stops: plan.stops.map((stop) => {
+          if (stop.id !== stopId) return stop;
+          if (stop.flags.some((item) => item.flag === flag.flag)) return stop;
+          return { ...stop, flags: [...stop.flags, flag] };
+        }),
+      });
       return {
-        tripPlan: {
-          ...state.tripPlan,
-          stops: state.tripPlan.stops.map((stop) => {
-            if (stop.id !== stopId) return stop;
-            if (stop.flags.some((item) => item.flag === flag.flag)) return stop;
-            return { ...stop, flags: [...stop.flags, flag] };
-          }),
-        },
+        tripPlan: flagged(state.tripPlan),
+        skipBase: state.skipBase ? flagged(state.skipBase) : null,
       };
     }),
   clearRoute: () => {
@@ -165,6 +206,8 @@ export const useRouteStore = create<RouteState>((set) => ({
       activeRoute: null,
       alternativeRoutes: [],
       tripPlan: null,
+      skipBase: null,
+      skippedIds: [],
       routeStatus: "idle",
       routeError: null,
       planDetailOpen: false,

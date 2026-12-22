@@ -21,6 +21,9 @@ const CSP = [
     "https://nominatim.openstreetmap.org",
     // Traffic-flow raster tiles (TomTom) are fetched by the map worker.
     "https://api.tomtom.com",
+    // Open elevation tiles for the map relief (RELIEF_HOST in lib/map/three-d.ts;
+    // spelled out here because next.config loads this file without path aliases).
+    "https://elevation-tiles-prod.s3.amazonaws.com",
   ].join(" "),
   "frame-src https://webcams.windy.com https://www.windy.com",
   "upgrade-insecure-requests",
