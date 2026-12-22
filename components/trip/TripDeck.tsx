@@ -52,6 +52,8 @@ export interface DeckFormat {
   /** "212 km" for a stop. */
   distance: (metres: number) => string;
   clock: (ms: number, card: DeckCard) => string;
+  /** "2 h 15 min": what is left. */
+  timeLeft: (ms: number) => string;
   /** "in 2 h 15 min". */
   inTime: (ms: number) => string;
   navigateUrl: (card: DeckCard) => string | null;
@@ -184,7 +186,7 @@ export function TripDeck({
                 {format.distance(front.distanceM)}
               </span>
               <span className="block text-sm text-[var(--waze-text-secondary)]">
-                {format.clock(front.etaMs, front)}
+                {format.timeLeft(front.etaMs)}
               </span>
             </span>
           ) : null}

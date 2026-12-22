@@ -368,6 +368,18 @@ export interface TripPlannerResult {
      */
     rest_carry_km?: number;
     day_carry_km?: number;
+    /**
+     * The same in minutes at the wheel. Kilometres alone are not enough: the
+     * new road may be a short, slow one, and its average says nothing about
+     * the motorway already behind.
+     */
+    rest_carry_min?: number;
+    day_carry_min?: number;
+    /** Ids of the last rest and night behind; keep a notice the same one across new roads. */
+    rest_anchor?: string | null;
+    day_anchor?: string | null;
+    /** Driving minutes by kilometre, joined from the new and the planned road. */
+    pace?: import("@/lib/trip/pace").Pace;
     reroute_count?: number;
     /** Kilometres driven since the tank (or battery) was last at `level`. */
     fuel_carry?: { km: number; level: number };

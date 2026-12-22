@@ -37,7 +37,10 @@ export default function MapPage() {
       <div
         hidden={overlaysHidden && !segmentPending && !isDropMode}
         className="pointer-events-none absolute top-0 left-0 z-30 w-full px-3 md:w-[420px]"
-        style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
+        style={{
+          paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))",
+          paddingLeft: "calc(0.75rem + env(safe-area-inset-left, 0px))",
+        }}
       >
         <div className="flex items-center gap-2">
           <button

@@ -63,7 +63,7 @@ function cameraPadding(view: TripView): maplibregl.PaddingOptions {
   const free = Math.max(0, window.innerHeight - 90 - bottom);
   const top = view === "chase" || view === "heading" ? 90 + free * AHEAD_SHARE : 90;
   return desktop
-    ? { top, bottom, left: panel ? panel.offsetWidth + 36 : 440, right: 60 }
+    ? { top, bottom, left: panel ? panel.getBoundingClientRect().right + 24 : 440, right: 60 }
     : { top, bottom, left: 0, right: 0 };
 }
 

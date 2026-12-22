@@ -83,6 +83,14 @@ body {
   }
 }
 
+/* Installed on an iPhone the page can end above the screen's edge; what shows
+   there then continues the bottom bar instead of a grey strip. */
+@media (display-mode: standalone) and (max-width: 767px) {
+  html {
+    background: var(--waze-surface);
+  }
+}
+
 body {
   background: var(--waze-bg);
   color: var(--waze-text);

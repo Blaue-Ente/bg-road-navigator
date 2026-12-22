@@ -44,10 +44,10 @@ export function PinDropButton({ mode = "list" }: PinDropButtonProps) {
   const beginDrop = useCommunityStore((s) => s.beginDrop);
   const cancelDrop = useCommunityStore((s) => s.cancelDrop);
   const [locating, setLocating] = useState(false);
-  // On a phone the driving panel takes this corner during a trip.
+  // During a trip the driving view has its own button, for the place the driver is at.
   const tripOn = useTripSessionStore((s) => s.active);
   const hasPlan = useRouteStore((s) => s.tripPlan != null);
-  const tripHide = mode === "map" && tripOn && hasPlan ? " max-md:hidden" : "";
+  const tripHide = mode === "map" && tripOn && hasPlan ? " hidden" : "";
 
   if (mode === "map" && layersPanelOpen) {
     return null;

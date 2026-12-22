@@ -1,6 +1,7 @@
 import { restTailMin } from "@/lib/planner/breaks";
 import { effectiveBreakEveryMin, healthDayLimitH, noRestUnderMin } from "@/lib/planner/preferences";
-import type { TripPlannerResult } from "@/lib/planner/types";
+import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
+import { minutesBetween, minutesSince } from "@/lib/trip/pace";
 import type { TripProgress } from "@/lib/trip/progress";
 
 export type TripNoticeKind =
@@ -42,6 +43,14 @@ export function isHarshWeather(segment: {
   return (segment.precipitation_mm ?? 0) >= 5;
 }
 
+function latest(stops: PlanStop[]): PlanStop | null {
+  return stops.reduce<PlanStop | null>(
+    (best, stop) =>
+      best && best.distance_from_start_km >= stop.distance_from_start_km ? best : stop,
+    null
+  );
+}
+
 /**
  * Helpful nudges for the stretch ahead: a rest when the driver has gone long
  * without a stop, harsh weather ahead, and a cheap fuel stop coming up. Pure
@@ -51,41 +60,50 @@ export function isHarshWeather(segment: {
 export function tripNotices(input: {
   plan: TripPlannerResult;
   progress: TripProgress;
+  /** Minutes since this trip began: nobody has driven for longer than that. */
+  elapsedMin?: number;
 }): TripNotice[] {
   const { plan, progress } = input;
+  const elapsedMin = input.elapsedMin ?? Infinity;
   const notices: TripNotice[] = [];
   const along = progress.alongKm;
-  const speedKmh = Math.max(
-    20,
-    plan.route.distance_km / Math.max(1, plan.route.duration_min / 60)
-  );
   const real = plan.stops.filter(
     (stop) => !stop.optional && !stop.kinds.includes("sight")
   );
 
   // Rest: minutes of driving since the last stop passed.
-  const passed = real
-    .filter((stop) => stop.distance_from_start_km <= along)
-    .map((stop) => stop.distance_from_start_km);
-  const lastStopKm = passed.length
-    ? Math.max(...passed)
-    : -(plan.route.rest_carry_km ?? 0);
-  const sinceMin = ((along - lastStopKm) / speedKmh) * 60;
+  const lastStop = latest(real.filter((stop) => stop.distance_from_start_km <= along));
+  const restKey = lastStop?.id ?? plan.route.rest_anchor ?? "start";
+  const sinceMin = Math.min(
+    elapsedMin,
+    minutesSince(
+      plan.route,
+      lastStop?.distance_from_start_km ?? null,
+      along,
+      plan.route.rest_carry_min,
+      plan.route.rest_carry_km
+    )
+  );
   const every = effectiveBreakEveryMin(plan.preferences);
   const next = progress.next;
   // Nearly there: a rest now makes no more sense than it did in the plan.
   // A lorry's breaks are the law, however short the trip or the rest of it.
-  const wholeMin =
-    ((plan.route.distance_km + (plan.route.rest_carry_km ?? 0)) / speedKmh) * 60;
+  const wholeMin = minutesSince(
+    plan.route,
+    null,
+    plan.route.distance_km,
+    plan.route.rest_carry_min,
+    plan.route.rest_carry_km
+  );
   const pointless =
     !plan.truck &&
-    ((progress.remainingKm / speedKmh) * 60 < restTailMin(every) ||
+    (minutesBetween(plan.route, along, along + progress.remainingKm) < restTailMin(every) ||
       wholeMin <= noRestUnderMin(plan.preferences));
   if (along > 1 && sinceMin >= every * 0.9 && !pointless) {
     const hours = (sinceMin / 60).toFixed(1);
     if (next && next.distanceKm <= REST_SOON_KM) {
       notices.push({
-        id: `restSoon-${Math.round(lastStopKm)}`,
+        id: `restSoon-${restKey}`,
         kind: "restSoon",
         values: {
           title: next.stop.title,
@@ -94,7 +112,7 @@ export function tripNotices(input: {
       });
     } else if (sinceMin >= every) {
       notices.push({
-        id: `rest-${Math.round(lastStopKm)}`,
+        id: `rest-${restKey}`,
         kind: "rest",
         values: {
           hours,
@@ -105,18 +123,25 @@ export function tripNotices(input: {
   }
 
   // A long day: hours on the road since the last night's sleep or the start.
-  const nights = real
-    .filter((stop) => stop.kinds.includes("overnight") && stop.distance_from_start_km <= along)
-    .map((stop) => stop.distance_from_start_km);
-  const dayStartKm = nights.length
-    ? Math.max(...nights)
-    : -(plan.route.day_carry_km ?? 0);
-  const dayHours = (along - dayStartKm) / speedKmh;
+  const lastNight = latest(
+    real.filter((stop) => stop.kinds.includes("overnight") && stop.distance_from_start_km <= along)
+  );
+  const dayHours =
+    Math.min(
+      elapsedMin,
+      minutesSince(
+        plan.route,
+        lastNight?.distance_from_start_km ?? null,
+        along,
+        plan.route.day_carry_min,
+        plan.route.day_carry_km
+      )
+    ) / 60;
   const limitH = healthDayLimitH(plan.preferences);
   if (along > 1 && dayHours >= limitH - 1) {
     const over = dayHours >= limitH;
     notices.push({
-      id: `${over ? "longDay" : "longDaySoon"}-${Math.round(dayStartKm)}`,
+      id: `${over ? "longDay" : "longDaySoon"}-${lastNight?.id ?? plan.route.day_anchor ?? "start"}`,
       kind: over ? "longDay" : "longDaySoon",
       values: {
         hours: dayHours.toFixed(1),
