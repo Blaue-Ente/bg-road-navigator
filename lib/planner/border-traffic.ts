@@ -1,13 +1,14 @@
 import type { GeoPoint } from "@/types/route.types";
+import { getTomTomIncidents } from "@/lib/api-clients/tomtom";
 
 const PAD_DEG = 0.12;
-const INCIDENT_URL =
-  "https://api.tomtom.com/traffic/services/4/incidentDetails/json";
 
 /**
  * Highest TomTom incident delay inside a small box around a crossing.
  * Határinfó supplies the queue for Serbia–Hungary. This delay stays beside it.
- * AMSS is not fetched.
+ * AMSS is not fetched. The incidents come through the shared one-degree tiles,
+ * so a plan costs at most one counted call a tile and nothing once the month's
+ * free calls are used up.
  */
 export async function trafficDelayNearBorder(input: {
   coords: GeoPoint;
@@ -17,36 +18,18 @@ export async function trafficDelayNearBorder(input: {
   const apiKey = input.apiKey?.trim();
   if (!apiKey) return null;
   const { lng, lat } = input.coords;
-  const bbox = [lng - PAD_DEG, lat - PAD_DEG, lng + PAD_DEG, lat + PAD_DEG].join(
-    ","
+  const incidents = await getTomTomIncidents(
+    { w: lng, s: lat, e: lng, n: lat },
+    { key: apiKey, fetchImpl: input.fetchImpl }
   );
-  const url = `${INCIDENT_URL}?key=${encodeURIComponent(apiKey)}&bbox=${encodeURIComponent(bbox)}`;
-  try {
-    const response = await (input.fetchImpl ?? fetch)(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4_000),
-    });
-    if (!response.ok) return null;
-    const body = (await response.json()) as {
-      incidents?: Array<{ delaySeconds?: number }>;
-    };
-    return maxTrafficDelayMin(body.incidents ?? []);
-  } catch {
-    return null;
-  }
+  return maxTrafficDelayMin(
+    incidents.filter(
+      ({ coords }) => Math.abs(coords.lng - lng) <= PAD_DEG && Math.abs(coords.lat - lat) <= PAD_DEG
+    )
+  );
 }
 
-export function maxTrafficDelayMin(
-  incidents: Array<{ delaySeconds?: number | null; delayMin?: number | null }>
-): number | null {
-  let best = 0;
-  for (const incident of incidents) {
-    const minutes =
-      incident.delayMin ??
-      (incident.delaySeconds != null
-        ? Math.floor(incident.delaySeconds / 60)
-        : 0);
-    if (minutes > best) best = minutes;
-  }
+export function maxTrafficDelayMin(incidents: Array<{ delayMin?: number | null }>): number | null {
+  const best = Math.max(0, ...incidents.map((incident) => incident.delayMin ?? 0));
   return best > 0 ? Math.round(best) : null;
 }

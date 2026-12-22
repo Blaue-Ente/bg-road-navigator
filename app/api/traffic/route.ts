@@ -8,6 +8,7 @@ import {
 import { getTomTomIncidents, tomtomKey } from "@/lib/api-clients/tomtom";
 import { EuropeBboxSchema } from "@/lib/server/geo-schema";
 import { limitOr429 } from "@/lib/server/rate-limit";
+import { callsThisMonth, monthlyLimit, refreshBudget } from "@/lib/traffic/provider-budget";
 
 const MAX_INCIDENTS = 400;
 const SEVERITY_RANK = { critical: 0, major: 1, moderate: 2, minor: 3 } as const;
@@ -17,6 +18,18 @@ const TrafficQuerySchema = z.object({
   zoom: z.coerce.number().min(3).max(18).optional(),
   debug: z.enum(["0", "1"]).default("0"),
 });
+
+/** What all servers asked this month; plain numbers for the operator. */
+async function monthlyCalls() {
+  const products = ["here", "incidents", "flow", "search"] as const;
+  await Promise.all(products.map((product) => refreshBudget(product)));
+  return Object.fromEntries(
+    products.map((product) => [
+      product === "here" ? "here_incidents" : `tomtom_${product}`,
+      { used: callsThisMonth(product), limit: monthlyLimit(product) },
+    ])
+  );
+}
 
 export async function GET(request: NextRequest) {
   const limited = limitOr429(request, "traffic", 60);
@@ -60,13 +73,17 @@ export async function GET(request: NextRequest) {
     let hereError: string | null = null;
     // Each provider answers per one-degree tile and shares those tiles between
     // drivers for a few minutes (see lib/traffic/tiles.ts), so this stays cheap.
-    const [tomtom, here] = boundingBox
-      ? await Promise.all([
-          getTomTomIncidents(boundingBox, { onError: (message) => (tomtomError = message) }),
-          getHereIncidents(boundingBox, { onError: (message) => (hereError = message) }),
-        ])
-      : [[], []];
-    const incidents = mergeIncidents(tomtom, here)
+    // HERE is the main source. TomTom has few free calls a month and is asked
+    // only when HERE has no key or a tile of it failed.
+    const here = boundingBox
+      ? await getHereIncidents(boundingBox, { onError: (message) => (hereError = message) })
+      : [];
+    const needsTomTom = boundingBox !== null && (hereKey() === null || hereError !== null);
+    const tomtom =
+      boundingBox && needsTomTom
+        ? await getTomTomIncidents(boundingBox, { onError: (message) => (tomtomError = message) })
+        : [];
+    const incidents = mergeIncidents(here, tomtom)
       .sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity])
       .slice(0, MAX_INCIDENTS);
 
@@ -79,6 +96,7 @@ export async function GET(request: NextRequest) {
             tomtom_error: tomtomError,
             here_configured: Boolean(hereKey()),
             here_error: hereError,
+            calls_this_month: await monthlyCalls(),
           }
         : {}),
     });

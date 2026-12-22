@@ -1,22 +1,18 @@
 import { cachedValue, minutesFromEnv } from "@/lib/cache/shared-cache";
+import { budgetAllows, noteCall, noteRefusal, refreshBudget } from "@/lib/traffic/provider-budget";
 import { tilesFor, type Bbox } from "@/lib/traffic/tiles";
 
 /**
  * TomTom Traffic Incident Details v5. The key is server-side only. TomTom limits
  * an area to 10,000 km2, so a view is split into one-degree tiles, each kept in
- * this server's memory for a short time (TRAFFIC_CACHE_SECONDS, default 300: Incident Details has only 2,500 calls a day)
- * and never stored: TomTom's terms do not clearly allow that.
+ * this server's memory for a short time (TRAFFIC_CACHE_SECONDS, default 900)
+ * and never stored: TomTom's terms do not clearly allow that. Only 2,500 calls a
+ * month are free, so every call is counted (`provider-budget.ts`) and this is
+ * asked only where HERE did not answer, and for delays at a crossing.
  */
 const BASE_URL = "https://api.tomtom.com/traffic/services/5/incidentDetails";
 const TIMEOUT_MS = 8_000;
 const MAX_PER_TILE = 150;
-/** When TomTom says the daily allowance is used up, stop asking for this long. */
-const PAUSE_MS = 10 * 60_000;
-let pausedUntilMs = 0;
-
-export function resetTomTomPauseForTests(): void {
-  pausedUntilMs = 0;
-}
 const FIELDS =
   "{incidents{type,geometry{type,coordinates},properties{id,iconCategory,magnitudeOfDelay,events{description,iconCategory},startTime,endTime,from,to,delay,roadNumbers}}}";
 
@@ -132,6 +128,12 @@ async function fetchTile(
   fetchImpl: typeof fetch,
   onError?: (message: string) => void
 ): Promise<TrafficIncident[] | null> {
+  await refreshBudget("incidents");
+  if (!budgetAllows("incidents")) {
+    onError?.("not asked: the free calls released so far this month are used up, or TomTom just refused");
+    return null;
+  }
+  await noteCall("incidents");
   const params = new URLSearchParams({
     key,
     bbox: `${tile.w},${tile.s},${tile.e},${tile.n}`,
@@ -146,10 +148,7 @@ async function fetchTile(
       cache: "no-store",
     });
     if (!response.ok) {
-      // 429 (rate) and 403 (allowance) mean more calls only waste what is left.
-      if (response.status === 429 || response.status === 403) {
-        pausedUntilMs = Date.now() + PAUSE_MS;
-      }
+      noteRefusal("incidents", response.status);
       let detail = "";
       try {
         const body = (await response.json()) as { error?: unknown; detailedError?: { message?: unknown } };
@@ -185,13 +184,9 @@ export async function getTomTomIncidents(
 ): Promise<TrafficIncident[]> {
   const key = deps.key === undefined ? tomtomKey() : deps.key;
   if (!key) return [];
-  if (Date.now() < pausedUntilMs) {
-    deps.onError?.("paused for a few minutes after TomTom refused (allowance or rate)");
-    return [];
-  }
   const fetchImpl = deps.fetchImpl ?? fetch;
   const ttlSeconds =
-    deps.ttlSeconds ?? minutesFromEnv(process.env.TRAFFIC_CACHE_SECONDS, 300, 900);
+    deps.ttlSeconds ?? minutesFromEnv(process.env.TRAFFIC_CACHE_SECONDS, 900, 3600);
   const tiles = await Promise.all(
     tilesFor(bbox).map((tile) =>
       cachedValue<TrafficIncident[]>({

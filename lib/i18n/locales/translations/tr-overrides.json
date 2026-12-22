@@ -682,7 +682,7 @@
     "heavy": "Yoğun",
     "slow": "Yavaş",
     "title": "Trafik yoğunluğu",
-    "limited": "Bugünkü trafik verisi kotası doldu. Yollar yarın yeniden renklenecek."
+    "limited": "Trafik renkleri şimdilik tükendi. Yeniden kullanılabilir olunca yollar tekrar renklenecek."
   },
   "prefs": {
     "breakCapped": "Küçük çocukla molalar, daha uzun seçseniz bile en fazla {minutes} dk’da bir verilir.",

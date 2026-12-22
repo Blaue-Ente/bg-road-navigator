@@ -1,5 +1,6 @@
 import { cachedValue, minutesFromEnv, snapToGrid } from "@/lib/cache/shared-cache";
 import { haversineKm } from "@/lib/geo/haversine";
+import { budgetAllows, noteCall, noteRefusal, refreshBudget } from "@/lib/traffic/provider-budget";
 import type { FuelStation } from "@/types/fuel.types";
 
 const TOMTOM_SEARCH_URL = "https://api.tomtom.com/search/2/poiSearch/.json";
@@ -68,6 +69,10 @@ async function fetchFuelStations(
   lat: number,
   radiusKm: number
 ): Promise<FuelStation[] | null> {
+  // 2,500 free calls a month; past our share the list falls back like after a failure.
+  await refreshBudget("search");
+  if (!budgetAllows("search")) return null;
+  await noteCall("search");
   const params = new URLSearchParams({
     key: apiKey,
     lat: String(lat),
@@ -82,7 +87,10 @@ async function fetchFuelStations(
       headers: { Accept: "application/json" },
       cache: "no-store",
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      noteRefusal("search", response.status);
+      return null;
+    }
 
     const payload = (await response.json()) as TomTomPoiResponse;
     return (payload.results ?? []).flatMap((result) => {

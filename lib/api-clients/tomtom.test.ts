@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { clearSharedCacheForTests } from "@/lib/cache/shared-cache";
-import { getTomTomIncidents, mapTomTomIncident, resetTomTomPauseForTests } from "@/lib/api-clients/tomtom";
+import { callsThisMonth, resetBudgetsForTests } from "@/lib/traffic/provider-budget";
+import { getTomTomIncidents, mapTomTomIncident } from "@/lib/api-clients/tomtom";
 
 beforeEach(() => {
   clearSharedCacheForTests();
-  resetTomTomPauseForTests();
+  resetBudgetsForTests();
 });
 
 const crash = {
@@ -69,6 +70,7 @@ describe("getTomTomIncidents", () => {
     expect(await getTomTomIncidents(bbox, { key: "secret", fetchImpl })).toHaveLength(1);
     expect(await getTomTomIncidents(bbox, { key: "secret", fetchImpl })).toHaveLength(1);
     expect(urls).toHaveLength(1);
+    expect(callsThisMonth("incidents")).toBe(1);
     const url = new URL(urls[0]!);
     expect(url.origin + url.pathname).toBe(
       "https://api.tomtom.com/traffic/services/5/incidentDetails"
@@ -122,6 +124,6 @@ describe("allowance protection", () => {
       { key: "k", fetchImpl: refused, onError: (m) => errors.push(m) }
     );
     expect(calls).toBe(1);
-    expect(errors[0]).toContain("paused");
+    expect(errors[0]).toContain("not asked");
   });
 });

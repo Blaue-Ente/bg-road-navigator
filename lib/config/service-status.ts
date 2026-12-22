@@ -167,7 +167,7 @@ export function getServiceStatusCatalog(): ServiceStatusItem[] {
     {
       id: "here",
       label: "HERE Traffic",
-      unlocks_bg: "Втори източник на пътни инциденти в цяла Европа",
+      unlocks_bg: "Основен източник на пътни инциденти в цяла Европа",
       configured: hereKey() !== null,
       cost: "freemium",
       priority: "optional",

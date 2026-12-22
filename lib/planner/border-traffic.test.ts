@@ -4,10 +4,16 @@ import {
   trafficDelayNearBorder,
 } from "@/lib/planner/border-traffic";
 
+/** A TomTom v5 incident on the crossing's latitude. */
+const jam = (id: string, lng: number, delay: number) => ({
+  geometry: { type: "Point", coordinates: [lng, 41.88] },
+  properties: { id, iconCategory: 6, magnitudeOfDelay: 3, delay },
+});
+
 describe("border traffic delay", () => {
   it("picks the longest incident delay", () => {
     expect(
-      maxTrafficDelayMin([{ delaySeconds: 180 }, { delaySeconds: 720 }, {}])
+      maxTrafficDelayMin([{ delayMin: 3 }, { delayMin: 12 }, {}])
     ).toBe(12);
     expect(maxTrafficDelayMin([])).toBeNull();
   });
@@ -31,7 +37,7 @@ describe("border traffic delay", () => {
       fetchImpl: async (input) => {
         seen.push(String(input));
         return Response.json({
-          incidents: [{ delaySeconds: 600 }, { delaySeconds: 120 }],
+          incidents: [jam("near", 26.35, 600), jam("nearer", 26.31, 120), jam("far", 26.9, 3600)],
         });
       },
     });

@@ -680,7 +680,7 @@
     "heavy": "Heavy",
     "slow": "Slow",
     "title": "Traffic flow",
-    "limited": "Today's traffic data allowance is used up. Roads will be coloured again tomorrow."
+    "limited": "The traffic colours are used up for now. Roads will be coloured again when more are available."
   },
   "prefs": {
     "breakCapped": "With a young child, breaks are at most every {minutes} min, even if you chose longer.",

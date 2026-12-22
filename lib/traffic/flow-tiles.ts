@@ -9,9 +9,6 @@
 export const FLOW_MIN_ZOOM = 7;
 export const FLOW_MAX_ZOOM = 18;
 
-/** TomTom's raster tiles allow 200,000 calls a day; stop at 80 % of that. */
-export const FLOW_DAILY_LIMIT_DEFAULT = 160_000;
-
 /** CDN share time bounds in seconds; TomTom's own max-age wins inside them. */
 export const FLOW_CDN_MIN_S = 30;
 export const FLOW_CDN_MAX_S = 120;
@@ -38,12 +35,6 @@ export function flowServerKey(env: FlowEnv = process.env): {
   const browser = clean(env.NEXT_PUBLIC_TOMTOM_TILES_KEY) ?? clean(env.NEXT_TOMTOM_TILES_KEY);
   if (browser) return { key: browser, needsReferer: true };
   return null;
-}
-
-/** Daily cap for calls to TomTom (all servers together). */
-export function flowDailyLimit(env: FlowEnv = process.env): number {
-  const raw = Number(env.TOMTOM_FLOW_DAILY_LIMIT);
-  return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : FLOW_DAILY_LIMIT_DEFAULT;
 }
 
 export interface TileCoords {
