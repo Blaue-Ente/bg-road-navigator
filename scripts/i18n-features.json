@@ -6016,5 +6016,53 @@
   "Report something here",
   "Buradan bildirim gönder",
   "Trimite un semnal din acest loc"
+ ],
+ "trip.sectionAhead": [
+  "Контрол на средна скорост",
+  "Average speed control",
+  "Ortalama hız kontrolü",
+  "Control al vitezei medii"
+ ],
+ "trip.sectionIn": [
+  "след {distance}",
+  "in {distance}",
+  "{distance} sonra",
+  "peste {distance}"
+ ],
+ "trip.sectionNow": [
+  "Средна скорост в участъка",
+  "Your average in this section",
+  "Bu bölümde ortalamanız",
+  "Media ta în acest sector"
+ ],
+ "trip.sectionLeft": [
+  "още {distance}",
+  "{distance} left",
+  "{distance} kaldı",
+  "încă {distance}"
+ ],
+ "trip.sectionResult": [
+  "Участъкът свърши: средна скорост",
+  "Section done: average speed",
+  "Bölüm bitti: ortalama hız",
+  "Sector încheiat: viteza medie"
+ ],
+ "tripReport.sections": [
+  "Участъци с контрол на средна скорост",
+  "Average speed controls",
+  "Ortalama hız kontrolleri",
+  "Controale ale vitezei medii"
+ ],
+ "tripReport.sectionAverage": [
+  "средно {speed} {unit}",
+  "average {speed} {unit}",
+  "ortalama {speed} {unit}",
+  "în medie {speed} {unit}"
+ ],
+ "tripReport.sectionLimit": [
+  "ограничение {speed} {unit}",
+  "limit {speed} {unit}",
+  "sınır {speed} {unit}",
+  "limită {speed} {unit}"
  ]
 }

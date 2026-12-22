@@ -108,6 +108,22 @@ export function reportText(report: TripReport, m: MessageCatalog, locale: Locale
       }),
     });
   }
+  if (report.sections && report.sections.length > 0) {
+    sections.push({
+      heading: t.sections,
+      lines: report.sections.map((row) =>
+        [
+          clock(row.atMs),
+          ...(row.name ? [row.name] : []),
+          km(row.km),
+          formatTemplate(t.sectionAverage, { speed: row.avgKmh, unit: m.units.kmSlashH }),
+          ...(row.limit != null
+            ? [formatTemplate(t.sectionLimit, { speed: row.limit, unit: m.units.kmSlashH })]
+            : []),
+        ].join(" · ")
+      ),
+    });
+  }
   if (report.countries && report.countries.length > 0) {
     sections.push({
       heading: t.countries,

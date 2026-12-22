@@ -596,7 +596,12 @@
     "reportHere": "Trimite un semnal din acest loc",
     "speedLimit": "Limită de viteză: {speed} {unit}",
     "speedNow": "Viteză: {speed} {unit}",
-    "speedUnknown": "Viteza nu este cunoscută încă"
+    "speedUnknown": "Viteza nu este cunoscută încă",
+    "sectionAhead": "Control al vitezei medii",
+    "sectionIn": "peste {distance}",
+    "sectionLeft": "încă {distance}",
+    "sectionNow": "Media ta în acest sector",
+    "sectionResult": "Sector încheiat: viteza medie"
   },
   "ai": {
     "disclaimer": "Text generat de AI din datele planului. Poate conține greșeli — verifică lucrurile importante.",
@@ -1465,6 +1470,9 @@
     "title": "Călătoriile mele",
     "total": "Timp total",
     "unfinished": "Încheiată înainte de destinație",
-    "unknownPlace": "Oprire"
+    "unknownPlace": "Oprire",
+    "sectionAverage": "în medie {speed} {unit}",
+    "sectionLimit": "limită {speed} {unit}",
+    "sections": "Controale ale vitezei medii"
   }
 }

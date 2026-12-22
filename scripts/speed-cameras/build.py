@@ -4,7 +4,8 @@ Builds lib/data/speed-cameras.json: every fixed speed camera (OpenStreetMap
 highway=speed_camera) in the countries the app covers, and, from the same
 downloads, lib/data/weigh-stations.json: lorry weigh stations
 (amenity=weighbridge, highway=weigh_station and the rarer amenity=weigh_station
-/ weight_station), without private ones, for truck mode.
+/ weight_station), without private ones, for truck mode, and
+lib/data/speed-sections.json: average-speed control (see sections.py).
 
 Needs `osmium` (osmium-tool) and internet access to download.geofabrik.de.
 Data: (c) OpenStreetMap contributors, ODbL. France and Switzerland are left out
@@ -19,6 +20,8 @@ import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
+
+from sections import SECTION_COUNTRIES, sections_in, write as write_sections
 
 # country code -> Geofabrik path under https://download.geofabrik.de/
 COUNTRIES = {
@@ -167,6 +170,7 @@ def main() -> None:
     built = []
     weigh_seen = set()
     weigh = []
+    sections = []
     for code, path in COUNTRIES.items():
         pbf = os.path.join(work, f"{code}.osm.pbf")
         print(f"{code}: downloading {path}", flush=True)
@@ -178,6 +182,8 @@ def main() -> None:
                 continue
             weigh_seen.add(key)
             weigh.append(station)
+        if code in SECTION_COUNTRIES:
+            sections += sections_in(pbf, work, code)
         os.remove(pbf)
         added = 0
         for point in found:
@@ -215,6 +221,7 @@ def main() -> None:
         )
         out.write("\n")
     print(f"wrote {len(weigh)} weigh stations to {os.path.normpath(WEIGH_OUT)}")
+    write_sections(sections)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 import { haversineKm } from "@/lib/geo/haversine";
 import type { StopKind, TripPlannerResult } from "@/lib/planner/types";
+import type { SectionResult } from "@/lib/trip/section-control";
 
 /**
  * What really happened on a trip, added up from the positions while trip mode
@@ -85,6 +86,8 @@ export interface TripRecording {
   reroutes: number;
   stops: RecordedStop[];
   borders: RecordedBorder[];
+  /** Average speeds between control cameras; missing in older recordings. */
+  sections?: SectionResult[];
   /** Points every few kilometres, only to tell the countries apart. */
   samples: Array<[lng: number, lat: number, km: number]>;
   sampleKm: number;
@@ -144,6 +147,7 @@ export function startRecording(plan: TripPlannerResult, startedAtMs: number): Tr
     reroutes: 0,
     stops: [],
     borders: [],
+    sections: [],
     samples: [],
     sampleKm: SAMPLE_KM,
     last: null,
@@ -176,6 +180,10 @@ export class TripRecorder {
     if (border.startedAt < this.data.startedAtMs) return;
     if (this.data.borders.some((row) => row.startedAt === border.startedAt)) return;
     this.data.borders.push(border);
+  }
+
+  section(result: SectionResult): void {
+    (this.data.sections ??= []).push(result);
   }
 
   observe(fix: RecorderFix): void {

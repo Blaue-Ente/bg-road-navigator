@@ -53,11 +53,13 @@ import { placeManeuvers } from "@/lib/trip/next-turn";
 import { etaAtKm } from "@/lib/trip/pace";
 import { OFF_ROUTE_KM, tripProgress } from "@/lib/trip/progress";
 import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
+import { TripSection } from "@/components/trip/TripSection";
 import { TripReportButton } from "@/components/trip/TripReportButton";
 import { TripSpeed } from "@/components/trip/TripSpeed";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
+import { useSectionControl } from "@/components/trip/useSectionControl";
 import { useTripRecorder } from "@/components/trip/useTripRecorder";
 import { useTripVoice } from "@/components/trip/useTripVoice";
 import { useSettingsStore } from "@/lib/stores/settings.store";
@@ -309,6 +311,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   // Before the arrival is worked out, so the last position is in the report.
   useTripRecorder({ plan, progress, position, locale });
+  const sectionNext = useSectionControl({ plan, progress, position });
 
   useEffect(() => {
     if (!position || parked) return;
@@ -648,6 +651,12 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   return (
     <div className={frameClass}>
+    <div className="flex flex-col gap-2">
+    <TripSection
+      ahead={sectionNext}
+      aheadKm={sectionNext ? sectionNext.fromKm - progress.alongKm : 0}
+      truck={plan.truck != null}
+    />
     <div className="flex items-center justify-between gap-2 md:flex-col-reverse md:items-start">
       <TripSpeed
         plan={plan}
@@ -656,6 +665,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         position={position}
       />
       <TripReportButton position={position} />
+    </div>
     </div>
     <section
       aria-label={m.trip.title}

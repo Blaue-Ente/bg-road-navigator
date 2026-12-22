@@ -593,7 +593,12 @@
     "reportHere": "Buradan bildirim gönder",
     "speedLimit": "Hız sınırı: {speed} {unit}",
     "speedNow": "Hız: {speed} {unit}",
-    "speedUnknown": "Hız henüz bilinmiyor"
+    "speedUnknown": "Hız henüz bilinmiyor",
+    "sectionAhead": "Ortalama hız kontrolü",
+    "sectionIn": "{distance} sonra",
+    "sectionLeft": "{distance} kaldı",
+    "sectionNow": "Bu bölümde ortalamanız",
+    "sectionResult": "Bölüm bitti: ortalama hız"
   },
   "ai": {
     "disclaimer": "Planın verilerinden YZ tarafından üretilen metin. Hata içerebilir — önemli noktaları kontrol edin.",
@@ -1462,6 +1467,9 @@
     "title": "Yolculuklarım",
     "total": "Toplam süre",
     "unfinished": "Varış noktasından önce bitti",
-    "unknownPlace": "Mola"
+    "unknownPlace": "Mola",
+    "sectionAverage": "ortalama {speed} {unit}",
+    "sectionLimit": "sınır {speed} {unit}",
+    "sections": "Ortalama hız kontrolleri"
   }
 }
