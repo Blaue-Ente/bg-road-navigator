@@ -10,7 +10,6 @@ import { escapeHtml } from "@/lib/geo/escape-html";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { useMapStore } from "@/lib/stores/map.store";
 import { poiIconSvg } from "@/lib/map/poi-icons";
-import { providerCredit } from "@/lib/traffic/credit";
 import { TRAFFIC_KIND_STYLE, trafficPinSize } from "@/lib/map/traffic-kinds";
 
 export interface TrafficLayerProps {
@@ -54,20 +53,13 @@ export function TrafficLayer({ map, incidents = [] }: TrafficLayerProps) {
           ? `<p>${escapeHtml(incident.title)}</p>`
           : "";
 
-      const provider = providerCredit(incident.id);
-      const credit = provider
-        ? `<p style="margin-top:4px;font-size:11px;opacity:.75">${escapeHtml(
-            formatTemplate(m.map.dataSource, { source: provider })
-          )}</p>`
-        : "";
-
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([incident.coords.lng, incident.coords.lat])
         .setPopup(
           new maplibregl.Popup({ offset: size / 2 + 6 }).setHTML(`
           <div class="p-2 text-sm">
             <strong style="color:${style.color}">${escapeHtml(label)}</strong>
-            ${title}${delay}${credit}
+            ${title}${delay}
           </div>
         `)
         )

@@ -20,7 +20,6 @@ import { HotspotLayer } from "@/components/map/HotspotLayer";
 import { MapLegend } from "@/components/map/MapLegend";
 import { MapOverlayColumn } from "@/components/map/MapOverlayColumn";
 import { HomeMapChips } from "@/components/map/HomeMapChips";
-import { HotspotAttributionButton } from "@/components/map/HotspotAttributionButton";
 import { MapAttributionButton } from "@/components/map/MapAttributionButton";
 import { RouteBottomSheet } from "@/components/map/RouteBottomSheet";
 import { TripDashboard } from "@/components/trip/TripDashboard";
@@ -229,8 +228,7 @@ export function MapExperience() {
           }`}
         >
           {overlaysHidden ? null : <MapLegend />}
-          <HotspotAttributionButton map={mapInstance} />
-          <MapAttributionButton />
+          <MapAttributionButton map={mapInstance} />
         </div>
       </MapOverlayColumn>
       <RouteLayer
