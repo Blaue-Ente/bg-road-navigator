@@ -39,6 +39,8 @@ export interface TripReport {
   plannedStopsUsed: number;
   missedStops: string[];
   borders: Array<{ id: string; minutes: number; reliable: boolean }>;
+  /** Average-speed controls driven through; missing in older reports. */
+  sections?: Array<{ name: string | null; limit: number | null; km: number; avgKmh: number; atMs: number }>;
   reroutes: number;
   /** From the kilometres and the car's consumption, never a measurement. */
   energy: { amount: number; unit: "l" | "kWh" };
@@ -116,6 +118,13 @@ export function buildReport(
       ? data.planned.stops.filter((stop) => !used.has(stop.id)).map((stop) => stop.name)
       : [],
     borders: data.borders.map(({ id, minutes, reliable }) => ({ id, minutes, reliable })),
+    sections: (data.sections ?? []).map(({ name, limit, km, avgKmh, endedAtMs }) => ({
+      name,
+      limit,
+      km,
+      avgKmh,
+      atMs: endedAtMs,
+    })),
     reroutes: data.reroutes,
     energy: {
       amount: round1((data.km * data.planned.per100) / 100),

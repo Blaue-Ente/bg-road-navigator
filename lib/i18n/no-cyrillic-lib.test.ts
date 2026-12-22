@@ -13,6 +13,7 @@ const ALLOWLIST: Record<string, string> = {
   "lib/i18n/locales": "Canonical BG/EN/TR/RO message catalogs (source of truth).",
   "lib/constants/european-cities.ts":
     "City search/display names including Cyrillic exonyms for Bulgarian queries.",
+  "lib/trip/speed-sections.ts": "Transliteration table for Bulgarian place names, not UI text",
   "lib/geo/street-match.ts":
     "Bulgarian street-token matching for geocoding.",
   "lib/api-clients/photon.ts":

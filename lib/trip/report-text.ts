@@ -7,6 +7,7 @@ import type { MessageCatalog } from "@/lib/i18n/locales/bg";
 import { unitsFrom } from "@/lib/i18n/units";
 import { formatClockDuration } from "@/lib/planner/itinerary";
 import type { TripReport } from "@/lib/trip/report";
+import { sectionName } from "@/lib/trip/speed-sections";
 
 export interface ReportText {
   /** The numbers on top. */
@@ -106,6 +107,22 @@ export function reportText(report: TripReport, m: MessageCatalog, locale: Locale
           : border.id;
         return `${name}: ${border.reliable ? "" : "≈ "}${time(border.minutes)}`;
       }),
+    });
+  }
+  if (report.sections && report.sections.length > 0) {
+    sections.push({
+      heading: t.sections,
+      lines: report.sections.map((row) =>
+        [
+          clock(row.atMs),
+          ...(row.name ? [sectionName(row.name, locale)] : []),
+          km(row.km),
+          formatTemplate(t.sectionAverage, { speed: row.avgKmh, unit: m.units.kmSlashH }),
+          ...(row.limit != null
+            ? [formatTemplate(t.sectionLimit, { speed: row.limit, unit: m.units.kmSlashH })]
+            : []),
+        ].join(" · ")
+      ),
     });
   }
   if (report.countries && report.countries.length > 0) {

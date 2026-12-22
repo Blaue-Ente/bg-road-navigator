@@ -3,6 +3,7 @@ import type { DangerNow } from "@/lib/hotspots/danger-zones";
 import { ArrivalWatch, type Arrival } from "@/lib/trip/arrival";
 import type { TripRecorder } from "@/lib/trip/recorder";
 import { dropRecording, saveReport } from "@/lib/trip/save-report";
+import { SectionMeter, type SectionNow, type SectionResult } from "@/lib/trip/section-control";
 import { VoiceGuide } from "@/lib/voice/guide";
 
 interface TripSessionState {
@@ -23,6 +24,13 @@ interface TripSessionState {
    */
   arrivalWatch: ArrivalWatch;
   voiceGuide: VoiceGuide;
+  sectionMeter: SectionMeter;
+  /** The average-speed control the driver is in, and the one just finished. */
+  section: SectionNow | null;
+  sectionResult: SectionResult | null;
+  /** The limit the driver has been over for some seconds. */
+  overLimit: number | null;
+  setOverLimit: (limit: number | null) => void;
   /** Adds up the trip for its report; null until the first position. */
   recorder: TripRecorder | null;
   setRecorder: (recorder: TripRecorder) => void;
@@ -35,6 +43,8 @@ interface TripSessionState {
   setTold: (told: Record<string, number>) => void;
   setDanger: (danger: DangerNow | null) => void;
   closeNotice: (id: string) => void;
+  setSection: (now: SectionNow | null, done: SectionResult | null) => void;
+  clearSectionResult: () => void;
 }
 
 export const useTripSessionStore = create<TripSessionState>((set, get) => ({
@@ -47,6 +57,13 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
   arrival: null,
   arrivalWatch: new ArrivalWatch(),
   voiceGuide: new VoiceGuide(),
+  sectionMeter: new SectionMeter(),
+  section: null,
+  sectionResult: null,
+  overLimit: null,
+  setOverLimit: (overLimit) => {
+    if (get().overLimit !== overLimit) set({ overLimit });
+  },
   recorder: null,
   setRecorder: (recorder) => set({ recorder }),
   start: () =>
@@ -60,6 +77,10 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       arrival: null,
       arrivalWatch: new ArrivalWatch(),
       voiceGuide: new VoiceGuide(),
+      sectionMeter: new SectionMeter(),
+      section: null,
+      sectionResult: null,
+      overLimit: null,
       recorder: null,
     }),
   stop: () => {
@@ -68,7 +89,7 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       saveReport(recorder.data, arrival?.atMs ?? recorder.data.lastFixMs, arrival != null);
       dropRecording();
     }
-    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null });
+    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null, section: null, sectionResult: null, overLimit: null });
   },
   setArrival: (kind, atMs) => {
     if ((get().arrival?.kind ?? null) === kind) return;
@@ -83,6 +104,12 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
     if (now?.zone === danger?.zone && now?.inside === danger?.inside) return;
     set({ danger });
   },
+  setSection: (section, done) => {
+    if (done) get().recorder?.section(done);
+    if (!done && !section && !get().section) return;
+    set(done ? { section, sectionResult: done } : { section });
+  },
+  clearSectionResult: () => set({ sectionResult: null }),
   closeNotice: (id) =>
     set((state) =>
       state.closedNotices.includes(id)

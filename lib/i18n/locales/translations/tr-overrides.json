@@ -463,11 +463,12 @@
     "zoomForStations": "Akaryakıt istasyonlarını ve şarj noktalarını görmek için yakınlaştırın.",
     "camerasUnavailable": "Kameralar yüklenemedi. Biraz sonra tekrar deneyin.",
     "speedCamera": "Hız kamerası",
-    "speedCameraLegal": "Yalnızca haritada noktalar, sessiz. Almanya ve Avusturya'da sürüş sırasında kamera uyarıları yasaktır; Fransa ve İsviçre'de kamera göstermiyoruz.",
+    "speedCameraLegal": "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı, Avusturya ve Çekya'da ise yalnızca bir bildirim gösteririz. Almanya, İtalya, Yunanistan ve Türkiye'de bu kapalıdır. Fransa, İsviçre ve Kuzey Makedonya'da kamera da göstermiyoruz.",
     "speedCameraLimit": "Hız kamerası · {limit} km/s",
     "speedCameraNote": "Veri: OpenStreetMap. Yalnızca bilgi içindir, uyarı yoktur.",
     "zoomForCameras": "Hız kameralarını görmek için yakınlaştırın.",
-    "navigateTo": "Buraya git:"
+    "navigateTo": "Buraya git:",
+    "sectionNote": "Veri: OpenStreetMap ve yayımlanan bölüm listesi"
   },
   "favorites": {
     "cancel": "İptal",
@@ -593,7 +594,17 @@
     "reportHere": "Buradan bildirim gönder",
     "speedLimit": "Hız sınırı: {speed} {unit}",
     "speedNow": "Hız: {speed} {unit}",
-    "speedUnknown": "Hız henüz bilinmiyor"
+    "speedUnknown": "Hız henüz bilinmiyor",
+    "sectionAhead": "Ortalama hız kontrolü",
+    "sectionIn": "{distance} sonra",
+    "sectionLeft": "{distance} kaldı",
+    "sectionNow": "Bu bölümde ortalamanız",
+    "sectionResult": "Bölüm bitti: ortalama hız",
+    "keepLimit": "Sınıra uyun.",
+    "overLimit": "Hız sınırının üzerindesiniz. Yavaşlayın.",
+    "overLimitSetting": "Sınır aşılınca ses",
+    "overLimitSettingHint": "Birkaç saniye sınırın üzerinde kalırsanız kısa bir ses. Sınırın bilindiği yerlerde yazı ses olmadan da görünür.",
+    "sectionNotice": "Ortalama hız kontrolü bölümü"
   },
   "ai": {
     "disclaimer": "Planın verilerinden YZ tarafından üretilen metin. Hata içerebilir — önemli noktaları kontrol edin.",
@@ -1462,6 +1473,9 @@
     "title": "Yolculuklarım",
     "total": "Toplam süre",
     "unfinished": "Varış noktasından önce bitti",
-    "unknownPlace": "Mola"
+    "unknownPlace": "Mola",
+    "sectionAverage": "ortalama {speed} {unit}",
+    "sectionLimit": "sınır {speed} {unit}",
+    "sections": "Ortalama hız kontrolleri"
   }
 }

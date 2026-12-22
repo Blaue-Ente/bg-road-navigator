@@ -55,9 +55,9 @@ const AHEAD_SHARE = 0.45;
 function cameraPadding(view: TripView): maplibregl.PaddingOptions {
   const panel = document.querySelector<HTMLElement>("[data-trip-dashboard]");
   const desktop = window.matchMedia("(min-width: 768px)").matches;
-  const covered = panel
-    ? Math.max(0, window.innerHeight - panel.getBoundingClientRect().top)
-    : 300;
+  // The average-speed card stands above the panel while it is shown.
+  const top0 = (document.querySelector<HTMLElement>("[data-trip-section]") ?? panel)?.getBoundingClientRect().top;
+  const covered = top0 != null ? Math.max(0, window.innerHeight - top0) : 300;
   const bottom = desktop ? 40 : covered + 24;
   // Looking ahead, most of the free map shows the road in front of the car.
   const free = Math.max(0, window.innerHeight - 90 - bottom);

@@ -1,7 +1,7 @@
 import type { LegalDoc, LegalLanguage } from "@/lib/legal/types";
 
 /** Change together with the text below. */
-export const TERMS_UPDATED = "2026-12-15";
+export const TERMS_UPDATED = "2026-12-22";
 
 export const TERMS: Record<LegalLanguage, LegalDoc> = {
   bg: {
@@ -43,7 +43,7 @@ export const TERMS: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Не пишете в приложението и не го настройвайте, докато шофирате. Оставете това на спътник или спрете на безопасно място.",
-              "Камерите за скорост са само точки на картата, без предупреждения. В някои държави уредите за предупреждение за камери са забранени (например Германия, Австрия, Франция, Швейцария). Спазвайте местните правила.",
+              "Камерите за скорост са само точки на картата, без предупреждения. В участъците с контрол на средна скорост показваме средната ви скорост по GPS: тя е приблизителна и не е доказателство, а списъкът на участъците може да е непълен или остарял. В някои държави уредите за предупреждение за камери са забранени (например Германия, Франция, Швейцария). Спазвайте местните правила.",
             ],
           },
         ],
@@ -150,7 +150,7 @@ export const TERMS: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Do not type in or set up the app while driving. Leave it to a passenger or stop somewhere safe.",
-              "Speed cameras are only points on the map, with no warnings. Some countries ban camera warning devices (for example Germany, Austria, France and Switzerland). Follow the local rules.",
+              "Speed cameras are only points on the map, with no warnings. In average speed control sections we show your average speed from GPS: it is approximate and no evidence, and the list of sections may be incomplete or out of date. Some countries ban camera warning devices (for example Germany, France and Switzerland). Follow the local rules.",
             ],
           },
         ],

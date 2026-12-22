@@ -7,7 +7,10 @@ import { useSpeedLimit } from "@/components/trip/useSpeedLimit";
 import { haversineKm } from "@/lib/geo/haversine";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import type { TripPlannerResult } from "@/lib/planner/types";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
+import { OverLimitWatch } from "@/lib/trip/over-limit";
+import { beep } from "@/lib/voice/beep";
 import {
   isOverLimit,
   shownLimit,
@@ -52,6 +55,15 @@ export function TripSpeed({
       ? null
       : speedKmh(position, fixes.now === position ? fixes.before : fixes.now, haversineKm);
   const over = isOverLimit(speed, limit);
+  const speedSound = useSettingsStore((state) => state.speedSound);
+  const setOverLimit = useTripSessionStore((state) => state.setOverLimit);
+  const [watch] = useState(() => new OverLimitWatch());
+  useEffect(() => {
+    const seen = watch.observe({ speed, limit, atMs: at ?? 0 });
+    setOverLimit(seen.over ? limit : null);
+    if (seen.sound && speedSound) beep();
+  }, [watch, speed, limit, at, speedSound, setOverLimit]);
+  useEffect(() => () => setOverLimit(null), [setOverLimit]);
   const inDanger = danger?.inside === true;
 
   return (
