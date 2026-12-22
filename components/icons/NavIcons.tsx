@@ -29,6 +29,14 @@ function SvgIcon({
   );
 }
 
+export function TripReportIcon({ className, size = 24 }: IconProps) {
+  return (
+    <SvgIcon className={className} size={size}>
+      <path d="M5 21V4m0 0h13l-3 4.5L18 13H5" strokeLinecap="round" strokeLinejoin="round" />
+    </SvgIcon>
+  );
+}
+
 export function MapIcon({ className, size = 24 }: IconProps) {
   return (
     <SvgIcon className={className} size={size}>

@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { ArrivalWatch, type Arrival } from "@/lib/trip/arrival";
+import type { TripRecorder } from "@/lib/trip/recorder";
+import { dropRecording, saveReport } from "@/lib/trip/save-report";
 import { VoiceGuide } from "@/lib/voice/guide";
 
 interface TripSessionState {
@@ -15,7 +17,11 @@ interface TripSessionState {
    */
   arrivalWatch: ArrivalWatch;
   voiceGuide: VoiceGuide;
+  /** Adds up the trip for its report; null until the first position. */
+  recorder: TripRecorder | null;
+  setRecorder: (recorder: TripRecorder) => void;
   start: () => void;
+  /** Ends the trip and saves its report, when anything was driven. */
   stop: () => void;
   setArrival: (kind: Arrival | null, atMs: number) => void;
   dismiss: () => void;
@@ -30,6 +36,8 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
   arrival: null,
   arrivalWatch: new ArrivalWatch(),
   voiceGuide: new VoiceGuide(),
+  recorder: null,
+  setRecorder: (recorder) => set({ recorder }),
   start: () =>
     set({
       active: true,
@@ -39,8 +47,16 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       arrival: null,
       arrivalWatch: new ArrivalWatch(),
       voiceGuide: new VoiceGuide(),
+      recorder: null,
     }),
-  stop: () => set({ active: false, seen: [], banner: null, arrival: null }),
+  stop: () => {
+    const { recorder, arrival } = get();
+    if (recorder) {
+      saveReport(recorder.data, arrival?.atMs ?? recorder.data.lastFixMs, arrival != null);
+      dropRecording();
+    }
+    set({ active: false, seen: [], banner: null, arrival: null, recorder: null });
+  },
   setArrival: (kind, atMs) => {
     if ((get().arrival?.kind ?? null) === kind) return;
     set({ arrival: kind ? { kind, atMs } : null });

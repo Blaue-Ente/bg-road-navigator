@@ -14,6 +14,7 @@ import {
   RouteIcon,
   SettingsIcon,
   TipsIcon,
+  TripReportIcon,
   UserIcon,
   VignetteIcon,
   WeatherNavIcon,
@@ -49,6 +50,7 @@ export function Sidebar() {
     { href: "/weather", label: m.nav.weather, Icon: WeatherNavIcon },
     { href: "/hotels", label: m.nav.hotels, Icon: RestIcon },
     { href: "/tips", label: m.nav.tips, Icon: TipsIcon },
+    { href: "/trips", label: m.tripReport.title, Icon: TripReportIcon },
     { href: "/profile", label: m.nav.profilePage, Icon: UserIcon },
     { href: "/settings", label: m.nav.settings, Icon: SettingsIcon },
   ] as const;

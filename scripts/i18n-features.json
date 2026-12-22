@@ -2754,10 +2754,10 @@
   "Confidențialitate și istoric"
  ],
  "settings.noTrail": [
-  "Не пазим следа от движението ви. Позицията се ползва само на устройството, докато пътувате.",
-  "We do not keep a trail of your movements. Your position is used only on your device while you travel.",
-  "Hareketlerinizin izini tutmuyoruz. Konumunuz yalnızca yolculuk sırasında cihazınızda kullanılır.",
-  "Nu păstrăm urma deplasărilor dvs. Poziția este folosită doar pe dispozitiv cât călătoriți."
+  "Не пазим следа от движението ви. Позицията се ползва само на устройството, докато пътувате; там остава и отчетът за пътуването.",
+  "We do not keep a trail of your movements. Your position is used only on your device while you travel; the trip report stays there too.",
+  "Hareketlerinizin izini tutmuyoruz. Konumunuz yalnızca yolculuk sırasında cihazınızda kullanılır; yolculuk raporu da orada kalır.",
+  "Nu păstrăm urma deplasărilor dvs. Poziția este folosită doar pe dispozitiv cât călătoriți; tot acolo rămâne și raportul călătoriei."
  ],
  "settings.historyRecording": [
   "Записвай историята на маршрутите",
@@ -5716,5 +5716,263 @@
   "Still driving",
   "Hâlâ yoldayım",
   "Încă sunt pe drum"
+ ],
+ "tripReport.title": [
+  "Моите пътувания",
+  "My trips",
+  "Yolculuklarım",
+  "Călătoriile mele"
+ ],
+ "tripReport.subtitle": [
+  "Отчет за всяко пътуване с режим „Пътуване“. Пази се само на това устройство.",
+  "A report of every trip driven in trip mode. Kept on this device only.",
+  "Yolculuk moduyla yapılan her yolculuğun raporu. Yalnızca bu cihazda saklanır.",
+  "Un raport pentru fiecare călătorie în modul „Călătorie”. Se păstrează doar pe acest dispozitiv."
+ ],
+ "tripReport.empty": [
+  "Още няма отчети. Пуснете режим „Пътуване“ от плана и отчетът ще се създаде сам, когато пристигнете.",
+  "No reports yet. Start trip mode from your plan and the report is made when you arrive.",
+  "Henüz rapor yok. Planınızdan yolculuk modunu başlatın; vardığınızda rapor kendiliğinden oluşur.",
+  "Încă nu există rapoarte. Porniți modul „Călătorie” din plan, iar raportul se creează la sosire."
+ ],
+ "tripReport.unfinished": [
+  "Приключено преди крайната точка",
+  "Ended before the destination",
+  "Varış noktasından önce bitti",
+  "Încheiată înainte de destinație"
+ ],
+ "tripReport.distance": [
+  "Разстояние",
+  "Distance",
+  "Mesafe",
+  "Distanță"
+ ],
+ "tripReport.total": [
+  "Общо време",
+  "Total time",
+  "Toplam süre",
+  "Timp total"
+ ],
+ "tripReport.driving": [
+  "Каране",
+  "Driving",
+  "Sürüş",
+  "Condus"
+ ],
+ "tripReport.standing": [
+  "Престой",
+  "Standing",
+  "Bekleme",
+  "Staționare"
+ ],
+ "tripReport.started": [
+  "Тръгване",
+  "Departure",
+  "Kalkış",
+  "Plecare"
+ ],
+ "tripReport.arrived": [
+  "Пристигане",
+  "Arrival",
+  "Varış",
+  "Sosire"
+ ],
+ "tripReport.ended": [
+  "Край",
+  "End",
+  "Bitiş",
+  "Sfârșit"
+ ],
+ "tripReport.average": [
+  "Средна скорост в движение",
+  "Average speed while moving",
+  "Hareket hâlinde ortalama hız",
+  "Viteza medie în mers"
+ ],
+ "tripReport.fuel": [
+  "Гориво (изчислено)",
+  "Fuel (calculated)",
+  "Yakıt (hesaplanan)",
+  "Combustibil (calculat)"
+ ],
+ "tripReport.charge": [
+  "Ток (изчислен)",
+  "Electricity (calculated)",
+  "Elektrik (hesaplanan)",
+  "Electricitate (calculată)"
+ ],
+ "tripReport.planHeading": [
+  "Спрямо плана",
+  "Against the plan",
+  "Plana göre",
+  "Față de plan"
+ ],
+ "tripReport.planLine": [
+  "{label}: план {planned}, {difference}",
+  "{label}: planned {planned}, {difference}",
+  "{label}: plan {planned}, {difference}",
+  "{label}: plan {planned}, {difference}"
+ ],
+ "tripReport.more": [
+  "{value} повече",
+  "{value} more",
+  "{value} fazla",
+  "cu {value} mai mult"
+ ],
+ "tripReport.less": [
+  "{value} по-малко",
+  "{value} less",
+  "{value} az",
+  "cu {value} mai puțin"
+ ],
+ "tripReport.asPlanned": [
+  "както в плана",
+  "as planned",
+  "planlandığı gibi",
+  "conform planului"
+ ],
+ "tripReport.stops": [
+  "Спирки",
+  "Stops",
+  "Molalar",
+  "Opriri"
+ ],
+ "tripReport.noStops": [
+  "Без спирка над 5 минути.",
+  "No stop longer than 5 minutes.",
+  "5 dakikadan uzun mola yok.",
+  "Nicio oprire mai lungă de 5 minute."
+ ],
+ "tripReport.stopLine": [
+  "{time} · {place} · {duration} (на {km})",
+  "{time} · {place} · {duration} (at {km})",
+  "{time} · {place} · {duration} ({km})",
+  "{time} · {place} · {duration} (la {km})"
+ ],
+ "tripReport.unknownPlace": [
+  "Спирка",
+  "Stop",
+  "Mola",
+  "Oprire"
+ ],
+ "tripReport.queue": [
+  "Опашка или задръстване",
+  "Queue or traffic jam",
+  "Kuyruk veya trafik sıkışıklığı",
+  "Coadă sau ambuteiaj"
+ ],
+ "tripReport.plannedStops": [
+  "Използвани планирани спирки: {used} от {total}",
+  "Planned stops used: {used} of {total}",
+  "Kullanılan planlı molalar: {used} / {total}",
+  "Opriri planificate folosite: {used} din {total}"
+ ],
+ "tripReport.missed": [
+  "Без спиране: {names}",
+  "Not stopped at: {names}",
+  "Durulmayan: {names}",
+  "Fără oprire la: {names}"
+ ],
+ "tripReport.borders": [
+  "Чакане на границата",
+  "Wait at the border",
+  "Sınırda bekleme",
+  "Așteptare la frontieră"
+ ],
+ "tripReport.countries": [
+  "Километри по държави",
+  "Kilometres by country",
+  "Ülkelere göre kilometre",
+  "Kilometri pe țări"
+ ],
+ "tripReport.other": [
+  "Още",
+  "Also",
+  "Diğer",
+  "Altele"
+ ],
+ "tripReport.reroutes": [
+  "Нови маршрути по време на пътуването: {count}",
+  "New routes during the trip: {count}",
+  "Yolculuk sırasında yeni rota sayısı: {count}",
+  "Trasee noi pe parcurs: {count}"
+ ],
+ "tripReport.cost": [
+  "Очаквани разходи по плана: около {eur} €",
+  "Costs expected in the plan: about {eur} €",
+  "Plandaki tahmini masraf: yaklaşık {eur} €",
+  "Costuri estimate în plan: circa {eur} €"
+ ],
+ "tripReport.gap": [
+  "За {duration} нямаше позиция (затворена страница или изгасен екран). Тези {km} са допълнени по планирания път.",
+  "There was no position for {duration} (page closed or screen off). Those {km} were filled in from the planned road.",
+  "{duration} boyunca konum yoktu (sayfa kapalı veya ekran kapalı). Bu {km} planlanan yoldan tamamlandı.",
+  "Timp de {duration} nu a existat poziție (pagină închisă sau ecran stins). Acești {km} au fost completați după traseul planificat."
+ ],
+ "tripReport.guide": [
+  "Числата са от позицията на телефона и може леко да се различават от километража. Горивото е изчислено от разхода на колата, не е измерено.",
+  "The numbers come from the phone's position and may differ a little from the odometer. Fuel is calculated from the car's consumption, not measured.",
+  "Sayılar telefonun konumundan gelir ve kilometre sayacından biraz farklı olabilir. Yakıt ölçülmez, aracın tüketiminden hesaplanır.",
+  "Cifrele provin din poziția telefonului și pot diferi puțin de kilometraj. Combustibilul este calculat din consumul mașinii, nu măsurat."
+ ],
+ "tripReport.summary": [
+  "{km} · каране {driving} · престой {standing}",
+  "{km} · driving {driving} · standing {standing}",
+  "{km} · sürüş {driving} · bekleme {standing}",
+  "{km} · condus {driving} · staționare {standing}"
+ ],
+ "tripReport.endAndOpen": [
+  "Приключи и виж отчета",
+  "End and see the report",
+  "Bitir ve raporu gör",
+  "Încheie și vezi raportul"
+ ],
+ "tripReport.pdf": [
+  "Запази PDF",
+  "Save PDF",
+  "PDF kaydet",
+  "Salvează PDF"
+ ],
+ "tripReport.pdfTitle": [
+  "Отчет за пътуването",
+  "Trip report",
+  "Yolculuk raporu",
+  "Raport de călătorie"
+ ],
+ "tripReport.pdfFailed": [
+  "PDF файлът не се получи. Опитайте пак.",
+  "The PDF could not be made. Try again.",
+  "PDF oluşturulamadı. Tekrar deneyin.",
+  "PDF-ul nu a putut fi creat. Încercați din nou."
+ ],
+ "tripReport.delete": [
+  "Изтрий",
+  "Delete",
+  "Sil",
+  "Șterge"
+ ],
+ "tripReport.deleteConfirm": [
+  "Да изтрия ли този отчет?",
+  "Delete this report?",
+  "Bu rapor silinsin mi?",
+  "Ștergeți acest raport?"
+ ],
+ "tripReport.setting": [
+  "Създавай отчет след пътуване",
+  "Make a report after each trip",
+  "Yolculuktan sonra rapor oluştur",
+  "Creează un raport după călătorie"
+ ],
+ "tripReport.settingHint": [
+  "Часове, километри и спирки, само на това устройство. Намирате ги в менюто, „Моите пътувания“.",
+  "Times, kilometres and stops, on this device only. Find them in the menu under My trips.",
+  "Saatler, kilometreler ve molalar, yalnızca bu cihazda. Menüde „Yolculuklarım“ altında.",
+  "Ore, kilometri și opriri, doar pe acest dispozitiv. Le găsiți în meniu, la „Călătoriile mele”."
+ ],
+ "tripReport.keepHow": [
+  "Последните 30 отчета, само на това устройство, докато ги изтриете. Линията на пътя не се пази.",
+  "The last 30 reports, on this device only, until you delete them. The line you drove is not kept.",
+  "Son 30 rapor, siz silene kadar yalnızca bu cihazda. Gidilen yolun çizgisi saklanmaz.",
+  "Ultimele 30 de rapoarte, doar pe acest dispozitiv, până le ștergeți. Linia traseului nu se păstrează."
  ]
 }

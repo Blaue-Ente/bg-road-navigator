@@ -257,6 +257,8 @@ export function PrivacyCard() {
   const setHistoryRecording = useSettingsStore((state) => state.setHistoryRecording);
   const borderWatch = useSettingsStore((state) => state.borderWatch);
   const setBorderWatch = useSettingsStore((state) => state.setBorderWatch);
+  const tripReports = useSettingsStore((state) => state.tripReports);
+  const setTripReports = useSettingsStore((state) => state.setTripReports);
   const signedIn = useUserStore((state) => Boolean(state.session?.user));
   const queryClient = useQueryClient();
   const [message, setMessage] = useState<string | null>(null);
@@ -299,6 +301,12 @@ export function PrivacyCard() {
         label={m.settings.borderWatch}
         hint={m.settings.borderWatchHint}
       />
+      <Toggle
+        checked={tripReports}
+        onChange={setTripReports}
+        label={m.tripReport.setting}
+        hint={m.tripReport.settingHint}
+      />
       <div className="mt-4 flex flex-wrap gap-3">
         {signedIn && (
           <button type="button" className={buttonClass} onClick={() => void clearHistory()}>
@@ -322,6 +330,7 @@ export function RetentionCard() {
     [m.settings.keepSignals, m.settings.keepSignalsHow],
     [m.settings.keepBorder, m.settings.keepBorderHow],
     [m.settings.keepPush, m.settings.keepPushHow],
+    [m.tripReport.title, m.tripReport.keepHow],
     [m.settings.keepLocation, m.settings.keepLocationHow],
   ] as const;
   return (

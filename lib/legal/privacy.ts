@@ -42,9 +42,9 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Търсения и маршрути: адресите и точките, които въвеждате, и точки по маршрута отиват до нашия сървър и до услугите за маршрути, адреси, времето, гориво и хотели, за да получите отговор. Не ги свързваме с вас. Някои отговори пазим кратко в общ кеш по район, без данни за човека, който е питал.",
-              "Местоположение: само ако го разрешите в браузъра. Ползваме го на устройството ви: за картата, режима „Пътуване“ и измерването на чакането на границата. Когато потърсите нещо „около мен“, координатите се пращат еднократно за този отговор. Не ги записваме.",
+              "Местоположение: само ако го разрешите в браузъра. Ползваме го на устройството ви: за картата, режима „Пътуване“ и измерването на чакането на границата. Когато потърсите нещо „около мен“, координатите се пращат еднократно за този отговор. За имената на до пет непланирани спирки в отчета за пътуването координатите им се пращат еднократно. Не ги записваме.",
               "Технически данни: при всяка заявка сървърът вижда IP адреса и вида на браузъра. Ползваме ги за защита от злоупотреби (брояч на заявките в паметта за няколко минути); те остават и в техническите журнали на хостинга за кратко.",
-              "Данни на устройството: тема, език, последният маршрут и план, закачените гранични пунктове и отметките в чек листа стоят в паметта на браузъра ви и в бисквитка за езика. Не се пращат на сървъра. Изтривате ги от „Настройки“ → „Изчисти данните на това устройство“.",
+              "Данни на устройството: тема, език, последният маршрут и план, закачените гранични пунктове и отметките в чек листа и отчетите за пътуванията (часове, километри, спирки; без линията на пътя) стоят в паметта на браузъра ви и в бисквитка за езика. Не се пращат на сървъра. Изтривате ги от „Настройки“ → „Изчисти данните на това устройство“.",
             ],
           },
         ],
@@ -215,9 +215,9 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
           {
             list: [
               "Searches and routes: the addresses and points you enter, and points along the route, go to our server and to the services for routing, addresses, weather, fuel and hotels so you get an answer. We do not link them to you. Some answers are kept briefly in a shared cache per area, with nothing about who asked.",
-              "Location: only if you allow it in the browser. It is used on your device: for the map, trip mode and measuring the wait at a border. When you search for something near you, the coordinates are sent once for that answer. We do not store them.",
+              "Location: only if you allow it in the browser. It is used on your device: for the map, trip mode and measuring the wait at a border. When you search for something near you, the coordinates are sent once for that answer. To name up to five unplanned stops in a trip report, their coordinates are sent once. We do not store them.",
               "Technical data: with every request the server sees your IP address and browser type. We use them against abuse (a request counter kept in memory for a few minutes); they also stay in the hosting provider's technical logs for a short time.",
-              "Data on your device: theme, language, the last route and plan, pinned border crossings and checklist ticks stay in your browser's storage and in a language cookie. They are not sent to the server. You can clear them in Settings → Clear data on this device.",
+              "Data on your device: theme, language, the last route and plan, pinned border crossings, checklist ticks and trip reports (times, kilometres, stops; not the line you drove) stay in your browser's storage and in a language cookie. They are not sent to the server. You can clear them in Settings → Clear data on this device.",
             ],
           },
         ],

@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Bell,
   ChevronDown,
@@ -34,6 +35,7 @@ import { formatClockDuration } from "@/lib/planner/itinerary";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useMapStore } from "@/lib/stores/map.store";
 import { useRouteStore } from "@/lib/stores/route.store";
+import { useTripReportsStore } from "@/lib/stores/trip-reports.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import {
   enablePush,
@@ -53,6 +55,7 @@ import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
+import { useTripRecorder } from "@/components/trip/useTripRecorder";
 import { useTripVoice } from "@/components/trip/useTripVoice";
 import { useSettingsStore } from "@/lib/stores/settings.store";
 import { voicePlayer } from "@/lib/voice/player";
@@ -170,6 +173,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const m = useMessages();
   const locale = useLocale();
   const units = unitsFrom(m);
+  const router = useRouter();
   const stopTrip = useTripSessionStore((state) => state.stop);
   const setPlanDetailOpen = useRouteStore((state) => state.setPlanDetailOpen);
   const position = useMapStore((state) => state.userLocation);
@@ -262,6 +266,9 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     locale,
     arrived: arrival != null,
   });
+
+  // Before the arrival is worked out, so the last position is in the report.
+  useTripRecorder({ plan, progress, position, locale });
 
   useEffect(() => {
     if (!position || parked) return;
@@ -552,10 +559,12 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       </div>
     ) : null;
 
+  const savedReports = useTripReportsStore((state) => state.reports);
   const panelClass =
     "pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]";
 
   if (arrival) {
+    const report = savedReports.find((row) => row.startMs === tripStartMs) ?? null;
     const minutes = tripStartMs ? (arrival.atMs - tripStartMs) / 60_000 : 0;
     return (
       <section aria-label={m.trip.title} data-trip-dashboard className={panelClass}>
@@ -563,7 +572,15 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           kind={arrival.kind}
           destination={destination.label}
           duration={minutes >= 1 ? formatClockDuration(minutes, units) : null}
-          onEnd={endTrip}
+          onEnd={() => {
+            const id = useTripSessionStore.getState().recorder?.data.id;
+            endTrip();
+            const reports = useTripReportsStore.getState();
+            if (!id || !reports.reports.some((report) => report.id === id)) return;
+            reports.setOpenId(id);
+            router.push("/trips");
+          }}
+          report={report}
           onContinue={() => {
             useTripSessionStore
               .getState()

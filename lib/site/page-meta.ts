@@ -26,6 +26,7 @@ export type PageKey =
   | "impressum"
   | "about"
   | "settings"
+  | "trips"
   | "profile"
   | "setup"
   | "admin"
@@ -105,6 +106,10 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   settings: {
     noindex: true,
     text: (m) => ({ title: m.settings.title, description: m.settings.subtitle }),
+  },
+  trips: {
+    noindex: true,
+    text: (m) => ({ title: m.tripReport.title, description: m.tripReport.subtitle }),
   },
   profile: {
     noindex: true,

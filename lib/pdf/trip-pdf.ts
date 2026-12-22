@@ -411,6 +411,9 @@ export async function buildTripPdf(
     drawFooter(page, fonts, input.title, pageNumber);
   }
 
+  // A trip report has no checklist.
+  if (hasText && !input.checklistTitle && input.checklist.length === 0) return doc.save();
+
   // The checklist: a title, then the table.
   const checklist: Block[] = [
     textBlock(fonts, input.checklistTitle, 17, { bold: true, color: ACCENT, gapAfter: 2 }),
