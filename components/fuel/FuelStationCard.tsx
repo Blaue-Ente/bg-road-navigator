@@ -5,6 +5,7 @@ import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { FavoritePlaceButton } from "@/components/favorites/FavoritePlaceButton";
 import { NavigateButtons } from "@/components/ui/NavigateButtons";
 import { SourceCredit } from "@/components/fuel/SourceCredit";
+import { providerCredit } from "@/lib/traffic/credit";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { priceDateLabel } from "@/lib/fuel/price-date";
 import { localeTag } from "@/lib/i18n/locale";
@@ -62,6 +63,7 @@ export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
   } as const;
   const showName = station.name && station.name !== station.brand;
   const priced = new Set(prices.map((row) => row.key));
+  const placeCredit = providerCredit(station.id);
   const unpricedTypes = (station.fuel_types ?? []).filter(
     (code) => !priced.has(code)
   );
@@ -191,6 +193,12 @@ export function FuelStationCard({ station, onSelect }: FuelStationCardProps) {
       </div>
 
       <NavigateButtons point={station.coords} />
+
+      {placeCredit ? (
+        <p className="text-[11px] text-[var(--waze-text-secondary)]">
+          {formatTemplate(m.map.dataSource, { source: placeCredit })}
+        </p>
+      ) : null}
     </div>
   );
 }

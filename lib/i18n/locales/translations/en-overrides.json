@@ -449,7 +449,10 @@
     "speedCameraNote": "Data: OpenStreetMap. For information only, no warnings.",
     "zoomForCameras": "Zoom in to see speed cameras.",
     "navigateTo": "Navigate here:",
-    "sectionNote": "Data: OpenStreetMap and the published list of sections"
+    "sectionNote": "Data: OpenStreetMap and the published list of sections",
+    "dataSource": "Source: {source}",
+    "flowCredit": "Traffic flow: © TomTom",
+    "incidentsCredit": "Road incidents: © TomTom, © HERE"
   },
   "fuelPage": {
     "noneHere": "No stations in this area. Trip planning lists fuel stops along the route.",

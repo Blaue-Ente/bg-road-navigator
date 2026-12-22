@@ -17,6 +17,7 @@ const ATTRIBUTION_LINKS = [
 export function MapAttributionButton() {
   const m = useMessages();
   const flowOn = useMapStore((s) => s.layers.trafficFlow);
+  const incidentsOn = useMapStore((s) => s.layers.traffic);
   const reliefOn = useSettingsStore((s) => s.relief3d);
 
   return (
@@ -63,7 +64,8 @@ export function MapAttributionButton() {
             {ATTRIBUTION_LINKS[2].label}
           </a>
         </p>
-        {flowOn && <p className="mt-1">Traffic flow © TomTom</p>}
+        {incidentsOn && <p className="mt-1">{m.map.incidentsCredit}</p>}
+        {flowOn && <p className="mt-1">{m.map.flowCredit}</p>}
         {reliefOn && (
           <p className="mt-1">
             {m.threeD.reliefCredit}{" "}
