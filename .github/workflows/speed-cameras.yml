@@ -33,6 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add lib/data/speed-sections.json
           git commit -m "data: average-speed sections from OpenStreetMap"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Build the dataset
         if: ${{ !inputs.sections_only }}

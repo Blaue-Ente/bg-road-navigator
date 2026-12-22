@@ -463,11 +463,12 @@
     "zoomForStations": "Akaryakıt istasyonlarını ve şarj noktalarını görmek için yakınlaştırın.",
     "camerasUnavailable": "Kameralar yüklenemedi. Biraz sonra tekrar deneyin.",
     "speedCamera": "Hız kamerası",
-    "speedCameraLegal": "Yalnızca haritada noktalar, sessiz. Almanya ve Avusturya'da sürüş sırasında kamera uyarıları yasaktır; Fransa ve İsviçre'de kamera göstermiyoruz.",
+    "speedCameraLegal": "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı gösteririz. Almanya, Avusturya, Çekya, İtalya, Yunanistan ve Türkiye'de bu kapalıdır; Fransa ve İsviçre'de kamera da göstermiyoruz.",
     "speedCameraLimit": "Hız kamerası · {limit} km/s",
     "speedCameraNote": "Veri: OpenStreetMap. Yalnızca bilgi içindir, uyarı yoktur.",
     "zoomForCameras": "Hız kameralarını görmek için yakınlaştırın.",
-    "navigateTo": "Buraya git:"
+    "navigateTo": "Buraya git:",
+    "sectionNote": "Veri: OpenStreetMap ve yayımlanan bölüm listesi"
   },
   "favorites": {
     "cancel": "İptal",

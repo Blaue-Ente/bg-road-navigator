@@ -4,7 +4,10 @@ import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { borderDisplayName } from "@/lib/constants/border-crossings";
 
 import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { localeTag } from "@/lib/i18n/locale";
+import { loadSections, sectionName } from "@/lib/trip/speed-sections";
 import type { Map } from "maplibre-gl";
 import { filterChargers, filterStationsByFuel } from "@/lib/fuel/filters";
 import { useMapStore } from "@/lib/stores/map.store";
@@ -161,6 +164,35 @@ export function MapPoiLayers({ map }: { map: Map | null }) {
     [cameraData?.cameras, m]
   );
 
+  const { data: sections } = useQuery({
+    queryKey: ["speed-sections"],
+    enabled: layers.speedCameras && cameraZoomOk,
+    staleTime: Infinity,
+    queryFn: loadSections,
+  });
+  const sectionPoints = useMemo(() => {
+    const at = new globalThis.Map<string, { lng: number; lat: number; lines: string[] }>();
+    for (const section of sections ?? []) {
+      const [lng, lat] = section.from;
+      const parts = [
+        ...(section.name ? [sectionName(section.name, locale)] : []),
+        ...(section.km ? [`${section.km.toLocaleString(localeTag(locale), { maximumFractionDigits: 1 })} ${m.units.km}`] : []),
+        ...(section.limit ? [`${section.limit} ${m.units.kmSlashH}`] : []),
+      ];
+      const key = `${lng},${lat}`;
+      const known = at.get(key) ?? { lng, lat, lines: [] };
+      known.lines.push(parts.join(" · "));
+      at.set(key, known);
+    }
+    return [...at].map(([key, { lng, lat, lines }]) => ({
+      id: `section-${key}`,
+      lng,
+      lat,
+      title: m.trip.sectionAhead,
+      subtitle: [...lines.filter(Boolean), m.map.sectionNote].join(". "),
+    }));
+  }, [sections, locale, m]);
+
   const restPoints = useMemo(
     () =>
       EUROPEAN_REST_AREAS.map((area) => ({
@@ -258,6 +290,15 @@ export function MapPoiLayers({ map }: { map: Map | null }) {
         navigateLabel={m.map.navigateTo}
         points={speedCameraPoints}
         color="#0f766e"
+        enabled={layers.speedCameras && cameraZoomOk}
+      />
+      <ClusteredPoiLayer
+        map={map}
+        sourceId="poi-speed-sections"
+        icon="speed"
+        navigateLabel={m.map.navigateTo}
+        points={sectionPoints}
+        color="#be185d"
         enabled={layers.speedCameras && cameraZoomOk}
       />
       <ClusteredPoiLayer
