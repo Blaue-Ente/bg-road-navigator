@@ -14,6 +14,7 @@ const ATTRIBUTION_LINKS = [
   },
 ] as const;
 
+/** The credits open above the row the button sits in (not above the button), so a phone shows them whole. */
 export function MapAttributionButton() {
   const m = useMessages();
   const flowOn = useMapStore((s) => s.layers.trafficFlow);
@@ -23,7 +24,7 @@ export function MapAttributionButton() {
   return (
     <details
       data-overlay-slot="map-attribution"
-      className="pointer-events-auto group relative shrink-0"
+      className="pointer-events-auto group shrink-0"
     >
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-[var(--waze-border)] bg-[var(--waze-surface)] px-3 text-[11px] font-medium text-[var(--waze-text-secondary)] shadow marker:content-none [&::-webkit-details-marker]:hidden">
         {m.map.osmAttributionShort}
