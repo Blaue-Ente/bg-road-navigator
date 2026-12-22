@@ -20,6 +20,8 @@ import {
   Navigation,
   Route as RouteIcon,
   Undo2,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
@@ -44,13 +46,16 @@ import {
   type PushFailure,
 } from "@/lib/push/client";
 import type { TripPushPlan } from "@/lib/push/schedule";
-import { lineLengthKm } from "@/lib/planner/line";
 import { tripNotices, type TripNotice } from "@/lib/trip/notices";
 import { placeManeuvers } from "@/lib/trip/next-turn";
 import { OFF_ROUTE_KM, tripProgress } from "@/lib/trip/progress";
 import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
+import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
+import { useTripVoice } from "@/components/trip/useTripVoice";
+import { useSettingsStore } from "@/lib/stores/settings.store";
+import { voicePlayer } from "@/lib/voice/player";
 import { TruckHandoffNote } from "@/components/truck/TruckHandoffNote";
 import { wazeNavigateUrl } from "@/lib/utils/maps-handoff";
 
@@ -81,6 +86,12 @@ function pushFailureHint(
   } else if (failure.detail?.startsWith("INVALID_PLAN")) hint = t.pushHintPlan;
   return `${hint} (${code})`;
 }
+
+/**
+ * How long the position and the screen stay on after the arrival. Longer when
+ * it is only likely, because then the car may drive on.
+ */
+const PARKED_MS = { there: 5 * 60_000, near: 15 * 60_000 } as const;
 
 /** How long "skipped · undo" stays in the driving view. */
 const UNDO_MS = 15_000;
@@ -171,7 +182,6 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const geoSupported =
     typeof navigator !== "undefined" && "geolocation" in navigator;
   const gpsFailed = gpsDenied || !geoSupported;
-  const awake = useWakeLock(true);
   const turnChoice = useSyncExternalStore(
     subscribeTurnBeta,
     readTurnBeta,
@@ -200,9 +210,16 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     pushBorder.current ??= pushPlanFromPlan(pushPlan.current, locale).border;
   }, [locale]);
 
+  const arrival = useTripSessionStore((state) => state.arrival);
+  const setArrival = useTripSessionStore((state) => state.setArrival);
+  const tripStartMs = useTripSessionStore((state) => state.startedAtMs);
+  // Parked for a while: no need to keep the screen and the GPS busy.
+  const parked = arrival != null && nowMs - arrival.atMs > PARKED_MS[arrival.kind];
+  const awake = useWakeLock(!parked);
+
   // Starting the trip is the opt-in: follow the position until it ends.
   useEffect(() => {
-    if (!geoSupported) return;
+    if (!geoSupported || parked) return;
     const watch = navigator.geolocation.watchPosition(
       (fix) => {
         setGpsDenied(false);
@@ -220,7 +237,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       { enableHighAccuracy: true, maximumAge: 1_000, timeout: 20_000 }
     );
     return () => navigator.geolocation.clearWatch(watch);
-  }, [geoSupported, setUserLocation]);
+  }, [geoSupported, parked, setUserLocation]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 30_000);
@@ -238,7 +255,30 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       }),
     [plan, position, effectiveNow]
   );
-  const reroute = useAutoReroute({ plan, progress, position, locale });
+  const reroute = useAutoReroute({
+    plan,
+    progress,
+    position,
+    locale,
+    arrived: arrival != null,
+  });
+
+  useEffect(() => {
+    if (!position || parked) return;
+    const end = plan.route.geometry.coordinates.at(-1);
+    const { destination: to } = plan.route;
+    const kind = useTripSessionStore.getState().arrivalWatch.observe({
+      position: { lng: position.lng, lat: position.lat },
+      atMs: position.at ?? effectiveNow,
+      nowMs: effectiveNow,
+      accuracyM: position.accuracy ?? null,
+      remainingKm: progress.remainingKm,
+      roadEnd: end ? { lng: end[0]!, lat: end[1]! } : to,
+      destination: { lng: to.lng, lat: to.lat },
+      totalKm: plan.route.distance_km,
+    });
+    setArrival(kind, effectiveNow);
+  }, [position, effectiveNow, parked, plan, progress.remainingKm, setArrival]);
 
   const clock = (ms: number, timeZone?: string | null) =>
     new Intl.DateTimeFormat(localeTag(locale), {
@@ -278,7 +318,14 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     pushedKey.current = tripKey;
     pushPlan.current = plan;
   }, [plan, tripKey, locale]);
+  const arrived = arrival != null;
   useEffect(() => {
+    if (!arrived || !pushEndpoint.current) return;
+    void stopTripPush(pushEndpoint.current, pushPlan.current);
+    pushEndpoint.current = null;
+  }, [arrived]);
+  useEffect(() => {
+    if (arrived) return;
     let cancelled = false;
     void existingSubscription().then(async (subscription) => {
       if (cancelled || !subscription) return;
@@ -297,7 +344,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     return () => {
       cancelled = true;
     };
-  }, [tripKey, locale]);
+  }, [tripKey, locale, arrived]);
 
   const turnPushOn = async () => {
     // Push keys not set up on the server: fall back to notices while the page is open.
@@ -337,6 +384,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   const endTrip = () => {
     if (pushEndpoint.current) void stopTripPush(pushEndpoint.current, plan);
+    voicePlayer.silence();
     stopTrip();
   };
 
@@ -362,6 +410,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   // Tell the driver once per notice, also when the app is in the background.
   useEffect(() => {
+    if (arrived) return;
     for (const notice of notices) {
       if (announced.current.has(notice.id)) continue;
       announced.current.add(notice.id);
@@ -374,7 +423,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     }
     // noticeText only reads m and notice.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [notices, m, locale]);
+  }, [notices, m, locale, arrived]);
 
   const line = useMemo(
     () =>
@@ -386,9 +435,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const hasManeuvers = Boolean(plan.route.maneuvers?.length);
   const turns = useMemo(() => {
     if (!turnBetaOn || !plan.route.maneuvers?.length) return null;
-    const geometryKm = lineLengthKm(line);
-    const scale = geometryKm > 0 ? plan.route.distance_km / geometryKm : 1;
-    return placeManeuvers(plan.route.maneuvers, line, scale);
+    return placeManeuvers(plan.route.maneuvers, line, Math.max(1, plan.route.distance_km));
   }, [turnBetaOn, plan, line]);
 
   const destination = plan.route.destination;
@@ -405,6 +452,32 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     position?.speed != null && Number.isFinite(position.speed)
       ? position.speed
       : null;
+  // Without a speed from the device, time the turns by the planned average.
+  const drivingMps = speedMps ?? (plannedKmh * 1000) / 3600;
+  const voiceOn = useSettingsStore((state) => state.voiceGuidance);
+  const setVoiceOn = useSettingsStore((state) => state.setVoiceGuidance);
+  const voiceStatus = useTripVoice({
+    plan,
+    progress,
+    position,
+    speedMps: drivingMps,
+    turns,
+    reroute,
+    notices,
+    locale,
+  });
+  const toggleVoice = () => {
+    setVoiceOn(!voiceOn);
+    if (voiceOn) {
+      voicePlayer.silence();
+      return;
+    }
+    voicePlayer.unlock(locale);
+    void voicePlayer.say({ clips: ["start"], urgent: true }, locale);
+    // Never asked about the turns yet: without them the voice says only the stops.
+    if (turnChoice == null && hasManeuvers) setShowConsent(true);
+  };
+
   const cards = buildDeck({
     turns,
     stops: plan.stops,
@@ -413,8 +486,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     destinationLabel: destination.label,
     nowMs: effectiveNow,
     plannedKmh,
-    // Without a speed from the device, time the turns by the planned average.
-    speedMps: speedMps ?? (plannedKmh * 1000) / 3600,
+    speedMps: drivingMps,
   });
 
   const kmText = (metres: number) => {
@@ -480,11 +552,34 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       </div>
     ) : null;
 
+  const panelClass =
+    "pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]";
+
+  if (arrival) {
+    const minutes = tripStartMs ? (arrival.atMs - tripStartMs) / 60_000 : 0;
+    return (
+      <section aria-label={m.trip.title} data-trip-dashboard className={panelClass}>
+        <ArrivalCard
+          kind={arrival.kind}
+          destination={destination.label}
+          duration={minutes >= 1 ? formatClockDuration(minutes, units) : null}
+          onEnd={endTrip}
+          onContinue={() => {
+            useTripSessionStore
+              .getState()
+              .arrivalWatch.dismiss(position ? { lng: position.lng, lat: position.lat } : null);
+            setArrival(null, effectiveNow);
+          }}
+        />
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label={m.trip.title}
       data-trip-dashboard
-      className="pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]"
+      className={panelClass}
     >
       {visibleNotices.map((notice) => (
         <div
@@ -589,8 +684,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         cards={cards}
         format={deckFormat}
         onOpenPlan={() => setPlanDetailOpen(true)}
-        footer={turnOffer}
       />
+      {turnOffer}
 
       {showConsent ? (
         <div
@@ -652,6 +747,10 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           >
             {gpsFailed
               ? m.trip.gpsOff
+              : voiceOn && voiceStatus === "blocked"
+                ? m.voice.blocked
+                : voiceOn && voiceStatus === "failed"
+                  ? m.voice.failed
               : position
                 ? awake
                   ? m.trip.keepAwake
@@ -659,6 +758,20 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
                 : m.trip.waitingGps}
           </p>
         </div>
+        <button
+          type="button"
+          data-tap="trip-voice"
+          onClick={toggleVoice}
+          aria-pressed={voiceOn}
+          aria-label={voiceOn ? m.voice.off : m.voice.on}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--waze-border)] text-[var(--waze-text)]"
+        >
+          {voiceOn ? (
+            <Volume2 className="h-5 w-5" aria-hidden />
+          ) : (
+            <VolumeX className="h-5 w-5 text-[var(--waze-text-muted)]" aria-hidden />
+          )}
+        </button>
         <a
           href={navigateUrl(target)}
           target="_blank"
@@ -668,7 +781,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         >
           <Navigation className="h-4 w-4" aria-hidden />
           {/* On the narrowest phones the icon alone leaves room for the arrival. */}
-          <span className="max-[359px]:sr-only">{m.trip.navigateShort}</span>
+          <span className="max-[429px]:sr-only">{m.trip.navigateShort}</span>
         </a>
         <button
           type="button"

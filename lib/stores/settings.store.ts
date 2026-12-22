@@ -21,6 +21,9 @@ interface SettingsState {
   buildings3d: boolean;
   /** Mountains and valleys on the map; loads more data. */
   relief3d: boolean;
+  /** Spoken guidance during a trip. */
+  voiceGuidance: boolean;
+  setVoiceGuidance: (value: boolean) => void;
   setTripView: (value: TripView) => void;
   setBuildings3d: (value: boolean) => void;
   setRelief3d: (value: boolean) => void;
@@ -42,6 +45,8 @@ export const useSettingsStore = create<SettingsState>()(
       tripView: null,
       buildings3d: true,
       relief3d: false,
+      voiceGuidance: true,
+      setVoiceGuidance: (voiceGuidance) => set({ voiceGuidance }),
       setTripView: (tripView) => set({ tripView }),
       setBuildings3d: (buildings3d) => set({ buildings3d }),
       setRelief3d: (relief3d) => set({ relief3d }),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -82,15 +82,12 @@ export function TripDeck({
   cards,
   format,
   onOpenPlan,
-  footer,
 }: {
   plan: TripPlannerResult;
   alongKm: number;
   cards: DeckCard[];
   format: DeckFormat;
   onOpenPlan: () => void;
-  /** Shown at the end of the open list (e.g. the turn-cards offer). */
-  footer?: ReactNode;
 }) {
   const m = useMessages();
   const [open, setOpen] = useState(false);
@@ -305,7 +302,6 @@ export function TripDeck({
           );
         })}
       </ol>
-      {footer}
     </div>
   );
 }

@@ -474,10 +474,10 @@
   "Funcție beta"
  ],
  "trip.turnConsentBody": [
-  "Подсказките за завои са експериментални и не са надеждни на 100%. Позицията от браузъра може да скача, а данните от OpenStreetMap може да са неточни или остарели. Не заменя навигацията: следвайте пътните знаци и правила и използвайте Google Maps, Apple Maps или Waze за водене. Не гледайте екрана по време на движение.",
-  "Turn hints are experimental and not 100% reliable. Your browser's position can jump, and OpenStreetMap data may be wrong or outdated. This does not replace navigation: follow road signs and rules and use Google Maps, Apple Maps or Waze to be guided. Do not look at the screen while driving.",
-  "Dönüş ipuçları deneyseldir ve %100 güvenilir değildir. Tarayıcı konumu sıçrayabilir, OpenStreetMap verileri hatalı veya eski olabilir. Navigasyonun yerini tutmaz: trafik işaretlerine ve kurallarına uyun, yönlendirme için Google Maps, Apple Maps veya Waze kullanın. Sürüş sırasında ekrana bakmayın.",
-  "Indicațiile de întoarcere sunt experimentale și nu sunt 100% de încredere. Poziția din browser poate sări, iar datele OpenStreetMap pot fi greșite sau vechi. Nu înlocuiește navigația: respectă indicatoarele și regulile și folosește Google Maps, Apple Maps sau Waze pentru ghidare. Nu te uita la ecran în timp ce conduci."
+  "Подсказките за завои, на екрана и с глас, са експериментални и не са надеждни на 100%. Позицията от браузъра може да скача, а данните от OpenStreetMap може да са неточни или остарели. Не заменят навигацията: следвайте пътните знаци и правила и използвайте Google Maps, Apple Maps или Waze за водене. Не гледайте екрана по време на движение.",
+  "Turn hints, on the screen and by voice, are experimental and not 100% reliable. Your browser's position can jump, and OpenStreetMap data may be wrong or outdated. They do not replace navigation: follow road signs and rules and use Google Maps, Apple Maps or Waze to be guided. Do not look at the screen while driving.",
+  "Ekrandaki ve sesli dönüş ipuçları deneyseldir ve %100 güvenilir değildir. Tarayıcı konumu sıçrayabilir, OpenStreetMap verileri hatalı veya eski olabilir. Navigasyonun yerini tutmaz: trafik işaretlerine ve kurallarına uyun, yönlendirme için Google Maps, Apple Maps veya Waze kullanın. Sürüş sırasında ekrana bakmayın.",
+  "Indicațiile de viraj, pe ecran și prin voce, sunt experimentale și nu sunt 100% de încredere. Poziția din browser poate sări, iar datele OpenStreetMap pot fi greșite sau vechi. Nu înlocuiesc navigația: respectă indicatoarele și regulile și folosește Google Maps, Apple Maps sau Waze pentru ghidare. Nu te uita la ecran în timp ce conduci."
  ],
  "trip.turnAccept": [
   "Разбирам, включи",
@@ -5196,16 +5196,16 @@
   "Navighează"
  ],
  "trip.turnAsk": [
-  "Да показвам ли завоите като малки карти навреме?",
-  "Show the turns as small cards at the right time?",
-  "Dönüşler zamanında küçük kartlarla gösterilsin mi?",
-  "Arăt virajele ca mici carduri la momentul potrivit?"
+  "Да показвам и казвам ли завоите навреме?",
+  "Show and say the turns at the right time?",
+  "Dönüşler zamanında gösterilsin ve söylensin mi?",
+  "Arăt și anunț virajele la momentul potrivit?"
  ],
  "trip.turnAskYes": [
-  "Покажи (бета)",
-  "Show (beta)",
-  "Göster (beta)",
-  "Arată (beta)"
+  "Включи (бета)",
+  "Turn on (beta)",
+  "Aç (beta)",
+  "Activează (beta)"
  ],
  "trip.turnAskLater": [
   "Не сега",
@@ -5632,5 +5632,89 @@
   "Relief:",
   "Kabartma:",
   "Relief:"
+ ],
+ "voice.on": [
+  "Включи гласа",
+  "Turn the voice on",
+  "Sesi aç",
+  "Pornește vocea"
+ ],
+ "voice.off": [
+  "Изключи гласа",
+  "Turn the voice off",
+  "Sesi kapat",
+  "Oprește vocea"
+ ],
+ "voice.blocked": [
+  "Докоснете екрана, за да тръгне гласът.",
+  "Tap the screen to let the voice speak.",
+  "Sesin başlaması için ekrana dokunun.",
+  "Atinge ecranul ca să pornească vocea."
+ ],
+ "voice.failed": [
+  "Гласът не се зареди. Картите работят и без него.",
+  "The voice did not load. The cards work without it.",
+  "Ses yüklenemedi. Kartlar onsuz da çalışır.",
+  "Vocea nu s-a încărcat. Cardurile funcționează și fără ea."
+ ],
+ "voice.title": [
+  "Гласови упътвания",
+  "Voice guidance",
+  "Sesli yönlendirme",
+  "Ghidare vocală"
+ ],
+ "voice.setting": [
+  "Говори по време на пътуване",
+  "Speak during a trip",
+  "Yolculuk sırasında konuş",
+  "Vorbește în timpul călătoriei"
+ ],
+ "voice.settingHint": [
+  "Казва завоите (след като приемете бета подсказките), спирките, нов маршрут и пристигането, на езика на приложението.",
+  "Says the turns (once you accept the beta hints), the stops, a new route and the arrival, in the app's language.",
+  "Dönüşleri (beta ipuçlarını kabul ettikten sonra), molaları, yeni rotayı ve varışı uygulamanın dilinde söyler.",
+  "Anunță virajele (după ce accepți indicațiile beta), opririle, un traseu nou și sosirea, în limba aplicației."
+ ],
+ "voice.limits": [
+  "Работи само докато страницата е отворена и екранът свети. На iPhone изключете тихия режим, ако не чувате нищо. Гласът е създаден с изкуствен интелект.",
+  "Works only while the page is open and the screen is on. On iPhone, turn silent mode off if you hear nothing. The voice is AI-generated.",
+  "Yalnızca sayfa açık ve ekran açıkken çalışır. iPhone'da ses duymuyorsanız sessiz modu kapatın. Ses yapay zekâ ile oluşturulmuştur.",
+  "Funcționează doar cât pagina este deschisă și ecranul aprins. Pe iPhone, dezactivează modul silențios dacă nu auzi nimic. Vocea este generată de AI."
+ ],
+ "voice.test": [
+  "Чуй гласа",
+  "Hear the voice",
+  "Sesi dinle",
+  "Ascultă vocea"
+ ],
+ "arrival.title": [
+  "Пристигнахте",
+  "You have arrived",
+  "Vardınız",
+  "Ați ajuns"
+ ],
+ "arrival.maybe": [
+  "Пристигнахте ли?",
+  "Have you arrived?",
+  "Vardınız mı?",
+  "Ați ajuns?"
+ ],
+ "arrival.took": [
+  "На път: {duration}",
+  "On the way: {duration}",
+  "Yolda: {duration}",
+  "Pe drum: {duration}"
+ ],
+ "arrival.end": [
+  "Приключи пътуването",
+  "End the trip",
+  "Yolculuğu bitir",
+  "Încheie călătoria"
+ ],
+ "arrival.continue": [
+  "Още пътувам",
+  "Still driving",
+  "Hâlâ yoldayım",
+  "Încă sunt pe drum"
  ]
 }

@@ -57,6 +57,7 @@ export function stepsToManeuvers(
       type: step.maneuver?.type ?? "continue",
       modifier: step.maneuver?.modifier,
       street: step.name || undefined,
+      ...(step.maneuver?.exit ? { exit: step.maneuver.exit } : {}),
       distance_m: Math.round(step.distance ?? 0),
       duration_s: Math.round(step.duration ?? 0),
       coords,

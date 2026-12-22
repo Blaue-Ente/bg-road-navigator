@@ -118,14 +118,16 @@ export function useAutoReroute(input: {
   progress: TripProgress;
   position: Fix | null;
   locale: Locale;
+  /** The trip has reached its end: no more new roads. */
+  arrived: boolean;
 }): RerouteStatus {
-  const { plan, progress, position, locale } = input;
+  const { plan, progress, position, locale, arrived } = input;
   const watch = useRef(new RerouteWatch());
   const refusedAt = useRef<number | null>(null);
   const [status, setStatus] = useState<RerouteStatus>({ kind: "idle" });
 
   useEffect(() => {
-    if (!position || progress.offRouteKm == null) return;
+    if (arrived || !position || progress.offRouteKm == null) return;
     const atMs = position.at ?? Date.now();
     const decision = watch.current.observe({
       offRouteM: progress.offRouteKm * 1000,

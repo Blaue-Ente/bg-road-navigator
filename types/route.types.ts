@@ -29,6 +29,8 @@ export interface RouteManeuver {
   type: string;
   modifier?: string;
   street?: string;
+  /** Which exit to take, on a roundabout. */
+  exit?: number;
   distance_m: number;
   duration_s: number;
   coords: GeoPoint;

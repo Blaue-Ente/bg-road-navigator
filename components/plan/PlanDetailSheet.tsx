@@ -31,6 +31,8 @@ import {
   subscribeLocationPreference,
 } from "@/lib/location/browser-pref";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
+import { useSettingsStore } from "@/lib/stores/settings.store";
+import { voicePlayer } from "@/lib/voice/player";
 import { unitsFrom } from "@/lib/i18n/units";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { arrivalIncludesMessage } from "@/lib/planner/arrival-subline";
@@ -319,6 +321,7 @@ export function PlanDetailSheet() {
 
 function TripMode() {
   const m = useMessages();
+  const locale = useLocale();
   const active = useTripSessionStore((state) => state.active);
   const start = useTripSessionStore((state) => state.start);
   const stop = useTripSessionStore((state) => state.stop);
@@ -336,11 +339,17 @@ function TripMode() {
         onClick={() => {
           if (active) {
             stop();
+            voicePlayer.silence();
             return;
           }
           // The driving view takes over from the plan sheet.
           start();
           setPlanDetailOpen(false);
+          // Browsers allow sound only from a tap: this one.
+          if (useSettingsStore.getState().voiceGuidance) {
+            voicePlayer.unlock(locale);
+            void voicePlayer.say({ clips: ["start"], urgent: false }, locale);
+          }
         }}
         className="plan-no-print rounded-full bg-[var(--waze-accent)] px-4 py-2 text-sm font-semibold text-white"
       >

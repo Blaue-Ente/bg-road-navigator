@@ -322,6 +322,7 @@ function toManeuver(
     type: mapped.type,
     modifier: mapped.modifier,
     street,
+    ...(exit ? { exit } : {}),
     distance_m: Math.round(toKm(maneuver.length ?? 0) * 1000),
     duration_s: Math.round(maneuver.time ?? 0),
     coords: { lng: point[0], lat: point[1] },
