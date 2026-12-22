@@ -1,4 +1,5 @@
 import { indexAtKm, locateOnTrack, routeTrack } from "@/lib/trip/route-track";
+import { buildPace, minutesBetween, minutesSince, paceOf, paceTail } from "@/lib/trip/pace";
 import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
 import type { GeoPoint, RouteManeuver } from "@/types/route.types";
 
@@ -171,6 +172,9 @@ export interface DetourRoute {
   maneuvers?: RouteManeuver[];
 }
 
+const anchor = (stops: PlanStop[], km: number | null): string | null =>
+  km == null ? null : (stops.find((stop) => stop.distance_from_start_km === km)?.id ?? null);
+
 const round1 = (km: number) => Math.round(km * 10) / 10;
 
 /**
@@ -201,7 +205,12 @@ export function spliceDetour(input: {
     coordinates: [...detour.geometry.coordinates, ...tail],
   };
   const tailKm = toTarget ? Math.max(0, totalKm - targetKm) : 0;
-  const tailMin = toTarget ? (route.duration_min * tailKm) / totalKm : 0;
+  const oldPace = paceOf(route);
+  const tailMin = toTarget ? minutesBetween(route, targetKm, totalKm) : 0;
+  const pace = [
+    ...buildPace(detour.distance_km, detour.duration_min, detour.maneuvers),
+    ...(toTarget ? paceTail(oldPace, targetKm, detour.distance_km, detour.duration_min) : []),
+  ];
 
   // Turns on the planned road after the target stay; the detour brings its own.
   let hint: number | null = null;
@@ -229,6 +238,9 @@ export function spliceDetour(input: {
     lastRest != null ? alongKm - lastRest : alongKm + (route.rest_carry_km ?? 0);
   const dayCarry =
     lastNight != null ? alongKm - lastNight : alongKm + (route.day_carry_km ?? 0);
+  // In minutes on the road they were driven on, not on the one that follows.
+  const restCarryMin = minutesSince(route, lastRest, alongKm, route.rest_carry_min, route.rest_carry_km);
+  const dayCarryMin = minutesSince(route, lastNight, alongKm, route.day_carry_min, route.day_carry_km);
   const fills = behind.filter(
     (stop) => stop.kinds.includes("fuel") || stop.kinds.includes("charge")
   );
@@ -277,6 +289,11 @@ export function spliceDetour(input: {
       maneuvers: [...(detour.maneuvers ?? []), ...tailManeuvers],
       rest_carry_km: round1(restCarry),
       day_carry_km: round1(dayCarry),
+      rest_carry_min: Math.round(restCarryMin),
+      day_carry_min: Math.round(dayCarryMin),
+      rest_anchor: anchor(behind, lastRest) ?? route.rest_anchor ?? null,
+      day_anchor: anchor(nights, lastNight) ?? route.day_anchor ?? null,
+      pace,
       reroute_count: (route.reroute_count ?? 0) + 1,
       fuel_carry: fuelCarry,
       leads_to: target.stop?.id ?? null,

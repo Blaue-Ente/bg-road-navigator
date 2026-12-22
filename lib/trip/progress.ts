@@ -1,5 +1,6 @@
 import { locateOnTrack, routeTrack } from "@/lib/trip/route-track";
 import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
+import { etaAtKm } from "@/lib/trip/pace";
 
 export interface TripPosition {
   lng: number;
@@ -29,8 +30,9 @@ const REACHED_KM = 0.4;
 
 /**
  * Where the driver is on the plan, which stop is next, and when the stop and
- * the destination are reached at the planned average speed. Without a
- * position it describes the plan from the start.
+ * the destination are reached at the planned pace of the road, with the time
+ * planned at the stops in between. Without a position it describes the plan
+ * from the start.
  */
 export function tripProgress(input: {
   plan: TripPlannerResult;
@@ -56,10 +58,6 @@ export function tripProgress(input: {
     index = nearest.index;
   }
 
-  const speedKmh = Math.max(
-    20,
-    totalKm / Math.max(1, plan.route.duration_min / 60)
-  );
   const remainingKm = Math.max(0, totalKm - alongKm);
 
   const upcoming = plan.stops
@@ -73,17 +71,16 @@ export function tripProgress(input: {
         return {
           stop: upcoming,
           distanceKm,
-          etaMs: nowMs + (distanceKm / speedKmh) * 3_600_000,
+          etaMs: etaAtKm(plan, alongKm, upcoming.distance_from_start_km, nowMs),
         };
       })()
     : null;
 
   const plannedArrival = Date.parse(plan.route.arrive_at ?? "");
-  const arriveMs = position
-    ? nowMs + (remainingKm / speedKmh) * 3_600_000
-    : Number.isFinite(plannedArrival)
+  const arriveMs =
+    !position && Number.isFinite(plannedArrival)
       ? plannedArrival
-      : nowMs + (remainingKm / speedKmh) * 3_600_000;
+      : etaAtKm(plan, alongKm, totalKm, nowMs);
 
   return { alongKm, offRouteKm, index, remainingKm, next, arriveMs };
 }

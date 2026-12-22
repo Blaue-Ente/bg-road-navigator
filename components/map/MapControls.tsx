@@ -144,8 +144,11 @@ export function MapControls({ map, inTrip = false }: MapControlsProps) {
       ) : null}
 
       <div
-        className="absolute right-3 z-30 flex flex-col items-end gap-2"
-        style={{ top: "calc(5.25rem + env(safe-area-inset-top, 0px))" }}
+        className="absolute z-30 flex flex-col items-end gap-2"
+        style={{
+          top: "calc(5.25rem + env(safe-area-inset-top, 0px))",
+          right: "calc(0.75rem + env(safe-area-inset-right, 0px))",
+        }}
       >
         {onHome ? (
           <ControlButton

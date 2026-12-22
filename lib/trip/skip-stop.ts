@@ -1,3 +1,4 @@
+import { minutesSince } from "@/lib/trip/pace";
 import type { PlanCosts } from "@/lib/costs/estimate";
 import { wakeAt } from "@/lib/planner/breaks";
 import { buildDriverPlan } from "@/lib/planner/driver-plan";
@@ -47,8 +48,14 @@ export function skipRisks(
     others.filter((item) => item.distance_from_start_km <= at && test(item)).at(-1) ?? null;
   const after = (test: (item: PlanStop) => boolean) =>
     others.find((item) => item.distance_from_start_km > at && test(item)) ?? null;
-  const speedKmh = Math.max(20, route.distance_km / Math.max(1, route.duration_min / 60));
-  const minutes = (km: number) => Math.round((Math.max(0, km) / speedKmh) * 60);
+  const since = (
+    stopBefore: PlanStop | null,
+    toKm: number,
+    carry: { min?: number; km?: number }
+  ) =>
+    Math.round(
+      minutesSince(route, stopBefore?.distance_from_start_km ?? null, toKm, carry.min, carry.km)
+    );
   const risks: SkipRisk[] = [];
 
   if (hasEnergy(stop)) {
@@ -74,13 +81,20 @@ export function skipRisks(
 
   const overnight = (item: PlanStop) => item.kinds.includes("overnight");
   const nextAnyKm = after(() => true)?.distance_from_start_km ?? route.distance_km;
-  const lastAnyKm = before(() => true)?.distance_from_start_km ?? -(route.rest_carry_km ?? 0);
-  const stretchMin = minutes(nextAnyKm - lastAnyKm);
+  const stretchMin = since(before(() => true), nextAnyKm, {
+    min: route.rest_carry_min,
+    km: route.rest_carry_km,
+  });
 
   if (overnight(stop)) {
-    const fromKm = before(overnight)?.distance_from_start_km ?? -(route.day_carry_km ?? 0);
     const toKm = after(overnight)?.distance_from_start_km ?? route.distance_km;
-    risks.push({ kind: "night", stretchMin: minutes(toKm - fromKm) });
+    risks.push({
+      kind: "night",
+      stretchMin: since(before(overnight), toKm, {
+        min: route.day_carry_min,
+        km: route.day_carry_km,
+      }),
+    });
   } else if (!plan.truck) {
     const everyMin = effectiveBreakEveryMin(plan.preferences);
     if (stretchMin > everyMin * REST_GRACE) {

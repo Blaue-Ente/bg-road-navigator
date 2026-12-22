@@ -14,6 +14,12 @@ export function alertText(
   meters: number,
   locale: Locale = "bg"
 ): string {
+  // To the next 50 m: the car moves on while it is read.
+  meters = Math.round(meters / 50) * 50;
+  if (meters <= 0) {
+    const t = catalog(locale).trip;
+    return kind === "hotspot" ? t.dangerHereZone : t.dangerHereHazard;
+  }
   if (locale === "bg") {
     return kind === "hotspot"
       ? HOTSPOT_ALERTS.hotspot(meters)

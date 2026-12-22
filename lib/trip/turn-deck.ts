@@ -60,11 +60,15 @@ export function buildDeck(input: {
   nowMs: number;
   /** Planned average speed, for the stop and destination times. */
   plannedKmh: number;
+  /** When a road kilometre is reached, by the pace of the road and the stops before it. */
+  etaAt?: (km: number) => number;
   /** Current speed from the device, for the turn times; null when unknown. */
   speedMps: number | null;
 }): DeckCard[] {
   const { alongKm, nowMs } = input;
   const plannedMps = Math.max(5, (input.plannedKmh * 1000) / 3600);
+  const reached = (km: number, distanceM: number) =>
+    input.etaAt?.(km) ?? nowMs + (distanceM / plannedMps) * 1000;
   const turnMps =
     input.speedMps != null && input.speedMps > 5 ? input.speedMps : plannedMps;
 
@@ -95,7 +99,7 @@ export function buildDeck(input: {
         id: `stop-${stop.id}`,
         stop,
         distanceM,
-        etaMs: nowMs + (distanceM / plannedMps) * 1000,
+        etaMs: reached(stop.distance_from_start_km, distanceM),
       };
     });
 
@@ -105,7 +109,7 @@ export function buildDeck(input: {
     id: "destination",
     label: input.destinationLabel,
     distanceM: destinationM,
-    etaMs: nowMs + (destinationM / plannedMps) * 1000,
+    etaMs: reached(input.totalKm, destinationM),
   };
 
   const lead = stops[0] ?? destination;

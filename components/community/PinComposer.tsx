@@ -3,6 +3,7 @@
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCommunityStore } from "@/lib/stores/community.store";
@@ -116,7 +117,9 @@ export function PinComposer({ requireMapTap = false }: PinComposerProps) {
     }
   };
 
-  return (
+  // Straight into the page: inside the map's own layer the driving panel and
+  // the bottom bar would lie over it, whatever its z-index.
+  return createPortal(
     <>
       <button
         type="button"
@@ -124,7 +127,8 @@ export function PinComposer({ requireMapTap = false }: PinComposerProps) {
         onClick={() => cancelDrop()}
         aria-label={m.community.msg0b9f7c6d05}
       />
-      <div className="motion-sheet pointer-events-auto fixed bottom-0 left-0 right-0 z-[60] max-h-[85dvh] overflow-y-auto rounded-t-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-4 md:left-4 md:right-auto md:w-[360px] md:rounded-3xl md:pb-5">
+      <div data-pin-composer
+        className="motion-sheet pointer-events-auto fixed bottom-0 left-0 right-0 z-[60] max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:bottom-[max(1rem,env(safe-area-inset-bottom,0px))] md:left-[calc(1rem+env(safe-area-inset-left,0px))] md:right-auto md:w-[360px] md:rounded-3xl md:pb-5 [@media(max-height:500px)]:max-h-[calc(100dvh-1.5rem)] [@media(max-height:500px)]:p-4 md:[@media(max-height:500px)]:w-[min(40rem,calc(100vw-9rem))]">
         <div className="mb-1 flex items-start justify-between gap-2">
           <h2 className="text-lg font-bold text-[var(--waze-text)]">{m.community.msg3707faa7c5}</h2>
           <button
@@ -143,7 +147,7 @@ export function PinComposer({ requireMapTap = false }: PinComposerProps) {
         </p>
 
         {requireMapTap ? (
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 [@media(max-height:500px)]:grid-cols-3">
             {COMMUNITY_PIN_CATEGORIES.map((item) => (
               <button
                 key={item.id}
@@ -242,6 +246,7 @@ export function PinComposer({ requireMapTap = false }: PinComposerProps) {
           className="mt-3 w-full text-sm text-[var(--waze-text-secondary)]"
         >{m.community.msg0bec2e932c}</button>
       </div>
-    </>
+    </>,
+    document.body
   );
 }

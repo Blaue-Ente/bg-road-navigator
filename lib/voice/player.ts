@@ -5,7 +5,10 @@ import type { VoiceClip, VoiceMessage } from "@/lib/voice/guide";
 /** idle: not used yet. blocked: the browser waits for a tap. failed: no recording. */
 export type VoiceStatus = "idle" | "loading" | "ready" | "blocked" | "failed";
 
-const CLIPS = clipTable as unknown as Record<Locale, Record<VoiceClip, [number, number]>>;
+const CLIPS = clipTable as unknown as Record<
+  Locale,
+  Partial<Record<VoiceClip, [number, number]>>
+>;
 
 /** Decoders shift an mp3 by some milliseconds; the file has silence around each phrase. */
 const LEAD_S = 0.04;
@@ -39,6 +42,11 @@ class VoicePlayer {
   };
 
   getStatus = (): VoiceStatus => this.status;
+
+  /** Whether this phrase can be heard now; otherwise the caller signals another way. */
+  canSay(clip: VoiceClip, locale: Locale): boolean {
+    return CLIPS[locale][clip] != null && this.status !== "blocked" && this.status !== "failed";
+  }
 
   private setStatus(status: VoiceStatus) {
     if (status === this.status) return;
@@ -85,7 +93,9 @@ class VoicePlayer {
     if (this.freeAt - now > MAX_WAIT_S) return;
     let at = this.freeAt > now ? this.freeAt + BETWEEN_S : now + WAKE_S;
     for (const clip of message.clips) {
-      const [start, length] = CLIPS[locale][clip];
+      const place = CLIPS[locale][clip];
+      if (!place) continue;
+      const [start, length] = place;
       const source = context.createBufferSource();
       source.buffer = buffer;
       source.connect(context.destination);

@@ -50,8 +50,11 @@ import {
 import type { TripPushPlan } from "@/lib/push/schedule";
 import { tripNotices, type TripNotice } from "@/lib/trip/notices";
 import { placeManeuvers } from "@/lib/trip/next-turn";
+import { etaAtKm } from "@/lib/trip/pace";
 import { OFF_ROUTE_KM, tripProgress } from "@/lib/trip/progress";
 import { buildDeck, type DeckCard } from "@/lib/trip/turn-deck";
+import { TripReportButton } from "@/components/trip/TripReportButton";
+import { TripSpeed } from "@/components/trip/TripSpeed";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
@@ -162,6 +165,42 @@ function navigateUrl(point: { lng: number; lat: number }): string {
 }
 
 
+/** A notice closes by itself: the driver has no hand free for it. */
+const NOTICE_MS = 10_000;
+
+function NoticeRow({
+  id,
+  text,
+  onClose,
+}: {
+  id: string;
+  text: string;
+  onClose: (id: string) => void;
+}) {
+  const m = useMessages();
+  useEffect(() => {
+    const timer = window.setTimeout(() => onClose(id), NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [id, onClose]);
+  return (
+    <div
+      role="status"
+      data-trip-notice={id}
+      className="mb-2 flex items-start gap-2 rounded-2xl bg-[#fff7ed] px-3 py-1.5 text-sm font-medium text-[#7c2d12]"
+    >
+      <p className="min-w-0 flex-1 py-1">{text}</p>
+      <button
+        type="button"
+        aria-label={m.trip.noticeDismiss}
+        onClick={() => onClose(id)}
+        className="-mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-full"
+      >
+        <X className="h-5 w-5" aria-hidden />
+      </button>
+    </div>
+  );
+}
+
 /**
  * The driving view: a small stack of cards (the next turn when it is near,
  * the next stop, what follows) that spreads out on a tap and folds back so the
@@ -195,7 +234,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const [showConsent, setShowConsent] = useState(false);
   // Slim by default so the map stays visible; the chevron opens every control.
   const [compact, setCompact] = useState(true);
-  const [dismissed, setDismissed] = useState<Set<string>>(() => new Set());
+  const closedNotices = useTripSessionStore((state) => state.closedNotices);
+  const closeNotice = useTripSessionStore((state) => state.closeNotice);
   const [notifyPermission, setNotifyPermission] = useState<
     NotificationPermission | "none"
   >(() =>
@@ -395,9 +435,12 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     stopTrip();
   };
 
+  const elapsedMin = tripStartMs
+    ? (effectiveNow - Math.min(tripStartMs, Date.parse(plan.depart_at) || tripStartMs)) / 60_000
+    : undefined;
   const notices = useMemo(
-    () => tripNotices({ plan, progress }),
-    [plan, progress]
+    () => tripNotices({ plan, progress, elapsedMin }),
+    [plan, progress, elapsedMin]
   );
   const noticeText = (notice: TripNotice) =>
     formatTemplate(
@@ -413,7 +456,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     )
       .replace(/\s{2,}/g, " ")
       .trim();
-  const visibleNotices = notices.filter((notice) => !dismissed.has(notice.id));
+  const visibleNotices = notices.filter((notice) => !closedNotices.includes(notice.id));
 
   // Tell the driver once per notice, also when the app is in the background.
   useEffect(() => {
@@ -470,7 +513,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     speedMps: drivingMps,
     turns,
     reroute,
-    notices,
+    notices: visibleNotices,
     locale,
   });
   const toggleVoice = () => {
@@ -494,12 +537,16 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     nowMs: effectiveNow,
     plannedKmh,
     speedMps: drivingMps,
+    etaAt: (km) => etaAtKm(plan, progress.alongKm, km, effectiveNow),
   });
 
   const kmText = (metres: number) => {
     const km = metres / 1000;
     return `${km < 10 ? km.toFixed(1) : Math.round(km)} ${m.units.km}`;
   };
+  /** What is left until then; under a minute still reads as one. */
+  const leftText = (ms: number) =>
+    formatClockDuration(Math.max(1, (ms - effectiveNow) / 60_000), units);
   const deckFormat: DeckFormat = {
     turnDistance: (metres) =>
       metres >= 1000
@@ -519,6 +566,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     distance: kmText,
     clock: (ms: number, card: DeckCard) =>
       clock(ms, card.kind === "destination" ? arrivalZone : null),
+    timeLeft: (ms) => leftText(ms),
     inTime: (ms) =>
       formatTemplate(m.trip.inTime, {
         duration: formatClockDuration((ms - effectiveNow) / 60_000, units),
@@ -560,13 +608,18 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     ) : null;
 
   const savedReports = useTripReportsStore((state) => state.reports);
+  // Clear of the notch when the phone lies on its side. On a wide screen the
+  // speed stands beside the panel, on a phone above it.
+  const frameClass =
+    "pointer-events-none fixed inset-x-3 z-30 flex flex-col gap-2 tabular-nums bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] md:left-[calc(0.75rem+env(safe-area-inset-left,0px))] md:flex-row-reverse md:items-end";
   const panelClass =
-    "pointer-events-auto fixed inset-x-3 z-30 tabular-nums max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-6 md:left-3 md:w-[26rem]";
+    "pointer-events-auto max-h-[calc(100dvh-15.5rem)] overflow-y-auto overscroll-contain rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-3 shadow-2xl md:max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom,0px))] md:w-[26rem]";
 
   if (arrival) {
     const report = savedReports.find((row) => row.startMs === tripStartMs) ?? null;
     const minutes = tripStartMs ? (arrival.atMs - tripStartMs) / 60_000 : 0;
     return (
+      <div className={frameClass}>
       <section aria-label={m.trip.title} data-trip-dashboard className={panelClass}>
         <ArrivalCard
           kind={arrival.kind}
@@ -589,33 +642,33 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           }}
         />
       </section>
+      </div>
     );
   }
 
   return (
+    <div className={frameClass}>
+    <div className="flex items-center justify-between gap-2 md:flex-col-reverse md:items-start">
+      <TripSpeed
+        plan={plan}
+        alongKm={progress.alongKm}
+        onRoad={progress.offRouteKm != null && !offRoute}
+        position={position}
+      />
+      <TripReportButton position={position} />
+    </div>
     <section
       aria-label={m.trip.title}
       data-trip-dashboard
       className={panelClass}
     >
       {visibleNotices.map((notice) => (
-        <div
+        <NoticeRow
           key={notice.id}
-          role="status"
-          className="mb-2 flex items-start gap-2 rounded-2xl bg-[#fff7ed] px-3 py-1.5 text-sm font-medium text-[#7c2d12]"
-        >
-          <p className="min-w-0 flex-1 py-1">{noticeText(notice)}</p>
-          <button
-            type="button"
-            aria-label={m.trip.noticeDismiss}
-            onClick={() =>
-              setDismissed((current) => new Set(current).add(notice.id))
-            }
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full"
-          >
-            <X className="h-5 w-5" aria-hidden />
-          </button>
-        </div>
+          id={notice.id}
+          text={noticeText(notice)}
+          onClose={closeNotice}
+        />
       ))}
 
       {reroute.kind === "rerouting" ? (
@@ -739,25 +792,29 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
       {plan.truck ? <TruckHandoffNote className="mt-2" /> : null}
 
-      <div className="mt-2 flex items-center gap-2">
+      {/* What is left, how far, and when: read at a glance, so on a line of its own. */}
+      <p
+        data-trip-left
+        className="mt-2 flex items-baseline justify-between gap-2 px-1 text-base font-semibold text-[var(--waze-text)]"
+        aria-label={formatTemplate(m.trip.remaining, {
+          km: String(Math.round(progress.remainingKm)),
+          unit: m.units.km,
+          left: leftText(progress.arriveMs),
+          time: clock(progress.arriveMs, arrivalZone),
+        })}
+      >
+        <span className="text-lg font-bold">{leftText(progress.arriveMs)}</span>
+        <span>
+          {Math.round(progress.remainingKm)} {m.units.km}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <Flag className="h-4 w-4 shrink-0" aria-hidden />
+          {clock(progress.arriveMs, arrivalZone)}
+        </span>
+      </p>
+
+      <div className="mt-1 flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <p
-            className="flex items-center gap-1 text-sm font-semibold text-[var(--waze-text)]"
-            aria-label={formatTemplate(m.trip.remaining, {
-              km: String(Math.round(progress.remainingKm)),
-              unit: m.units.km,
-              time: clock(progress.arriveMs, arrivalZone),
-            })}
-          >
-            <Flag className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span className="min-w-0 truncate">
-            {formatTemplate(m.trip.summary, {
-              km: String(Math.round(progress.remainingKm)),
-              unit: m.units.km,
-              time: clock(progress.arriveMs, arrivalZone),
-            })}
-            </span>
-          </p>
           <p
             className="truncate text-xs text-[var(--waze-text-muted)]"
             role="status"
@@ -852,6 +909,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
             {formatTemplate(m.trip.remaining, {
               km: String(Math.round(progress.remainingKm)),
               unit: m.units.km,
+              left: leftText(progress.arriveMs),
               time: clock(progress.arriveMs, arrivalZone),
             })}
             {arrivalZone ? ` (${timeZoneLabel(arrivalZone, locale)})` : ""}
@@ -935,5 +993,6 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         </>
       )}
     </section>
+    </div>
   );
 }

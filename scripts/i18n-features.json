@@ -390,10 +390,10 @@
   "peste {duration}"
  ],
  "trip.remaining": [
-  "Остават {km} {unit} · пристигане {time}",
-  "{km} {unit} left · arrive {time}",
-  "{km} {unit} kaldı · varış {time}",
-  "Au rămas {km} {unit} · sosire {time}"
+  "Остават {km} {unit} и {left} · пристигане {time}",
+  "{km} {unit} and {left} left · arrive {time}",
+  "{km} {unit} ve {left} kaldı · varış {time}",
+  "Au rămas {km} {unit} și {left} · sosire {time}"
  ],
  "trip.navigateStop": [
   "Навигирай до спирката",
@@ -5213,12 +5213,6 @@
   "Şimdi değil",
   "Nu acum"
  ],
- "trip.summary": [
-  "{km} {unit} · {time}",
-  "{km} {unit} · {time}",
-  "{km} {unit} · {time}",
-  "{km} {unit} · {time}"
- ],
  "planning.myLocation": [
   "Моето местоположение",
   "My location",
@@ -5974,5 +5968,53 @@
   "The last 30 reports, on this device only, until you delete them. The line you drove is not kept.",
   "Son 30 rapor, siz silene kadar yalnızca bu cihazda. Gidilen yolun çizgisi saklanmaz.",
   "Ultimele 30 de rapoarte, doar pe acest dispozitiv, până le ștergeți. Linia traseului nu se păstrează."
+ ],
+ "trip.speedNow": [
+  "Скорост: {speed} {unit}",
+  "Speed: {speed} {unit}",
+  "Hız: {speed} {unit}",
+  "Viteză: {speed} {unit}"
+ ],
+ "trip.speedUnknown": [
+  "Скоростта още не е известна",
+  "Speed not known yet",
+  "Hız henüz bilinmiyor",
+  "Viteza nu este cunoscută încă"
+ ],
+ "trip.speedLimit": [
+  "Ограничение: {speed} {unit}",
+  "Speed limit: {speed} {unit}",
+  "Hız sınırı: {speed} {unit}",
+  "Limită de viteză: {speed} {unit}"
+ ],
+ "trip.dangerZone": [
+  "Опасен участък",
+  "Dangerous stretch",
+  "Tehlikeli bölüm",
+  "Sector periculos"
+ ],
+ "trip.dangerHazard": [
+  "Опасност на пътя",
+  "Hazard on the road",
+  "Yolda tehlike",
+  "Pericol pe drum"
+ ],
+ "trip.dangerHereZone": [
+  "Тук често стават катастрофи. Карайте внимателно.",
+  "Accidents are frequent here. Drive carefully.",
+  "Burada sık kaza oluyor. Dikkatli sürün.",
+  "Aici au loc des accidente. Conduceți cu atenție."
+ ],
+ "trip.dangerHereHazard": [
+  "Опасност на пътя. Карайте внимателно.",
+  "Hazard on the road. Drive carefully.",
+  "Yolda tehlike var. Dikkatli sürün.",
+  "Pericol pe drum. Conduceți cu atenție."
+ ],
+ "trip.reportHere": [
+  "Пусни сигнал от това място",
+  "Report something here",
+  "Buradan bildirim gönder",
+  "Trimite un semnal din acest loc"
  ]
 }

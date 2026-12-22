@@ -14,7 +14,8 @@ export type VoiceClip =
   | "exit-1" | "exit-2" | "exit-3" | "exit-4" | "exit-5" | "exit-6"
   | "then"
   | "stop-rest" | "stop-fuel" | "stop-charge" | "stop-night" | "destination"
-  | "start" | "arrived" | "rerouting" | "rerouted" | "rest";
+  | "start" | "arrived" | "rerouting" | "rerouted" | "rest"
+  | "danger" | "hazard";
 
 export interface VoiceMessage {
   clips: VoiceClip[];
