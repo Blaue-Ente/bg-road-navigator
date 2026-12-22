@@ -32,6 +32,8 @@ const RouteBodySchema = z.object({
   locale: z.enum(["bg", "en", "tr", "ro"]).optional(),
   /** Truck mode (beta): ask for a road this lorry may use. */
   truck: TruckProfileSchema.optional(),
+  /** Travel direction at the first point (a reroute while driving). */
+  heading: z.number().finite().min(0).max(360).optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -80,7 +82,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const coords = points.map((point) => point.coords);
+    const heading = parsed.data.heading;
+    const coords = points.map((point, index) =>
+      index === 0 && heading != null ? { ...point.coords, heading } : point.coords
+    );
     const locale: Locale = parseLocale(parsed.data.locale);
     const truck = parsed.data.truck ? resolveTruck(parsed.data.truck) : null;
     const routed = await fetchDrivingRoute(

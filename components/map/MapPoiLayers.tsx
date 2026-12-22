@@ -19,6 +19,7 @@ import {
 } from "@/lib/constants/rest-areas";
 import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
 import { officialCameraLink } from "@/lib/constants/border-official-links";
+import { visibleBounds } from "@/lib/map/visible-bounds";
 import { followThrottled } from "@/lib/map/follow-events";
 
 const DEFAULT_BBOX = { w: 22.0, s: 41.0, e: 29.0, n: 44.5 };
@@ -33,7 +34,7 @@ interface MapView {
 }
 
 function readView(map: Map): MapView {
-  const bounds = map.getBounds();
+  const bounds = visibleBounds(map);
   // Snapped outward to 0.1 degree, so small pans reuse the cached answer and the
   // box always covers what is on screen (rounding to the nearest turned a
   // zoomed-in view into an empty or misplaced box, and the cameras vanished).
@@ -41,10 +42,10 @@ function readView(map: Map): MapView {
   const up = (value: number) => Math.ceil(value * 10) / 10;
   return {
     bbox: {
-      w: down(bounds.getWest()),
-      s: down(bounds.getSouth()),
-      e: up(bounds.getEast()),
-      n: up(bounds.getNorth()),
+      w: down(bounds.w),
+      s: down(bounds.s),
+      e: up(bounds.e),
+      n: up(bounds.n),
     },
     zoom: map.getZoom(),
   };

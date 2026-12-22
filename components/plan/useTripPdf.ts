@@ -215,5 +215,11 @@ export function chosenSightsFor(plan: TripPlannerResult): PlanSight[] {
 
 /** The AI text is kept per plan and per set of chosen places. */
 export function guideKeyFor(planKey: string, chosen: PlanSight[]): string {
-  return chosen.length === 0 ? planKey : `${planKey}|${chosen.map((item) => item.id).join(",")}`;
+  const skipped = [...useRouteStore.getState().skippedIds].sort();
+  return [
+    planKey,
+    ...(chosen.length ? [chosen.map((item) => item.id).join(",")] : []),
+    // A text that sends the driver to a refused stop is not reused.
+    ...(skipped.length ? [`-${skipped.join(",")}`] : []),
+  ].join("|");
 }

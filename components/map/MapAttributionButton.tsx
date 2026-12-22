@@ -1,7 +1,9 @@
 "use client";
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
+import { RELIEF_CREDIT_URL } from "@/lib/map/three-d";
 import { useMapStore } from "@/lib/stores/map.store";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 
 const ATTRIBUTION_LINKS = [
   { href: "https://openfreemap.org", label: "OpenFreeMap" },
@@ -15,6 +17,7 @@ const ATTRIBUTION_LINKS = [
 export function MapAttributionButton() {
   const m = useMessages();
   const flowOn = useMapStore((s) => s.layers.trafficFlow);
+  const reliefOn = useSettingsStore((s) => s.relief3d);
 
   return (
     <details
@@ -61,6 +64,19 @@ export function MapAttributionButton() {
           </a>
         </p>
         {flowOn && <p className="mt-1">Traffic flow © TomTom</p>}
+        {reliefOn && (
+          <p className="mt-1">
+            {m.threeD.reliefCredit}{" "}
+            <a
+              href={RELIEF_CREDIT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--waze-accent-text)] underline"
+            >
+              Mapzen Terrain Tiles
+            </a>
+          </p>
+        )}
       </div>
     </details>
   );

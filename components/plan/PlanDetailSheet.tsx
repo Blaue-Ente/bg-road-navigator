@@ -394,7 +394,7 @@ function DetailBody({
       </section>
 
       <StopTimeline
-        stops={plan.stops}
+        plan={plan}
         included={included}
         onToggle={onToggleStop}
         focusedStopId={focusedStopId}

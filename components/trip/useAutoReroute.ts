@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n/locale";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useRouteStore } from "@/lib/stores/route.store";
+import { haversineKm } from "@/lib/geo/haversine";
+import { angleBetween } from "@/lib/trip/camera";
 import type { TripProgress } from "@/lib/trip/progress";
+import { pointOnTrack, routeTrack } from "@/lib/trip/route-track";
 import {
   RerouteWatch,
   rerouteTarget,
   spliceDetour,
+  targetRefused,
   type DetourRoute,
 } from "@/lib/trip/reroute";
 import type { Route } from "@/types/route.types";
@@ -26,7 +30,35 @@ interface Fix {
   lng: number;
   lat: number;
   accuracy?: number;
+  speed?: number | null;
+  heading?: number | null;
   at?: number;
+}
+
+/** Time to take a refused stop back before the road to the next one is asked for. */
+const UNDO_GRACE_MS = 8_000;
+
+/** The device's travel direction, once it moves fast enough for it to mean something. */
+function travelHeading(fix: Fix): number | null {
+  if (fix.heading == null || !Number.isFinite(fix.heading)) return null;
+  return (fix.speed ?? 0) >= 3 ? ((fix.heading % 360) + 360) % 360 : null;
+}
+
+/** How far the driver is heading away from the planned road, in degrees. */
+function headingOff(plan: TripPlannerResult, alongKm: number, fix: Fix): number | null {
+  const heading = travelHeading(fix);
+  if (heading == null) return null;
+  const coords = plan.route.geometry.coordinates as unknown as Array<[number, number]>;
+  if (coords.length < 2) return null;
+  const road = pointOnTrack(routeTrack(coords, Math.max(1, plan.route.distance_km)), alongKm);
+  return angleBetween(heading, road.bearing);
+}
+
+function nearestStopM(plan: TripPlannerResult, fix: Fix): number | null {
+  const distances = plan.stops
+    .filter((stop) => !stop.optional && !stop.kinds.includes("sight"))
+    .map((stop) => haversineKm(stop.coords, fix) * 1000);
+  return distances.length ? Math.min(...distances) : null;
 }
 
 async function fetchDetour(
@@ -36,12 +68,15 @@ async function fetchDetour(
   plan: TripPlannerResult
 ): Promise<DetourRoute | null> {
   const truck = plan.truck;
+  const heading = travelHeading(from);
   const response = await fetch("/api/route", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       locale,
       ...(truck ? { truck } : {}),
+      // The new road goes on in the driver's direction, not back with a U-turn.
+      ...(heading != null ? { heading } : {}),
       points: [
         { id: "here", label: "GPS", coords: { lng: from.lng, lat: from.lat }, source: "user" },
         {
@@ -86,6 +121,7 @@ export function useAutoReroute(input: {
 }): RerouteStatus {
   const { plan, progress, position, locale } = input;
   const watch = useRef(new RerouteWatch());
+  const refusedAt = useRef<number | null>(null);
   const [status, setStatus] = useState<RerouteStatus>({ kind: "idle" });
 
   useEffect(() => {
@@ -96,8 +132,20 @@ export function useAutoReroute(input: {
       accuracyM: position.accuracy ?? null,
       atMs,
       remainingKm: progress.remainingKm,
+      speedMps: position.speed ?? null,
+      headingOffDeg: headingOff(plan, progress.alongKm, position),
+      nearStopM: nearestStopM(plan, position),
     });
-    if (decision !== "reroute") return;
+    // The road was made for a stop the driver has refused: ask for the next one.
+    // Not at once: a new road ends the undo, and the tap may have been a mistake.
+    if (!targetRefused(plan)) refusedAt.current = null;
+    else refusedAt.current ??= atMs;
+    const refused =
+      decision !== "reroute" &&
+      refusedAt.current != null &&
+      atMs - refusedAt.current >= UNDO_GRACE_MS &&
+      watch.current.force(atMs);
+    if (decision !== "reroute" && !refused) return;
 
     const startPlan = plan;
     const alongKm = progress.alongKm;
@@ -112,9 +160,14 @@ export function useAutoReroute(input: {
       }
       const store = useRouteStore.getState();
       // The trip ended or another plan was opened meanwhile: drop the answer.
-      if (!detour || store.tripPlan !== startPlan) {
+      if (store.tripPlan !== startPlan) {
+        watch.current.drop();
+        setStatus({ kind: "idle" });
+        return;
+      }
+      if (!detour) {
         watch.current.settle(false, Date.now());
-        setStatus(detour ? { kind: "idle" } : { kind: "failed" });
+        setStatus({ kind: "failed" });
         return;
       }
       const next = spliceDetour({ plan: startPlan, alongKm, detour, target });

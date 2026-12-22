@@ -6,6 +6,7 @@ import type { Map } from "maplibre-gl";
 import { useState } from "react";
 import { MapCanvas } from "@/components/map/MapCanvas";
 import { MapControls } from "@/components/map/MapControls";
+import { Map3DLayer } from "@/components/map/Map3DLayer";
 import { RouteLayer } from "@/components/map/RouteLayer";
 import { TrafficLayer } from "@/components/map/TrafficLayer";
 import { TrafficFlowLayer } from "@/components/map/TrafficFlowLayer";
@@ -208,7 +209,8 @@ export function MapExperience() {
         dropMode={isDropMode && !dropCoords}
         className="h-[100dvh]"
       />
-      <MapControls map={mapInstance} />
+      <MapControls map={mapInstance} inTrip={showTripDashboard} />
+      <Map3DLayer map={mapInstance} />
       <MapOverlayColumn>
         {showTripDashboard || overlaysHidden ? null : onHome && activeRoute ? (
           <RouteBottomSheet

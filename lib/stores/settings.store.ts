@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { FuelSortBy, SortFuel } from "@/lib/fuel/sort";
+import type { TripView } from "@/lib/trip/camera";
 
 /** Switches kept on this device only. */
 interface SettingsState {
@@ -14,6 +15,15 @@ interface SettingsState {
   fuelSortBy: FuelSortBy;
   /** Whose price orders it; null until the driver picks one. */
   fuelSortFuel: SortFuel | null;
+  /** How the map looks at the driver in trip mode; null until they choose. */
+  tripView: TripView | null;
+  /** Buildings with their height on a tilted map. */
+  buildings3d: boolean;
+  /** Mountains and valleys on the map; loads more data. */
+  relief3d: boolean;
+  setTripView: (value: TripView) => void;
+  setBuildings3d: (value: boolean) => void;
+  setRelief3d: (value: boolean) => void;
   setHistoryRecording: (value: boolean) => void;
   setBorderWatch: (value: boolean) => void;
   setMapOverlaysHidden: (value: boolean) => void;
@@ -29,6 +39,12 @@ export const useSettingsStore = create<SettingsState>()(
       mapOverlaysHidden: false,
       fuelSortBy: "distance",
       fuelSortFuel: null,
+      tripView: null,
+      buildings3d: true,
+      relief3d: false,
+      setTripView: (tripView) => set({ tripView }),
+      setBuildings3d: (buildings3d) => set({ buildings3d }),
+      setRelief3d: (relief3d) => set({ relief3d }),
       setFuelSortBy: (fuelSortBy) => set({ fuelSortBy }),
       setFuelSortFuel: (fuelSortFuel) => set({ fuelSortFuel }),
       setMapOverlaysHidden: (mapOverlaysHidden) => set({ mapOverlaysHidden }),

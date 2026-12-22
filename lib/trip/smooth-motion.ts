@@ -161,6 +161,11 @@ export class SmoothMotion {
     this.fixOnRoute = onRoute;
   }
 
+  /** The smoothed speed in metres per second; 0 while standing still. */
+  get speed(): number {
+    return this.speedMps;
+  }
+
   /** Where to draw the driver at `nowMs`; null before the first fix. */
   frame(nowMs: number): MotionFrame | null {
     const fix = this.fix;
