@@ -3,13 +3,17 @@
 import { Flag } from "lucide-react";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { unitsFrom } from "@/lib/i18n/units";
+import { formatClockDuration } from "@/lib/planner/itinerary";
 import type { Arrival } from "@/lib/trip/arrival";
+import type { TripReport } from "@/lib/trip/report";
 
 /** Takes the place of the driving cards once the trip has reached its end. */
 export function ArrivalCard({
   kind,
   destination,
   duration,
+  report,
   onEnd,
   onContinue,
 }: {
@@ -17,10 +21,13 @@ export function ArrivalCard({
   destination: string;
   /** Time since the trip was started, already written out. */
   duration: string | null;
+  /** The report of this trip, once it is saved. */
+  report: TripReport | null;
   onEnd: () => void;
   onContinue: () => void;
 }) {
   const m = useMessages();
+  const units = unitsFrom(m);
   return (
     <div data-trip-arrival={kind}>
       <div className="flex items-center gap-3" role="status">
@@ -39,13 +46,22 @@ export function ArrivalCard({
           ) : null}
         </div>
       </div>
+      {report ? (
+        <p className="mt-2 text-sm text-[var(--waze-text)]" data-arrival-summary>
+          {formatTemplate(m.tripReport.summary, {
+            km: `${Math.round(report.km)} ${m.units.km}`,
+            driving: formatClockDuration(report.movingMin, units),
+            standing: formatClockDuration(report.standingMin, units),
+          })}
+        </p>
+      ) : null}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={onEnd}
           className="min-h-12 rounded-2xl bg-[var(--waze-accent)] px-3 py-1.5 text-sm font-bold text-white"
         >
-          {m.arrival.end}
+          {report ? m.tripReport.endAndOpen : m.arrival.end}
         </button>
         <button
           type="button"

@@ -21,6 +21,7 @@ const MORE_HREFS = new Set([
   "/tips",
   "/profile",
   "/settings",
+  "/trips",
   "/setup",
 ]);
 

@@ -23,6 +23,9 @@ interface SettingsState {
   relief3d: boolean;
   /** Spoken guidance during a trip. */
   voiceGuidance: boolean;
+  /** Add up each trip from its positions and keep a report on this device. */
+  tripReports: boolean;
+  setTripReports: (value: boolean) => void;
   setVoiceGuidance: (value: boolean) => void;
   setTripView: (value: TripView) => void;
   setBuildings3d: (value: boolean) => void;
@@ -46,6 +49,8 @@ export const useSettingsStore = create<SettingsState>()(
       buildings3d: true,
       relief3d: false,
       voiceGuidance: true,
+      tripReports: true,
+      setTripReports: (tripReports) => set({ tripReports }),
       setVoiceGuidance: (voiceGuidance) => set({ voiceGuidance }),
       setTripView: (tripView) => set({ tripView }),
       setBuildings3d: (buildings3d) => set({ buildings3d }),
@@ -73,4 +78,6 @@ export const LOCAL_DATA_KEYS = [
   "bg-road-truck",
   "bg-road-settings",
   "bg-road-border-pins",
+  "bg-road-trip-reports",
+  "bg-road-trip-recording",
 ] as const;
