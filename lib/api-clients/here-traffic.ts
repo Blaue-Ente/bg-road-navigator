@@ -1,6 +1,7 @@
 import { cachedValue } from "@/lib/cache/shared-cache";
 import { haversineKm } from "@/lib/geo/haversine";
 import type { TrafficIncident } from "@/lib/api-clients/tomtom";
+import { noteCall } from "@/lib/traffic/provider-budget";
 import { tilesFor, type Bbox } from "@/lib/traffic/tiles";
 
 /**
@@ -95,6 +96,7 @@ async function fetchTile(
     lang: "en-US",
     apiKey: key,
   });
+  await noteCall("here");
   try {
     const response = await fetchImpl(`${BASE}?${params}`, {
       headers: { Accept: "application/json" },

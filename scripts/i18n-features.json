@@ -984,10 +984,10 @@
   "Închis"
  ],
  "trafficFlow.limited": [
-  "Днешният лимит за трафик данни е изчерпан. Пътищата ще се оцветят отново утре.",
-  "Today's traffic data allowance is used up. Roads will be coloured again tomorrow.",
-  "Bugünkü trafik verisi kotası doldu. Yollar yarın yeniden renklenecek.",
-  "Limita de azi pentru datele de trafic s-a epuizat. Drumurile vor fi colorate din nou mâine."
+  "Лимитът за цветния трафик е изчерпан засега. Пътищата ще се оцветят отново, щом се освободи.",
+  "The traffic colours are used up for now. Roads will be coloured again when more are available.",
+  "Trafik renkleri şimdilik tükendi. Yeniden kullanılabilir olunca yollar tekrar renklenecek.",
+  "Limita pentru culorile traficului este atinsă deocamdată. Drumurile se vor colora din nou când se eliberează."
  ],
  "prefs.breakCapped": [
   "С малко дете почивките са най-много на всеки {minutes} мин, дори да си избрал повече.",

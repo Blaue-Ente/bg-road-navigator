@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   EMPTY_PNG,
-  FLOW_DAILY_LIMIT_DEFAULT,
   cdnSeconds,
-  flowDailyLimit,
   flowServerKey,
   parseTile,
   tomtomFlowUrl,
@@ -40,12 +38,6 @@ describe("flow tiles", () => {
     expect(cdnSeconds("max-age=5")).toBe(30);
     expect(cdnSeconds("max-age=3600")).toBe(120);
     expect(cdnSeconds(null)).toBe(60);
-  });
-
-  it("stops at 80 % of TomTom's daily tiles unless told otherwise", () => {
-    expect(flowDailyLimit({})).toBe(FLOW_DAILY_LIMIT_DEFAULT);
-    expect(flowDailyLimit({ TOMTOM_FLOW_DAILY_LIMIT: "5000" })).toBe(5000);
-    expect(flowDailyLimit({ TOMTOM_FLOW_DAILY_LIMIT: "x" })).toBe(FLOW_DAILY_LIMIT_DEFAULT);
   });
 
   it("has a valid PNG for the used-up day", () => {

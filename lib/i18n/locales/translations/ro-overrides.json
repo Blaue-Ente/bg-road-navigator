@@ -685,7 +685,7 @@
     "heavy": "Aglomerat",
     "slow": "Lent",
     "title": "Fluxul traficului",
-    "limited": "Limita de azi pentru datele de trafic s-a epuizat. Drumurile vor fi colorate din nou mâine."
+    "limited": "Limita pentru culorile traficului este atinsă deocamdată. Drumurile se vor colora din nou când se eliberează."
   },
   "prefs": {
     "breakCapped": "Cu un copil mic, pauzele sunt cel mult la {minutes} min, chiar dacă ai ales mai mult.",
