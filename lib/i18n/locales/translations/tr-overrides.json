@@ -545,7 +545,7 @@
     "notifyOn": "Bildirimleri aç",
     "turnAccept": "Anladım, aç",
     "turnBeta": "Sonraki dönüş (beta)",
-    "turnConsentBody": "Dönüş ipuçları deneyseldir ve %100 güvenilir değildir. Tarayıcı konumu sıçrayabilir, OpenStreetMap verileri hatalı veya eski olabilir. Navigasyonun yerini tutmaz: trafik işaretlerine ve kurallarına uyun, yönlendirme için Google Maps, Apple Maps veya Waze kullanın. Sürüş sırasında ekrana bakmayın.",
+    "turnConsentBody": "Ekrandaki ve sesli dönüş ipuçları deneyseldir ve %100 güvenilir değildir. Tarayıcı konumu sıçrayabilir, OpenStreetMap verileri hatalı veya eski olabilir. Navigasyonun yerini tutmaz: trafik işaretlerine ve kurallarına uyun, yönlendirme için Google Maps, Apple Maps veya Waze kullanın. Sürüş sırasında ekrana bakmayın.",
     "turnConsentTitle": "Beta özellik",
     "turnDecline": "Şimdi değil",
     "turnInKm": "{distance} km sonra",
@@ -583,9 +583,9 @@
     "rerouted": "{target} için yeni rota",
     "rerouting": "Rota dışı. Buradan yeni yol aranıyor…",
     "summary": "{km} {unit} · {time}",
-    "turnAsk": "Dönüşler zamanında küçük kartlarla gösterilsin mi?",
+    "turnAsk": "Dönüşler zamanında gösterilsin ve söylensin mi?",
     "turnAskLater": "Şimdi değil",
-    "turnAskYes": "Göster (beta)",
+    "turnAskYes": "Aç (beta)",
     "turnAt": "yaklaşık {time}"
   },
   "ai": {
@@ -1393,5 +1393,23 @@
     "heading": "Sürüş yönü, üstten",
     "north": "Kuzey yukarıda",
     "overview": "Tüm rota"
+  },
+  "arrival": {
+    "continue": "Hâlâ yoldayım",
+    "end": "Yolculuğu bitir",
+    "maybe": "Vardınız mı?",
+    "title": "Vardınız",
+    "took": "Yolda: {duration}"
+  },
+  "voice": {
+    "blocked": "Sesin başlaması için ekrana dokunun.",
+    "failed": "Ses yüklenemedi. Kartlar onsuz da çalışır.",
+    "limits": "Yalnızca sayfa açık ve ekran açıkken çalışır. iPhone'da ses duymuyorsanız sessiz modu kapatın. Ses yapay zekâ ile oluşturulmuştur.",
+    "off": "Sesi kapat",
+    "on": "Sesi aç",
+    "setting": "Yolculuk sırasında konuş",
+    "settingHint": "Dönüşleri (beta ipuçlarını kabul ettikten sonra), molaları, yeni rotayı ve varışı uygulamanın dilinde söyler.",
+    "test": "Sesi dinle",
+    "title": "Sesli yönlendirme"
   }
 }

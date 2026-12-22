@@ -174,6 +174,23 @@ function childAdjustedBreakMin(prefs: TripPreferences): number {
   return Math.min(prefs.break_every_min, 110);
 }
 
+/** Adults drive up to this long without a planned rest. */
+export const SHORT_TRIP_MIN = 240;
+
+/**
+ * Trips up to this many driving minutes get no separate rest stop. Children, a
+ * pet, a small car or an interval the driver chose keep their rests.
+ */
+export function noRestUnderMin(prefs: TripPreferences): number {
+  const wantsRests =
+    prefs.with_children ||
+    prefs.with_pet ||
+    prefs.break_exact ||
+    prefs.car_comfort === "compact" ||
+    prefs.break_every_min < DEFAULT_TRIP_PREFERENCES.break_every_min;
+  return wantsRests ? 0 : SHORT_TRIP_MIN;
+}
+
 /** Hours of driving after which an overnight stop is planned. */
 export function drivingDayHours(prefs: TripPreferences): number {
   const limits = drivingDayLimits(prefs);

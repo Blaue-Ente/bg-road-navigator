@@ -1,4 +1,5 @@
-import { effectiveBreakEveryMin, healthDayLimitH } from "@/lib/planner/preferences";
+import { restTailMin } from "@/lib/planner/breaks";
+import { effectiveBreakEveryMin, healthDayLimitH, noRestUnderMin } from "@/lib/planner/preferences";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import type { TripProgress } from "@/lib/trip/progress";
 
@@ -72,7 +73,15 @@ export function tripNotices(input: {
   const sinceMin = ((along - lastStopKm) / speedKmh) * 60;
   const every = effectiveBreakEveryMin(plan.preferences);
   const next = progress.next;
-  if (along > 1 && sinceMin >= every * 0.9) {
+  // Nearly there: a rest now makes no more sense than it did in the plan.
+  // A lorry's breaks are the law, however short the trip or the rest of it.
+  const wholeMin =
+    ((plan.route.distance_km + (plan.route.rest_carry_km ?? 0)) / speedKmh) * 60;
+  const pointless =
+    !plan.truck &&
+    ((progress.remainingKm / speedKmh) * 60 < restTailMin(every) ||
+      wholeMin <= noRestUnderMin(plan.preferences));
+  if (along > 1 && sinceMin >= every * 0.9 && !pointless) {
     const hours = (sinceMin / 60).toFixed(1);
     if (next && next.distanceKm <= REST_SOON_KM) {
       notices.push({

@@ -543,7 +543,7 @@
     "notifyOn": "Turn on notices",
     "turnAccept": "I understand, turn on",
     "turnBeta": "Next turn (beta)",
-    "turnConsentBody": "Turn hints are experimental and not 100% reliable. Your browser's position can jump, and OpenStreetMap data may be wrong or outdated. This does not replace navigation: follow road signs and rules and use Google Maps, Apple Maps or Waze to be guided. Do not look at the screen while driving.",
+    "turnConsentBody": "Turn hints, on the screen and by voice, are experimental and not 100% reliable. Your browser's position can jump, and OpenStreetMap data may be wrong or outdated. They do not replace navigation: follow road signs and rules and use Google Maps, Apple Maps or Waze to be guided. Do not look at the screen while driving.",
     "turnConsentTitle": "Beta feature",
     "turnDecline": "Not now",
     "turnInKm": "in {distance} km",
@@ -581,9 +581,9 @@
     "rerouted": "New route to {target}",
     "rerouting": "Off route. Finding a new road from here…",
     "summary": "{km} {unit} · {time}",
-    "turnAsk": "Show the turns as small cards at the right time?",
+    "turnAsk": "Show and say the turns at the right time?",
     "turnAskLater": "Not now",
-    "turnAskYes": "Show (beta)",
+    "turnAskYes": "Turn on (beta)",
     "turnAt": "at about {time}"
   },
   "ai": {
@@ -1391,5 +1391,23 @@
     "heading": "Driving direction, from above",
     "north": "North up",
     "overview": "Whole route"
+  },
+  "arrival": {
+    "continue": "Still driving",
+    "end": "End the trip",
+    "maybe": "Have you arrived?",
+    "title": "You have arrived",
+    "took": "On the way: {duration}"
+  },
+  "voice": {
+    "blocked": "Tap the screen to let the voice speak.",
+    "failed": "The voice did not load. The cards work without it.",
+    "limits": "Works only while the page is open and the screen is on. On iPhone, turn silent mode off if you hear nothing. The voice is AI-generated.",
+    "off": "Turn the voice off",
+    "on": "Turn the voice on",
+    "setting": "Speak during a trip",
+    "settingHint": "Says the turns (once you accept the beta hints), the stops, a new route and the arrival, in the app's language.",
+    "test": "Hear the voice",
+    "title": "Voice guidance"
   }
 }

@@ -9,12 +9,62 @@ import {
   wakeAt,
   wallClockEta,
 } from "@/lib/planner/breaks";
+import { noRestUnderMin, resolveTripPreferences } from "@/lib/planner/preferences";
+import { withTimingRules } from "@/lib/planner/timing-context";
+import { TRUCK_TIMING } from "@/lib/planner/timing-rules";
+
+describe("rests that make no sense", () => {
+  const rests = (driveMin: number, prefs: Parameters<typeof resolveTripPreferences>[0] = {}) => {
+    const resolved = resolveTripPreferences(prefs);
+    return mergeDrivingBreaks({
+      driveMin,
+      distanceKm: driveMin * 1.2,
+      breakEveryMin: resolved.break_every_min,
+      mergeWithinMin: 30,
+      overnightAfterMin: 720,
+      fuelStops: [],
+      noRestUnderMin: noRestUnderMin(resolved),
+    }).map((stop) => stop.etaMin);
+  };
+
+  it("plans none on a trip of up to four hours (Vidin to Sofia)", () => {
+    expect(rests(170)).toEqual([]);
+    expect(rests(240)).toEqual([]);
+    expect(rests(250)).toEqual([135]);
+  });
+
+  it("plans none with less than an hour left", () => {
+    // Without the rule the second one would come 40 minutes before the end.
+    expect(rests(310)).toEqual([135]);
+    expect(rests(335)).toEqual([135, 270]);
+  });
+
+  it("keeps them for children, a pet and an interval the driver chose", () => {
+    expect(rests(200, { with_children: true })).toEqual([135]);
+    expect(rests(200, { with_pet: true })).toEqual([135]);
+    expect(rests(170, { break_every_min: 90 })).toEqual([90]);
+  });
+
+  it("never leaves out a lorry's legal break", () => {
+    const stops = withTimingRules(TRUCK_TIMING, () =>
+      mergeDrivingBreaks({
+        driveMin: 285,
+        distanceKm: 350,
+        breakEveryMin: 270,
+        mergeWithinMin: 30,
+        overnightAfterMin: 540,
+        fuelStops: [],
+      })
+    );
+    expect(stops.map((stop) => stop.etaMin)).toEqual([270]);
+  });
+});
 
 describe("mergeDrivingBreaks", () => {
   it("folds a rest into a fuel stop within 30 minutes", () => {
     const stops = mergeDrivingBreaks({
-      driveMin: 300,
-      distanceKm: 400,
+      driveMin: 330,
+      distanceKm: 440,
       breakEveryMin: 130,
       mergeWithinMin: 30,
       overnightAfterMin: 630,

@@ -548,7 +548,7 @@
     "notifyOn": "Activează notificările",
     "turnAccept": "Am înțeles, activează",
     "turnBeta": "Următoarea întoarcere (beta)",
-    "turnConsentBody": "Indicațiile de întoarcere sunt experimentale și nu sunt 100% de încredere. Poziția din browser poate sări, iar datele OpenStreetMap pot fi greșite sau vechi. Nu înlocuiește navigația: respectă indicatoarele și regulile și folosește Google Maps, Apple Maps sau Waze pentru ghidare. Nu te uita la ecran în timp ce conduci.",
+    "turnConsentBody": "Indicațiile de viraj, pe ecran și prin voce, sunt experimentale și nu sunt 100% de încredere. Poziția din browser poate sări, iar datele OpenStreetMap pot fi greșite sau vechi. Nu înlocuiesc navigația: respectă indicatoarele și regulile și folosește Google Maps, Apple Maps sau Waze pentru ghidare. Nu te uita la ecran în timp ce conduci.",
     "turnConsentTitle": "Funcție beta",
     "turnDecline": "Nu acum",
     "turnInKm": "peste {distance} km",
@@ -586,9 +586,9 @@
     "rerouted": "Rută nouă spre {target}",
     "rerouting": "În afara rutei. Caut un drum nou de aici…",
     "summary": "{km} {unit} · {time}",
-    "turnAsk": "Arăt virajele ca mici carduri la momentul potrivit?",
+    "turnAsk": "Arăt și anunț virajele la momentul potrivit?",
     "turnAskLater": "Nu acum",
-    "turnAskYes": "Arată (beta)",
+    "turnAskYes": "Activează (beta)",
     "turnAt": "pe la {time}"
   },
   "ai": {
@@ -1396,5 +1396,23 @@
     "heading": "Direcția de mers, de sus",
     "north": "Nordul sus",
     "overview": "Toată ruta"
+  },
+  "arrival": {
+    "continue": "Încă sunt pe drum",
+    "end": "Încheie călătoria",
+    "maybe": "Ați ajuns?",
+    "title": "Ați ajuns",
+    "took": "Pe drum: {duration}"
+  },
+  "voice": {
+    "blocked": "Atinge ecranul ca să pornească vocea.",
+    "failed": "Vocea nu s-a încărcat. Cardurile funcționează și fără ea.",
+    "limits": "Funcționează doar cât pagina este deschisă și ecranul aprins. Pe iPhone, dezactivează modul silențios dacă nu auzi nimic. Vocea este generată de AI.",
+    "off": "Oprește vocea",
+    "on": "Pornește vocea",
+    "setting": "Vorbește în timpul călătoriei",
+    "settingHint": "Anunță virajele (după ce accepți indicațiile beta), opririle, un traseu nou și sosirea, în limba aplicației.",
+    "test": "Ascultă vocea",
+    "title": "Ghidare vocală"
   }
 }

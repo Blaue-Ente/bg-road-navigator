@@ -74,6 +74,24 @@ export interface MergeBreaksInput {
   /** Where to place each overnight anchor, in driving minutes. */
   overnightAtMin?: number;
   fuelStops: FuelTimedStop[];
+  /**
+   * No separate rest on a trip driven in one go up to this long; 0 (default)
+   * for none. A fuel stop still counts as the break.
+   */
+  noRestUnderMin?: number;
+}
+
+/** A rest with less driving than this left after it is not worth the stop. */
+export const REST_MIN_REMAINING_MIN = 60;
+
+/**
+ * Driving that must be left after a rest for it to be planned: an hour, or
+ * half the interval when the driver (or a young child) needs short ones. A
+ * lorry's break is the law, so it is planned however little is left.
+ */
+export function restTailMin(breakEveryMin: number): number {
+  if (timingRules().kind === "truck") return 0;
+  return Math.min(REST_MIN_REMAINING_MIN, Math.max(30, breakEveryMin / 2));
 }
 
 const DEFAULT_OVERNIGHT_AT_MIN = 600;
@@ -91,7 +109,8 @@ export const OVERNIGHT_MIN_REMAINING_MIN = 180;
  * them. A rest due within `mergeWithinMin` before a forced stop is folded into
  * it, and a forced stop up to `mergeWithinMin` after the due time delays the
  * rest to that stop. An overnight window appears once the driving time passes
- * `overnightAfterMin`, then again each further block of driving.
+ * `overnightAfterMin`, then again each further block of driving. A rest close
+ * to the end (`restTailMin`) or on a short trip (`noRestUnderMin`) is left out.
  */
 export function mergeDrivingBreaks(input: MergeBreaksInput): TimedStop[] {
   const driveMin = Math.max(0, input.driveMin);
@@ -100,6 +119,8 @@ export function mergeDrivingBreaks(input: MergeBreaksInput): TimedStop[] {
   const overnightAfter = input.overnightAfterMin;
   const overnightAt = input.overnightAtMin ?? DEFAULT_OVERNIGHT_AT_MIN;
   const distanceKm = Math.max(0, input.distanceKm);
+  const tail = restTailMin(every);
+  const oneGo = driveMin <= (input.noRestUnderMin ?? 0);
   const forcedDrafts: TimedStop[] = [];
   const atKm = (minute: number) =>
     driveMin <= 0 ? 0 : Math.round((minute / driveMin) * distanceKm * 10) / 10;
@@ -146,7 +167,7 @@ export function mergeDrivingBreaks(input: MergeBreaksInput): TimedStop[] {
       nextForced += 1;
       continue;
     }
-    if (due >= driveMin - 30) break;
+    if (oneGo || due >= driveMin - tail) break;
     result.push({ kinds: ["rest"], distanceKm: atKm(due), etaMin: due });
     lastStopMin = due;
   }

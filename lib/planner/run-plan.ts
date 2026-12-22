@@ -107,6 +107,7 @@ import {
   detourLimitKm,
   drivingDayLimits,
   effectiveBreakEveryMin,
+  noRestUnderMin,
   healthDayLimitH,
   scenicTypes,
   swapActive,
@@ -591,6 +592,7 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
       : chosenRoute.duration_min + 1,
     overnightAtMin: day.overnightAtMin,
     fuelStops,
+    noRestUnderMin: input.truck ? 0 : noRestUnderMin(prefs),
   });
   const preliminaryWait = chosen?.wait.minutes ?? 0;
   const sleepAnchor = sleepShifts({

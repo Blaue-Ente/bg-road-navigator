@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMessages } from "@/components/i18n/LocaleProvider";
+import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
 import { LocationSettings } from "@/components/location/LocationSettings";
 import { BrandMark } from "@/components/brand/BrandMark";
@@ -14,6 +14,7 @@ import { signOut } from "@/lib/auth/sign-out";
 import { existingSubscription } from "@/lib/push/client";
 import { LOCAL_DATA_KEYS, useSettingsStore } from "@/lib/stores/settings.store";
 import { useThemeStore } from "@/lib/stores/theme.store";
+import { voicePlayer } from "@/lib/voice/player";
 import { useUserStore } from "@/lib/stores/user.store";
 
 function Heading({ children }: { children: React.ReactNode }) {
@@ -214,6 +215,37 @@ export function NewsCard() {
           {message === "saved" && <p className="mt-2 text-sm text-[var(--waze-text-secondary)]">{m.settings.newsSaved}</p>}
           {message === "failed" && <p className="mt-2 text-sm text-[var(--waze-danger)]">{m.settings.newsFailed}</p>}
         </>
+      )}
+    </WazeCard>
+  );
+}
+
+export function VoiceCard() {
+  const m = useMessages();
+  const locale = useLocale();
+  const on = useSettingsStore((state) => state.voiceGuidance);
+  const setOn = useSettingsStore((state) => state.setVoiceGuidance);
+  const status = useSyncExternalStore(voicePlayer.subscribe, voicePlayer.getStatus, () => "idle");
+  return (
+    <WazeCard>
+      <Heading>{m.voice.title}</Heading>
+      <Toggle checked={on} onChange={setOn} label={m.voice.setting} hint={m.voice.settingHint} />
+      <Hint>{m.voice.limits}</Hint>
+      <button
+        type="button"
+        className={`${buttonClass} mt-3`}
+        onClick={() => {
+          voicePlayer.unlock(locale);
+          voicePlayer.silence();
+          void voicePlayer.say({ clips: ["d300", "right"], urgent: true }, locale);
+        }}
+      >
+        {m.voice.test}
+      </button>
+      {status === "failed" && (
+        <p className="mt-2 text-sm text-[var(--waze-danger)]" role="alert">
+          {m.voice.failed}
+        </p>
       )}
     </WazeCard>
   );

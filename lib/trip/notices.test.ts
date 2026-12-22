@@ -40,6 +40,20 @@ describe("tripNotices", () => {
     expect(notices[0]?.values.hours).toBe("2.2");
   });
 
+  it("asks for none close to the end or on a short trip", () => {
+    // 45 minutes left of six hours.
+    expect(tripNotices({ plan: plan(), progress: progress(525) })).toEqual([]);
+    const short = plan({
+      route: { distance_km: 380, duration_min: 228 } as TripPlannerResult["route"],
+      preferences: resolveTripPreferences({}),
+    });
+    const at = { ...progress(250), remainingKm: 130 };
+    expect(tripNotices({ plan: short, progress: at })).toEqual([]);
+    // The same trip in a lorry still gets it: its breaks are the law.
+    const truck = { ...short, truck: {} } as unknown as TripPlannerResult;
+    expect(tripNotices({ plan: truck, progress: at })[0]?.kind).toBe("rest");
+  });
+
   it("points to a stop that is close", () => {
     const next = { stop: stop("Aral", 240), distanceKm: 20, etaMs: 0 };
     const notices = tripNotices({
