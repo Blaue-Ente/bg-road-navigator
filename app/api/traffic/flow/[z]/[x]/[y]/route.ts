@@ -6,6 +6,7 @@ import {
   noteCall,
   noteRefusal,
   refreshBudget,
+  settleBudget,
 } from "@/lib/traffic/provider-budget";
 import {
   EMPTY_PNG,
@@ -56,8 +57,8 @@ export async function GET(
   } catch {
     return new Response(null, { status: 504, headers: { "Cache-Control": "no-store" } });
   }
-  const counted = noteCall("flow");
-  if (counted) runAfterResponse(() => counted, "traffic-flow count");
+  void noteCall("flow");
+  runAfterResponse(() => settleBudget("flow"), "traffic-flow count");
 
   if (!upstream.ok) {
     noteRefusal("flow", upstream.status);

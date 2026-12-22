@@ -29,7 +29,7 @@ const RULES: Record<BudgetProduct, ProductRule> = {
   incidents: { prefix: "tomtom-incidents-count:", monthly: 2_250, env: "TOMTOM_INCIDENTS_MONTHLY_LIMIT", flushEvery: 1 },
   search: { prefix: "tomtom-search-count:", monthly: 2_250, env: "TOMTOM_SEARCH_MONTHLY_LIMIT", flushEvery: 1 },
   // HERE is the main source of incidents: counted, so its use is known, never stopped.
-  here: { prefix: "here-incidents-count:", monthly: null, flushEvery: 5 },
+  here: { prefix: "here-incidents-count:", monthly: null, flushEvery: 1 },
 };
 
 const FLUSH_MS = 30_000;
@@ -166,6 +166,18 @@ export function noteCall(product: BudgetProduct, nowMs = Date.now()): Promise<vo
     return startSync(product, state, nowMs);
   }
   return null;
+}
+
+/**
+ * Writes down what `noteCall` still holds back. Run it after the response: a
+ * server that goes to sleep with a few uncounted calls would lose them. The
+ * short wait lets one write cover all tiles of a map view.
+ */
+export async function settleBudget(product: BudgetProduct, waitMs = 1_500): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, waitMs));
+  await states[product].syncing;
+  const state = roll(product, Date.now());
+  if (state.pending > 0) await startSync(product, state, Date.now());
 }
 
 /**
