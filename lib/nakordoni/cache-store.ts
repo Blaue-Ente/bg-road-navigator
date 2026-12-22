@@ -251,3 +251,12 @@ export async function purgeExpiredNakordoniCache(now: Date): Promise<number> {
     throw normalizeDbError(error);
   }
 }
+
+/** Expired answers in the shared provider cache are never read again. */
+export async function purgeExpiredOsmCache(now: Date): Promise<number> {
+  if (!isDatabaseConfigured()) return 0;
+  const result = await getDb()
+    .delete(osmQueryCache)
+    .where(lt(osmQueryCache.expiresAt, now));
+  return result.rowCount ?? 0;
+}
