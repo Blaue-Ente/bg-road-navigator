@@ -1,9 +1,17 @@
-import { and, eq, isNull, lte, sql } from "drizzle-orm";
+import { and, eq, gt, isNull, lte, min, or, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { pushSubscriptions, tripPushQueue } from "@/lib/db/schema";
 import type { ScheduledPush } from "@/lib/push/schedule";
 
 const MAX_PENDING_PER_ENDPOINT = 60;
+/** A notice this late no longer helps; without a limit a failing one is retried for ever. */
+const GIVE_UP_MS = 2 * 60 * 60 * 1000;
+
+const stillUseful = (now: Date) =>
+  and(
+    isNull(tripPushQueue.sentAt),
+    gt(tripPushQueue.sendAt, new Date(now.getTime() - GIVE_UP_MS))
+  );
 
 export interface PushSubscriptionInput {
   endpoint: string;
@@ -86,6 +94,15 @@ export interface DuePush {
   tag: string;
 }
 
+/** The earliest notice still to be sent; it may already be due. */
+export async function nextPendingPushAt(now: Date): Promise<Date | null> {
+  const [row] = await getDb()
+    .select({ at: min(tripPushQueue.sendAt) })
+    .from(tripPushQueue)
+    .where(stillUseful(now));
+  return row?.at ? new Date(row.at) : null;
+}
+
 export async function duePushes(now: Date, limit = 100): Promise<DuePush[]> {
   const rows = await getDb()
     .select({
@@ -103,7 +120,7 @@ export async function duePushes(now: Date, limit = 100): Promise<DuePush[]> {
       pushSubscriptions,
       eq(pushSubscriptions.endpoint, tripPushQueue.endpoint)
     )
-    .where(and(isNull(tripPushQueue.sentAt), lte(tripPushQueue.sendAt, now)))
+    .where(and(stillUseful(now), lte(tripPushQueue.sendAt, now)))
     .limit(limit);
   return rows;
 }
@@ -125,9 +142,9 @@ export async function dropSubscription(endpoint: string) {
     .where(eq(pushSubscriptions.endpoint, endpoint));
 }
 
-/** Old sent rows are not needed. */
+/** Rows sent, or given up on, before `before` are not needed. */
 export async function pruneSent(before: Date) {
   await getDb()
     .delete(tripPushQueue)
-    .where(and(lte(tripPushQueue.sentAt, before)));
+    .where(or(lte(tripPushQueue.sentAt, before), lte(tripPushQueue.sendAt, before)));
 }

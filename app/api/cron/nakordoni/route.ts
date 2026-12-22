@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { loadHatarinfo } from "@/lib/borders/hatarinfo";
+import { isDatabaseConfigured } from "@/lib/db";
+import { pruneSent } from "@/lib/db/push";
 import { loadDatexSnapshot } from "@/lib/hazards/datex";
+import { purgeExpiredOsmCache } from "@/lib/nakordoni/cache-store";
 import { refreshNakordoniCache } from "@/lib/nakordoni/refresh";
 import { authorizeCron } from "@/lib/server/cron-auth";
 
@@ -27,21 +30,36 @@ async function handle(request: Request) {
   }
   const hatarinfoPromise = refreshHatarinfo();
   const datexPromise = refreshDatex();
+  const cleanupPromise = cleanUp(new Date());
   try {
     const report = await refreshNakordoniCache();
-    const [hatarinfo, datex] = await Promise.all([
+    const [hatarinfo, datex, cleanup] = await Promise.all([
       hatarinfoPromise,
       datexPromise,
+      cleanupPromise,
     ]);
     const status = report.skipped === "migration_required" ? 503 : 200;
-    return NextResponse.json({ ...report, hatarinfo, datex }, { status });
+    return NextResponse.json({ ...report, hatarinfo, datex, cleanup }, { status });
   } catch (error) {
-    await Promise.all([hatarinfoPromise, datexPromise]);
+    await Promise.all([hatarinfoPromise, datexPromise, cleanupPromise]);
     console.error("Nakordoni refresh failed:", error);
     return NextResponse.json(
       { error: "Nakordoni refresh failed", code: "NAKORDONI_REFRESH_FAILED" },
       { status: 500 }
     );
+  }
+}
+
+/** Once a day: expired cache rows and old trip notices leave the database. */
+async function cleanUp(now: Date): Promise<{ ok: boolean; cache_rows: number }> {
+  if (!isDatabaseConfigured()) return { ok: false, cache_rows: 0 };
+  try {
+    const rows = await purgeExpiredOsmCache(now);
+    await pruneSent(new Date(now.getTime() - 24 * 60 * 60 * 1000));
+    return { ok: true, cache_rows: rows };
+  } catch (error) {
+    console.error("Daily database clean-up failed:", error);
+    return { ok: false, cache_rows: 0 };
   }
 }
 

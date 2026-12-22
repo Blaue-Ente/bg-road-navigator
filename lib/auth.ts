@@ -1,5 +1,4 @@
 import { betterAuth } from "better-auth";
-import { Pool } from "pg";
 import {
   accountLinking,
   buildSocialProviders,
@@ -9,7 +8,7 @@ import {
 import { rememberLocale } from "@/lib/email/preferences";
 import { requestLocale } from "@/lib/i18n/request-locale";
 import { runAfterResponse } from "@/lib/server/background";
-import { databaseUrl } from "@/lib/db/connection-url";
+import { createPool } from "@/lib/db/pool";
 import { ensureProfile } from "@/lib/db/profiles";
 import {
   sendPasswordChangedMail,
@@ -21,7 +20,7 @@ import {
 const socialProviders = buildSocialProviders();
 
 export const auth = betterAuth({
-  database: new Pool({ connectionString: databaseUrl() }),
+  database: createPool(),
   baseURL: resolveAuthBaseUrl(),
   trustedOrigins: resolveTrustedOrigins(),
   emailAndPassword: {

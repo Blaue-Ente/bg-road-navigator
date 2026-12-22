@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isDatabaseConfigured } from "@/lib/db";
 import { cancelTripSchedule, replaceTripSchedule } from "@/lib/db/push";
+import { forgetNextDue } from "@/lib/push/next-due";
 import { buildPushSchedule, TripPushPlanSchema } from "@/lib/push/schedule";
 import { vapidConfigured } from "@/lib/push/send";
 import { toDbResponse } from "@/lib/server/db-http";
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest) {
   });
   try {
     const scheduled = await replaceTripSchedule(endpoint, trip_id, pushes);
+    forgetNextDue();
     return NextResponse.json({ ok: true, scheduled });
   } catch (error) {
     return toDbResponse(error);
