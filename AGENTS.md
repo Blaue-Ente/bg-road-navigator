@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Browse without login. Auth unlocks favorites, saved routes, and community writes.
 - First visit stays Bulgarian (SSR); non-`bg` browsers may see a one-tap language offer (no auto-switch).
-- In-app planning + handoff to Google Maps / Apple Maps. Trip mode shows timed turn cards (beta, after the driver accepts the turn-cards notice) and replans the road when the driver leaves it; there is no voice guidance and no lane guidance, and the handoff stays the primary way to be led.
+- In-app planning + handoff to Google Maps / Apple Maps. Trip mode shows timed turn cards (beta, after the driver accepts the turn-cards notice) and replans the road when the driver leaves it, speaks (recorded phrases) and notices the arrival; there is no lane guidance, and the handoff stays the primary way to be led.
 - Light and dark themes (map style switches with theme).
 - AI trip planner later via `NVIDIA_API_KEY` (free NVIDIA models); keep a heuristic fallback.
 - Cost-constrained: graceful degradation without TomTom / OpenCharge / Nakordoni keys.
@@ -261,3 +261,19 @@ See `README.md` / `package.json`: `npm run dev`, `npm run lint`, `npm test`, `np
 - Refusing a stop ("Откажи спирката", `SkipStopButton` in the open turn card and in the plan's stop list): `useRouteStore.skipStop(id)` / `restoreStop(id)` keep the untouched plan in `skipBase` and rebuild `tripPlan` with `planWithoutStops` (`lib/trip/skip-stop.ts`, pure, tested): later times move earlier, a night that stays takes the shift up again, nights and coffee leave the costs, forecasts more than 90 min off are dropped. `skipRisks` warns first (fuel or charge out of reach, a long stretch without rest, a night without sleep, a lorry's mandatory breaks). Border waits and lorry bans are not recalculated; the warning says so. Any `setTripPlan` (replan, new road) starts from its own stops, so the undo ends there. `skipRevision` re-sends the push schedule. After a reroute `route.leads_to` names the stop the road was made for; refusing it asks for a new road 8 s later (time for the undo). `route.fuel_carry` keeps the tank count across reroutes.
 - Views (`lib/trip/camera.ts`, `useSettingsStore.tripView`, `MapViewButton`): behind the car and tilted (default; north up when the device asks for less motion), driving direction from above, north up, whole remaining route. The zoom follows the speed until the driver zooms. The camera steps carry `FOLLOW_EVENT_DATA`; a drag, turn or tilt by hand pauses following. Outside a trip the same button tilts the map ("3D" / "2D").
 - 3D (`Map3DLayer`, `lib/map/three-d.ts`): buildings from the style's own vector source (`building`), replacing the style's own extrusion, drawn only when tilted and from zoom 14; relief (off by default, more data) from the open Terrarium tiles on `elevation-tiles-prod.s3.amazonaws.com` (in the CSP, the map credits and the privacy page). Switches are in the layer panel. A tilted map's `getBounds()` reaches the horizon, so anything that loads data for the view must use `visibleBounds(map)` (`lib/map/visible-bounds.ts`).
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+### Voice, arrival and sensible rests (2026-12-22)
+
+- Voice: 41 recorded phrases per language (`scripts/voice/phrases.json`), packed into one file each, `public/voice/<locale>.mp3`, with the place of every phrase in `lib/voice/clips.json`. Recordings, not the device's own voices: those are often missing for bg/ro and then read in an English voice. Made with ElevenLabs on the owner's paid plan (`eleven_multilingual_v2`; bg Milena `M1ydWt7KnBCiuv4CnEDC`, en Roz `rsVxQgY8uWvCfJRZFTzg`, tr Ayse `3TVN4XRI2DCgooGeRXCC`, ro Sonia Duma `CBaAuE16fXC9PmVOC90z`). To change a phrase record the whole list again with the same voice, a `<break time="0.7s" />` between phrases, in the parts `phrases.json` names, and run `python3 scripts/voice/build.py <folder>` (needs ffmpeg). "keep" there trims stray sounds the generator put before or after three phrases; after a new recording look for them again (a speech-to-text run of the finished file shows them). The app never calls ElevenLabs.
+- What is said and when is `lib/voice/guide.ts` (pure, tested): a turn at 2 km, 800 m and just before it at motorway speed, 800 / 300 m on main roads, 300 m in town; a quick second move is joined with "then"; stops and the destination once, 1 to 2 km ahead. Turns are spoken only with the turn beta accepted; stops, new road, due rest and arrival always. `lib/voice/player.ts` plays with Web Audio, which browsers allow only after a tap: `unlock` is called from "start trip", the speaker button and any later tap. Switch: `useSettingsStore.voiceGuidance` (on by default), in trip mode and in Settings. Only with the page open and the screen on.
+- `placeManeuvers` takes the road's kilometres (not a scale) and puts each turn on its own vertex; the old sampling could be some hundred metres off on long roads. `RouteManeuver.exit` is the roundabout exit.
+- Arrival: `ArrivalWatch` (`lib/trip/arrival.ts`, tested). "there": two positions within 60 to 100 m of the end; "near": standing 90 s within 400 m, or 5 min within 3 km, asked as a question, never spoken and taken back when the car drives on. A round trip must first have left its end. The watch, the voice memory and the arrival live in `trip-session.store.ts`, because the driving view unmounts when the plan is opened. On arrival `ArrivalCard` replaces the cards, trip pushes stop, no new road is asked for, and the GPS and the wake lock stop 5 (near: 15) minutes later. The trip ends only when the driver says so.
+- Rests: none with less than an hour of driving left (`restTailMin`) and none on a trip of up to four hours (`noRestUnderMin`), unless children, a pet, a compact car, an exact or a shorter interval ask for them; the trip-mode rest notice follows the same rules. A lorry's 45-minute break is always planned.

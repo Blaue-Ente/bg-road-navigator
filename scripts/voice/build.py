@@ -6,7 +6,9 @@
 A recording holds every phrase of phrases.json in order, with a pause between
 them (it may be split over <lang>.src.mp3, <lang>.2.src.mp3, ...: "parts" in
 phrases.json says how many phrases each holds). The cuts are the pauses that
-make the phrase lengths fit their texts best. Writes public/voice/<lang>.mp3
+make the phrase lengths fit their texts best. "keep" in phrases.json names the
+phrases with a stray sound before or after the words, and which seconds of the
+phrase to keep (made for these recordings: check it after a new one). Writes public/voice/<lang>.mp3
 (one file with every phrase, evened out in loudness) and lib/voice/clips.json
 (where each phrase starts and how long it is, in seconds). Needs ffmpeg.
 """
@@ -74,12 +76,19 @@ def cut(path, texts):
 
 def build(folder, lang, texts, keys, work):
     parts = sorted(folder.glob(f"{lang}*.src.mp3"), key=lambda p: (len(p.name), p.name))
-    split = json.loads((Path(__file__).parent / "phrases.json").read_text())["parts"].get(lang, [len(texts)])
+    data = json.loads((Path(__file__).parent / "phrases.json").read_text())
+    split = data["parts"].get(lang, [len(texts)])
+    keep = data.get("keep", {}).get(lang, {})
     wavs, at = [], 0
     for path, count in zip(parts, split):
         rows = cut(path, texts[at : at + count])
         for offset, (start, end, gap) in enumerate(rows):
             i = at + offset
+            if keys[i] in keep:
+                first, last = keep[keys[i]]
+                if last is not None:
+                    end, gap = start + last, PAD_AFTER
+                start += first + PAD_BEFORE
             print(f"  {lang} {keys[i]:13} {end - start:5.2f}s pause {gap:4.2f}  {texts[i]}")
             wav = work / f"{lang}-{i}.wav"
             a = max(0, start - PAD_BEFORE)

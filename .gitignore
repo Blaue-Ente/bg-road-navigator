@@ -52,3 +52,5 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+# python
+__pycache__/
