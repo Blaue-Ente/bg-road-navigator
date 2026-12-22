@@ -471,7 +471,10 @@
     "speedCameraNote": "Date: OpenStreetMap. Doar informativ, fără avertizări.",
     "zoomForCameras": "Mărește harta pentru a vedea radarele de viteză.",
     "navigateTo": "Navighează aici:",
-    "sectionNote": "Date: OpenStreetMap și lista publicată a sectoarelor"
+    "sectionNote": "Date: OpenStreetMap și lista publicată a sectoarelor",
+    "dataSource": "Sursă: {source}",
+    "flowCredit": "Intensitatea traficului: © TomTom",
+    "incidentsCredit": "Incidente rutiere: © TomTom, © HERE"
   },
   "favorites": {
     "cancel": "Anulează",

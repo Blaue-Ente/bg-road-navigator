@@ -88,7 +88,7 @@ describe("tap targets (PR 23)", () => {
   it("does not position legend, info, or chips with absolute bottom-*", () => {
     for (const file of [
       "components/map/MapLegend.tsx",
-      "components/map/HotspotAttributionButton.tsx",
+      "components/map/MapAttributionButton.tsx",
       "components/map/HomeMapChips.tsx",
     ]) {
       const source = readSource(file);

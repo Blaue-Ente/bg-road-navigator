@@ -6100,5 +6100,23 @@
   "A short tone when you stay over the limit for a few seconds. The text shows without sound too, where the limit is known.",
   "Birkaç saniye sınırın üzerinde kalırsanız kısa bir ses. Sınırın bilindiği yerlerde yazı ses olmadan da görünür.",
   "Un semnal scurt dacă rămâi câteva secunde peste limită. Textul apare și fără sunet, unde limita este cunoscută."
+ ],
+ "map.dataSource": [
+  "Източник: {source}",
+  "Source: {source}",
+  "Kaynak: {source}",
+  "Sursă: {source}"
+ ],
+ "map.incidentsCredit": [
+  "Пътни събития: © TomTom, © HERE",
+  "Road incidents: © TomTom, © HERE",
+  "Yol olayları: © TomTom, © HERE",
+  "Incidente rutiere: © TomTom, © HERE"
+ ],
+ "map.flowCredit": [
+  "Интензивност на трафика: © TomTom",
+  "Traffic flow: © TomTom",
+  "Trafik yoğunluğu: © TomTom",
+  "Intensitatea traficului: © TomTom"
  ]
 }

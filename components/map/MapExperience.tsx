@@ -20,7 +20,6 @@ import { HotspotLayer } from "@/components/map/HotspotLayer";
 import { MapLegend } from "@/components/map/MapLegend";
 import { MapOverlayColumn } from "@/components/map/MapOverlayColumn";
 import { HomeMapChips } from "@/components/map/HomeMapChips";
-import { HotspotAttributionButton } from "@/components/map/HotspotAttributionButton";
 import { MapAttributionButton } from "@/components/map/MapAttributionButton";
 import { RouteBottomSheet } from "@/components/map/RouteBottomSheet";
 import { TripDashboard } from "@/components/trip/TripDashboard";
@@ -224,13 +223,12 @@ export function MapExperience() {
         ) : null}
         <div
           data-overlay-slot="legend-row"
-          className={`pointer-events-none flex w-full max-w-[calc(100vw-5rem)] flex-nowrap items-center gap-2 ${
+          className={`pointer-events-none relative flex w-full max-w-[calc(100vw-5rem)] flex-nowrap items-center gap-2 ${
             layersPanelOpen ? "max-md:invisible max-md:pointer-events-none" : ""
           }`}
         >
           {overlaysHidden ? null : <MapLegend />}
-          <HotspotAttributionButton map={mapInstance} />
-          <MapAttributionButton />
+          <MapAttributionButton map={mapInstance} />
         </div>
       </MapOverlayColumn>
       <RouteLayer

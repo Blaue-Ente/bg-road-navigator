@@ -468,7 +468,10 @@
     "speedCameraNote": "Veri: OpenStreetMap. Yalnızca bilgi içindir, uyarı yoktur.",
     "zoomForCameras": "Hız kameralarını görmek için yakınlaştırın.",
     "navigateTo": "Buraya git:",
-    "sectionNote": "Veri: OpenStreetMap ve yayımlanan bölüm listesi"
+    "sectionNote": "Veri: OpenStreetMap ve yayımlanan bölüm listesi",
+    "dataSource": "Kaynak: {source}",
+    "flowCredit": "Trafik yoğunluğu: © TomTom",
+    "incidentsCredit": "Yol olayları: © TomTom, © HERE"
   },
   "favorites": {
     "cancel": "İptal",
