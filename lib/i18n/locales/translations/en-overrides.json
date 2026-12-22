@@ -444,7 +444,7 @@
     "zoomForStations": "Zoom in to see fuel stations and chargers.",
     "camerasUnavailable": "Cameras didn't load. Try again in a moment.",
     "speedCamera": "Speed camera",
-    "speedCameraLegal": "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control. In Germany, Austria, Czechia, Italy, Greece and Turkey this is off, and we don't show cameras in France or Switzerland.",
+    "speedCameraLegal": "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control. In Germany, Austria, Czechia, Italy, Greece, Turkey and North Macedonia this is off, and we don't show cameras in France or Switzerland.",
     "speedCameraLimit": "Speed camera · {limit} km/h",
     "speedCameraNote": "Data: OpenStreetMap. For information only, no warnings.",
     "zoomForCameras": "Zoom in to see speed cameras.",

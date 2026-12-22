@@ -7,8 +7,10 @@ export type SectionRow = [number, number, number, number, number, number, string
  * Nothing about controls is shown while driving here. Germany, France,
  * Switzerland, Austria and Czechia ban such help or are said to; for Italy,
  * Greece and Turkey the sources disagree, so they are left out as well.
+ * TomTom does not offer camera warnings in North Macedonia and Cyprus because
+ * the law there forbids them.
  */
-export const SECTION_OFF_COUNTRIES = new Set(["DE", "FR", "CH", "AT", "CZ", "IT", "GR", "TR"]);
+export const SECTION_OFF_COUNTRIES = new Set(["DE", "FR", "CH", "AT", "CZ", "IT", "GR", "TR", "MK", "CY"]);
 
 export function sectionsFromRows(rows: readonly SectionRow[]): SpeedSection[] {
   return rows

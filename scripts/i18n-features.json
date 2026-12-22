@@ -342,10 +342,10 @@
   "Date: OpenStreetMap. Doar informativ, fără avertizări."
  ],
  "map.speedCameraLegal": [
-  "Камерите са точки на картата, без звук. В режим на пътуване показваме средната ви скорост в участъците с такъв контрол. В Германия, Австрия, Чехия, Италия, Гърция и Турция това е изключено, а във Франция и Швейцария не показваме и камери.",
-  "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control. In Germany, Austria, Czechia, Italy, Greece and Turkey this is off, and we don't show cameras in France or Switzerland.",
-  "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı gösteririz. Almanya, Avusturya, Çekya, İtalya, Yunanistan ve Türkiye'de bu kapalıdır; Fransa ve İsviçre'de kamera da göstermiyoruz.",
-  "Radarele sunt puncte pe hartă, fără sunet. În modul călătorie arătăm viteza medie în sectoarele cu astfel de control. În Germania, Austria, Cehia, Italia, Grecia și Turcia este dezactivat, iar în Franța și Elveția nu afișăm nici radare."
+  "Камерите са точки на картата, без звук. В режим на пътуване показваме средната ви скорост в участъците с такъв контрол. В Германия, Австрия, Чехия, Италия, Гърция, Турция и Северна Македония това е изключено, а във Франция и Швейцария не показваме и камери.",
+  "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control. In Germany, Austria, Czechia, Italy, Greece, Turkey and North Macedonia this is off, and we don't show cameras in France or Switzerland.",
+  "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı gösteririz. Almanya, Avusturya, Çekya, İtalya, Yunanistan, Türkiye ve Kuzey Makedonya'da bu kapalıdır; Fransa ve İsviçre'de kamera da göstermiyoruz.",
+  "Radarele sunt puncte pe hartă, fără sunet. În modul călătorie arătăm viteza medie în sectoarele cu astfel de control. În Germania, Austria, Cehia, Italia, Grecia, Turcia și Macedonia de Nord este dezactivat, iar în Franța și Elveția nu afișăm nici radare."
  ],
  "map.zoomForCameras": [
   "Приближете картата, за да видите камерите за скорост.",

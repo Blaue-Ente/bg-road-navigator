@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "lib", "data", "speed-sections.json")
-SECTION_COUNTRIES = ["RO", "SI", "HR", "HU", "SK", "MK", "PL", "NL", "BE", "DK", "ES", "PT"]
+SECTION_COUNTRIES = ["RO", "SI", "HR", "HU", "SK", "PL", "NL", "BE", "DK", "ES", "PT"]
 # Points this close are lanes of one camera, not two cameras.
 SAME_KM = 0.12
 MIN_KM = 0.4
