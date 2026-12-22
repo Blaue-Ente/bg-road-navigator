@@ -25,6 +25,9 @@ interface SettingsState {
   voiceGuidance: boolean;
   /** Add up each trip from its positions and keep a report on this device. */
   tripReports: boolean;
+  /** A tone when the driver stays over the limit; the text is always shown. */
+  speedSound: boolean;
+  setSpeedSound: (value: boolean) => void;
   setTripReports: (value: boolean) => void;
   setVoiceGuidance: (value: boolean) => void;
   setTripView: (value: TripView) => void;
@@ -50,6 +53,8 @@ export const useSettingsStore = create<SettingsState>()(
       relief3d: false,
       voiceGuidance: true,
       tripReports: true,
+      speedSound: false,
+      setSpeedSound: (speedSound) => set({ speedSound }),
       setTripReports: (tripReports) => set({ tripReports }),
       setVoiceGuidance: (voiceGuidance) => set({ voiceGuidance }),
       setTripView: (tripView) => set({ tripView }),

@@ -1,5 +1,6 @@
 "use client";
 
+import { beep } from "@/lib/voice/beep";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
@@ -181,22 +182,4 @@ function signal(
   const worker = navigator.serviceWorker?.controller;
   if (worker) worker.postMessage(payload);
   else new Notification(title, { body: text, tag: id, lang: locale });
-}
-
-function beep(): void {
-  const Context =
-    window.AudioContext ||
-    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Context) return;
-  const audio = new Context();
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-  oscillator.frequency.value = 880;
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-  gain.gain.setValueAtTime(0.04, audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.18);
-  oscillator.start();
-  oscillator.stop(audio.currentTime + 0.2);
-  oscillator.onended = () => void audio.close();
 }

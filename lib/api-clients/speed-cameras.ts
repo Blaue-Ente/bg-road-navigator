@@ -17,7 +17,7 @@ const MAX_TILES = 6;
 const MAX_NODES_PER_TILE = 300;
 
 /** Positions of fixed cameras are not shown where the law bans them outright. */
-export const CAMERA_HIDDEN_COUNTRIES = new Set(["FR", "CH"]);
+export const CAMERA_HIDDEN_COUNTRIES = new Set(["FR", "CH", "MK", "CY"]);
 /** Warnings while driving are banned here; the map still shows the points. */
 export const CAMERA_WARNING_BANNED_COUNTRIES = new Set(["DE", "AT"]);
 

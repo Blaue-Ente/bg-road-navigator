@@ -98,6 +98,18 @@ describe("average speed in a section", () => {
     expect(late.now).toMatchObject({ id: "b", avgKmh: null });
   });
 
+  it("only announces a section where no average may be shown", () => {
+    const notice = [{ ...rows[0]!, notice: true }];
+    const meter = new SectionMeter();
+    const done: unknown[] = [];
+    for (let s = 0; s < 400; s++) {
+      const result = meter.observe({ alongKm: 9 + s / 30, onRoad: true, atMs: s * 1000, road: "r" }, notice);
+      if (result) done.push(result);
+      if (s === 200) expect(meter.now).toMatchObject({ notice: true, avgKmh: null });
+    }
+    expect(done).toEqual([]);
+  });
+
   it("forgets the section when the driver leaves the road or gets a new one", () => {
     const meter = new SectionMeter();
     const clock = { ms: 0 };

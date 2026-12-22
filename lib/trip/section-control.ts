@@ -17,6 +17,8 @@ export interface SpeedSection {
   /** Official or mapped length, when known. */
   km: number | null;
   name: string | null;
+  /** Only announce it, measure nothing. */
+  notice?: boolean;
 }
 
 export interface RoadSection {
@@ -25,6 +27,7 @@ export interface RoadSection {
   limit: number | null;
   fromKm: number;
   toKm: number;
+  notice?: boolean;
 }
 
 /** A camera stands over or beside the road; mapping and lines are a little off. */
@@ -101,7 +104,7 @@ export function sectionsOnRoad(line: Line, roadKm: number, sections: readonly Sp
         ? Math.abs(km - section.km) <= section.km * LENGTH_SHARE + LENGTH_SLACK_KM
         : km <= flight * DETOUR + LENGTH_SLACK_KM;
       if (km < MIN_KM || !same) continue;
-      found.push({ id: section.id, name: section.name, limit: section.limit, fromKm, toKm });
+      found.push({ id: section.id, name: section.name, limit: section.limit, fromKm, toKm, notice: section.notice });
     }
   }
   found.sort((a, b) => a.fromKm - b.fromKm || a.toKm - b.toKm);
@@ -130,6 +133,7 @@ export interface SectionNow {
   /** Null until enough is driven, or when the first camera was not seen. */
   avgKmh: number | null;
   leftKm: number;
+  notice?: boolean;
 }
 
 export interface SectionFix {
@@ -181,7 +185,7 @@ export class SectionMeter {
     if (this.entry && fix.alongKm >= this.entry.section.toKm) {
       const { section, atMs } = this.entry;
       const endedAtMs = passedAt(before, fix, section.toKm);
-      if (atMs != null && endedAtMs != null && endedAtMs > atMs) {
+      if (!section.notice && atMs != null && endedAtMs != null && endedAtMs > atMs) {
         const km = section.toKm - section.fromKm;
         done = {
           id: section.id,
@@ -229,10 +233,11 @@ function nowIn(entry: { section: RoadSection; atMs: number | null }, fix: Sectio
     name: section.name,
     limit: section.limit,
     avgKmh:
-      elapsed >= FIRST_MS
+      !section.notice && elapsed >= FIRST_MS
         ? Math.round((Math.max(0, fix.alongKm - section.fromKm) / elapsed) * 3_600_000)
         : null,
     leftKm: Math.max(0, section.toKm - fix.alongKm),
+    notice: section.notice,
   };
 }
 

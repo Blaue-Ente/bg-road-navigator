@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "lib", "data", "speed-sections.json")
-SECTION_COUNTRIES = ["RO", "SI", "HR", "HU", "SK", "PL", "NL", "BE", "DK", "ES", "PT"]
+SECTION_COUNTRIES = ["RO", "SI", "HR", "HU", "SK", "AT", "CZ", "PL", "NL", "BE", "DK", "ES", "PT"]
 # Points this close are lanes of one camera, not two cameras.
 SAME_KM = 0.12
 MIN_KM = 0.4
@@ -123,6 +123,10 @@ def main() -> None:
         os.remove(pbf)
         print(f"{code}: {len(found)} average-speed sections", flush=True)
         rows += found
+    if sys.argv[2:]:
+        # Only some countries were asked for: the others stay as they are.
+        with open(OUT, encoding="utf-8") as handle:
+            rows += [r for r in json.load(handle)["sections"] if r[6] != "BG" and r[6] not in codes]
     write(rows)
 
 

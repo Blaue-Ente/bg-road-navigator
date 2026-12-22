@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Timer } from "lucide-react";
+import { Gauge, Timer } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { localeTag } from "@/lib/i18n/locale";
@@ -14,13 +14,16 @@ export const SECTION_RESULT_MS = 12_000;
 
 /**
  * Average-speed control: "ahead", the average so far while between the two
- * cameras, and the result after the second one. Red: above the limit.
+ * cameras, and the result after the second one. Red: above the limit. Where
+ * only a notice is given there is no average. With no section, the same place
+ * reminds a driver who stays over the limit; that never depends on cameras.
  */
 export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | null; aheadKm: number; truck: boolean }) {
   const m = useMessages();
   const locale = useLocale();
   const now = useTripSessionStore((state) => state.section);
   const result = useTripSessionStore((state) => state.sectionResult);
+  const overLimit = useTripSessionStore((state) => state.overLimit);
   const clearResult = useTripSessionStore((state) => state.clearSectionResult);
 
   useEffect(() => {
@@ -38,7 +41,7 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
       : formatTemplate(m.trip.speedLimit, { speed: String(shown), unit: m.units.kmSlashH });
   };
 
-  let state: "result" | "now" | "ahead";
+  let state: "result" | "now" | "ahead" | "notice" | "over";
   let title: string;
   let detail: Array<string | null>;
   let average: number | null = null;
@@ -49,6 +52,10 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
     average = result.avgKmh;
     limit = shownLimit(result.limit, truck);
     detail = [limitText(result.limit), km(result.km)];
+  } else if (now?.notice) {
+    state = "notice";
+    title = m.trip.sectionNotice;
+    detail = [limitText(now.limit), formatTemplate(m.trip.sectionLeft, { distance: km(now.leftKm) }), m.trip.keepLimit];
   } else if (now) {
     state = "now";
     title = m.trip.sectionNow;
@@ -58,11 +65,19 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
   } else if (ahead) {
     state = "ahead";
     title = m.trip.sectionAhead;
-    detail = [formatTemplate(m.trip.sectionIn, { distance: km(Math.max(0.1, aheadKm)) }), limitText(ahead.limit)];
+    detail = [
+      formatTemplate(m.trip.sectionIn, { distance: km(Math.max(0.1, aheadKm)) }),
+      limitText(ahead.limit),
+      ahead.notice ? m.trip.keepLimit : null,
+    ];
+  } else if (overLimit != null) {
+    state = "over";
+    title = m.trip.overLimit;
+    detail = [limitText(overLimit)];
   } else {
     return null;
   }
-  const over = average != null && limit != null && average > limit;
+  const over = state === "over" || (state === "notice" && overLimit != null) || (average != null && limit != null && average > limit);
 
   return (
     <div
@@ -75,7 +90,9 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
           : "border-[var(--waze-border)] bg-[var(--waze-surface)] text-[var(--waze-text)]"
       }`}
     >
-      {state === "ahead" ? (
+      {state === "over" ? (
+        <Gauge className="h-6 w-6 shrink-0" aria-hidden />
+      ) : state === "ahead" || state === "notice" ? (
         <Timer className="h-6 w-6 shrink-0" aria-hidden />
       ) : (
         <p className="shrink-0 text-center leading-none">

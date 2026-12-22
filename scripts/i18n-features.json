@@ -342,10 +342,10 @@
   "Date: OpenStreetMap. Doar informativ, fără avertizări."
  ],
  "map.speedCameraLegal": [
-  "Камерите са точки на картата, без звук. В режим на пътуване показваме средната ви скорост в участъците с такъв контрол. В Германия, Австрия, Чехия, Италия, Гърция, Турция и Северна Македония това е изключено, а във Франция и Швейцария не показваме и камери.",
-  "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control. In Germany, Austria, Czechia, Italy, Greece, Turkey and North Macedonia this is off, and we don't show cameras in France or Switzerland.",
-  "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı gösteririz. Almanya, Avusturya, Çekya, İtalya, Yunanistan, Türkiye ve Kuzey Makedonya'da bu kapalıdır; Fransa ve İsviçre'de kamera da göstermiyoruz.",
-  "Radarele sunt puncte pe hartă, fără sunet. În modul călătorie arătăm viteza medie în sectoarele cu astfel de control. În Germania, Austria, Cehia, Italia, Grecia, Turcia și Macedonia de Nord este dezactivat, iar în Franța și Elveția nu afișăm nici radare."
+  "Камерите са точки на картата, без звук. В режим на пътуване показваме средната ви скорост в участъците с такъв контрол, а в Австрия и Чехия само известие. В Германия, Италия, Гърция и Турция това е изключено. Във Франция, Швейцария и Северна Македония не показваме и камери.",
+  "Cameras are map points, no sound. In trip mode we show your average speed in sections with average speed control, and only a notice in Austria and Czechia. In Germany, Italy, Greece and Turkey this is off. In France, Switzerland and North Macedonia we don't show cameras either.",
+  "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı, Avusturya ve Çekya'da ise yalnızca bir bildirim gösteririz. Almanya, İtalya, Yunanistan ve Türkiye'de bu kapalıdır. Fransa, İsviçre ve Kuzey Makedonya'da kamera da göstermiyoruz.",
+  "Radarele sunt puncte pe hartă, fără sunet. În modul călătorie arătăm viteza medie în sectoarele cu astfel de control, iar în Austria și Cehia doar o notificare. În Germania, Italia, Grecia și Turcia este dezactivat. În Franța, Elveția și Macedonia de Nord nu afișăm nici radare."
  ],
  "map.zoomForCameras": [
   "Приближете картата, за да видите камерите за скорост.",
@@ -6070,5 +6070,35 @@
   "Data: OpenStreetMap and the published list of sections",
   "Veri: OpenStreetMap ve yayımlanan bölüm listesi",
   "Date: OpenStreetMap și lista publicată a sectoarelor"
+ ],
+ "trip.overLimit": [
+  "Над ограничението сте. Намалете.",
+  "You are over the limit. Slow down.",
+  "Hız sınırının üzerindesiniz. Yavaşlayın.",
+  "Depășești limita. Redu viteza."
+ ],
+ "trip.keepLimit": [
+  "Спазвайте ограничението.",
+  "Keep to the limit.",
+  "Sınıra uyun.",
+  "Respectă limita."
+ ],
+ "trip.sectionNotice": [
+  "Участък с контрол на средна скорост",
+  "Average speed control section",
+  "Ortalama hız kontrolü bölümü",
+  "Sector cu control al vitezei medii"
+ ],
+ "trip.overLimitSetting": [
+  "Звук при превишена скорост",
+  "Sound when over the limit",
+  "Sınır aşılınca ses",
+  "Sunet la depășirea limitei"
+ ],
+ "trip.overLimitSettingHint": [
+  "Кратък сигнал, ако останете над ограничението няколко секунди. Надписът се показва и без звук, където ограничението е известно.",
+  "A short tone when you stay over the limit for a few seconds. The text shows without sound too, where the limit is known.",
+  "Birkaç saniye sınırın üzerinde kalırsanız kısa bir ses. Sınırın bilindiği yerlerde yazı ses olmadan da görünür.",
+  "Un semnal scurt dacă rămâi câteva secunde peste limită. Textul apare și fără sunet, unde limita este cunoscută."
  ]
 }

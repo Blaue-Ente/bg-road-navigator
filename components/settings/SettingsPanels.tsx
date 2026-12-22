@@ -225,11 +225,14 @@ export function VoiceCard() {
   const locale = useLocale();
   const on = useSettingsStore((state) => state.voiceGuidance);
   const setOn = useSettingsStore((state) => state.setVoiceGuidance);
+  const speedSound = useSettingsStore((state) => state.speedSound);
+  const setSpeedSound = useSettingsStore((state) => state.setSpeedSound);
   const status = useSyncExternalStore(voicePlayer.subscribe, voicePlayer.getStatus, () => "idle");
   return (
     <WazeCard>
       <Heading>{m.voice.title}</Heading>
       <Toggle checked={on} onChange={setOn} label={m.voice.setting} hint={m.voice.settingHint} />
+      <Toggle checked={speedSound} onChange={setSpeedSound} label={m.trip.overLimitSetting} hint={m.trip.overLimitSettingHint} />
       <Hint>{m.voice.limits}</Hint>
       <button
         type="button"

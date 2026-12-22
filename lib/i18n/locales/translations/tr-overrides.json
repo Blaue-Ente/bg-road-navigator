@@ -463,7 +463,7 @@
     "zoomForStations": "Akaryakıt istasyonlarını ve şarj noktalarını görmek için yakınlaştırın.",
     "camerasUnavailable": "Kameralar yüklenemedi. Biraz sonra tekrar deneyin.",
     "speedCamera": "Hız kamerası",
-    "speedCameraLegal": "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı gösteririz. Almanya, Avusturya, Çekya, İtalya, Yunanistan, Türkiye ve Kuzey Makedonya'da bu kapalıdır; Fransa ve İsviçre'de kamera da göstermiyoruz.",
+    "speedCameraLegal": "Kameralar haritada noktadır, sessizdir. Yolculuk modunda ortalama hız kontrolü olan bölümlerdeki ortalama hızınızı, Avusturya ve Çekya'da ise yalnızca bir bildirim gösteririz. Almanya, İtalya, Yunanistan ve Türkiye'de bu kapalıdır. Fransa, İsviçre ve Kuzey Makedonya'da kamera da göstermiyoruz.",
     "speedCameraLimit": "Hız kamerası · {limit} km/s",
     "speedCameraNote": "Veri: OpenStreetMap. Yalnızca bilgi içindir, uyarı yoktur.",
     "zoomForCameras": "Hız kameralarını görmek için yakınlaştırın.",
@@ -599,7 +599,12 @@
     "sectionIn": "{distance} sonra",
     "sectionLeft": "{distance} kaldı",
     "sectionNow": "Bu bölümde ortalamanız",
-    "sectionResult": "Bölüm bitti: ortalama hız"
+    "sectionResult": "Bölüm bitti: ortalama hız",
+    "keepLimit": "Sınıra uyun.",
+    "overLimit": "Hız sınırının üzerindesiniz. Yavaşlayın.",
+    "overLimitSetting": "Sınır aşılınca ses",
+    "overLimitSettingHint": "Birkaç saniye sınırın üzerinde kalırsanız kısa bir ses. Sınırın bilindiği yerlerde yazı ses olmadan da görünür.",
+    "sectionNotice": "Ortalama hız kontrolü bölümü"
   },
   "ai": {
     "disclaimer": "Planın verilerinden YZ tarafından üretilen metin. Hata içerebilir — önemli noktaları kontrol edin.",

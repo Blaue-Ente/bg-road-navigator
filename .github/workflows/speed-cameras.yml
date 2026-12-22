@@ -5,10 +5,10 @@ name: Build speed camera data
 on:
   workflow_dispatch:
     inputs:
-      sections_only:
-        description: "On a working branch: only build the average-speed sections and commit them there"
-        type: boolean
-        default: false
+      sections:
+        description: "On a working branch: only build the average-speed sections and commit them there (all, or countries such as AT CZ)"
+        required: false
+        default: ""
   schedule:
     - cron: "17 3 5 * *"
 
@@ -25,9 +25,13 @@ jobs:
       - name: Install osmium
         run: sudo apt-get update && sudo apt-get install -y osmium-tool
       - name: Build only the average-speed sections
-        if: inputs.sections_only && github.ref_name != github.event.repository.default_branch
+        if: inputs.sections != '' && github.ref_name != github.event.repository.default_branch
+        env:
+          SECTIONS: ${{ inputs.sections }}
         run: |
-          python3 scripts/speed-cameras/sections.py "$RUNNER_TEMP/sections"
+          [[ "$SECTIONS" == all ]] && SECTIONS=""
+          [[ "$SECTIONS" =~ ^([A-Z]{2}(\ [A-Z]{2})*)?$ ]] || { echo "Bad country list"; exit 1; }
+          python3 scripts/speed-cameras/sections.py "$RUNNER_TEMP/sections" $SECTIONS
           git diff --quiet -- lib/data/speed-sections.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,10 +40,10 @@ jobs:
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Build the dataset
-        if: ${{ !inputs.sections_only }}
+        if: ${{ !inputs.sections }}
         run: python3 scripts/speed-cameras/build.py "$RUNNER_TEMP/speed-cameras"
       - name: Open a pull request when the data changed
-        if: ${{ !inputs.sections_only }}
+        if: ${{ !inputs.sections }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

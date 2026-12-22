@@ -5,23 +5,31 @@ export type SectionRow = [number, number, number, number, number, number, string
 
 /**
  * Nothing about controls is shown while driving here. Germany, France,
- * Switzerland, Austria and Czechia ban such help or are said to; for Italy,
- * Greece and Turkey the sources disagree, so they are left out as well.
+ * Switzerland and Turkey ban such help or are said to; for Italy and Greece
+ * the sources disagree, so they are left out as well.
  * TomTom does not offer camera warnings in North Macedonia and Cyprus because
  * the law there forbids them.
  */
-export const SECTION_OFF_COUNTRIES = new Set(["DE", "FR", "CH", "AT", "CZ", "IT", "GR", "TR", "MK", "CY"]);
+export const SECTION_OFF_COUNTRIES = new Set(["DE", "FR", "CH", "IT", "GR", "TR", "MK", "CY"]);
+
+/**
+ * Announcing a control is allowed here as far as known, but sources differ:
+ * the driver is told of the section and to keep to the limit, without an
+ * average (the owner's decision, December 2026).
+ */
+export const SECTION_NOTICE_COUNTRIES = new Set(["AT", "CZ"]);
 
 export function sectionsFromRows(rows: readonly SectionRow[]): SpeedSection[] {
   return rows
     .filter((row) => !SECTION_OFF_COUNTRIES.has(row[6]))
-    .map(([fromLng, fromLat, toLng, toLat, limit, km, , name]) => ({
+    .map(([fromLng, fromLat, toLng, toLat, limit, km, country, name]) => ({
       id: `${fromLng},${fromLat}>${toLng},${toLat}`,
       from: [fromLng, fromLat],
       to: [toLng, toLat],
       limit: limit > 0 ? limit : null,
       km: km > 0 ? km : null,
       name: name || null,
+      notice: SECTION_NOTICE_COUNTRIES.has(country),
     }));
 }
 

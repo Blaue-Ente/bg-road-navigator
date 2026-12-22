@@ -28,6 +28,9 @@ interface TripSessionState {
   /** The average-speed control the driver is in, and the one just finished. */
   section: SectionNow | null;
   sectionResult: SectionResult | null;
+  /** The limit the driver has been over for some seconds. */
+  overLimit: number | null;
+  setOverLimit: (limit: number | null) => void;
   /** Adds up the trip for its report; null until the first position. */
   recorder: TripRecorder | null;
   setRecorder: (recorder: TripRecorder) => void;
@@ -57,6 +60,10 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
   sectionMeter: new SectionMeter(),
   section: null,
   sectionResult: null,
+  overLimit: null,
+  setOverLimit: (overLimit) => {
+    if (get().overLimit !== overLimit) set({ overLimit });
+  },
   recorder: null,
   setRecorder: (recorder) => set({ recorder }),
   start: () =>
@@ -73,6 +80,7 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       sectionMeter: new SectionMeter(),
       section: null,
       sectionResult: null,
+      overLimit: null,
       recorder: null,
     }),
   stop: () => {
@@ -81,7 +89,7 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       saveReport(recorder.data, arrival?.atMs ?? recorder.data.lastFixMs, arrival != null);
       dropRecording();
     }
-    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null, section: null, sectionResult: null });
+    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null, section: null, sectionResult: null, overLimit: null });
   },
   setArrival: (kind, atMs) => {
     if ((get().arrival?.kind ?? null) === kind) return;
