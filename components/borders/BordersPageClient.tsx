@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
+import { waitFreshness } from "@/lib/borders/wait-freshness";
 import { borderDisplayName } from "@/lib/constants/border-crossings";
 import { formatTemplate } from "@/lib/i18n/format-template";
 
@@ -11,7 +12,6 @@ import { useSearchParams } from "next/navigation";
 import { useBorderStatus } from "@/lib/hooks/useBorderStatus";
 import { BorderCard } from "@/components/borders/BorderCard";
 import { BorderWaitBadge } from "@/components/borders/BorderWaitBadge";
-import { formatZonedDateTimeLabel } from "@/lib/planner/border-wait-view";
 import { BorderWebcam } from "@/components/borders/BorderWebcam";
 import { BorderStatsChart } from "@/components/borders/BorderStatsChart";
 import { BorderAlternatives } from "@/components/borders/BorderAlternatives";
@@ -202,19 +202,13 @@ function BorderPageContent({
                     <BorderCard border={border} />
                   </div>
                   <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
-                    <p className="text-xs text-[var(--waze-text-muted)]">{m.home.waitNow}</p>
+                    <p className="text-xs text-[var(--waze-text-muted)]">{waitFreshness(border, m, locale).heading}</p>
                     <BorderWaitBadge
                       waitMinutes={border.wait_time_cars}
                       label={m.bordersPage.msg6a2c5dc8ec}
-                      caption={formatTemplate(m.borders.asOf, {
-                        time: formatZonedDateTimeLabel(
-                          new Date(),
-                          locale,
-                          "Europe/Sofia"
-                        ),
-                      })}
+                      caption={waitFreshness(border, m, locale).caption}
                     />
-                    {border.data_source === "nakordoni" && (
+                    {border.data_source === "nakordoni" && waitFreshness(border, m, locale).measured && (
                       <span className="text-xs font-medium text-[var(--waze-ok)]">{m.bordersPage.msg868089045f}</span>
                     )}
                     {border.data_source === "hatarinfo" && (
@@ -295,7 +289,7 @@ function BorderPageContent({
 
         <p className="mb-6 text-xs text-[var(--waze-text-muted)]">
           {hasLiveData
-            ? m.bordersPage.msgabdf29bd07
+            ? m.waitAge.intro
             : hasHatarinfo
               ? m.bordersPage.hRinf3cf6
               : m.bordersPage.msg37acf7bd69}

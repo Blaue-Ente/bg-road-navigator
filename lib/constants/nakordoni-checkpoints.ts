@@ -32,11 +32,3 @@ export function getNakordoniPageUrl(crossingId: string): string | null {
   if (!entry) return null;
   return `${NAKORDONI_BASE_URL}${entry.pagePath}`;
 }
-
-export function getNakordoniPpid(crossingId: string): string | null {
-  return NAKORDONI_BY_CROSSING[crossingId]?.ppid ?? null;
-}
-
-export const NAKORDONI_PPIDS = Object.values(NAKORDONI_BY_CROSSING).map(
-  (c) => c.ppid
-);

@@ -12,7 +12,7 @@ import type { BorderChoice, WaitSource } from "@/lib/planner/types";
 export function BorderWaitBlock({ chosen }: { chosen: BorderChoice }) {
   const m = useMessages();
   const locale = useLocale();
-  const view = borderWaitView(chosen.wait);
+  const view = borderWaitView(chosen.wait, locale);
   const clock = borderWaitClockLines(chosen.wait, locale, chosen.border_id);
   const displayName = borderDisplayName(locale, {
     crossing_id: chosen.border_id,

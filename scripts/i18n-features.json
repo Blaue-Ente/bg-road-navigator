@@ -2868,10 +2868,10 @@
   "Timpi de frontieră de la șoferi"
  ],
  "settings.keepBorderHow": [
-  "Пазим само граничния пункт, минутите и часовете, не маршрута. Показват се тези от последните 3 часа.",
-  "We keep only the crossing, minutes and times, never the route. Those from the last 3 hours are shown.",
-  "Yalnızca geçişi, dakikaları ve saatleri saklarız; rotayı asla. Son 3 saatteki süreler gösterilir.",
-  "Păstrăm doar punctul, minutele și orele, niciodată ruta. Se afișează cele din ultimele 3 ore."
+  "Пазим само граничния пункт, минутите и часовете, не маршрута. Показват се тези от последния час.",
+  "We keep only the crossing, minutes and times, never the route. Those from the last hour are shown.",
+  "Yalnızca geçişi, dakikaları ve saatleri saklarız; rotayı asla. Son bir saatteki süreler gösterilir.",
+  "Păstrăm doar punctul, minutele și orele, niciodată ruta. Se afișează cele din ultima oră."
  ],
  "settings.keepPush": [
   "Адрес за известия",
@@ -4127,17 +4127,41 @@
   "Köprü ücreti",
   "Taxa de pod"
  ],
- "home.forecastFor": [
-  "прогноза за {time}",
-  "forecast for {time}",
-  "{time} için tahmin",
-  "prognoză pentru {time}"
+ "waitAge.measured": [
+  "измерено преди {minutes} мин",
+  "measured {minutes} min ago",
+  "{minutes} dk önce ölçüldü",
+  "măsurat acum {minutes} min"
  ],
- "home.updatedAt": [
-  "към {time}",
-  "as of {time}",
-  "{time} itibarıyla",
-  "la {time}"
+ "waitAge.forecast": [
+  "прогноза за {time}, не е измерено",
+  "forecast for {time}, not measured",
+  "{time} için tahmin, ölçüm değil",
+  "prognoză pentru {time}, nu e măsurat"
+ ],
+ "waitAge.usual": [
+  "обичайно за този час, не е измерено",
+  "usual for this hour, not measured",
+  "bu saat için olağan, ölçüm değil",
+  "obișnuit la această oră, nu e măsurat"
+ ],
+ "waitAge.old": [
+  "измерено преди повече от час",
+  "measured over an hour ago",
+  "bir saatten uzun süre önce ölçüldü",
+  "măsurat acum mai bine de o oră"
+ ],
+ "waitAge.intro": [
+  "Пише „на живо“ само до чакане, измерено през последния час. Другите са прогноза или обичайното за часа.",
+  "“Live” stands only next to a wait measured within the last hour. The others are a forecast or the usual wait for the hour.",
+  "“Canlı” yalnızca son bir saat içinde ölçülen beklemelerin yanında yazar. Diğerleri tahmin veya o saatin olağan süresidir.",
+  "„Live” apare doar lângă așteptările măsurate în ultima oră. Celelalte sunt prognoze sau valoarea obișnuită a orei."
+ ],
+ "waitAge.expected": [
+  "Очаквано чакане",
+  "Expected wait",
+  "Beklenen bekleme",
+  "Așteptare estimată"
  ],
  "home.noControl": [
   "Без граничен контрол",

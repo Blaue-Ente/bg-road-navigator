@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   corridorCheckpoints,
-  BORDER_V4_PAIRS,
   DIRECTORY_COUNTRIES,
 } from "@/lib/nakordoni/corridor";
 import {
@@ -21,7 +20,6 @@ import {
 function corridorJobs(ageMs: number | null): RefreshJob[] {
   return buildCorridorRefreshJobs({
     ppids: corridorCheckpoints().map((row) => row.ppid),
-    borderPairs: [...BORDER_V4_PAIRS],
     directoryCountries: [...DIRECTORY_COUNTRIES],
   }).map((job) => ({ ...job, ageMs }));
 }
@@ -53,18 +51,11 @@ describe("Nakordoni cache budget", () => {
     }
     const planned = buildCorridorRefreshJobs({
       ppids: ["id_484", "id_485", "id_400", "id_403", "id_390"],
-      borderPairs: [
-        { origin: 12, destination: 15, crossingType: 4 },
-        { origin: 12, destination: 19, crossingType: 4 },
-        { origin: 19, destination: 12, crossingType: 4 },
-        { origin: 12, destination: 13, crossingType: 4 },
-      ],
       directoryCountries: [15, 19, 12],
     });
     const keys = planned.map((job) => job.key).join(" ");
     expect(keys).not.toMatch(/id_484|id_485|id_400|id_403|12:15|12:19/);
     expect(keys).toContain("id_390");
-    expect(keys).toContain("border:12:13:4");
     expect(planned.some((job) => job.key === "directory:19")).toBe(false);
     expect(planned.some((job) => job.key === "directory:12")).toBe(true);
   });
@@ -73,10 +64,6 @@ describe("Nakordoni cache budget", () => {
     vi.stubEnv("NAKORDONI_LICENSED_MARKETS", "12,5,13,14,19");
     const planned = buildCorridorRefreshJobs({
       ppids: ["id_390", "id_484"],
-      borderPairs: [
-        { origin: 12, destination: 13, crossingType: 4 },
-        { origin: 12, destination: 19, crossingType: 4 },
-      ],
       directoryCountries: [],
     });
     const keys = planned.map((job) => job.key);
@@ -85,8 +72,6 @@ describe("Nakordoni cache budget", () => {
         "day-stats:id_390",
         "day-stats:id_484",
         "forecast:id_390:24",
-        "border:12:13:4",
-        "border:12:19:4",
       ])
     );
   });
@@ -94,7 +79,6 @@ describe("Nakordoni cache budget", () => {
   it("keeps a 401, 403 or 404 job out of the next tick for 24 hours", () => {
     const job = buildCorridorRefreshJobs({
       ppids: ["id_390"],
-      borderPairs: [],
       directoryCountries: [],
     }).find((item) => item.kind === "day-stats");
     expect(job).toBeTruthy();
@@ -163,7 +147,8 @@ describe("Nakordoni cache budget", () => {
       .filter((job) => job.quota === "cheap")
       .reduce((sum, job) => sum + job.units, 0);
 
-    expect(heavy).toBe(23);
+    // Forecasts only: the readings belong to the live refresh.
+    expect(heavy).toBe(10);
     expect(cheap).toBe(14);
     expect(heavy).toBeLessThan(NAKORDONI_SOFT_CAP.heavy);
     expect(cheap).toBeLessThan(NAKORDONI_SOFT_CAP.cheap);

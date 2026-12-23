@@ -1,3 +1,4 @@
+import { CURRENT_WAIT_MAX_AGE_MS, isCurrentReading } from "@/lib/borders/freshness";
 import { HATARINFO_ATTRIBUTION } from "@/lib/constants/border-official-links";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { catalog, type Locale } from "@/lib/i18n/locale";
@@ -66,12 +67,44 @@ export interface ExpectedWaitInput {
 
 const FORECAST_WINDOW_MS = 75 * 60 * 1000;
 
+/** Nakordoni's wait for an empty queue, and what each car adds (its own readings: 0 cars 15 min, 2 cars 35, 14 cars 155). */
+const EMPTY_QUEUE_MIN = 15;
+const MIN_PER_CAR = 10;
+/** A queue longer than any seen is not stretched without end. */
+const MAX_FROM_CARS_MIN = 240;
+
 /**
- * Wait at the moment the driver reaches the crossing.
- * Forecast, then the typical weekday/hour, then the cached current queue,
- * then the local table. Missing data stays zero and says so.
+ * Minutes for a queue counted in cars. Nakordoni's forecast and weekly
+ * statistics give cars ("unit": "cars"), only its readings give minutes. The
+ * crossing's own latest reading, however old, sets its pace per car.
  */
-export function expectedWait(input: ExpectedWaitInput): WaitEstimate {
+export function minutesFromCars(cars: number, reading: CurrentQueue | null): number {
+  const pace =
+    reading?.waitMin != null && reading.queueNow != null && reading.queueNow >= 3
+      ? Math.min(15, Math.max(3, (reading.waitMin - EMPTY_QUEUE_MIN) / reading.queueNow))
+      : MIN_PER_CAR;
+  return Math.min(MAX_FROM_CARS_MIN, EMPTY_QUEUE_MIN + Math.max(0, cars) * pace);
+}
+
+/**
+ * Nakordoni counts cars at some crossings and only simulates the queue at
+ * others (`data_quality: "low"`: "a model estimate, not observations").
+ * Simulated numbers are never used: they are not the state of the border.
+ */
+function isCounted(input: ExpectedWaitInput): boolean {
+  return (input.dayStats?.quality ?? input.current?.quality) === "high";
+}
+
+/**
+ * Wait at the moment the driver reaches the crossing. A reading under an hour
+ * old for an arrival within the hour, then the forecast, then the typical
+ * weekday/hour, then the local table. Missing data stays zero and says so.
+ */
+export function expectedWait(request: ExpectedWaitInput): WaitEstimate {
+  const input =
+    request.hatarinfo && !isCurrentReading(request.hatarinfo.observedAt, request.now)
+      ? { ...request, hatarinfo: null }
+      : request;
   const locale = input.locale ?? "bg";
   const wait =
     input.licensed === false
@@ -86,19 +119,43 @@ function expectedWaitLicensed(
   input: ExpectedWaitInput,
   locale: Locale
 ): WaitEstimate {
-  const forecast = matchForecast(
-    input.forecast,
-    input.eta,
-    input.timeZone ?? "Europe/Sofia"
-  );
   const w = catalog(locale).planner.wait;
+  const counted = isCounted(input);
+  const reading = input.current;
+
+  if (
+    counted &&
+    reading &&
+    (reading.waitMin != null || reading.queueNow != null) &&
+    isCurrentReading(reading.observedAt, input.now) &&
+    input.eta.getTime() - input.now.getTime() <= CURRENT_WAIT_MAX_AGE_MS
+  ) {
+    return finish(
+      {
+        source: "current",
+        minutes: reading.waitMin ?? minutesFromCars(reading.queueNow ?? 0, null),
+        quality: "high",
+        queueNow: reading.queueNow,
+        observedAt: reading.observedAt,
+        ageMin: ageMinutes(reading.observedAt, input.now),
+        label: w.currentCache,
+      },
+      locale
+    );
+  }
+
+  const forecast = matchForecast(
+    counted ? input.forecast : null,
+    input.eta,
+    input.timeZone ?? "Europe/Sofia",
+    reading
+  );
 
   if (forecast) {
     return finish(
       {
         source: "forecast",
         minutes: forecast.minutes,
-        metric: "wait_min",
         quality: null,
         queueNow: forecast.queue,
         observedAt: forecast.at,
@@ -109,42 +166,17 @@ function expectedWaitLicensed(
     );
   }
 
-  const typical = matchDayStats(input.dayStats, input.eta);
+  const typical = matchDayStats(counted ? input.dayStats : null, input.eta);
   if (typical != null) {
     return finish(
       {
         source: "day_stats",
-        minutes: typical.minutes,
-        metric: "typical_queue",
+        minutes: minutesFromCars(typical.cars, reading),
         quality: input.dayStats?.quality ?? null,
         queueNow: null,
         observedAt: input.dayStats?.generatedAt ?? null,
         ageMin: ageMinutes(input.dayStats?.generatedAt ?? null, input.now),
-        label:
-          input.dayStats?.quality === "low" ? w.dayStatsLow : w.dayStats,
-      },
-      locale
-    );
-  }
-
-  if (
-    input.current &&
-    (input.current.waitMin != null || input.current.queueNow != null)
-  ) {
-    const minutes = input.current.waitMin ?? input.current.queueNow ?? 0;
-    return finish(
-      {
-        source: "current",
-        minutes,
-        metric: input.current.waitMin != null ? "wait_min" : "typical_queue",
-        quality: input.current.quality,
-        queueNow: input.current.queueNow,
-        observedAt: input.current.observedAt,
-        ageMin:
-          input.current.ageMin ??
-          ageMinutes(input.current.observedAt, input.now),
-        label:
-          input.current.quality === "low" ? w.currentLow : w.currentCache,
+        label: w.dayStats,
       },
       locale
     );
@@ -205,12 +237,15 @@ function attachWaitClock(
     };
   }
   const nowWait = expectedWaitAtEtaOnly(input, input.now);
+  // "Now" is said only from a real reading, never from a table or a forecast.
+  const measuredNow = nowWait.source === "current" || nowWait.source === "hatarinfo";
   const nowMinutes =
-    nowWait.minutes === wait.minutes ? null : nowWait.minutes;
+    measuredNow && nowWait.minutes !== wait.minutes ? nowWait.minutes : null;
   return {
     ...wait,
     eta_iso: input.eta.toISOString(),
     now_minutes: nowMinutes,
+    now_observed_at: nowMinutes == null ? null : nowWait.observed_at,
   };
 }
 
@@ -312,7 +347,6 @@ function finish(
   input: {
     source: WaitSource;
     minutes: number;
-    metric: WaitEstimate["metric"];
     quality: "high" | "low" | null;
     queueNow: number | null;
     observedAt: string | null;
@@ -327,7 +361,7 @@ function finish(
     source: input.source,
     estimate: true,
     minutes: Math.max(0, Math.round(input.minutes)),
-    metric: input.metric,
+    metric: "wait_min",
     quality: input.quality,
     queue_now: input.queueNow == null ? null : Math.round(input.queueNow),
     observed_at: input.observedAt,
@@ -360,7 +394,8 @@ export function formatAge(
 function matchForecast(
   points: ForecastPoint[] | null,
   eta: Date,
-  timeZone: string
+  timeZone: string,
+  reading: CurrentQueue | null
 ): { minutes: number; at: string | null; queue: number | null } | null {
   if (!points || points.length === 0) return null;
   const etaMs = eta.getTime();
@@ -374,7 +409,7 @@ function matchForecast(
     }
   }
   if (best && best.delta <= FORECAST_WINDOW_MS) {
-    const minutes = best.point.waitMin ?? best.point.queue ?? 0;
+    const minutes = best.point.waitMin ?? minutesFromCars(best.point.queue ?? 0, reading);
     return { minutes, at: best.point.at, queue: best.point.queue };
   }
 
@@ -389,14 +424,14 @@ function matchForecast(
 function matchDayStats(
   stats: DayStatsMatrix | null,
   eta: Date
-): { minutes: number } | null {
+): { cars: number } | null {
   if (!stats) return null;
   const parts = zonedParts(eta, stats.timeZone || "Europe/Sofia");
   if (!parts) return null;
   const row = stats.matrix[parts.dow];
   const cell = row?.[parts.hour];
   if (typeof cell !== "number" || !Number.isFinite(cell)) return null;
-  return { minutes: cell };
+  return { cars: cell };
 }
 
 function ageMinutes(iso: string | null, now: Date): number | null {

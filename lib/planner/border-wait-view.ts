@@ -1,3 +1,5 @@
+import { isCurrentReading, readingAgeMs } from "@/lib/borders/freshness";
+import { formatAge } from "@/lib/planner/wait";
 import { isHuRomaniaPreferenceId } from "@/lib/constants/border-official-links";
 import { isHungarySerbiaPlannerId } from "@/lib/constants/border-official-links";
 import { formatTemplate } from "@/lib/i18n/format-template";
@@ -32,7 +34,11 @@ export interface BorderWaitClockLines {
   noData: boolean;
 }
 
-export function borderWaitView(wait: WaitEstimate): BorderWaitView {
+export function borderWaitView(
+  wait: WaitEstimate,
+  locale: Locale = "bg",
+  now: Date = new Date()
+): BorderWaitView {
   if (wait.unlicensed_market === true) {
     return {
       unlicensed: true,
@@ -50,9 +56,16 @@ export function borderWaitView(wait: WaitEstimate): BorderWaitView {
     trafficDelayMin: finiteDelay(wait.traffic_delay_min),
     source: wait.source,
     detail: wait.label_bg,
-    ageLabel: wait.age_label,
+    ageLabel: liveAgeLabel(wait, locale, now),
     attribution: wait.attribution,
   };
+}
+
+/** A plan stays open for hours: the age of its reading is counted from now, not from the plan. */
+function liveAgeLabel(wait: WaitEstimate, locale: Locale, now: Date): string {
+  if (wait.source !== "current" && wait.source !== "hatarinfo") return wait.age_label;
+  const age = readingAgeMs(wait.observed_at, now);
+  return age == null ? wait.age_label : formatAge(Math.max(0, Math.round(age / 60_000)), locale);
 }
 
 export function planWaitMinutes(
@@ -78,7 +91,8 @@ export function timeZoneForBorderCrossing(borderId: string): string {
 export function borderWaitClockLines(
   wait: WaitEstimate,
   locale: Locale,
-  borderId: string
+  borderId: string,
+  viewedAt: Date = new Date()
 ): BorderWaitClockLines {
   const sheet = catalog(locale).sheet;
   const timeZone = timeZoneForBorderCrossing(borderId);
@@ -100,7 +114,9 @@ export function borderWaitClockLines(
       minutes: String(wait.minutes),
     }),
   };
-  const nowMinutes = wait.now_minutes;
+  const nowMinutes = isCurrentReading(wait.now_observed_at, viewedAt)
+    ? wait.now_minutes
+    : null;
   const now =
     nowMinutes != null
       ? {

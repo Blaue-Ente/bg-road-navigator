@@ -19,7 +19,7 @@ describe("localTypicalMinutes", () => {
     expect(localTypicalMinutes(null, new Date())).toBeNull();
   });
 
-  it("attaches eta_iso and now_minutes when arrival and now differ", () => {
+  it("attaches eta_iso, and never calls a table value the wait now", () => {
     const table = Array.from({ length: 24 }, (_, hour) =>
       hour === 7 ? 25 : hour === 10 ? 20 : 15
     );
@@ -36,7 +36,7 @@ describe("localTypicalMinutes", () => {
       locale: "bg",
     });
     expect(estimate.minutes).toBe(20);
-    expect(estimate.now_minutes).toBe(25);
+    expect(estimate.now_minutes).toBeNull();
     expect(estimate.eta_iso).toBe(eta.toISOString());
   });
 });

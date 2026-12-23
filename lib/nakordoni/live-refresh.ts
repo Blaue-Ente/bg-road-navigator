@@ -1,7 +1,7 @@
-import { NAKORDONI_BY_CROSSING } from "@/lib/constants/nakordoni-checkpoints";
 import { isDatabaseConfigured } from "@/lib/db";
-import { multiCallUnits, type PlannedRefresh } from "@/lib/planner/nakordoni-budget";
+import type { PlannedRefresh } from "@/lib/planner/nakordoni-budget";
 import { runAfterResponse } from "@/lib/server/background";
+import { withTimeout } from "@/lib/server/with-timeout";
 import {
   addNakordoniBudget,
   claimNakordoniSlot,
@@ -9,33 +9,30 @@ import {
   writeNakordoniCache,
 } from "@/lib/nakordoni/cache-store";
 import { nakordoniGet, type NakordoniCallResult } from "@/lib/nakordoni/client";
-import { isCrossingLicensed } from "@/lib/nakordoni/markets";
+import { liveBorderPairs } from "@/lib/nakordoni/corridor";
 import { fetchOne } from "@/lib/nakordoni/refresh";
 
 /** Live queues are fetched again at most this often, for all servers together. */
-export const LIVE_REFRESH_INTERVAL_MS = 90 * 60 * 1000;
+export const LIVE_REFRESH_INTERVAL_MS = 20 * 60 * 1000;
 /** No live refresh once the day's heavy calls (cron included) would pass this. */
-export const LIVE_REFRESH_HEAVY_CAP = 150;
+export const LIVE_REFRESH_HEAVY_CAP = 170;
 /** A server checks the shared slot at most this often. */
-const LOCAL_CHECK_MS = 5 * 60 * 1000;
+const LOCAL_CHECK_MS = 60 * 1000;
+/** A reader waits this long for a due refresh; after that it answers with what is there. */
+const READER_WAIT_MS = 2_500;
 const LOCK_KEY = "lock:live-refresh";
 
-/** Licensed crossings only (terms: approved markets), in batches of 5 (ticket #433). */
+/**
+ * One call per neighbour brings every crossing to it for a single heavy unit
+ * (a multi call costs one unit per checkpoint). Approved markets only.
+ */
 export function liveRefreshCalls(): PlannedRefresh[] {
-  const ppids = Object.entries(NAKORDONI_BY_CROSSING)
-    .filter(([crossingId]) => isCrossingLicensed(crossingId))
-    .map(([, cfg]) => cfg.ppid);
-  const calls: PlannedRefresh[] = [];
-  for (let i = 0; i < ppids.length; i += 5) {
-    const batch = ppids.slice(i, i + 5);
-    calls.push({
-      key: `queue:${batch.join(",")}`,
-      kind: "queue",
-      quota: "heavy",
-      units: multiCallUnits(batch.length, 2),
-    });
-  }
-  return calls;
+  return liveBorderPairs().map((pair) => ({
+    key: `border:${pair.origin}:${pair.destination}:${pair.crossingType}`,
+    kind: "border",
+    quota: "heavy",
+    units: 1,
+  }));
 }
 
 export interface LiveRefreshDeps {
@@ -94,14 +91,32 @@ export async function refreshLiveQueues(
 }
 
 let lastLocalCheck = 0;
+let running: Promise<unknown> | null = null;
 
-/** Called by page reads: starts a refresh after the response, never blocks it. */
-export function scheduleLiveRefresh(now = new Date()): void {
-  if (now.getTime() - lastLocalCheck < LOCAL_CHECK_MS) return;
-  lastLocalCheck = now.getTime();
-  runAfterResponse(() => refreshLiveQueues(now), "nakordoni live refresh");
+/**
+ * Called before the stored readings are read. When a refresh is due it starts
+ * one and waits for it a moment, so this reader already gets fresh numbers; a
+ * slow one goes on after the response.
+ */
+export async function ensureLiveQueues(
+  now = new Date(),
+  refresh: (now: Date) => Promise<unknown> = refreshLiveQueues
+): Promise<void> {
+  if (!running) {
+    if (now.getTime() - lastLocalCheck < LOCAL_CHECK_MS) return;
+    lastLocalCheck = now.getTime();
+    const run = refresh(now)
+      .catch((error) => console.error("[nakordoni live refresh] failed:", error))
+      .finally(() => {
+        running = null;
+      });
+    running = run;
+    runAfterResponse(() => run, "nakordoni live refresh");
+  }
+  await withTimeout<unknown>(running, READER_WAIT_MS, null);
 }
 
 export function resetLiveRefreshForTests(): void {
   lastLocalCheck = 0;
+  running = null;
 }

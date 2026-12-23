@@ -3,8 +3,6 @@
     "title": "Map and borders",
     "waitNow": "Wait now",
     "waitEstimateNote": "Waits are estimates, check on site",
-    "forecastFor": "forecast for {time}",
-    "updatedAt": "as of {time}",
     "noControl": "No border control"
   },
   "planning": {
@@ -968,7 +966,7 @@
     "historyRecording": "Record route history",
     "historyRecordingHint": "Signed-in drivers only: the last 30 plans to run again.",
     "keepBorder": "Border waits from drivers",
-    "keepBorderHow": "We keep only the crossing, minutes and times, never the route. Those from the last 3 hours are shown.",
+    "keepBorderHow": "We keep only the crossing, minutes and times, never the route. Those from the last hour are shown.",
     "keepHistory": "Route history",
     "keepHistoryHow": "The newest 30; older ones are removed automatically.",
     "keepLocation": "Location",
@@ -1478,5 +1476,13 @@
     "sectionAverage": "average {speed} {unit}",
     "sectionLimit": "limit {speed} {unit}",
     "sections": "Average speed controls"
+  },
+  "waitAge": {
+    "expected": "Expected wait",
+    "forecast": "forecast for {time}, not measured",
+    "measured": "measured {minutes} min ago",
+    "old": "measured over an hour ago",
+    "usual": "usual for this hour, not measured",
+    "intro": "“Live” stands only next to a wait measured within the last hour. The others are a forecast or the usual wait for the hour."
   }
 }

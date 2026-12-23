@@ -1,5 +1,5 @@
 import { NAKORDONI_BY_CROSSING } from "@/lib/constants/nakordoni-checkpoints";
-import { isCheckpointLicensed } from "@/lib/nakordoni/markets";
+import { isCheckpointLicensed, isLicensedMarketPair } from "@/lib/nakordoni/markets";
 import { isLicensedCheckpointOrigin } from "@/lib/planner/nakordoni-budget";
 
 /**
@@ -32,6 +32,18 @@ export const BORDER_V4_PAIRS = [
   { origin: 12, destination: 15, crossingType: 4 },
   { origin: 12, destination: 19, crossingType: 4 },
 ] as const;
+
+/** Romania (5) and Greece (19): no border control by land since 2025, so there is no wait to read. */
+const NO_CONTROL_COUNTRIES: readonly number[] = [5, 19];
+
+/** Approved neighbours with a border control: what the live refresh asks for. */
+export function liveBorderPairs() {
+  return BORDER_V4_PAIRS.filter(
+    (pair) =>
+      !NO_CONTROL_COUNTRIES.includes(pair.destination) &&
+      isLicensedMarketPair(pair.origin, pair.destination)
+  );
+}
 
 export const DIRECTORY_COUNTRIES = [12, 5, 13, 14] as const;
 

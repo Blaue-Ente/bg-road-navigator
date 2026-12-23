@@ -103,15 +103,33 @@ describe("borderWaitView", () => {
       wait({
         minutes: 60,
         now_minutes: 30,
+        now_observed_at: "2026-11-16T05:00:00.000Z",
         eta_iso: "2026-11-16T08:00:00.000Z",
       }),
       "bg",
-      "kalotina"
+      "kalotina",
+      new Date("2026-11-16T05:30:00.000Z")
     );
     expect(lines.now?.minutes).toBe(30);
     expect(lines.arrival?.minutes).toBe(60);
     expect(lines.arrival?.line).toContain("60");
     expect(lines.now?.line).toContain("30");
+  });
+
+  it("hides the now line in a plan opened over an hour after the reading", () => {
+    const lines = borderWaitClockLines(
+      wait({
+        minutes: 60,
+        now_minutes: 30,
+        now_observed_at: "2026-11-16T05:00:00.000Z",
+        eta_iso: "2026-11-16T08:00:00.000Z",
+      }),
+      "bg",
+      "kalotina",
+      new Date("2026-11-16T06:05:00.000Z")
+    );
+    expect(lines.now).toBeNull();
+    expect(lines.arrival?.minutes).toBe(60);
   });
 
   it("hides the now line when it matches arrival", () => {

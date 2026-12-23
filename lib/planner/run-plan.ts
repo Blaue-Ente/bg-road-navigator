@@ -26,11 +26,7 @@ import {
   fueloStationPricesEnabled,
 } from "@/lib/fuel-prices/fuelo-stations";
 import type { KnownPrice } from "@/lib/fuel-prices/types";
-import {
-  nakordoniRowUsable,
-  readNakordoniCache,
-} from "@/lib/nakordoni/cache-store";
-import { parseDayStats, parseForecast } from "@/lib/nakordoni/parse";
+import { loadCachedWaits, type CachedWait } from "@/lib/nakordoni/cached-waits";
 import { loadCorridorPlaces } from "@/lib/poi/load-corridor";
 import type { CorridorPlace } from "@/lib/poi/types";
 import { timeZoneForBorderCrossing } from "@/lib/planner/border-wait-view";
@@ -115,7 +111,7 @@ import {
 } from "@/lib/planner/preferences";
 import { weatherAlongRoute } from "@/lib/planner/route-weather";
 import type { ResolvedVehicle } from "@/lib/planner/vehicle";
-import { expectedWait, type CurrentQueue } from "@/lib/planner/wait";
+import { expectedWait } from "@/lib/planner/wait";
 import { whyThisRoute } from "@/lib/planner/why-route";
 import { catalog, localeTag, type Locale } from "@/lib/i18n/locale";
 import { buildRouteOptions } from "@/lib/planner/route-options";
@@ -349,7 +345,7 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
       input,
       candidates.map((candidate) => candidate.coords)
     ),
-    loadWaits(
+    loadCachedWaits(
       candidates
         .map((candidate) => candidate.ppid)
         .filter((ppid): ppid is string => Boolean(ppid)),
@@ -1314,51 +1310,6 @@ async function pinsNear(
   }
 }
 
-interface CachedWait {
-  forecast: ReturnType<typeof parseForecast> | null;
-  dayStats: ReturnType<typeof parseDayStats>;
-  current: CurrentQueue | null;
-}
-
-async function loadWaits(
-  ppids: string[],
-  now: Date
-): Promise<Map<string, CachedWait>> {
-  const map = new Map<string, CachedWait>();
-  if (ppids.length === 0 || !isDatabaseConfigured()) return map;
-  const keys = ppids.flatMap((ppid) => [
-    `forecast:${ppid}:24`,
-    `day-stats:${ppid}`,
-    `live:${ppid}`,
-    `border-live:${ppid}`,
-  ]);
-  let rows: Awaited<ReturnType<typeof readNakordoniCache>> = [];
-  try {
-    rows = await readNakordoniCache(keys);
-  } catch {
-    return map;
-  }
-  const fresh = new Map(
-    rows
-      .filter((row) => nakordoniRowUsable(row, now))
-      .map((row) => [row.key, row.payload])
-  );
-  for (const ppid of ppids) {
-    const live = asCurrent(fresh.get(`live:${ppid}`));
-    const borderLive = asCurrent(fresh.get(`border-live:${ppid}`));
-    map.set(ppid, {
-      forecast: fresh.has(`forecast:${ppid}:24`)
-        ? parseForecast(fresh.get(`forecast:${ppid}:24`))
-        : null,
-      dayStats: fresh.has(`day-stats:${ppid}`)
-        ? parseDayStats(fresh.get(`day-stats:${ppid}`))
-        : null,
-      current: live ?? borderLive,
-    });
-  }
-  return map;
-}
-
 function refreshBorderWaits(input: {
   borders: ScoredBorder[];
   scoreInputs: BorderScoreInput[];
@@ -1375,7 +1326,7 @@ function refreshBorderWaits(input: {
   origin: GeoPoint;
   destination: GeoPoint;
   candidates: BorderCandidate[];
-  waits: Awaited<ReturnType<typeof loadWaits>>;
+  waits: Awaited<ReturnType<typeof loadCachedWaits>>;
   traffic: Map<string, number | null>;
   locale: Locale;
 }): ScoredBorder[] {
@@ -1564,15 +1515,3 @@ async function serbiaHungaryOnRoute(input: {
   };
 }
 
-function asCurrent(payload: unknown): CurrentQueue | null {
-  if (!payload || typeof payload !== "object") return null;
-  const row = payload as CurrentQueue;
-  if (row.waitMin == null && row.queueNow == null) return null;
-  return {
-    waitMin: row.waitMin ?? null,
-    queueNow: row.queueNow ?? null,
-    quality: row.quality ?? null,
-    observedAt: row.observedAt ?? null,
-    ageMin: row.ageMin ?? null,
-  };
-}
