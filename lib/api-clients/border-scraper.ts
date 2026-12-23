@@ -3,7 +3,6 @@
  * Supports all European crossings (BG + transit borders)
  */
 
-import { parseObservedAt } from "@/lib/nakordoni/parse";
 import {
   getAllEuropeanCrossings,
   getCrossingsByIds,
@@ -15,10 +14,6 @@ import {
   borderCrossingI18n,
   type BorderCrossing,
 } from "@/lib/constants/border-crossings";
-import {
-  fetchNakordoniQueues,
-  type NakordoniQueueData,
-} from "@/lib/api-clients/nakordoni";
 import { getNakordoniPageUrl } from "@/lib/constants/nakordoni-checkpoints";
 import {
   HATARINFO_ATTRIBUTION_TEXT,
@@ -27,19 +22,12 @@ import {
 } from "@/lib/constants/border-official-links";
 import { loadHatarinfo } from "@/lib/borders/hatarinfo";
 import type { HatarinfoPanel } from "@/lib/borders/hatarinfo-parse";
-import { isDatabaseConfigured } from "@/lib/db";
-import {
-  nakordoniRowUsable,
-  readNakordoniCache,
-} from "@/lib/nakordoni/cache-store";
 import { withTimeout } from "@/lib/server/with-timeout";
-import { scheduleLiveRefresh } from "@/lib/nakordoni/live-refresh";
+import { loadCachedWaits, type CachedWait } from "@/lib/nakordoni/cached-waits";
 import { isCrossingLicensed } from "@/lib/nakordoni/markets";
-import { parseDayStats, parseForecast } from "@/lib/nakordoni/parse";
 import {
   expectedWait,
   localTypicalMinutes,
-  type CurrentQueue,
 } from "@/lib/planner/wait";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { catalog, type Locale } from "@/lib/i18n/locale";
@@ -82,98 +70,6 @@ function resolveCrossings(options: BorderFetchOptions): BorderCrossing[] {
   return getAllEuropeanCrossings();
 }
 
-interface CachedWait {
-  forecast: ReturnType<typeof parseForecast> | null;
-  dayStats: ReturnType<typeof parseDayStats>;
-  current: CurrentQueue | null;
-}
-
-async function loadWaitsFromCache(
-  ppids: string[],
-  now: Date
-): Promise<Map<string, CachedWait>> {
-  const map = new Map<string, CachedWait>();
-  if (ppids.length === 0 || !isDatabaseConfigured()) return map;
-  const keys = ppids.flatMap((ppid) => [
-    `forecast:${ppid}:24`,
-    `day-stats:${ppid}`,
-    `live:${ppid}`,
-    `border-live:${ppid}`,
-  ]);
-  let rows: Awaited<ReturnType<typeof readNakordoniCache>> = [];
-  try {
-    rows = await readNakordoniCache(keys);
-  } catch {
-    return map;
-  }
-  const fresh = new Map(
-    rows
-      .filter((row) => nakordoniRowUsable(row, now))
-      .map((row) => [row.key, row.payload])
-  );
-  for (const ppid of ppids) {
-    const live = asCurrent(fresh.get(`live:${ppid}`));
-    const borderLive = asCurrent(fresh.get(`border-live:${ppid}`));
-    map.set(ppid, {
-      forecast: fresh.has(`forecast:${ppid}:24`)
-        ? parseForecast(fresh.get(`forecast:${ppid}:24`))
-        : null,
-      dayStats: fresh.has(`day-stats:${ppid}`)
-        ? parseDayStats(fresh.get(`day-stats:${ppid}`))
-        : null,
-      current: live ?? borderLive,
-    });
-  }
-  return map;
-}
-
-function asCurrent(payload: unknown): CurrentQueue | null {
-  if (!payload || typeof payload !== "object") return null;
-  // The refresh stores parsed rows (camelCase); older rows used the provider's names.
-  const record = payload as Record<string, unknown>;
-  const pickNum = (...keys: string[]) => {
-    for (const key of keys) {
-      const value = record[key];
-      if (typeof value === "number" && Number.isFinite(value)) return value;
-    }
-    return null;
-  };
-  const waitMin = pickNum("waitMin", "wait_min");
-  const queueNow = pickNum("queueNow", "queue_now");
-  if (waitMin == null && queueNow == null) return null;
-  const rawQuality = record.quality ?? record.data_quality;
-  const quality = rawQuality === "high" || rawQuality === "low" ? rawQuality : null;
-  const rawObserved = record.observedAt ?? record.updated_at;
-  const observedAt = parseObservedAt(rawObserved);
-  return {
-    waitMin,
-    queueNow,
-    quality,
-    observedAt,
-    ageMin: pickNum("ageMin", "age_minutes"),
-  };
-}
-
-function liveToCurrent(
-  live: NakordoniQueueData | undefined,
-  now: Date
-): CurrentQueue | null {
-  if (!live) return null;
-  const ageMin = Math.max(
-    0,
-    Math.round(
-      (now.getTime() - new Date(live.updatedAt).getTime()) / 60_000
-    )
-  );
-  return {
-    waitMin: live.waitMinutes,
-    queueNow: live.queueLength,
-    quality: null,
-    observedAt: live.updatedAt,
-    ageMin: Number.isFinite(ageMin) ? ageMin : null,
-  };
-}
-
 const NAKORDONI_WAIT_SOURCES: WaitSource[] = [
   "forecast",
   "day_stats",
@@ -195,7 +91,6 @@ function buildStatus(
     now: Date;
     licensed: boolean;
     cached: CachedWait | undefined;
-    live: NakordoniQueueData | undefined;
     hatarinfoMinutes: {
       minutes: number;
       band: "under_15" | "measured";
@@ -204,17 +99,13 @@ function buildStatus(
     locale: Locale;
   }
 ): BorderStatus {
-  const current = input.licensed
-    ? input.cached?.current ?? liveToCurrent(input.live, input.now)
-    : null;
-
   const wait = expectedWait({
     eta: input.now,
     now: input.now,
     locale: input.locale,
     forecast: input.licensed ? input.cached?.forecast ?? null : null,
     dayStats: input.licensed ? input.cached?.dayStats ?? null : null,
-    current,
+    current: input.licensed ? input.cached?.current ?? null : null,
     localTypical: crossing.typical_wait_minutes,
     licensed: input.licensed,
     hatarinfo: input.hatarinfoMinutes
@@ -246,11 +137,10 @@ function buildStatus(
     avg_wait_by_hour: crossing.typical_wait_minutes,
     working_hours: crossing.working_hours,
     status: waitToStatus(waitCars || fallbackTypical),
-    last_updated:
-      wait.observed_at ?? input.live?.updatedAt ?? input.now.toISOString(),
-    queue_length: wait.queue_now ?? input.live?.queueLength,
+    last_updated: wait.observed_at ?? input.now.toISOString(),
+    queue_length: wait.source === "current" ? wait.queue_now ?? undefined : undefined,
     nakordoni_url: getNakordoniPageUrl(crossing.id) ?? undefined,
-    nakordoni_ppid: crossing.nakordoni_ppid ?? input.live?.ppid,
+    nakordoni_ppid: crossing.nakordoni_ppid ?? undefined,
     data_source: dataSourceFromWait(wait.source, input.licensed),
     wait_source: wait.source,
     region: crossing.region,
@@ -279,18 +169,17 @@ export async function fetchBorderStatus(
   // A slow source must not hold the whole page: answer with what is at hand
   // and say which one was late (see the X-Border-Timings header with ?debug=1).
   const slow = (name: string) => () => options.diagnostics?.push(`${name} timed out`);
-  // Reads come from the shared cache; a refresh, if due, runs after the response.
-  if (ppids.length > 0) scheduleLiveRefresh(now);
-  const [liveQueues, hatarinfo, waits] = await Promise.all([
-    withTimeout(fetchNakordoniQueues(now), SOURCE_TIMEOUT_MS, [], slow("nakordoni")),
+  const [hatarinfo, waits] = await Promise.all([
     crossings.some((crossing) => isHatarinfoCrossingId(crossing.id))
       ? withTimeout(loadHatarinfo(), SOURCE_TIMEOUT_MS, null, slow("hatarinfo"))
       : Promise.resolve(null),
-    withTimeout(loadWaitsFromCache(ppids, now), SOURCE_TIMEOUT_MS, new Map(), slow("waits")),
+    withTimeout(
+      loadCachedWaits(ppids, now),
+      SOURCE_TIMEOUT_MS,
+      new Map<string, CachedWait>(),
+      slow("waits")
+    ),
   ]);
-  const queueByCrossing = Object.fromEntries(
-    liveQueues.map((q) => [q.crossingId, q])
-  );
   const hatarinfoById = new Map(
     (hatarinfo?.crossings ?? [])
       .filter((crossing) => crossing.id)
@@ -298,7 +187,6 @@ export async function fetchBorderStatus(
   );
 
   return crossings.map((crossing) => {
-    const live = queueByCrossing[crossing.id];
     const cached = crossing.nakordoni_ppid
       ? waits.get(crossing.nakordoni_ppid)
       : undefined;
@@ -314,7 +202,6 @@ export async function fetchBorderStatus(
       now,
       licensed,
       cached,
-      live,
       hatarinfoMinutes,
       locale,
     });

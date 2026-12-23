@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { CURRENT_WAIT_MAX_AGE_MS } from "@/lib/borders/freshness";
+import { NAKORDONI_SOFT_CAP } from "@/lib/planner/nakordoni-budget";
 import {
+  ensureLiveQueues,
   LIVE_REFRESH_HEAVY_CAP,
+  LIVE_REFRESH_INTERVAL_MS,
+  resetLiveRefreshForTests,
   liveRefreshCalls,
   refreshLiveQueues,
 } from "@/lib/nakordoni/live-refresh";
@@ -36,14 +41,33 @@ function deps(overrides: Record<string, unknown> = {}) {
 }
 
 describe("live refresh", () => {
-  it("asks only for licensed crossings, at most 5 per call", () => {
-    const all = liveRefreshCalls().flatMap((c) => c.key.slice("queue:".length).split(","));
-    expect(liveRefreshCalls().every((c) => c.key.split(",").length <= 5)).toBe(true);
-    // Kulata (GR), Gyueshevo and Zlatarevo (MK) are not approved markets.
-    expect(all).not.toContain("id_484");
-    expect(all).not.toContain("id_400");
-    expect(all).not.toContain("id_403");
-    expect(all).toContain("id_390");
+  it("asks one cheap call per approved neighbour with a border control", () => {
+    // No Romania or Greece (no control), no North Macedonia (not approved).
+    expect(liveRefreshCalls().map((c) => c.key)).toEqual(["border:12:13:4", "border:12:14:4"]);
+    expect(liveRefreshCalls().every((c) => c.units === 1)).toBe(true);
+  });
+
+  it("keeps a whole day of refreshes, with the forecasts, inside the 200 calls", () => {
+    const rounds = (24 * 60 * 60_000) / LIVE_REFRESH_INTERVAL_MS;
+    expect(rounds * liveRefreshCalls().length).toBeLessThanOrEqual(LIVE_REFRESH_HEAVY_CAP);
+    expect(LIVE_REFRESH_INTERVAL_MS).toBeLessThan(CURRENT_WAIT_MAX_AGE_MS);
+    expect(LIVE_REFRESH_HEAVY_CAP + 20).toBeLessThanOrEqual(NAKORDONI_SOFT_CAP.heavy);
+  });
+
+  it("lets a reader wait for a due refresh, one for all simultaneous readers", async () => {
+    resetLiveRefreshForTests();
+    let calls = 0;
+    let done = false;
+    const refresh = async () => {
+      calls += 1;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      done = true;
+    };
+    const now = new Date("2026-12-23T12:00:00Z");
+    await Promise.all([ensureLiveQueues(now, refresh), ensureLiveQueues(now, refresh)]);
+    expect(done).toBe(true);
+    await ensureLiveQueues(new Date(now.getTime() + 30_000), refresh);
+    expect(calls).toBe(1);
   });
 
   it("does nothing when another server refreshed recently", async () => {
@@ -61,7 +85,7 @@ describe("live refresh", () => {
   });
 
   it("stops at the daily cap", async () => {
-    const t = deps({ readBudget: async () => ({ cheap: 0, heavy: LIVE_REFRESH_HEAVY_CAP - 1 }) });
+    const t = deps({ readBudget: async () => ({ cheap: 0, heavy: LIVE_REFRESH_HEAVY_CAP }) });
     const result = await refreshLiveQueues(new Date(), t.deps);
     expect(result.skipped).toBe("budget");
     expect(t.calls).toHaveLength(0);

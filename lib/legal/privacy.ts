@@ -1,7 +1,7 @@
 import type { LegalDoc, LegalLanguage } from "@/lib/legal/types";
 
 /** Change together with the text below. */
-export const PRIVACY_UPDATED = "2026-12-22";
+export const PRIVACY_UPDATED = "2026-12-23";
 
 /**
  * Written from what the app really stores and sends (see AGENTS.md and the
@@ -122,7 +122,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Профил и запазени данни: докато не ги изтриете или не изтриете профила.",
               "История на маршрутите: последните 30; по-старите се изтриват сами.",
               "Сигнали: задръстване, катастрофа, опашка и полиция изчезват след няколко часа, ремонт след 3 дни, лош път след 30 дни; места (хотел, почивка, пряк път) остават, докато някой не ги премахне. При изтриване на профила остават без автор, освен ако изберете да се изтрият и те.",
-              "Времена на границата от шофьори: показваме тези от последните 3 часа.",
+              "Времена на границата от шофьори: показваме тези от последния час.",
               "Адрес за известия: докато не спрете известията или браузърът не го откаже.",
               "Сесии за вход: до изход или до изтичането им.",
               "Технически журнали на хостинга: кратко, според настройките на доставчика.",
@@ -295,7 +295,7 @@ export const PRIVACY: Record<LegalLanguage, LegalDoc> = {
               "Account and saved data: until you delete them or your account.",
               "Route history: the newest 30; older entries are removed automatically.",
               "Reports: traffic jams, crashes, queues and police disappear after a few hours, road works after 3 days, bad roads after 30 days; places (hotel, rest stop, shortcut) stay until someone removes them. When you delete your account they stay without an author, unless you choose to delete them too.",
-              "Border waits from drivers: we show those from the last 3 hours.",
+              "Border waits from drivers: we show those from the last hour.",
               "Notification address: until you stop notifications or the browser revokes it.",
               "Sign-in sessions: until you sign out or they expire.",
               "Hosting technical logs: a short time, as set by the provider.",

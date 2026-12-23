@@ -3,8 +3,6 @@
     "title": "Harita ve sınır kapıları",
     "waitNow": "Şimdiki bekleme",
     "waitEstimateNote": "Bekleme süreleri tahmindir, yerinde kontrol edin",
-    "forecastFor": "{time} için tahmin",
-    "updatedAt": "{time} itibarıyla",
     "noControl": "Sınır kontrolü yok"
   },
   "planning": {
@@ -970,7 +968,7 @@
     "historyRecording": "Rota geçmişini kaydet",
     "historyRecordingHint": "Yalnızca oturum açanlar için: tekrar çalıştırmak üzere son 30 plan.",
     "keepBorder": "Sürücülerden sınır süreleri",
-    "keepBorderHow": "Yalnızca geçişi, dakikaları ve saatleri saklarız; rotayı asla. Son 3 saatteki süreler gösterilir.",
+    "keepBorderHow": "Yalnızca geçişi, dakikaları ve saatleri saklarız; rotayı asla. Son bir saatteki süreler gösterilir.",
     "keepHistory": "Rota geçmişi",
     "keepHistoryHow": "En yeni 30; eskiler otomatik silinir.",
     "keepLocation": "Konum",
@@ -1480,5 +1478,13 @@
     "sectionAverage": "ortalama {speed} {unit}",
     "sectionLimit": "sınır {speed} {unit}",
     "sections": "Ortalama hız kontrolleri"
+  },
+  "waitAge": {
+    "expected": "Beklenen bekleme",
+    "forecast": "{time} için tahmin, ölçüm değil",
+    "measured": "{minutes} dk önce ölçüldü",
+    "old": "bir saatten uzun süre önce ölçüldü",
+    "usual": "bu saat için olağan, ölçüm değil",
+    "intro": "“Canlı” yalnızca son bir saat içinde ölçülen beklemelerin yanında yazar. Diğerleri tahmin veya o saatin olağan süresidir."
   }
 }

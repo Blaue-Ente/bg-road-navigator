@@ -170,6 +170,8 @@ export interface WaitEstimate {
   traffic_delay_min?: number | null;
   /** Wait at departure-time "now" when it differs from arrival-time wait. */
   now_minutes?: number | null;
+  /** When the "now" value was measured; it is hidden once older than an hour. */
+  now_observed_at?: string | null;
   /** Border reach instant used for the arrival wait estimate. */
   eta_iso?: string | null;
 }

@@ -1,7 +1,6 @@
 import {
   isCheckpointLicensed,
   isLicensedMarket,
-  isLicensedMarketPair,
   licensedMarketIds,
 } from "@/lib/nakordoni/markets";
 
@@ -51,22 +50,20 @@ export interface PlannedRefresh {
 }
 
 export const NAKORDONI_HARD_CAP = { cheap: 1000, heavy: 200 } as const;
-/** Leave headroom under the published plan limits. */
-export const NAKORDONI_SOFT_CAP = { cheap: 400, heavy: 80 } as const;
+/** Leave headroom under the published plan limits. Above the live refresh's own cap, so a busy day still gets its forecasts. */
+export const NAKORDONI_SOFT_CAP = { cheap: 400, heavy: 190 } as const;
 /** One invocation, so a daily Hobby cron can finish and a 15-min Pro cron cannot drain the day. */
 export const NAKORDONI_TICK_CAP = { cheap: 40, heavy: 40 } as const;
 
 export const REFRESH_INTERVAL_MS = {
   directory: 25 * 24 * 60 * 60 * 1000,
   "day-stats": 20 * 60 * 60 * 1000,
-  queue: 6 * 60 * 60 * 1000,
-  forecast: 12 * 60 * 60 * 1000,
-  border: 12 * 60 * 60 * 1000,
+  forecast: 6 * 60 * 60 * 1000,
 } as const;
 
 /**
  * A failed 401/403/404 is remembered this long so the next cron tick skips it.
- * Longer than the shortest success interval (queue is 6 h).
+ * Longer than the shortest success interval (forecast is 6 h).
  */
 export const NAKORDONI_NEGATIVE_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -123,16 +120,14 @@ export function multiCallUnits(ppidCount: number, subproducts = 2): number {
 
 export interface CorridorRefreshInputs {
   ppids: string[];
-  /** origin/destination/crossing_type. Both sides must be licensed. */
-  borderPairs: Array<{
-    origin: number;
-    destination: number;
-    crossingType: number;
-  }>;
   directoryCountries: number[];
 }
 
-/** The full corridor shopping list. `planNakordoniRefresh` drops whatever is fresh or over budget. */
+/**
+ * What the scheduled refresh keeps: statistics, forecasts, the directory. The
+ * readings themselves belong to `lib/nakordoni/live-refresh.ts`.
+ * `planNakordoniRefresh` drops whatever is fresh or over budget.
+ */
 export function buildCorridorRefreshJobs(
   input: CorridorRefreshInputs
 ): RefreshJob[] {
@@ -141,19 +136,6 @@ export function buildCorridorRefreshJobs(
   const ppids = input.ppids.filter(
     (ppid) => ppid.startsWith("id_") && isCheckpointLicensed(ppid, markets)
   );
-
-  for (let i = 0; i < ppids.length; i += 5) {
-    const batch = ppids.slice(i, i + 5);
-    jobs.push({
-      key: `queue:${batch.join(",")}`,
-      kind: "queue",
-      quota: "heavy",
-      units: multiCallUnits(batch.length, 2),
-      ageMs: null,
-      minIntervalMs: REFRESH_INTERVAL_MS.queue,
-      priority: 1,
-    });
-  }
 
   for (const ppid of ppids) {
     jobs.push({
@@ -176,19 +158,6 @@ export function buildCorridorRefreshJobs(
       ageMs: null,
       minIntervalMs: REFRESH_INTERVAL_MS.forecast,
       priority: 3,
-    });
-  }
-
-  for (const pair of input.borderPairs) {
-    if (!isLicensedMarketPair(pair.origin, pair.destination, markets)) continue;
-    jobs.push({
-      key: `border:${pair.origin}:${pair.destination}:${pair.crossingType}`,
-      kind: "border",
-      quota: "heavy",
-      units: 1,
-      ageMs: null,
-      minIntervalMs: REFRESH_INTERVAL_MS.border,
-      priority: 4,
     });
   }
 

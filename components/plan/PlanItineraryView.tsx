@@ -392,7 +392,7 @@ function borderShareLine(
 ): string {
   const chosen = plan.border.chosen;
   if (!chosen) return "";
-  const view = borderWaitView(chosen.wait);
+  const view = borderWaitView(chosen.wait, locale);
   const name = borderDisplayName(locale, {
     crossing_id: chosen.border_id,
     name_bg: chosen.name_bg,

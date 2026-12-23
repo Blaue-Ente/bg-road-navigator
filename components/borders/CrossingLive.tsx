@@ -1,12 +1,12 @@
 "use client";
 
+import { waitFreshness } from "@/lib/borders/wait-freshness";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { BorderStatsChart } from "@/components/borders/BorderStatsChart";
 import { BorderWaitBadge } from "@/components/borders/BorderWaitBadge";
 import { BorderWebcam } from "@/components/borders/BorderWebcam";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { useBorderStatus } from "@/lib/hooks/useBorderStatus";
-import { formatZonedDateTimeLabel } from "@/lib/planner/border-wait-view";
 
 /**
  * The live part of a crossing's page. It loads in the browser only, so the
@@ -26,17 +26,17 @@ export function CrossingLive({ crossingId, name }: { crossingId: string; name: s
     return <p className="text-sm text-[var(--waze-text-secondary)]">{m.crossing.nowMissing}</p>;
   }
 
+  const freshness = waitFreshness(border, m, locale);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <BorderWaitBadge
           waitMinutes={border.wait_time_cars}
           label={m.bordersPage.msg6a2c5dc8ec}
-          caption={formatTemplate(m.borders.asOf, {
-            time: formatZonedDateTimeLabel(new Date(), locale, "Europe/Sofia"),
-          })}
+          caption={freshness.caption}
         />
-        {border.data_source === "nakordoni" && (
+        {border.data_source === "nakordoni" && freshness.measured && (
           <span className="text-xs font-medium text-[var(--waze-ok)]">
             {m.bordersPage.msg868089045f}
           </span>

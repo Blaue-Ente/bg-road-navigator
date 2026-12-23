@@ -125,7 +125,7 @@ describe("when the refresh next has work", () => {
     return { deps, used };
   }
 
-  it("is when the first row grows old (queues, 6 hours)", async () => {
+  it("is when the first row grows old (forecasts, 6 hours)", async () => {
     const { deps } = await filled();
     expect(await nextNakordoniRunAt(at(15), deps)).toEqual(at(6 * 60));
     expect(await nextNakordoniRunAt(at(6 * 60), deps)).toEqual(at(6 * 60));

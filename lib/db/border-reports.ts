@@ -1,4 +1,5 @@
 import { and, desc, gt, inArray, eq } from "drizzle-orm";
+import { CURRENT_WAIT_MAX_AGE_MS } from "@/lib/borders/freshness";
 import { getDb } from "@/lib/db";
 import { borderWaitReports } from "@/lib/db/schema";
 
@@ -9,8 +10,8 @@ export interface DriverReportSummary {
   latest_at: string;
 }
 
-/** Reports older than this are not shown: a border changes in a few hours. */
-export const REPORT_WINDOW_MS = 3 * 3_600_000;
+/** Older reports are not shown: they no longer tell the wait now. */
+export const REPORT_WINDOW_MS = CURRENT_WAIT_MAX_AGE_MS;
 /** One driver can report a crossing once in this long. */
 export const REPORT_COOLDOWN_MS = 30 * 60_000;
 

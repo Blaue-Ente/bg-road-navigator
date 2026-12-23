@@ -17,7 +17,6 @@ import {
   type NakordoniCallResult,
 } from "@/lib/nakordoni/client";
 import {
-  BORDER_V4_PAIRS,
   corridorCheckpoints,
   DIRECTORY_COUNTRIES,
   dropMissingFromDirectory,
@@ -25,6 +24,7 @@ import {
 } from "@/lib/nakordoni/corridor";
 import {
   parseBorderQueues,
+  parseDayStats,
   parseDirectoryOrigins,
   parseMultiQueues,
 } from "@/lib/nakordoni/parse";
@@ -169,11 +169,16 @@ async function planRun(now: Date, readCache: ReadCache, readBudget: ReadBudget) 
   const ppids = await licensedPpids(readCache);
   const shopping = buildCorridorRefreshJobs({
     ppids,
-    borderPairs: [...BORDER_V4_PAIRS],
     directoryCountries: [...DIRECTORY_COUNTRIES],
   });
   const cached = await readCache(shopping.map((job) => job.key));
-  const jobs = shopping.map((job) =>
+  // A forecast of a simulated queue is never shown (see `isCounted`): not worth a call.
+  const simulated = new Set(
+    cached
+      .filter((row) => row.key.startsWith("day-stats:") && parseDayStats(row.payload)?.quality === "low")
+      .map((row) => `forecast:${row.key.slice("day-stats:".length)}:24`)
+  );
+  const jobs = shopping.filter((job) => !simulated.has(job.key)).map((job) =>
     applyCacheAge(
       job,
       cached.find((row) => row.key === job.key),
