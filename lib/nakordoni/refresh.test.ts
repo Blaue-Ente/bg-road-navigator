@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refreshNakordoniCache } from "@/lib/nakordoni/refresh";
+import { nextNakordoniRunAt, refreshNakordoniCache } from "@/lib/nakordoni/refresh";
 import { isNegativeCachePayload } from "@/lib/planner/nakordoni-budget";
 
 describe("Nakordoni refresh backoff", () => {
@@ -90,5 +90,52 @@ describe("Nakordoni refresh backoff", () => {
     });
     expect(order[0]).toBe("purge");
     expect(order).toContain("read");
+  });
+});
+
+describe("when the refresh next has work", () => {
+  const start = new Date("2026-11-15T06:00:00.000Z");
+  const at = (minutes: number) => new Date(start.getTime() + minutes * 60_000);
+
+  /** Rows of a store that a full refresh filled at `start`. */
+  async function filled() {
+    const store = new Map<string, { payload: unknown; fetchedAt: Date }>();
+    const used = { cheap: 0, heavy: 0 };
+    const deps = {
+      apiKey: "test-key",
+      databaseConfigured: true,
+      purgeExpired: async () => 0,
+      readCache: async (keys: string[]) =>
+        keys.flatMap((key) => {
+          const row = store.get(key);
+          return row ? [{ key, ...row }] : [];
+        }),
+      writeCache: async (row: { key: string; payload: unknown; fetchedAt: Date }) => {
+        store.set(row.key, { payload: row.payload, fetchedAt: row.fetchedAt });
+      },
+      readBudget: async () => ({ ...used }),
+      addBudget: async (_day: string, cheap: number, heavy: number) => {
+        used.cheap += cheap;
+        used.heavy += heavy;
+      },
+      get: async () => ({ ok: true, status: 200, json: { ok: true, data: {} } }),
+    };
+    expect(await nextNakordoniRunAt(start, deps)).toEqual(start);
+    while ((await refreshNakordoniCache(start, deps)).planned > 0);
+    return { deps, used };
+  }
+
+  it("is when the first row grows old (queues, 6 hours)", async () => {
+    const { deps } = await filled();
+    expect(await nextNakordoniRunAt(at(15), deps)).toEqual(at(6 * 60));
+    expect(await nextNakordoniRunAt(at(6 * 60), deps)).toEqual(at(6 * 60));
+  });
+
+  it("waits for the new day once the budget is spent", async () => {
+    const { deps, used } = await filled();
+    used.heavy = 200;
+    used.cheap = 1000;
+    const evening = new Date("2026-11-15T23:00:00.000Z");
+    expect(await nextNakordoniRunAt(evening, deps)).toEqual(new Date("2026-11-16T00:00:00.000Z"));
   });
 });
