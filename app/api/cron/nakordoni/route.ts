@@ -4,6 +4,7 @@ import { isDatabaseConfigured } from "@/lib/db";
 import { pruneSent } from "@/lib/db/push";
 import { loadDatexSnapshot } from "@/lib/hazards/datex";
 import { purgeExpiredOsmCache } from "@/lib/nakordoni/cache-store";
+import { forgetNextRun, nakordoniRestsUntil } from "@/lib/nakordoni/next-run";
 import { refreshNakordoniCache } from "@/lib/nakordoni/refresh";
 import { authorizeCron } from "@/lib/server/cron-auth";
 
@@ -21,12 +22,30 @@ function authorized(request: Request): boolean {
   return authorizeCron(request);
 }
 
+/** Vercel's own daily call: it always runs, because it also cleans the database. */
+function isDailyRun(request: Request): boolean {
+  return (
+    request.headers.has("x-vercel-cron-schedule") ||
+    (request.headers.get("user-agent")?.startsWith("vercel-cron/") ?? false)
+  );
+}
+
 async function handle(request: Request) {
   if (!authorized(request)) {
     return NextResponse.json(
       { error: "Unauthorized", code: "CRON_UNAUTHORIZED" },
       { status: 401 }
     );
+  }
+  if (!isDailyRun(request)) {
+    const restsUntil = await nakordoniRestsUntil(new Date());
+    if (restsUntil) {
+      return NextResponse.json({
+        ok: true,
+        skipped: "not_due",
+        next_run_at: restsUntil.toISOString(),
+      });
+    }
   }
   const hatarinfoPromise = refreshHatarinfo();
   const datexPromise = refreshDatex();
@@ -47,6 +66,8 @@ async function handle(request: Request) {
       { error: "Nakordoni refresh failed", code: "NAKORDONI_REFRESH_FAILED" },
       { status: 500 }
     );
+  } finally {
+    forgetNextRun();
   }
 }
 

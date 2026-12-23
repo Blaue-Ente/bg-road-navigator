@@ -108,30 +108,7 @@ export async function refreshNakordoniCache(
     const day = now.toISOString().slice(0, 10);
     // Nothing is kept past its window (terms 4.1(d), 6.1).
     await purgeExpired(now);
-    const ppids = await licensedPpids(readCache);
-    const shopping = buildCorridorRefreshJobs({
-      ppids,
-      borderPairs: [...BORDER_V4_PAIRS],
-      directoryCountries: [...DIRECTORY_COUNTRIES],
-    });
-    const cached = await readCache(shopping.map((job) => job.key));
-    const jobs = shopping.map((job) =>
-      applyCacheAge(
-        job,
-        cached.find((row) => row.key === job.key),
-        now
-      )
-    );
-    const budget = await readBudget(day);
-    const planned = planNakordoniRefresh({
-      jobs,
-      budget: {
-        cheapUsed: budget.cheap,
-        heavyUsed: budget.heavy,
-        ...spreadCaps(),
-      },
-      maxUnitsThisTick: NAKORDONI_TICK_CAP,
-    });
+    const { planned } = await planRun(now, readCache, readBudget);
 
     const started = Date.now();
     let fetched = 0;
@@ -183,6 +160,60 @@ export async function refreshNakordoniCache(
     }
     throw normalized;
   }
+}
+
+type ReadCache = NonNullable<NakordoniRefreshDeps["readCache"]>;
+type ReadBudget = NonNullable<NakordoniRefreshDeps["readBudget"]>;
+
+async function planRun(now: Date, readCache: ReadCache, readBudget: ReadBudget) {
+  const ppids = await licensedPpids(readCache);
+  const shopping = buildCorridorRefreshJobs({
+    ppids,
+    borderPairs: [...BORDER_V4_PAIRS],
+    directoryCountries: [...DIRECTORY_COUNTRIES],
+  });
+  const cached = await readCache(shopping.map((job) => job.key));
+  const jobs = shopping.map((job) =>
+    applyCacheAge(
+      job,
+      cached.find((row) => row.key === job.key),
+      now
+    )
+  );
+  const budget = await readBudget(now.toISOString().slice(0, 10));
+  const planned = planNakordoniRefresh({
+    jobs,
+    budget: {
+      cheapUsed: budget.cheap,
+      heavyUsed: budget.heavy,
+      ...spreadCaps(),
+    },
+    maxUnitsThisTick: NAKORDONI_TICK_CAP,
+  });
+  return { jobs, planned };
+}
+
+/**
+ * When the refresh next has something to fetch: `now` if it already has, the
+ * moment the first row grows old otherwise. Work the day's budget no longer
+ * allows waits for the new day (UTC). Reads only; calls nobody.
+ */
+export async function nextNakordoniRunAt(
+  now = new Date(),
+  deps: Pick<NakordoniRefreshDeps, "readCache" | "readBudget"> = {}
+): Promise<Date> {
+  const { jobs, planned } = await planRun(
+    now,
+    deps.readCache ?? readNakordoniCache,
+    deps.readBudget ?? readNakordoniBudget
+  );
+  if (planned.length > 0) return now;
+  let next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  for (const job of jobs) {
+    const wait = job.minIntervalMs - (job.ageMs ?? job.minIntervalMs);
+    if (wait > 0) next = Math.min(next, now.getTime() + wait);
+  }
+  return new Date(next);
 }
 
 async function licensedPpids(
