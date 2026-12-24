@@ -110,7 +110,7 @@ describe("fuel stop copy", () => {
     ).toBe("България: дизел ср. 1,90 €/л");
     expect(
       priceDeltaLabel({ stationPerL: 1.82, averagePerL: 1.9, liters: 50 })
-    ).toBe("−0,08 €/л, спестяваш ~4 € за 50 л");
+    ).toBe("−0,08 €/л спрямо средната за страната (~4 € по-малко за 50 л)");
   });
 
   it("names a community report by its age and an official source by its publisher", () => {
@@ -141,7 +141,7 @@ describe("fuel stop copy", () => {
     });
     expect(official.price_band).toBe("red");
     expect(official.price_source_label_bg).toBe("E-Control");
-    expect(official.price_delta_label_bg).toContain("плащаш");
+    expect(official.price_delta_label_bg).toContain("повече");
   });
 
   it("keeps the unknown-price fallback, with the country average as a guide, when the station has no figure", () => {

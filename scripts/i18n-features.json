@@ -1007,6 +1007,12 @@
   "Seçtiğim aralığı aynen uygula",
   "Respectă exact intervalul meu"
  ],
+ "sheet.cheapestOf": [
+  "Най-ниската от {count} известни цени наоколо",
+  "The lowest of {count} known prices nearby",
+  "Yakındaki bilinen {count} fiyatın en düşüğü",
+  "Cel mai mic din {count} prețuri cunoscute în apropiere"
+ ],
  "sheet.headerMore": [
   "Още данни",
   "More details",
@@ -5296,6 +5302,12 @@
   "Truck mode (beta): a 45-minute break after 4 h 30 of driving, at most 9 h of driving a day and an 11-hour daily rest (Regulation (EC) No 561/2006). Planned for one driver.",
   "Tır modu (beta): 4 sa 30 dk sürüşten sonra 45 dk mola, günde en fazla 9 sa sürüş ve 11 sa günlük dinlenme ((AT) 561/2006 sayılı Tüzük). Tek sürücü için planlandı.",
   "Mod camion (beta): pauză de 45 min după 4 h 30 de condus, cel mult 9 h de condus pe zi și 11 h repaus zilnic (Regulamentul (CE) nr. 561/2006). Planificat pentru un singur șofer."
+ ],
+ "planner.warnings.avoidUnchecked": [
+  "Пътят е от резервния маршрутизатор и изборът ви за избягване (магистрали, тол, фериботи или черни пътища) не е приложен. Проверете маршрута или опитайте пак след малко.",
+  "This road comes from the fallback router, so what you chose to avoid (motorways, tolls, ferries or unpaved roads) was not applied. Check the route or try again shortly.",
+  "Bu yol yedek yönlendiriciden geldi; kaçınma seçimleriniz (otoyol, ücretli yol, feribot veya toprak yol) uygulanmadı. Rotayı kontrol edin veya biraz sonra yeniden deneyin.",
+  "Drumul vine de la rutarea de rezervă, iar ce ați ales să evitați (autostrăzi, taxe, feriboturi sau drumuri neasfaltate) nu a fost aplicat. Verificați ruta sau încercați din nou peste puțin timp."
  ],
  "planner.warnings.truckUnchecked": [
   "Пътят е изчислен без данни за ограничения на тегло, височина и оси (резервен маршрутизатор). Проверете мостове, тунели и забранителни знаци.",

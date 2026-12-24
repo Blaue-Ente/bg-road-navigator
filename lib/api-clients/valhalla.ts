@@ -17,6 +17,7 @@ import type {
   RoadRouteAlternative,
 } from "@/lib/api-clients/road-route";
 import type { Locale } from "@/lib/i18n/locale";
+import { TRUCK_SPEED_KMH } from "@/lib/planner/truck";
 import { valhallaLanguage } from "@/lib/i18n/locale";
 import { maneuverInstructionBg } from "@/lib/utils/maneuvers";
 import type { RouteManeuver } from "@/types/route.types";
@@ -128,6 +129,19 @@ export interface ValhallaCosting {
 /** How far the road may point away from the driver's heading at the start. */
 const HEADING_TOLERANCE_DEG = 60;
 
+/** Bulgaria's motorway limit, the highest one posted on the lorry's roads. */
+const TRUCK_ROUTING_TOP_SPEED = 140;
+
+/** Valhalla's "No path could be found for input". */
+const NO_PATH_ERROR = 442;
+/**
+ * Second try after NO_PATH_ERROR: every road this close to a point may be used.
+ * A point in a pedestrian centre (Vienna's Stephansplatz) otherwise sticks to a
+ * street no car can leave. Not sent at first, because a car's own GPS position
+ * could then be put on a parallel road.
+ */
+const RETRY_RADIUS_M = 200;
+
 export function buildValhallaRouteBody(
   coords: Array<{
     lng: number;
@@ -137,13 +151,15 @@ export function buildValhallaRouteBody(
     heading?: number;
   }>,
   costing?: ValhallaCosting,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  radiusM?: number
 ): Record<string, unknown> {
   const body: Record<string, unknown> = {
     locations: coords.map((point) => ({
       lon: point.lng,
       lat: point.lat,
       type: point.type ?? "break",
+      ...(radiusM != null ? { radius: radiusM } : {}),
       ...(point.heading != null
         ? { heading: Math.round(point.heading) % 360, heading_tolerance: HEADING_TOLERANCE_DEG }
         : {}),
@@ -156,7 +172,9 @@ export function buildValhallaRouteBody(
   if (costing?.truck) {
     // Valhalla keeps the lorry off roads, bridges and tunnels whose OSM
     // maxweight / maxheight / maxwidth / maxlength / maxaxleload / hazmat
-    // limits it breaks; top_speed keeps its times at lorry speeds.
+    // limits it breaks. top_speed is not only a cap: roads faster than it are
+    // made expensive, so 90 (and the default 120) led lorries round every
+    // 130-140 km/h motorway. The times are slowed in `atMostKmh` instead.
     const truck = costing.truck;
     auto.weight = truck.weight_t;
     auto.axle_load = truck.axle_load_t;
@@ -165,7 +183,7 @@ export function buildValhallaRouteBody(
     auto.length = truck.length_m;
     auto.axle_count = truck.axles;
     auto.hazmat = truck.hazmat;
-    auto.top_speed = 90;
+    auto.top_speed = TRUCK_ROUTING_TOP_SPEED;
   }
   if (costing?.useHighways === false) auto.use_highways = 0;
   else if (costing?.scenic) auto.use_highways = costing.scenicStrength ?? SCENIC_USE_HIGHWAYS;
@@ -182,14 +200,16 @@ export function buildValhallaRouteBody(
 
 export function mapValhallaResponse(
   payload: unknown,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  /** A lorry: no stretch is driven faster than this on average. */
+  atMostKmh?: number
 ): RoadRoute | null {
   if (!payload || typeof payload !== "object") return null;
   const data = payload as ValhallaResponse;
-  const primary = mapTrip(data.trip, locale);
+  const primary = mapTrip(data.trip, locale, atMostKmh);
   if (!primary) return null;
   const alternatives = (data.alternates ?? [])
-    .map((item) => mapTrip(unwrapTrip(item), locale))
+    .map((item) => mapTrip(unwrapTrip(item), locale, atMostKmh))
     .filter((route): route is RoadRoute => route != null)
     .slice(0, MAX_ALTERNATES)
     .map((route, index) => toAlternative(route, index));
@@ -197,33 +217,57 @@ export function mapValhallaResponse(
 }
 
 export async function fetchValhallaRoute(
-  coords: Array<{ lng: number; lat: number; heading?: number }>,
+  coords: Array<{
+    lng: number;
+    lat: number;
+    type?: "break" | "through";
+    heading?: number;
+  }>,
   config: OciGeoConfig,
   costing?: ValhallaCosting,
   locale: Locale = "bg"
 ): Promise<ValhallaAttempt | ValhallaMiss> {
   if (coords.length < 2) return { ok: false, outcome: "empty" };
-  const url = `${config.baseUrl}/valhalla/route`;
-  try {
-    const response = await ociFetch(
-      url,
+  const post = (radiusM?: number) =>
+    ociFetch(
+      `${config.baseUrl}/valhalla/route`,
       config.apiKey,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildValhallaRouteBody(coords, costing, locale)),
+        body: JSON.stringify(
+          buildValhallaRouteBody(coords, costing, locale, radiusM)
+        ),
         next: { revalidate: 0 },
       },
       VALHALLA_TIMEOUT_MS
     );
+  try {
+    let response = await post();
+    if (response.status === 400 && (await isNoPath(response))) {
+      response = await post(RETRY_RADIUS_M);
+    }
     if (!response.ok || response.status >= 300) {
       return { ok: false, outcome: failureFromStatus(response.status) };
     }
-    const route = mapValhallaResponse(await response.json(), locale);
+    const route = mapValhallaResponse(
+      await response.json(),
+      locale,
+      costing?.truck ? TRUCK_SPEED_KMH : undefined
+    );
     if (!route) return { ok: false, outcome: "empty" };
     return { ok: true, route };
   } catch (error) {
     return { ok: false, outcome: failureFromError(error) };
+  }
+}
+
+async function isNoPath(response: Response): Promise<boolean> {
+  try {
+    const body = (await response.json()) as { error_code?: unknown } | null;
+    return body?.error_code === NO_PATH_ERROR;
+  } catch {
+    return false;
   }
 }
 
@@ -237,7 +281,8 @@ function unwrapTrip(item: unknown): ValhallaTrip | undefined {
 
 function mapTrip(
   trip: ValhallaTrip | undefined,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  atMostKmh?: number
 ): RoadRoute | null {
   if (!trip) return null;
   if (typeof trip.status === "number" && trip.status !== 0) return null;
@@ -248,12 +293,21 @@ function mapTrip(
   const toKm = (length: number) => (miles ? length * KM_PER_MILE : length);
   const coordinates: Array<[number, number]> = [];
   const maneuvers: RouteManeuver[] = [];
+  let slowerSec = 0;
+  const slowed = (maneuver: ValhallaManeuver): ValhallaManeuver => {
+    const time = maneuver.time ?? 0;
+    const least = atMostKmh ? (toKm(maneuver.length ?? 0) / atMostKmh) * 3600 : 0;
+    if (least <= time) return maneuver;
+    slowerSec += least - time;
+    return { ...maneuver, time: least };
+  };
 
   for (const leg of legs) {
     const shape = decodePolyline(leg.shape ?? "", 6);
     appendShape(coordinates, shape);
+    const legManeuvers = (leg.maneuvers ?? []).map(slowed);
     if (maneuvers.length >= MAX_MANEUVERS) continue;
-    for (const maneuver of leg.maneuvers ?? []) {
+    for (const maneuver of legManeuvers) {
       const mapped = toManeuver(maneuver, shape, toKm, locale);
       if (!mapped) continue;
       maneuvers.push(mapped);
@@ -274,7 +328,7 @@ function mapTrip(
 
   return {
     distance_km: Math.round(summaryKm),
-    duration_min: Math.round(summarySec / 60),
+    duration_min: Math.round((summarySec + slowerSec) / 60),
     geometry: { type: "LineString", coordinates },
     maneuvers,
     alternatives: [],

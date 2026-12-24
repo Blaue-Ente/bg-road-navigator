@@ -97,7 +97,7 @@ describe("truck routing", () => {
         length: 16.5,
         axle_count: 5,
         hazmat: true,
-        top_speed: 90,
+        top_speed: 140,
       },
     });
   });

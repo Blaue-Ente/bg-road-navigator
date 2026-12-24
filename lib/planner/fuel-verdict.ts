@@ -28,14 +28,15 @@ const POSITIVE: Array<{ flag: string; reason: FuelVerdictReason }> = [
  * drivers have flagged. No guesses: a stop with no price and no flags is "ok"
  * with the reason that the price is unknown.
  */
-export function fuelVerdict(stop: Pick<PlanStop, "price_band" | "flags">): FuelVerdict {
+export function fuelVerdict(stop: Pick<PlanStop, "price_band" | "flags" | "cheapest_of">): FuelVerdict {
   const weight = (flag: string) =>
     stop.flags.find((item) => item.flag === flag)?.weight ?? 0;
   const reasons: FuelVerdictReason[] = [];
   for (const { flag, reason } of NEGATIVE) {
     if (weight(flag) > 0) reasons.push(reason);
   }
-  if (stop.price_band === "red" && !reasons.includes("expensive")) {
+  // Above the country average, yet nothing cheaper is known nearby: no reason to avoid it.
+  if (stop.price_band === "red" && !stop.cheapest_of && !reasons.includes("expensive")) {
     reasons.push("expensive");
   }
   if (reasons.length > 0) return { verdict: "avoid", reasons };

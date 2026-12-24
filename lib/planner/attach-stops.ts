@@ -7,6 +7,7 @@ import {
   fillCostEur,
   pickPlace,
   pickSights,
+  cheapestOf,
   type AnnotatedPlace,
 } from "@/lib/planner/pick-place";
 import type { TripPreferences } from "@/lib/planner/preferences";
@@ -56,6 +57,7 @@ export function attachStops(input: {
     let place: AnnotatedPlace | null = null;
     let lodgingNote: string | null = null;
     let hotelPlace: AnnotatedPlace | null = null;
+    let lowestOf: number | null = null;
 
     if (energy) {
       place = pickPlace(priced, input.preferences, {
@@ -69,6 +71,12 @@ export function attachStops(input: {
                 fillCostEur(candidate, liters, input.vehicle.consumption_per_100)
             : undefined,
       });
+      if (energy === "fuel" && place) {
+        lowestOf = cheapestOf(place, priced, input.preferences, {
+          windowStartKm: Math.max(0, stop.distanceKm - FUEL_LOOKBACK_KM),
+          windowEndKm: stop.distanceKm,
+        });
+      }
     }
 
     if (hotel && timingRules().kind === "truck") {
@@ -113,7 +121,10 @@ export function attachStops(input: {
       });
     }
 
-    return toAttachment(stop, place, lodgingNote, input, fuel, liters, hotelPlace);
+    return {
+      ...toAttachment(stop, place, lodgingNote, input, fuel, liters, hotelPlace),
+      cheapestOf: lowestOf,
+    };
   });
 
   const sights = pickSights(

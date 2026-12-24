@@ -66,6 +66,26 @@ export function isNamedPlace(place: { name: string }): boolean {
   return name.length >= 2 && !GENERIC.has(name);
 }
 
+function isCandidate(
+  place: AnnotatedPlace,
+  options: { kinds: string[]; windowStartKm: number; windowEndKm: number; limit: number }
+): boolean {
+  if (!options.kinds.includes(place.kind)) return false;
+  // Lorry-only depots suit a truck plan; a car cannot always use them.
+  if (
+    place.kind === "fuel" &&
+    timingRules().kind !== "truck" &&
+    isTruckOnlyStation(place)
+  ) {
+    return false;
+  }
+  return (
+    place.alongKm >= options.windowStartKm - 8 &&
+    place.alongKm <= options.windowEndKm + 8 &&
+    place.detourKm <= options.limit
+  );
+}
+
 export function pickPlace(
   places: AnnotatedPlace[],
   prefs: TripPreferences,
@@ -84,20 +104,7 @@ export function pickPlace(
 ): AnnotatedPlace | null {
   const limit = options.looseDetourKm ?? detourLimitKm(prefs);
   const ranked = places
-    .filter((place) => options.kinds.includes(place.kind))
-    // Lorry-only depots suit a truck plan; a car cannot always use them.
-    .filter(
-      (place) =>
-        place.kind !== "fuel" ||
-        timingRules().kind === "truck" ||
-        !isTruckOnlyStation(place)
-    )
-    .filter(
-      (place) =>
-        place.alongKm >= options.windowStartKm - 8 &&
-        place.alongKm <= options.windowEndKm + 8
-    )
-    .filter((place) => place.detourKm <= limit)
+    .filter((place) => isCandidate(place, { ...options, limit }))
     .map((place) => ({ place, score: scorePlace(place, prefs) }));
   const fuelOnly =
     options.kinds.length > 0 && options.kinds.every((kind) => kind === "fuel");
@@ -120,6 +127,39 @@ export function pickPlace(
     return cmp;
   });
   return ranked[0]?.place ?? null;
+}
+
+/** Both sides of a motorway services are one station to the driver. */
+const SAME_STATION_KM = 1;
+
+/**
+ * How many stations with a known price `chosen` was the cheapest of, itself
+ * included, among those the stop could have used. Null when another one asks
+ * less per litre, or when there was nothing to compare with.
+ */
+export function cheapestOf(
+  chosen: AnnotatedPlace,
+  places: AnnotatedPlace[],
+  prefs: TripPreferences,
+  window: { windowStartKm: number; windowEndKm: number }
+): number | null {
+  const price = chosen.priceAmount;
+  if (price == null) return null;
+  const limit = detourLimitKm(prefs);
+  const distinct: AnnotatedPlace[] = [];
+  for (const place of [chosen, ...places]) {
+    if (place.priceAmount == null) continue;
+    if (!isCandidate(place, { kinds: ["fuel"], ...window, limit })) continue;
+    if (place.priceAmount < price) return null;
+    const twin = distinct.some(
+      (other) =>
+        other.id === place.id ||
+        (other.name === place.name &&
+          Math.abs(other.alongKm - place.alongKm) <= SAME_STATION_KM)
+    );
+    if (!twin) distinct.push(place);
+  }
+  return distinct.length >= 2 ? distinct.length : null;
 }
 
 export function pickSights(

@@ -12,6 +12,13 @@ describe("fuel verdict", () => {
     ).toEqual({ verdict: "avoid", reasons: ["dirty"] });
   });
 
+  it("does not call a stop one to avoid when nothing cheaper is known nearby", () => {
+    expect(fuelVerdict({ price_band: "red", flags: [], cheapest_of: 3 })).toEqual({
+      verdict: "ok",
+      reasons: [],
+    });
+  });
+
   it("likes a green price and a clean flag", () => {
     const result = fuelVerdict({
       price_band: "green",

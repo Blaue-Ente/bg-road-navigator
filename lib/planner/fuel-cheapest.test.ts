@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  cheapestOf,
   fillCostEur,
   pickPlace,
   type AnnotatedPlace,
@@ -71,5 +72,31 @@ describe("cheapest fuel within the detour", () => {
       costOf: (place) => fillCostEur(place, 40, 6),
     });
     expect(chosen?.id).toBe("road");
+  });
+});
+
+describe("the note that a station is the cheapest known nearby", () => {
+  const window = { windowStartKm: 60, windowEndKm: 100 };
+
+  it("counts the known prices around, also when all are above the country average", () => {
+    const chosen = station("a", 1.898, 0.1);
+    const places = [chosen, station("b", 1.898, 2.4), station("c", 1.912, 0.1), station("d", null, 0.3)];
+    expect(cheapestOf(chosen, places, cheapest, window)).toBe(3);
+  });
+
+  it("says nothing when another station asks less, or none can be compared", () => {
+    const chosen = station("a", 1.62, 0.1);
+    expect(cheapestOf(chosen, [chosen, station("b", 1.61, 4)], cheapest, window)).toBeNull();
+    expect(cheapestOf(chosen, [chosen, station("b", null, 1)], cheapest, window)).toBeNull();
+    expect(cheapestOf(station("x", null, 0), [station("b", 1.6, 1)], cheapest, window)).toBeNull();
+  });
+
+  it("counts the two sides of one motorway station once and skips stations out of reach", () => {
+    const chosen = { ...station("a", 1.898, 0.1), name: "MobilPetrol" };
+    const twin = { ...station("b", 1.898, 0.1), name: "MobilPetrol" };
+    const far = { ...station("c", 1.5, 0.1), alongKm: 200 };
+    const offRoad = station("d", 1.5, 30);
+    expect(cheapestOf(chosen, [chosen, twin, far, offRoad], cheapest, window)).toBeNull();
+    expect(cheapestOf(chosen, [chosen, twin, station("e", 1.9, 1)], cheapest, window)).toBe(2);
   });
 });

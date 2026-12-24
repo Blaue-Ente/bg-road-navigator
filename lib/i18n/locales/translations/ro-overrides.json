@@ -40,7 +40,8 @@
     "roadNotesSummaryRoFew": "{count} semnale pe traseu — arătăm cele mai importante.",
     "roadNotesSummaryRoMany": "{count} de semnale pe traseu — arătăm cele mai importante.",
     "headerLess": "Mai puțin",
-    "headerMore": "Mai multe detalii"
+    "headerMore": "Mai multe detalii",
+    "cheapestOf": "Cel mai mic din {count} prețuri cunoscute în apropiere"
   },
   "routeChoice": {
     "waitSuffix": "min așteptare",
@@ -149,8 +150,8 @@
       "lpg": "GPL",
       "noAverage": "{country}: fără preț mediu",
       "averageLine": "{country}: {fuel} medie {price} €/l",
-      "deltaCheaper": "{signed}, economisiți ~{euros} € la {liters} l",
-      "deltaCostlier": "{signed}, plătiți cu ~{euros} € mai mult la {liters} l",
+      "deltaCheaper": "{signed} față de media țării (~{euros} € mai puțin la {liters} l)",
+      "deltaCostlier": "{signed} față de media țării (~{euros} € mai mult la {liters} l)",
       "deltaNeutral": "{signed} față de media pentru {liters} l",
       "sourceCommunity": "de la un utilizator",
       "sourceCommunityAgo": "de la un utilizator, acum {hours} h",
@@ -200,7 +201,8 @@
       "truckWeekly": "Planul are {hours} h de condus, peste limita săptămânală de 56 h. Planifică un repaus săptămânal (45 h).",
       "truckWeeklyRest": "Călătoria durează peste 6 zile: e nevoie de un repaus săptămânal (45 h sau redus 24 h).",
       "truckDayExtended": "Ziua {day}: {hours} de condus folosește extinderea la 10 h (permisă de cel mult 2 ori pe săptămână).",
-      "truckDayOver": "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte."
+      "truckDayOver": "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte.",
+      "avoidUnchecked": "Drumul vine de la rutarea de rezervă, iar ce ați ales să evitați (autostrăzi, taxe, feriboturi sau drumuri neasfaltate) nu a fost aplicat. Verificați ruta sau încercați din nou peste puțin timp."
     }
   },
   "api": {
