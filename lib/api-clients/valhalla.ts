@@ -17,6 +17,7 @@ import type {
   RoadRouteAlternative,
 } from "@/lib/api-clients/road-route";
 import type { Locale } from "@/lib/i18n/locale";
+import { TRUCK_SPEED_KMH } from "@/lib/planner/truck";
 import { valhallaLanguage } from "@/lib/i18n/locale";
 import { maneuverInstructionBg } from "@/lib/utils/maneuvers";
 import type { RouteManeuver } from "@/types/route.types";
@@ -128,6 +129,9 @@ export interface ValhallaCosting {
 /** How far the road may point away from the driver's heading at the start. */
 const HEADING_TOLERANCE_DEG = 60;
 
+/** Bulgaria's motorway limit, the highest one posted on the lorry's roads. */
+const TRUCK_ROUTING_TOP_SPEED = 140;
+
 /** Valhalla's "No path could be found for input". */
 const NO_PATH_ERROR = 442;
 /**
@@ -168,7 +172,9 @@ export function buildValhallaRouteBody(
   if (costing?.truck) {
     // Valhalla keeps the lorry off roads, bridges and tunnels whose OSM
     // maxweight / maxheight / maxwidth / maxlength / maxaxleload / hazmat
-    // limits it breaks; top_speed keeps its times at lorry speeds.
+    // limits it breaks. top_speed is not only a cap: roads faster than it are
+    // made expensive, so 90 (and the default 120) led lorries round every
+    // 130-140 km/h motorway. The times are slowed in `atMostKmh` instead.
     const truck = costing.truck;
     auto.weight = truck.weight_t;
     auto.axle_load = truck.axle_load_t;
@@ -177,7 +183,7 @@ export function buildValhallaRouteBody(
     auto.length = truck.length_m;
     auto.axle_count = truck.axles;
     auto.hazmat = truck.hazmat;
-    auto.top_speed = 90;
+    auto.top_speed = TRUCK_ROUTING_TOP_SPEED;
   }
   if (costing?.useHighways === false) auto.use_highways = 0;
   else if (costing?.scenic) auto.use_highways = costing.scenicStrength ?? SCENIC_USE_HIGHWAYS;
@@ -194,14 +200,16 @@ export function buildValhallaRouteBody(
 
 export function mapValhallaResponse(
   payload: unknown,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  /** A lorry: no stretch is driven faster than this on average. */
+  atMostKmh?: number
 ): RoadRoute | null {
   if (!payload || typeof payload !== "object") return null;
   const data = payload as ValhallaResponse;
-  const primary = mapTrip(data.trip, locale);
+  const primary = mapTrip(data.trip, locale, atMostKmh);
   if (!primary) return null;
   const alternatives = (data.alternates ?? [])
-    .map((item) => mapTrip(unwrapTrip(item), locale))
+    .map((item) => mapTrip(unwrapTrip(item), locale, atMostKmh))
     .filter((route): route is RoadRoute => route != null)
     .slice(0, MAX_ALTERNATES)
     .map((route, index) => toAlternative(route, index));
@@ -242,7 +250,11 @@ export async function fetchValhallaRoute(
     if (!response.ok || response.status >= 300) {
       return { ok: false, outcome: failureFromStatus(response.status) };
     }
-    const route = mapValhallaResponse(await response.json(), locale);
+    const route = mapValhallaResponse(
+      await response.json(),
+      locale,
+      costing?.truck ? TRUCK_SPEED_KMH : undefined
+    );
     if (!route) return { ok: false, outcome: "empty" };
     return { ok: true, route };
   } catch (error) {
@@ -269,7 +281,8 @@ function unwrapTrip(item: unknown): ValhallaTrip | undefined {
 
 function mapTrip(
   trip: ValhallaTrip | undefined,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  atMostKmh?: number
 ): RoadRoute | null {
   if (!trip) return null;
   if (typeof trip.status === "number" && trip.status !== 0) return null;
@@ -280,12 +293,21 @@ function mapTrip(
   const toKm = (length: number) => (miles ? length * KM_PER_MILE : length);
   const coordinates: Array<[number, number]> = [];
   const maneuvers: RouteManeuver[] = [];
+  let slowerSec = 0;
+  const slowed = (maneuver: ValhallaManeuver): ValhallaManeuver => {
+    const time = maneuver.time ?? 0;
+    const least = atMostKmh ? (toKm(maneuver.length ?? 0) / atMostKmh) * 3600 : 0;
+    if (least <= time) return maneuver;
+    slowerSec += least - time;
+    return { ...maneuver, time: least };
+  };
 
   for (const leg of legs) {
     const shape = decodePolyline(leg.shape ?? "", 6);
     appendShape(coordinates, shape);
+    const legManeuvers = (leg.maneuvers ?? []).map(slowed);
     if (maneuvers.length >= MAX_MANEUVERS) continue;
-    for (const maneuver of leg.maneuvers ?? []) {
+    for (const maneuver of legManeuvers) {
       const mapped = toManeuver(maneuver, shape, toKm, locale);
       if (!mapped) continue;
       maneuvers.push(mapped);
@@ -306,7 +328,7 @@ function mapTrip(
 
   return {
     distance_km: Math.round(summaryKm),
-    duration_min: Math.round(summarySec / 60),
+    duration_min: Math.round((summarySec + slowerSec) / 60),
     geometry: { type: "LineString", coordinates },
     maneuvers,
     alternatives: [],
