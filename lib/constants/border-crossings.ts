@@ -41,6 +41,11 @@ export interface BorderCrossing {
   country_pair: string;
   region?: string;
   coords: { lng: number; lat: number };
+  /**
+   * On the lorry lane, where the car lanes at `coords` are closed to lorries
+   * and a lorry sent there is led hundreds of kilometres round.
+   */
+  truck_coords?: { lng: number; lat: number };
   webcam_urls?: string[];
   nakordoni_ppid?: string | null;
   typical_wait_minutes: number[];
@@ -197,6 +202,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     country_pair: "BG - TR",
     region: "bulgaria",
     coords: { lng: 26.353, lat: 41.717 },
+    truck_coords: { lng: 26.35295, lat: 41.71792 },
     nakordoni_ppid: "id_384",
     typical_wait_minutes: [
       30, 30, 30, 30, 30, 35, 40, 50, 60, 75, 90, 75, 60, 45, 40, 35, 35, 40,

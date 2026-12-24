@@ -1,3 +1,4 @@
+import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
 import type { ThroughPoint } from "@/lib/planner/via-route";
 import type { GeoPoint } from "@/types/route.types";
 
@@ -14,6 +15,15 @@ type ViaPoint = GeoPoint & { radius_m?: number };
 /** Border posts used as through points. */
 export function borderPoints(coords: GeoPoint[]): ViaPoint[] {
   return coords.map((point) => ({ ...point, radius_m: BORDER_POINT_RADIUS_M }));
+}
+
+/**
+ * The point a road through this crossing must pass. A lorry's own lane is met
+ * exactly: with a radius the engine takes the car lane next to it.
+ */
+export function borderThroughPoint(id: string, coords: GeoPoint, truck: boolean): ViaPoint {
+  const lane = truck ? BORDER_CROSSINGS.find((row) => row.id === id)?.truck_coords : undefined;
+  return lane ?? borderPoints([coords])[0]!;
 }
 
 /** Progress of `point` along the straight origin → destination chord, 0–1. */
@@ -36,11 +46,11 @@ export function routeThroughPoints(
   origin: GeoPoint,
   via: ViaPoint[],
   destination: GeoPoint,
-  border?: GeoPoint
+  border?: ViaPoint
 ): ThroughPoint[] {
   const extras = [
     ...via.map((point) => ({ point, role: "through" as const })),
-    ...(border ? [{ point: borderPoints([border])[0]!, role: "through" as const }] : []),
+    ...(border ? [{ point: border, role: "through" as const }] : []),
   ].sort(
     (a, b) =>
       chordProgress(origin, destination, a.point) -
