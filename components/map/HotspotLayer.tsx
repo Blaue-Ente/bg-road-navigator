@@ -13,6 +13,7 @@ import { isMapReady } from "@/lib/map/is-map-ready";
 import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 import { useMapStore } from "@/lib/stores/map.store";
 import { visibleBounds } from "@/lib/map/visible-bounds";
+import { keepPopupClear } from "@/lib/map/popup-clear";
 import { followThrottled } from "@/lib/map/follow-events";
 
 /** Pin colour per rank: high, medium, other. */
@@ -59,10 +60,13 @@ export function HotspotLayer({ map }: { map: Map | null }) {
     if (!enabled || !isMapReady(map)) return;
 
     let cancelled = false;
-    const popup = new maplibregl.Popup({
-      closeButton: true,
-      maxWidth: "280px",
-    });
+    const popup = keepPopupClear(
+      map,
+      new maplibregl.Popup({
+        closeButton: true,
+        maxWidth: "min(280px, calc(100vw - 5.5rem))",
+      })
+    );
 
     const draw = (hotspots: Hotspot[]) => {
       if (!isMapReady(map) || cancelled) return;

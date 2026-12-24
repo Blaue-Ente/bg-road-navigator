@@ -3,6 +3,7 @@
 import { useMessages } from "@/components/i18n/LocaleProvider";
 
 import { useEffect } from "react";
+import { keepPopupClear } from "@/lib/map/popup-clear";
 import maplibregl from "maplibre-gl";
 import type { Map } from "maplibre-gl";
 import type { TrafficIncident } from "@/types/traffic.types";
@@ -56,7 +57,7 @@ export function TrafficLayer({ map, incidents = [] }: TrafficLayerProps) {
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([incident.coords.lng, incident.coords.lat])
         .setPopup(
-          new maplibregl.Popup({ offset: size / 2 + 6 }).setHTML(`
+          keepPopupClear(map, new maplibregl.Popup({ offset: size / 2 + 6 })).setHTML(`
           <div class="p-2 text-sm">
             <strong style="color:${style.color}">${escapeHtml(label)}</strong>
             ${title}${delay}
