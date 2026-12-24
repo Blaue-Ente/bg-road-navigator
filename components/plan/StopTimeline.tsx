@@ -1,5 +1,6 @@
 "use client";
 
+import { formatTemplate } from "@/lib/i18n/format-template";
 import { SourceCredit } from "@/components/fuel/SourceCredit";
 import { useState } from "react";
 import Link from "next/link";
@@ -416,6 +417,11 @@ function PriceLine({
             {m.sheet.bandGrey}
           </p>
         )}
+        {stop.cheapest_of ? (
+          <p className="text-sm font-medium text-[var(--waze-text)]">
+            {formatTemplate(m.sheet.cheapestOf, { count: stop.cheapest_of })}
+          </p>
+        ) : null}
         {stop.price_delta_label_bg && (
           <p className="text-sm text-[var(--waze-text)]">
             {stop.price_delta_label_bg}

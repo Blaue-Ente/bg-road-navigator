@@ -36,7 +36,8 @@
     "roadNotesSummaryRoFew": "{count} alerts on the route (RO few).",
     "roadNotesSummaryRoMany": "{count} alerts on the route (RO many).",
     "headerLess": "Less",
-    "headerMore": "More details"
+    "headerMore": "More details",
+    "cheapestOf": "The lowest of {count} known prices nearby"
   },
   "routeChoice": {
     "waitSuffix": "min wait",
@@ -144,8 +145,8 @@
       "lpg": "LPG",
       "noAverage": "{country}: no average price",
       "averageLine": "{country}: {fuel} avg {price} €/l",
-      "deltaCheaper": "{signed}, you save ~{euros} € on {liters} l",
-      "deltaCostlier": "{signed}, you pay ~{euros} € more for {liters} l",
+      "deltaCheaper": "{signed} vs the country average (~{euros} € less for {liters} l)",
+      "deltaCostlier": "{signed} vs the country average (~{euros} € more for {liters} l)",
       "deltaNeutral": "{signed} vs the average for {liters} l",
       "sourceCommunity": "from a user report",
       "sourceCommunityAgo": "from a user report, {hours} h ago",

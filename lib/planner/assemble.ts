@@ -61,6 +61,8 @@ export interface StopAttachment {
   placeId: string | null;
   price: PlanPrice | null;
   advice: FuelAdvice | null;
+  /** See PlanStop.cheapest_of. */
+  cheapestOf?: number | null;
   flags: PlaceFlagSummary[];
   lodgingNote: string | null;
   hotel?: { name: string; stars: number | null; coords: GeoPoint; detourKm: number | null } | null;
@@ -535,6 +537,7 @@ function toPlanStop(
     place_source: attachment?.source ?? "calculated",
     price: attachment?.price ?? null,
     advice: attachment?.advice ?? null,
+    cheapest_of: attachment?.cheapestOf ?? null,
     ...fuelCopy(stop.kinds, coords, attachment, input),
     flags: attachment?.flags ?? [],
     hotel: attachment?.hotel

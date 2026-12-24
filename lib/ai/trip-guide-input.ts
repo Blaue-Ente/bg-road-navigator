@@ -42,6 +42,9 @@ export function stopFacts(stop: PlanStop): string[] {
   // No price for the station itself: the country average is the price to expect.
   else if (stop.average_label_bg && !fromNakordoni) facts.push(`no station price; ${stop.average_label_bg}`.slice(0, 160));
   if (stop.price_delta_label_bg && !fromNakordoni) facts.push(stop.price_delta_label_bg.slice(0, 160));
+  if (stop.cheapest_of && !fromNakordoni) {
+    facts.push(`lowest price of the ${stop.cheapest_of} stations nearby with a known price`);
+  }
   // Fuelo allows its price in the text only with the source named (approval of 2026-12-18).
   if (stop.price_label_bg && stop.price?.source === "fuelo") facts.push("station price source: Fuelo.net");
   for (const flag of stop.flags.slice(0, 3)) {

@@ -1007,6 +1007,12 @@
   "Seçtiğim aralığı aynen uygula",
   "Respectă exact intervalul meu"
  ],
+ "sheet.cheapestOf": [
+  "Най-ниската от {count} известни цени наоколо",
+  "The lowest of {count} known prices nearby",
+  "Yakındaki bilinen {count} fiyatın en düşüğü",
+  "Cel mai mic din {count} prețuri cunoscute în apropiere"
+ ],
  "sheet.headerMore": [
   "Още данни",
   "More details",

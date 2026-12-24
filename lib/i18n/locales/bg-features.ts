@@ -852,6 +852,7 @@ export const bgFeatures = {
     title: "Настройки",
   },
   sheet: {
+    cheapestOf: "Най-ниската от {count} известни цени наоколо",
     headerLess: "По-малко",
     headerMore: "Още данни",
   },

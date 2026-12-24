@@ -40,7 +40,8 @@
     "roadNotesSummaryRoFew": "{count} semnale pe traseu — arătăm cele mai importante.",
     "roadNotesSummaryRoMany": "{count} de semnale pe traseu — arătăm cele mai importante.",
     "headerLess": "Mai puțin",
-    "headerMore": "Mai multe detalii"
+    "headerMore": "Mai multe detalii",
+    "cheapestOf": "Cel mai mic din {count} prețuri cunoscute în apropiere"
   },
   "routeChoice": {
     "waitSuffix": "min așteptare",
@@ -149,8 +150,8 @@
       "lpg": "GPL",
       "noAverage": "{country}: fără preț mediu",
       "averageLine": "{country}: {fuel} medie {price} €/l",
-      "deltaCheaper": "{signed}, economisiți ~{euros} € la {liters} l",
-      "deltaCostlier": "{signed}, plătiți cu ~{euros} € mai mult la {liters} l",
+      "deltaCheaper": "{signed} față de media țării (~{euros} € mai puțin la {liters} l)",
+      "deltaCostlier": "{signed} față de media țării (~{euros} € mai mult la {liters} l)",
       "deltaNeutral": "{signed} față de media pentru {liters} l",
       "sourceCommunity": "de la un utilizator",
       "sourceCommunityAgo": "de la un utilizator, acum {hours} h",

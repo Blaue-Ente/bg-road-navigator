@@ -232,6 +232,11 @@ export interface PlanStop {
   place_source: "osm" | "openstreetmap" | "openchargemap" | "calculated";
   price: PlanPrice | null;
   advice: FuelAdvice | null;
+  /**
+   * How many stations with a known price near this stop it was the cheapest of,
+   * itself included. Null or absent (older plans) when not known to be.
+   */
+  cheapest_of?: number | null;
   /** Null when the stop is not a fuel stop. Grey means no station price. */
   price_band: PriceBand | null;
   /** Historic name; holds text in the plan's locale. */

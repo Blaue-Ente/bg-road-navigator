@@ -189,9 +189,9 @@ export const bgRestPlanner = {
       noAverage: "{country}: няма средна цена",
       averageLine: "{country}: {fuel} ср. {price} €/л",
       deltaCheaper:
-        "{signed}, спестяваш ~{euros} € за {liters} л",
+        "{signed} спрямо средната за страната (~{euros} € по-малко за {liters} л)",
       deltaCostlier:
-        "{signed}, плащаш ~{euros} € повече за {liters} л",
+        "{signed} спрямо средната за страната (~{euros} € повече за {liters} л)",
       deltaNeutral: "{signed} спрямо средното за {liters} л",
       sourceCommunity: "от потребител",
       sourceCommunityAgo: "от потребител, преди {hours} ч",
