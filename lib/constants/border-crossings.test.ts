@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import outlines from "@/lib/geo/country-outlines.json";
 import { distanceToPolylineKm } from "@/lib/planner/line";
+import { getAllEuropeanCrossings } from "@/lib/constants/european-borders";
 import { pickText } from "@/lib/i18n/localized-field";
 import { EUROPEAN_BORDER_NOTES } from "@/lib/constants/european-border-notes";
 import {
@@ -21,9 +22,11 @@ function kmToOutline(code: string, point: { lng: number; lat: number }): number 
 }
 
 describe("BORDER_CROSSINGS", () => {
-  // Eight points used to lie up to 33 km from their road (Lesovo, Ilinden,
-  // Kapitan Andreevo): the outlines are simplified, so a few km are allowed.
-  it.each(BORDER_CROSSINGS.map((row) => [row.id, row] as const))(
+  // Twenty points used to lie up to 47 km from their road (Nickelsdorf,
+  // Ilinden, Kapitan Andreevo): the outlines are simplified, so a few km are allowed.
+  // The Channel ports lie far from the British outline by nature.
+  const onLand = getAllEuropeanCrossings().filter((row) => !row.country_pair.includes("GB"));
+  it.each(onLand.map((row) => [row.id, row] as const))(
     "places %s on the border",
     (_id, row) => {
       for (const code of row.country_pair.split(" - ")) {
