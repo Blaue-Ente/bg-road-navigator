@@ -149,6 +149,8 @@ export function buildValhallaRouteBody(
     type?: "break" | "through";
     /** Travel direction in degrees: the road should not start with a U-turn. */
     heading?: number;
+    /** Any road within this many metres will do (a border post: either carriageway, lorry lanes). */
+    radius_m?: number;
   }>,
   costing?: ValhallaCosting,
   locale: Locale = "bg",
@@ -159,7 +161,9 @@ export function buildValhallaRouteBody(
       lon: point.lng,
       lat: point.lat,
       type: point.type ?? "break",
-      ...(radiusM != null ? { radius: radiusM } : {}),
+      ...(radiusM != null || point.radius_m != null
+        ? { radius: Math.max(radiusM ?? 0, point.radius_m ?? 0) }
+        : {}),
       ...(point.heading != null
         ? { heading: Math.round(point.heading) % 360, heading_tolerance: HEADING_TOLERANCE_DEG }
         : {}),
@@ -222,6 +226,7 @@ export async function fetchValhallaRoute(
     lat: number;
     type?: "break" | "through";
     heading?: number;
+    radius_m?: number;
   }>,
   config: OciGeoConfig,
   costing?: ValhallaCosting,

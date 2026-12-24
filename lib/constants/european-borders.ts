@@ -52,7 +52,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Suben — Pfarrkirchen",
     country_pair: "DE - AT",
     region: "central",
-    coords: { lng: 13.225, lat: 48.418 },
+    coords: { lng: 13.4254, lat: 48.4112 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 10),
     working_hours: "00:00 - 24:00",
@@ -88,7 +88,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Nickelsdorf — Hegyeshalom",
     country_pair: "AT - HU",
     region: "central",
-    coords: { lng: 17.068, lat: 47.542 },
+    coords: { lng: 17.114, lat: 47.9222 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 14 && h <= 22 ? 35 : 15
@@ -199,7 +199,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Gorican — Letenye",
     country_pair: "HR - HU",
     region: "balkans",
-    coords: { lng: 16.678, lat: 46.295 },
+    coords: { lng: 16.7003, lat: 46.4118 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 12 && h <= 20 ? 30 : 15
@@ -256,7 +256,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Tompa — Kelebia",
     country_pair: "RS - HU",
     region: "balkans",
-    coords: { lng: 19.539, lat: 46.206 },
+    coords: { lng: 19.5578, lat: 46.168 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 10 && h <= 18 ? 35 : 20
@@ -294,7 +294,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Ásotthalom — Bački Vinogradi",
     country_pair: "RS - HU",
     region: "balkans",
-    coords: { lng: 19.79, lat: 46.199 },
+    coords: { lng: 19.8452, lat: 46.1426 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 20),
     working_hours: "07:00 - 22:00",
@@ -311,7 +311,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Bácsalmás — Bajmok",
     country_pair: "RS - HU",
     region: "balkans",
-    coords: { lng: 19.326, lat: 46.126 },
+    coords: { lng: 19.3677, lat: 46.077 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 20),
     working_hours: "07:00 - 19:00",
@@ -362,7 +362,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Tiszasziget — Đala",
     country_pair: "RS - HU",
     region: "balkans",
-    coords: { lng: 20.173, lat: 46.166 },
+    coords: { lng: 20.1151, lat: 46.1579 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 15),
     working_hours: "07:00 - 19:00",
@@ -403,7 +403,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     },
     country_pair: "HU - RO",
     region: "central",
-    coords: { lng: 20.752, lat: 46.068 },
+    coords: { lng: 20.7501, lat: 46.2158 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 0),
     working_hours: "00:00 - 24:00",
@@ -430,7 +430,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     },
     country_pair: "HU - RO",
     region: "central",
-    coords: { lng: 21.688, lat: 47.105 },
+    coords: { lng: 21.7862, lat: 47.1203 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map(() => 0),
     working_hours: "00:00 - 24:00",
@@ -471,7 +471,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Krakovets — Medyka",
     country_pair: "UA - PL",
     region: "eastern",
-    coords: { lng: 23.015, lat: 49.958 },
+    coords: { lng: 23.1334, lat: 49.956 },
     nakordoni_ppid: "id_13",
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 8 && h <= 20 ? 90 : 45
@@ -545,7 +545,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Mont Blanc Tunnel",
     country_pair: "FR - IT",
     region: "southern",
-    coords: { lng: 6.912, lat: 45.923 },
+    coords: { lng: 6.9255, lat: 45.843 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 10 && h <= 18 ? 30 : 15
@@ -564,7 +564,7 @@ export const EUROPEAN_BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Kipi — Ipsala",
     country_pair: "GR - TR",
     region: "balkans",
-    coords: { lng: 26.298, lat: 41.065 },
+    coords: { lng: 26.3185, lat: 40.9419 },
     nakordoni_ppid: null,
     typical_wait_minutes: DEFAULT_HOURLY.map((_, h) =>
       h >= 10 && h <= 18 ? 55 : 30
