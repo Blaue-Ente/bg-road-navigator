@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { keepPopupClear } from "@/lib/map/popup-clear";
 import maplibregl from "maplibre-gl";
 import type { Map } from "maplibre-gl";
 import { useMessages } from "@/components/i18n/LocaleProvider";
@@ -96,7 +97,10 @@ export function WeighStationLayer({ map }: { map: Map | null }) {
 
   useEffect(() => {
     if (!map) return;
-    const popup = new maplibregl.Popup({ closeButton: true, maxWidth: "240px" });
+    const popup = keepPopupClear(
+      map,
+      new maplibregl.Popup({ closeButton: true, maxWidth: "240px" })
+    );
     const onClick = (
       event: maplibregl.MapMouseEvent & { features?: maplibregl.GeoJSONFeature[] }
     ) => {

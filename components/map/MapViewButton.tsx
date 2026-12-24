@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { Map } from "maplibre-gl";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
@@ -114,21 +114,25 @@ function TripViewButton() {
 
 function TiltButton({ map }: { map: Map | null }) {
   const m = useMessages();
-  const [moved, setMoved] = useState(false);
-
-  useEffect(() => {
-    if (!map) return;
-    const read = () => setMoved(map.getPitch() > 1 || Math.abs(map.getBearing()) > 1);
-    map.on("pitchend", read);
-    map.on("rotateend", read);
-    return () => {
-      map.off("pitchend", read);
-      map.off("rotateend", read);
-    };
-  }, [map]);
-
-  // A replaced map (another style) starts flat again.
-  const tilted = Boolean(map) && moved;
+  const subscribe = useCallback(
+    (changed: () => void) => {
+      if (!map) return () => {};
+      map.on("pitchend", changed);
+      map.on("rotateend", changed);
+      return () => {
+        map.off("pitchend", changed);
+        map.off("rotateend", changed);
+      };
+    },
+    [map]
+  );
+  // Read from the map itself: the button goes away with "hide panels" and has
+  // to know on its return that the map is still tilted.
+  const tilted = useSyncExternalStore(
+    subscribe,
+    () => map != null && (map.getPitch() > 1 || Math.abs(map.getBearing()) > 1),
+    () => false
+  );
   return (
     <button
       type="button"

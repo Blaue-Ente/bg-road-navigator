@@ -10,6 +10,7 @@ import {
   poiIconId,
   type PoiIcon,
 } from "@/lib/map/poi-icons";
+import { keepPopupClear } from "@/lib/map/popup-clear";
 import { MAP_LABEL_FONT } from "@/lib/map/label-font";
 
 export interface ClusterPoi {
@@ -223,7 +224,7 @@ export function ClusteredPoiLayer({
       const coords = feature.geometry.coordinates as [number, number];
       const title = escapeHtml(String(feature.properties?.title ?? ""));
       const subtitle = escapeHtml(String(feature.properties?.subtitle ?? ""));
-      new maplibregl.Popup({ offset: 12 })
+      keepPopupClear(map, new maplibregl.Popup({ offset: 12 }))
         .setLngLat(coords)
         .setHTML(
           `<div class="p-2 text-sm"><strong>${title}</strong>${

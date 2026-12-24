@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { keepPopupClear } from "@/lib/map/popup-clear";
 import maplibregl from "maplibre-gl";
 import type { Map } from "maplibre-gl";
 import { PRICE_BAND_COLOR } from "@/lib/fuel-prices/bands";
@@ -134,7 +135,7 @@ function hazardMarker(
   return new maplibregl.Marker({ element: el })
     .setLngLat([hazard.lng, hazard.lat])
     .setPopup(
-      new maplibregl.Popup({ offset: 16, closeButton: true }).setDOMContent(
+      keepPopupClear(map, new maplibregl.Popup({ offset: 16, closeButton: true })).setDOMContent(
         popup
       )
     )
