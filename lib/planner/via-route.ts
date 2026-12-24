@@ -1,15 +1,11 @@
 import {
-  failureFromError,
-  failureFromStatus,
-  ociFetch,
   readOciGeoConfig,
-  VALHALLA_TIMEOUT_MS,
+  type OciGeoConfig,
 } from "@/lib/api-clients/oci-geo";
 import { fetchOsrmRoute } from "@/lib/api-clients/osrm";
 import type { ProvidedRoadRoute } from "@/lib/api-clients/road-route";
 import {
-  buildValhallaRouteBody,
-  mapValhallaResponse,
+  fetchValhallaRoute,
   type ValhallaCosting,
 } from "@/lib/api-clients/valhalla";
 import { fetchDrivingRoute } from "@/lib/api-clients/routing";
@@ -68,8 +64,7 @@ export async function fetchRouteThrough(
   if (config) {
     const through = await postValhalla(
       points,
-      config.baseUrl,
-      config.apiKey,
+      config,
       costing
     );
     if (through) return { provider: "valhalla", ...through };
@@ -79,8 +74,7 @@ export async function fetchRouteThrough(
     }));
     const broken = await postValhalla(
       asBreaks,
-      config.baseUrl,
-      config.apiKey,
+      config,
       costing
     );
     if (broken) return { provider: "valhalla", ...broken };
@@ -95,39 +89,17 @@ export async function fetchRouteThrough(
 
 async function postValhalla(
   points: ThroughPoint[],
-  baseUrl: string,
-  apiKey: string,
+  config: OciGeoConfig,
   costing?: ValhallaCosting
 ) {
-  const url = `${baseUrl}/valhalla/route`;
-  try {
-    const response = await ociFetch(
-      url,
-      apiKey,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          buildValhallaRouteBody(
-            points.map((point) => ({
-              lng: point.lng,
-              lat: point.lat,
-              type: point.role,
-            })),
-            costing
-          )
-        ),
-        next: { revalidate: 0 },
-      },
-      VALHALLA_TIMEOUT_MS
-    );
-    if (!response.ok || response.status >= 300) {
-      failureFromStatus(response.status);
-      return null;
-    }
-    return mapValhallaResponse(await response.json());
-  } catch (error) {
-    failureFromError(error);
-    return null;
-  }
+  const attempt = await fetchValhallaRoute(
+    points.map((point) => ({
+      lng: point.lng,
+      lat: point.lat,
+      type: point.role,
+    })),
+    config,
+    costing
+  );
+  return attempt.ok ? attempt.route : null;
 }

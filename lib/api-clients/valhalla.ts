@@ -128,6 +128,16 @@ export interface ValhallaCosting {
 /** How far the road may point away from the driver's heading at the start. */
 const HEADING_TOLERANCE_DEG = 60;
 
+/** Valhalla's "No path could be found for input". */
+const NO_PATH_ERROR = 442;
+/**
+ * Second try after NO_PATH_ERROR: every road this close to a point may be used.
+ * A point in a pedestrian centre (Vienna's Stephansplatz) otherwise sticks to a
+ * street no car can leave. Not sent at first, because a car's own GPS position
+ * could then be put on a parallel road.
+ */
+const RETRY_RADIUS_M = 200;
+
 export function buildValhallaRouteBody(
   coords: Array<{
     lng: number;
@@ -137,13 +147,15 @@ export function buildValhallaRouteBody(
     heading?: number;
   }>,
   costing?: ValhallaCosting,
-  locale: Locale = "bg"
+  locale: Locale = "bg",
+  radiusM?: number
 ): Record<string, unknown> {
   const body: Record<string, unknown> = {
     locations: coords.map((point) => ({
       lon: point.lng,
       lat: point.lat,
       type: point.type ?? "break",
+      ...(radiusM != null ? { radius: radiusM } : {}),
       ...(point.heading != null
         ? { heading: Math.round(point.heading) % 360, heading_tolerance: HEADING_TOLERANCE_DEG }
         : {}),
@@ -197,25 +209,36 @@ export function mapValhallaResponse(
 }
 
 export async function fetchValhallaRoute(
-  coords: Array<{ lng: number; lat: number; heading?: number }>,
+  coords: Array<{
+    lng: number;
+    lat: number;
+    type?: "break" | "through";
+    heading?: number;
+  }>,
   config: OciGeoConfig,
   costing?: ValhallaCosting,
   locale: Locale = "bg"
 ): Promise<ValhallaAttempt | ValhallaMiss> {
   if (coords.length < 2) return { ok: false, outcome: "empty" };
-  const url = `${config.baseUrl}/valhalla/route`;
-  try {
-    const response = await ociFetch(
-      url,
+  const post = (radiusM?: number) =>
+    ociFetch(
+      `${config.baseUrl}/valhalla/route`,
       config.apiKey,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildValhallaRouteBody(coords, costing, locale)),
+        body: JSON.stringify(
+          buildValhallaRouteBody(coords, costing, locale, radiusM)
+        ),
         next: { revalidate: 0 },
       },
       VALHALLA_TIMEOUT_MS
     );
+  try {
+    let response = await post();
+    if (response.status === 400 && (await isNoPath(response))) {
+      response = await post(RETRY_RADIUS_M);
+    }
     if (!response.ok || response.status >= 300) {
       return { ok: false, outcome: failureFromStatus(response.status) };
     }
@@ -224,6 +247,15 @@ export async function fetchValhallaRoute(
     return { ok: true, route };
   } catch (error) {
     return { ok: false, outcome: failureFromError(error) };
+  }
+}
+
+async function isNoPath(response: Response): Promise<boolean> {
+  try {
+    const body = (await response.json()) as { error_code?: unknown } | null;
+    return body?.error_code === NO_PATH_ERROR;
+  } catch {
+    return false;
   }
 }
 

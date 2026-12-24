@@ -198,7 +198,8 @@
       "truckWeekly": "Plan {hours} sa sürüş içeriyor, haftalık 56 sa sınırının üstünde. Haftalık dinlenme (45 sa) planlayın.",
       "truckWeeklyRest": "Yolculuk 6 günden uzun: haftalık dinlenme gerekir (45 sa veya azaltılmış 24 sa).",
       "truckDayExtended": "{day}. gün: {hours} sürüş 10 saatlik uzatmayı kullanır (haftada en fazla 2 kez).",
-      "truckDayOver": "{day}. gün: {hours} sürüş sınırın üstünde (9 sa, haftada iki kez 10 sa). Dinlenme veya gece molası ekleyin."
+      "truckDayOver": "{day}. gün: {hours} sürüş sınırın üstünde (9 sa, haftada iki kez 10 sa). Dinlenme veya gece molası ekleyin.",
+      "avoidUnchecked": "Bu yol yedek yönlendiriciden geldi; kaçınma seçimleriniz (otoyol, ücretli yol, feribot veya toprak yol) uygulanmadı. Rotayı kontrol edin veya biraz sonra yeniden deneyin."
     }
   },
   "api": {

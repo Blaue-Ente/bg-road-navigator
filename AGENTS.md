@@ -325,3 +325,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ### Cheapest station above the country average (2026-12-24)
 
 - On "Cheapest nearby" a plan can rightly choose a station above the country average: near Kiskunfelegyhaza every known price was 1.898 EUR or more while the oil bulletin's average for Hungary was 1.791. The note now names what it compares with ("vs the country average"), and `PlanStop.cheapest_of` (`cheapestOf` in `lib/planner/pick-place.ts`) says it was the lowest of N known prices nearby (both sides of one motorway station count once; null when another asks less or nothing can be compared). Such a stop is no longer "avoid" in `fuelVerdict`.
+
+### Points no car can leave (2026-12-24)
+
+- Our Valhalla has all of Europe (tiles built once on 2026-11-14, no scheduled refresh). A point in a pedestrian centre (Vienna's preset, Stephansplatz) made it answer 400 / `error_code` 442 and the app silently used public OSRM. `fetchValhallaRoute` now asks once more with `radius: 200` on every point, only after a 442; the first request has none, because a car's own position could be put on a parallel road. `fetchRouteThrough` uses the same function.
+- OSRM knows none of the avoid options: when a plan with one ends on it, the plan carries `planner.warnings.avoidUnchecked`.

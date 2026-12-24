@@ -798,6 +798,16 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
       warnings.push(plannerCopy.warnings.truckUnchecked);
     }
   }
+  // Public OSRM knows none of these options.
+  if (
+    chosenRoute.provider !== "valhalla" &&
+    (prefs.avoid_motorways ||
+      prefs.avoid_tolls ||
+      prefs.avoid_ferries ||
+      prefs.avoid_unpaved)
+  ) {
+    warnings.push(plannerCopy.warnings.avoidUnchecked);
+  }
 
   const tolls = getRouteTolls({
     geometry: chosenRoute.geometry,

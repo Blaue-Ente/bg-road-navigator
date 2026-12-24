@@ -196,7 +196,8 @@
       "truckWeekly": "The plan drives {hours} h, over the weekly limit of 56 h. Plan a weekly rest (45 h).",
       "truckWeeklyRest": "The trip takes more than 6 days: a weekly rest is needed (45 h, or 24 h reduced).",
       "truckDayExtended": "Day {day}: {hours} of driving uses the 10-hour extension (allowed at most twice a week).",
-      "truckDayOver": "Day {day}: {hours} of driving is over the limit (9 h, 10 h twice a week). Add a rest or an overnight stop."
+      "truckDayOver": "Day {day}: {hours} of driving is over the limit (9 h, 10 h twice a week). Add a rest or an overnight stop.",
+      "avoidUnchecked": "This road comes from the fallback router, so what you chose to avoid (motorways, tolls, ferries or unpaved roads) was not applied. Check the route or try again shortly."
     }
   },
   "api": {

@@ -201,7 +201,8 @@
       "truckWeekly": "Planul are {hours} h de condus, peste limita săptămânală de 56 h. Planifică un repaus săptămânal (45 h).",
       "truckWeeklyRest": "Călătoria durează peste 6 zile: e nevoie de un repaus săptămânal (45 h sau redus 24 h).",
       "truckDayExtended": "Ziua {day}: {hours} de condus folosește extinderea la 10 h (permisă de cel mult 2 ori pe săptămână).",
-      "truckDayOver": "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte."
+      "truckDayOver": "Ziua {day}: {hours} de condus depășește limita (9 h, de două ori pe săptămână 10 h). Adaugă un repaus sau o oprire peste noapte.",
+      "avoidUnchecked": "Drumul vine de la rutarea de rezervă, iar ce ați ales să evitați (autostrăzi, taxe, feriboturi sau drumuri neasfaltate) nu a fost aplicat. Verificați ruta sau încercați din nou peste puțin timp."
     }
   },
   "api": {
