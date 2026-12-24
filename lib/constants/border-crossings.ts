@@ -159,7 +159,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Kalotina",
     country_pair: "BG - RS",
     region: "bulgaria",
-    coords: { lng: 22.8969, lat: 42.9833 },
+    coords: { lng: 22.8344, lat: 42.997 },
     nakordoni_ppid: "id_390",
     typical_wait_minutes: [
       15, 15, 15, 15, 15, 15, 20, 25, 30, 35, 40, 35, 30, 25, 20, 20, 20, 25,
@@ -196,7 +196,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Kapitan Andreevo",
     country_pair: "BG - TR",
     region: "bulgaria",
-    coords: { lng: 26.3056, lat: 41.8833 },
+    coords: { lng: 26.353, lat: 41.717 },
     nakordoni_ppid: "id_384",
     typical_wait_minutes: [
       30, 30, 30, 30, 30, 35, 40, 50, 60, 75, 90, 75, 60, 45, 40, 35, 35, 40,
@@ -250,7 +250,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Gyueshevo",
     country_pair: "BG - MK",
     region: "bulgaria",
-    coords: { lng: 22.5167, lat: 42.2167 },
+    coords: { lng: 22.475, lat: 42.2232 },
     nakordoni_ppid: "id_400",
     typical_wait_minutes: [
       20, 20, 20, 20, 20, 20, 22, 25, 30, 35, 40, 35, 30, 25, 22, 22, 22, 25,
@@ -270,7 +270,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Zlatarevo",
     country_pair: "BG - MK",
     region: "bulgaria",
-    coords: { lng: 23.0667, lat: 41.4667 },
+    coords: { lng: 22.9745, lat: 41.3973 },
     nakordoni_ppid: "id_403",
     typical_wait_minutes: [
       18, 18, 18, 18, 18, 18, 20, 24, 28, 32, 36, 32, 28, 24, 20, 20, 20, 24,
@@ -387,7 +387,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Ilinden",
     country_pair: "BG - GR",
     region: "bulgaria",
-    coords: { lng: 23.3386, lat: 41.5167 },
+    coords: { lng: 23.8265, lat: 41.436 },
     nakordoni_ppid: null,
     typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
@@ -404,7 +404,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Makaza",
     country_pair: "BG - GR",
     region: "bulgaria",
-    coords: { lng: 25.3833, lat: 41.0833 },
+    coords: { lng: 25.4297, lat: 41.2648 },
     nakordoni_ppid: null,
     typical_wait_minutes: OPEN_ROAD_WAIT,
     working_hours: "00:00 - 24:00",
@@ -421,7 +421,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Malko Tarnovo",
     country_pair: "BG - TR",
     region: "bulgaria",
-    coords: { lng: 27.5167, lat: 42.0333 },
+    coords: { lng: 27.461, lat: 41.9686 },
     nakordoni_ppid: "id_388",
     typical_wait_minutes: [
       30, 30, 30, 30, 30, 35, 40, 50, 60, 70, 80, 70, 60, 50, 45, 40, 40, 50,
@@ -441,7 +441,7 @@ export const BORDER_CROSSINGS: BorderCrossing[] = [
     name_en: "Lesovo",
     country_pair: "BG - TR",
     region: "bulgaria",
-    coords: { lng: 26.9333, lat: 42.1167 },
+    coords: { lng: 26.5932, lat: 41.973 },
     nakordoni_ppid: "id_386",
     typical_wait_minutes: [
       28, 28, 28, 28, 28, 32, 38, 48, 58, 68, 78, 68, 58, 48, 42, 38, 38, 48,

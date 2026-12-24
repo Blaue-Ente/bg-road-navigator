@@ -115,7 +115,7 @@ import { expectedWait } from "@/lib/planner/wait";
 import { whyThisRoute } from "@/lib/planner/why-route";
 import { catalog, localeTag, type Locale } from "@/lib/i18n/locale";
 import { buildRouteOptions } from "@/lib/planner/route-options";
-import { routeThroughPoints } from "@/lib/planner/via-points";
+import { borderPoints, routeThroughPoints } from "@/lib/planner/via-points";
 import {
   avoidedOnRoute,
   crossingTouches,
@@ -369,7 +369,7 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
             fetchRouteThrough(
               routeThroughPoints(
                 input.origin.coords,
-                [...viaCoords, ...crossings],
+                [...viaCoords, ...borderPoints(crossings)],
                 input.destination.coords
               ),
               costing

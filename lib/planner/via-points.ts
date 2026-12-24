@@ -1,6 +1,21 @@
 import type { ThroughPoint } from "@/lib/planner/via-route";
 import type { GeoPoint } from "@/types/route.types";
 
+/**
+ * A border post is a wide place: two carriageways, booths and separate lorry
+ * lanes. With an exact point the engine takes the nearest lane, and in the
+ * other direction drives on, turns round and comes back. Within this many
+ * metres it may take the lane that fits the direction and the vehicle.
+ */
+export const BORDER_POINT_RADIUS_M = 100;
+
+type ViaPoint = GeoPoint & { radius_m?: number };
+
+/** Border posts used as through points. */
+export function borderPoints(coords: GeoPoint[]): ViaPoint[] {
+  return coords.map((point) => ({ ...point, radius_m: BORDER_POINT_RADIUS_M }));
+}
+
 /** Progress of `point` along the straight origin → destination chord, 0–1. */
 function chordProgress(origin: GeoPoint, destination: GeoPoint, point: GeoPoint): number {
   const dx = destination.lng - origin.lng;
@@ -19,13 +34,13 @@ function chordProgress(origin: GeoPoint, destination: GeoPoint, point: GeoPoint)
  */
 export function routeThroughPoints(
   origin: GeoPoint,
-  via: GeoPoint[],
+  via: ViaPoint[],
   destination: GeoPoint,
   border?: GeoPoint
 ): ThroughPoint[] {
   const extras = [
     ...via.map((point) => ({ point, role: "through" as const })),
-    ...(border ? [{ point: border, role: "through" as const }] : []),
+    ...(border ? [{ point: borderPoints([border])[0]!, role: "through" as const }] : []),
   ].sort(
     (a, b) =>
       chordProgress(origin, destination, a.point) -
@@ -37,6 +52,7 @@ export function routeThroughPoints(
       lng: item.point.lng,
       lat: item.point.lat,
       role: item.role,
+      ...(item.point.radius_m != null ? { radius_m: item.point.radius_m } : {}),
     })),
     { lng: destination.lng, lat: destination.lat, role: "break" },
   ];

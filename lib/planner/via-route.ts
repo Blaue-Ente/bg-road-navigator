@@ -15,6 +15,8 @@ export interface ThroughPoint {
   lng: number;
   lat: number;
   role: "break" | "through";
+  /** Border posts: any road within this many metres (see BORDER_POINT_RADIUS_M). */
+  radius_m?: number;
 }
 
 /**
@@ -97,6 +99,7 @@ async function postValhalla(
       lng: point.lng,
       lat: point.lat,
       type: point.role,
+      ...(point.radius_m != null ? { radius_m: point.radius_m } : {}),
     })),
     config,
     costing

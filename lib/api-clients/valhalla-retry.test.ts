@@ -36,6 +36,19 @@ describe("a point no car can leave (a pedestrian centre)", () => {
     vi.unstubAllEnvs();
   });
 
+  it("gives a border post its radius on the first try, and never less on the second", async () => {
+    vi.stubEnv("OCI_GEO_BASE_URL", config.baseUrl);
+    vi.stubEnv("OCI_GEO_API_KEY", config.apiKey);
+    const calls = stub(onlyWithRadius);
+    await fetchRouteThrough([
+      { ...vienna, role: "break" },
+      { lng: 22.8344, lat: 42.997, role: "through", radius_m: 100 },
+      { ...sofia, role: "break" },
+    ]);
+    expect(calls[0]!.body.locations.map((point) => point.radius)).toEqual([undefined, 100, undefined]);
+    expect(calls[1]!.body.locations.map((point) => point.radius)).toEqual([200, 200, 200]);
+  });
+
   it("asks again with a radius instead of giving up our router", async () => {
     const calls = stub(onlyWithRadius);
     const result = await fetchValhallaRoute([vienna, sofia], config, { excludeUnpaved: true });
