@@ -154,7 +154,7 @@ export const bgRestPlanner = {
       danger: "Опасност",
       conditions: "Лоши условия",
       attribution:
-        "Източник: Агенция „Пътна инфраструктура“ (datasheet.api.bg)",
+        "Източник: Агенция „Пътна инфраструктура“ (traffic.api.bg)",
       validUntil: "Валидно до {until}.",
       moreSignals: "Още {count} сигнала от АПИ по трасето.",
       signalOne: "сигнал",

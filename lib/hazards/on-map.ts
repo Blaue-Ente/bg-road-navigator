@@ -1,5 +1,6 @@
 import type { TrafficIncident } from "@/lib/api-clients/tomtom";
 import { haversineKm } from "@/lib/geo/haversine";
+import { hazardsFor } from "@/lib/hazards/along-route";
 import { loadDatexSnapshot } from "@/lib/hazards/datex";
 import type { RoadHazard, RoadHazardKind } from "@/lib/hazards/types";
 import type { Bbox } from "@/lib/traffic/tiles";
@@ -7,7 +8,7 @@ import type { Bbox } from "@/lib/traffic/tiles";
 /** Rough frame of Bulgaria: outside it the Road Infrastructure Agency has nothing. */
 const BULGARIA: Bbox = { w: 22.3, s: 41.2, e: 28.7, n: 44.3 };
 
-/** The first read of the day asks up to eight files; the map does not wait for that. */
+/** The first read after a quiet time is one big file; the map does not wait for that. */
 export const OFFICIAL_WAIT_MS = 2_500;
 
 export type OfficialIncident = TrafficIncident & { official: RoadHazard };
@@ -34,13 +35,16 @@ export function officialIncidents(
   bbox: Bbox,
   now = Date.now()
 ): OfficialIncident[] {
-  return hazards
-    .filter((hazard) => {
-      const end = hazard.valid_until ? Date.parse(hazard.valid_until) : Number.NaN;
-      if (Number.isFinite(end) && end <= now) return false;
-      return (
+  // The map does not know the vehicle, so it leaves out what is only for lorries.
+  return hazardsFor(hazards, { from: now, to: now, weightT: null })
+    .filter(
+      (hazard) =>
         hazard.lng >= bbox.w && hazard.lng <= bbox.e && hazard.lat >= bbox.s && hazard.lat <= bbox.n
-      );
+    )
+    .map((row) => {
+      const hazard = { ...row };
+      delete hazard.line;
+      return hazard;
     })
     .map((hazard) => ({
       id: `api-bg-${hazard.id}`,

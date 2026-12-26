@@ -10,6 +10,7 @@ import {
   fallbackDatexUrls,
   loadRoadHazards,
   resetDatexForTests,
+  ROAD_STATUS_URL,
   setDatexTransportForTests,
 } from "@/lib/hazards/datex";
 
@@ -57,6 +58,81 @@ describe("DATEX file discovery", () => {
   });
 });
 
+describe("the National Access Point feed", () => {
+  const feed = (text: string) =>
+    JSON.stringify({
+      sitSituationPublication: {
+        situation: [
+          {
+            situationRecord: [
+              {
+                sitRoadOrCarriagewayOrLaneManagement: {
+                  idG: text,
+                  roadOrCarriagewayOrLaneManagementType: { value: "roadClosed" },
+                  generalPublicComment: [
+                    {
+                      comment: { values: [{ lang: "bg", value: text }] },
+                      commentType: { value: "description" },
+                    },
+                  ],
+                  locationReference: {
+                    locSingleRoadLinearLocation: {
+                      linearWithinLinearElement: [
+                        {
+                          linearElement: {
+                            locLinearElementByLineString: {
+                              gmlLineString: { locGmlLineString: { posList: "42.1 24.1 42.2 24.2" } },
+                            },
+                          },
+                        },
+                      ],
+                    },
+                  },
+                },
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+  it("is enough on its own, is asked once in 15 minutes and keeps its last answer when refused", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    const calls: string[] = [];
+    let answer = { status: 200, body: feed("one") };
+    setDatexTransportForTests(async (url) => {
+      calls.push(url);
+      return answer;
+    });
+    const now = Date.parse("2026-11-15T12:00:00.000Z");
+    const minute = 60_000;
+    expect((await loadRoadHazards(now)).map((row) => row.id)).toEqual(["one"]);
+    await loadRoadHazards(now + 14 * minute);
+    expect(calls).toEqual([ROAD_STATUS_URL]);
+
+    // Old by now: the driver gets it at once and the next one the new list.
+    answer = { status: 200, body: feed("two") };
+    expect((await loadRoadHazards(now + 16 * minute)).map((row) => row.id)).toEqual(["one"]);
+    await vi.waitFor(async () =>
+      expect((await loadRoadHazards(now + 17 * minute)).map((row) => row.id)).toEqual(["two"])
+    );
+
+    answer = { status: 403, body: "" };
+    await loadRoadHazards(now + 40 * minute);
+    await loadRoadHazards(now + 41 * minute);
+    expect((await loadRoadHazards(now + 42 * minute)).map((row) => row.id)).toEqual(["two"]);
+    expect(calls).toEqual([ROAD_STATUS_URL, ROAD_STATUS_URL, ROAD_STATUS_URL]);
+  });
+
+  it("does not hold a plan for a slow answer", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    let release = () => {};
+    setDatexTransportForTests(() => new Promise((resolve) => (release = () => resolve(null))));
+    expect(await loadRoadHazards(Date.now(), 5)).toEqual([]);
+    release();
+  });
+});
+
 describe("DATEX loader", () => {
   it("reads the index once per 15 minutes and parses the files", async () => {
     vi.stubEnv("DATABASE_URL", "");
@@ -72,7 +148,7 @@ describe("DATEX loader", () => {
     expect(first.map((hazard) => hazard.id)).toContain("rw-trakia-1");
     expect(second).toEqual(first);
     expect(calls.filter((url) => url === DATEX_INDEX_URL)).toHaveLength(1);
-    expect(calls).toHaveLength(3);
+    expect(calls).toHaveLength(1 + 3);
   });
 
   it("tries yesterday after a 404 and stays quiet when the host does not answer", async () => {
@@ -107,6 +183,6 @@ describe("DATEX loader", () => {
     });
     expect(await loadRoadHazards(now)).toEqual([]);
     expect(await loadRoadHazards(now + 1_000)).toEqual([]);
-    expect(calls).toHaveLength(1 + 7);
+    expect(calls).toHaveLength(1 + 1 + 7);
   });
 });

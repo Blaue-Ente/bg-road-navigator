@@ -12,7 +12,7 @@ import { listValidFuelReports } from "@/lib/db/fuel-reports";
 import { listPlaceFlags } from "@/lib/db/place-flags";
 import { readMergedAverageDetails } from "@/lib/fuel-prices/average-sources";
 import { fuelAveragesForCountries } from "@/lib/fuel-prices/present";
-import { hazardsAlongRoute } from "@/lib/hazards/along-route";
+import { hazardsAlongRoute, hazardsFor } from "@/lib/hazards/along-route";
 import { loadRoadHazards } from "@/lib/hazards/datex";
 import { hazardReason, hazardWarnings } from "@/lib/hazards/present";
 import { hotspotsAlongRoute } from "@/lib/hotspots/along-route";
@@ -679,7 +679,15 @@ async function runTripPlanWithRules(input: TripPlanRequest) {
         ? loadRoadHazards(now.getTime())
         : Promise.resolve([]),
     ]);
-  const roadHazards = hazardsAlongRoute(hazardFeed, chosenLine);
+  const roadHazards = hazardsAlongRoute(
+    hazardsFor(hazardFeed, {
+      from: input.departAt.getTime(),
+      // Two days cover the drive with its nights; later notices are for another trip.
+      to: input.departAt.getTime() + 2 * 86_400_000,
+      weightT: truck?.weight_t ?? null,
+    }),
+    chosenLine
+  );
   const attentionSegments = hotspotsAlongRoute(loadHotspots(), chosenLine);
 
   const places = dedupeChargers([...corridor.places, ...chargers], chosenLine);

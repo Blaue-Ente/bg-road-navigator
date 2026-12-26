@@ -124,7 +124,7 @@
       "closed": "Drum închis",
       "danger": "Pericol",
       "conditions": "Condiții dificile",
-      "attribution": "Sursă: Agenția pentru Infrastructură Rutieră (datasheet.api.bg)",
+      "attribution": "Sursă: Agenția pentru Infrastructură Rutieră (traffic.api.bg)",
       "validUntil": "Valabil până la {until}.",
       "moreSignals": "Încă {count} alerte de la agenția rutieră pe traseu.",
       "signalOne": "alertă",
@@ -474,7 +474,7 @@
     "sectionNote": "Date: OpenStreetMap și lista publicată a sectoarelor",
     "dataSource": "Sursă: {source}",
     "flowCredit": "Intensitatea traficului: © TomTom",
-    "incidentsCredit": "Incidente rutiere: © TomTom, © HERE, Agenția pentru Infrastructură Rutieră din Bulgaria (datasheet.api.bg)"
+    "incidentsCredit": "Incidente rutiere: © TomTom, © HERE, Agenția pentru Infrastructură Rutieră din Bulgaria (traffic.api.bg)"
   },
   "favorites": {
     "cancel": "Anulează",

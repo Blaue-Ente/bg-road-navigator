@@ -12,6 +12,9 @@ import { EuropeBboxSchema } from "@/lib/server/geo-schema";
 import { limitOr429 } from "@/lib/server/rate-limit";
 import { callsThisMonth, monthlyLimit, refreshBudget } from "@/lib/traffic/provider-budget";
 
+/** Long enough for the agency's big file to finish loading after the answer. */
+export const maxDuration = 60;
+
 const MAX_INCIDENTS = 400;
 const SEVERITY_RANK = { critical: 0, major: 1, moderate: 2, minor: 3 } as const;
 

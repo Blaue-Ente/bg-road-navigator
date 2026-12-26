@@ -1,13 +1,34 @@
 import { constants } from "node:crypto";
 import https from "node:https";
-import { readOsmCache, writeOsmCache } from "@/lib/nakordoni/cache-store";
+import { isDatabaseConfigured } from "@/lib/db";
+import { claimNakordoniSlot, readOsmCache, writeOsmCache } from "@/lib/nakordoni/cache-store";
+import { runAfterResponse } from "@/lib/server/background";
+import { parseRoadStatus } from "@/lib/hazards/road-status";
 import { parseDatexSituations } from "@/lib/hazards/datex-parse";
 import type { RoadHazard } from "@/lib/hazards/types";
 
 /** One successful read serves every caller for 15 minutes. */
 export const DATEX_TTL_MS = 15 * 60 * 1000;
 
-export const DATEX_CACHE_KEY = "datex:bg-hazards";
+/** With the agency unreachable, its last answer is shown for at most three hours. */
+export const DATEX_KEEP_MS = 3 * 60 * 60 * 1000;
+
+const PLAN_WAIT_MS = 8_000;
+const CHECK_GAP_MS = 60_000;
+
+export const DATEX_CACHE_KEY = "datex:bg-notices-2";
+
+/**
+ * The National Access Point of the Road Infrastructure Agency (DATEX II v3, no
+ * key; its guide is linked on traffic.api.bg/road-status/nap). This one feed
+ * holds every published closure and restriction with its cause and its stretch.
+ */
+export const ROAD_STATUS_URL =
+  "https://traffic.api.bg/EsriBg.RIA.DatexII.WebApi/api/ClosedRoads/json";
+const ROAD_STATUS_TIMEOUT_MS = 50_000;
+const ROAD_STATUS_MAX_BYTES = 60_000_000;
+
+/** The agency's older files, read only when the new feed gives nothing. */
 
 export const DATEX_INDEX_URL = "https://datasheet.api.bg/";
 
@@ -40,6 +61,7 @@ const FEED_SLUG: Record<(typeof FEED_CODES)[number], string> = {
 
 export interface DatexSnapshot {
   fetchedAt: string;
+  source?: "traffic" | "datasheet";
   situations: RoadHazard[];
 }
 
@@ -50,21 +72,28 @@ export interface DatexResponse {
 
 export type DatexTransport = (url: string) => Promise<DatexResponse | null>;
 
-const memory: { lastAttemptAt: number; lastGood: DatexSnapshot | null } = {
-  lastAttemptAt: 0,
-  lastGood: null,
-};
+const memory: {
+  lastAttemptAt: number;
+  lastCheckAt: number;
+  lastGood: DatexSnapshot | null;
+  loading: Promise<DatexSnapshot | null> | null;
+} = { lastAttemptAt: 0, lastCheckAt: 0, lastGood: null, loading: null };
 
-let transport: DatexTransport = httpsDatexGet;
+const liveTransport: DatexTransport = (url) =>
+  url === ROAD_STATUS_URL ? roadStatusGet(url) : httpsDatexGet(url);
+
+let transport: DatexTransport = liveTransport;
 
 export function setDatexTransportForTests(next: DatexTransport | null) {
-  transport = next ?? httpsDatexGet;
+  transport = next ?? liveTransport;
 }
 
 export function resetDatexForTests() {
   memory.lastAttemptAt = 0;
+  memory.lastCheckAt = 0;
   memory.lastGood = null;
-  transport = httpsDatexGet;
+  memory.loading = null;
+  transport = liveTransport;
 }
 
 /** Newest file per feed code. The date in the filename changes through the day. */
@@ -103,43 +132,104 @@ export function fallbackDatexUrls(now: Date): string[] {
   );
 }
 
-export async function loadRoadHazards(now = Date.now()): Promise<RoadHazard[]> {
-  const snapshot = await loadDatexSnapshot(now);
+/**
+ * Notices for a plan. The first read after a quiet time takes a while (one big
+ * file), so the plan waits only `waitMs`; the read goes on after the answer.
+ */
+export async function loadRoadHazards(
+  now = Date.now(),
+  waitMs = PLAN_WAIT_MS
+): Promise<RoadHazard[]> {
+  const loading = loadDatexSnapshot(now);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const snapshot = await Promise.race([
+    loading,
+    new Promise<"slow">((resolve) => {
+      timer = setTimeout(() => resolve("slow"), waitMs);
+    }),
+  ]);
+  clearTimeout(timer);
+  if (snapshot === "slow") {
+    runAfterResponse(() => loading, "road notices");
+    return memory.lastGood?.situations ?? [];
+  }
   return snapshot?.situations ?? [];
 }
 
 /**
- * Cached situations for the whole country. A failed read keeps the previous
- * good snapshot and does not try again until the 15-minute gap has passed.
+ * Notices for the whole country. A copy under 15 minutes old is used as it is.
+ * An older one (up to three hours) is still returned at once and renewed after
+ * the answer. All servers together ask the agency once in 15 minutes, as its
+ * integration guide wants; a failed read keeps the previous copy.
  */
 export async function loadDatexSnapshot(
   now = Date.now()
 ): Promise<DatexSnapshot | null> {
-  const cached = await readOsmCache(DATEX_CACHE_KEY, now);
-  if (isSnapshot(cached)) {
-    memory.lastGood = cached;
-    return cached;
+  const isFresh = (row: DatexSnapshot) => now - Date.parse(row.fetchedAt) < DATEX_TTL_MS;
+  const usable = (row: DatexSnapshot | null) =>
+    row && now - Date.parse(row.fetchedAt) < DATEX_KEEP_MS ? row : null;
+
+  if (memory.lastGood && isFresh(memory.lastGood)) return memory.lastGood;
+  if (memory.loading) return usable(memory.lastGood) ?? memory.loading;
+  if (now - memory.lastCheckAt >= CHECK_GAP_MS) {
+    memory.lastCheckAt = now;
+    // Past this server's own copy: another server may have renewed it.
+    const stored = await readOsmCache(DATEX_CACHE_KEY, now, { skipMemory: isDatabaseConfigured() });
+    if (isSnapshot(stored)) memory.lastGood = stored;
+    if (memory.lastGood && isFresh(memory.lastGood)) return memory.lastGood;
   }
-  if (now - memory.lastAttemptAt < DATEX_TTL_MS) return memory.lastGood;
+  const old = usable(memory.lastGood);
+  if (now - memory.lastAttemptAt < DATEX_TTL_MS) return old;
   memory.lastAttemptAt = now;
+  const loading = renew(now).finally(() => {
+    memory.loading = null;
+  });
+  memory.loading = loading;
+  if (!old) return loading;
+  runAfterResponse(() => loading, "road notices");
+  return old;
+}
+
+async function renew(now: number): Promise<DatexSnapshot | null> {
   try {
-    const bodies = await fetchBodies(now);
-    if (bodies.length === 0) return memory.lastGood;
+    if (!(await mayAsk(now))) return memory.lastGood;
+    const current = parseRoadStatus((await transport(ROAD_STATUS_URL))?.body ?? "", new Date(now));
+    let situations = current;
+    if (!situations) {
+      // A copy of the full list is better than the short one of the old files.
+      if (memory.lastGood && now - Date.parse(memory.lastGood.fetchedAt) < DATEX_KEEP_MS) {
+        return memory.lastGood;
+      }
+      const bodies = await fetchBodies(now);
+      if (bodies.length === 0) return memory.lastGood;
+      situations = parseBodies(bodies, now);
+    }
     const snapshot: DatexSnapshot = {
       fetchedAt: new Date(now).toISOString(),
-      situations: parseBodies(bodies, now),
+      source: current ? "traffic" : "datasheet",
+      situations,
     };
     memory.lastGood = snapshot;
     await writeOsmCache({
       key: DATEX_CACHE_KEY,
       kind: "datex",
       payload: snapshot,
-      ttlMs: DATEX_TTL_MS,
+      ttlMs: DATEX_KEEP_MS,
       now: new Date(now),
     });
     return snapshot;
   } catch {
     return memory.lastGood;
+  }
+}
+
+/** One server at a time; without a database each server decides for itself. */
+async function mayAsk(now: number): Promise<boolean> {
+  if (!isDatabaseConfigured()) return true;
+  try {
+    return await claimNakordoniSlot("lock:road-notices", DATEX_TTL_MS - 30_000, new Date(now));
+  } catch {
+    return true;
   }
 }
 
@@ -207,6 +297,26 @@ function isSnapshot(value: unknown): value is DatexSnapshot {
   if (!value || typeof value !== "object") return false;
   const row = value as DatexSnapshot;
   return typeof row.fetchedAt === "string" && Array.isArray(row.situations);
+}
+
+async function roadStatusGet(url: string): Promise<DatexResponse | null> {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": DATEX_USER_AGENT },
+      signal: AbortSignal.timeout(ROAD_STATUS_TIMEOUT_MS),
+      cache: "no-store",
+    });
+    const size = Number(response.headers.get("content-length") ?? 0);
+    if (!response.ok || size > ROAD_STATUS_MAX_BYTES) {
+      await response.body?.cancel();
+      console.warn(`[road notices] traffic.api.bg answered ${response.status}`);
+      return { status: response.status, body: "" };
+    }
+    return { status: response.status, body: await response.text() };
+  } catch (error) {
+    console.warn("[road notices] traffic.api.bg did not answer:", (error as Error).name);
+    return null;
+  }
 }
 
 function httpsDatexGet(url: string): Promise<DatexResponse | null> {

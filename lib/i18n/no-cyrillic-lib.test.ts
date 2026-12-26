@@ -21,6 +21,7 @@ const ALLOWLIST: Record<string, string> = {
   "lib/geo/country-names-bg.ts": "Bulgarian country name table (`bg` locale).",
   "lib/hazards/datex-parse.ts":
     "Parses Bulgarian upstream DATEX/RSS text from Road Agency feeds.",
+  "lib/hazards/road-status.ts": "Reads Bulgarian road names from the Road Agency's feed.",
   "lib/hotspots/cherna.ts": "Parses Bulgarian Cherna pista upstream strings.",
   "lib/hotspots/mvr.ts": "Parses Bulgarian MVR bulletin upstream strings.",
   "lib/hazards/cherna-pista.ts":
