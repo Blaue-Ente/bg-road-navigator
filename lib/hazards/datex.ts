@@ -281,10 +281,8 @@ async function mayAsk(now: number): Promise<boolean> {
 
 async function fetchBodies(now: number): Promise<string[]> {
   const index = await ask(DATEX_INDEX_URL);
-  // Without a connection the seven files would only wait as well.
-  if (!index) return [];
   const discovered =
-    index.status >= 200 && index.status < 300
+    index && index.status >= 200 && index.status < 300
       ? discoverDatexFiles(index.body)
       : [];
   if (discovered.length > 0) {

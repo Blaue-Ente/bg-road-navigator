@@ -200,6 +200,6 @@ describe("DATEX loader", () => {
     });
     expect(await loadRoadHazards(now)).toEqual([]);
     expect(await loadRoadHazards(now + 1_000)).toEqual([]);
-    expect(calls).toHaveLength(1 + 1);
+    expect(calls).toHaveLength(1 + 1 + 7);
   });
 });
