@@ -6,6 +6,7 @@ import {
   mergeIncidents,
 } from "@/lib/api-clients/here-traffic";
 import { getTomTomIncidents, tomtomKey } from "@/lib/api-clients/tomtom";
+import { roadNoticesStatus } from "@/lib/hazards/datex";
 import { loadOfficialIncidents, withOfficial } from "@/lib/hazards/on-map";
 import { runAfterResponse } from "@/lib/server/background";
 import { EuropeBboxSchema } from "@/lib/server/geo-schema";
@@ -14,6 +15,9 @@ import { callsThisMonth, monthlyLimit, refreshBudget } from "@/lib/traffic/provi
 
 /** Long enough for the agency's big file to finish loading after the answer. */
 export const maxDuration = 60;
+
+/** The operator's check waits to see how the read ends. */
+const OFFICIAL_DEBUG_WAIT_MS = 30_000;
 
 const MAX_INCIDENTS = 400;
 const SEVERITY_RANK = { critical: 0, major: 1, moderate: 2, minor: 3 } as const;
@@ -83,7 +87,11 @@ export async function GET(request: NextRequest) {
     // Bulgaria's own Road Infrastructure Agency comes first: its notices are official.
     const [official, here] = boundingBox
       ? await Promise.all([
-          loadOfficialIncidents(boundingBox, (task) => runAfterResponse(task, "road notices")),
+          loadOfficialIncidents(
+            boundingBox,
+            (task) => runAfterResponse(task, "road notices"),
+            parsed.data.debug === "1" ? OFFICIAL_DEBUG_WAIT_MS : undefined
+          ),
           getHereIncidents(boundingBox, { onError: (message) => (hereError = message) }),
         ])
       : [[], []];
@@ -102,6 +110,7 @@ export async function GET(request: NextRequest) {
       ...(parsed.data.debug === "1"
         ? {
             official_notices: official.length,
+            official_status: roadNoticesStatus(),
             tomtom_configured: Boolean(tomtomKey()),
             tomtom_error: tomtomError,
             here_configured: Boolean(hereKey()),

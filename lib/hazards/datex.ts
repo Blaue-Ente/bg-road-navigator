@@ -81,6 +81,25 @@ const memory: {
   loading: Promise<DatexSnapshot | null> | null;
 } = { lastAttemptAt: 0, lastCheckAt: 0, lastGood: null, loading: null };
 
+/** What each address last said on this server; for the operator (`debug=1`). */
+const answers = new Map<string, string>();
+
+export function roadNoticesStatus() {
+  return {
+    source: memory.lastGood?.source ?? null,
+    fetched_at: memory.lastGood?.fetchedAt ?? null,
+    answers: Object.fromEntries(answers),
+  };
+}
+
+async function ask(url: string): Promise<DatexResponse | null> {
+  const started = Date.now();
+  const response = await transport(url);
+  const name = url === ROAD_STATUS_URL ? "traffic.api.bg" : url.slice(DATEX_INDEX_URL.length) || "datasheet.api.bg";
+  answers.set(name, `${response?.status ?? "no answer"} in ${Date.now() - started} ms`);
+  return response;
+}
+
 const liveTransport: DatexTransport = (url) =>
   url === ROAD_STATUS_URL ? roadStatusGet(url) : httpsDatexGet(url);
 
@@ -235,7 +254,7 @@ async function renew(now: number): Promise<DatexSnapshot | null> {
 async function readRoadStatus(now: number): Promise<RoadHazard[] | null> {
   if (await readOsmCache(REFUSED_KEY, now)) return null;
   if (!(await mayAsk(now))) return null;
-  const response = await transport(ROAD_STATUS_URL);
+  const response = await ask(ROAD_STATUS_URL);
   if (response?.status === 401 || response?.status === 403) {
     await writeOsmCache({
       key: REFUSED_KEY,
@@ -260,14 +279,14 @@ async function mayAsk(now: number): Promise<boolean> {
 }
 
 async function fetchBodies(now: number): Promise<string[]> {
-  const index = await transport(DATEX_INDEX_URL);
+  const index = await ask(DATEX_INDEX_URL);
   const discovered =
     index && index.status >= 200 && index.status < 300
       ? discoverDatexFiles(index.body)
       : [];
   if (discovered.length > 0) {
     const responses = await Promise.all(
-      discovered.map((url) => transport(url))
+      discovered.map((url) => ask(url))
     );
     return responses.flatMap((response) => {
       const body = xmlBody(response);
@@ -275,7 +294,7 @@ async function fetchBodies(now: number): Promise<string[]> {
     });
   }
   const today = fallbackDatexUrls(new Date(now));
-  const todayResponses = await Promise.all(today.map((url) => transport(url)));
+  const todayResponses = await Promise.all(today.map((url) => ask(url)));
   const bodies: string[] = [];
   const missing: string[] = [];
   today.forEach((url, index) => {
@@ -290,7 +309,7 @@ async function fetchBodies(now: number): Promise<string[]> {
     url.replace(/\/\d{8}_/, `/${yesterdayStamp}_`)
   );
   const yesterdayResponses = await Promise.all(
-    yesterday.map((url) => transport(url))
+    yesterday.map((url) => ask(url))
   );
   for (const response of yesterdayResponses) {
     const body = xmlBody(response);
