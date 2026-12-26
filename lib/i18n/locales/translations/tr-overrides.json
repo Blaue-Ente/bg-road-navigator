@@ -471,7 +471,7 @@
     "sectionNote": "Veri: OpenStreetMap ve yayımlanan bölüm listesi",
     "dataSource": "Kaynak: {source}",
     "flowCredit": "Trafik yoğunluğu: © TomTom",
-    "incidentsCredit": "Yol olayları: © TomTom, © HERE"
+    "incidentsCredit": "Yol olayları: © TomTom, © HERE, Bulgaristan Yol Altyapı Ajansı (datasheet.api.bg)"
   },
   "favorites": {
     "cancel": "İptal",

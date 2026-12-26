@@ -6144,10 +6144,10 @@
   "Sursă: {source}"
  ],
  "map.incidentsCredit": [
-  "Пътни събития: © TomTom, © HERE",
-  "Road incidents: © TomTom, © HERE",
-  "Yol olayları: © TomTom, © HERE",
-  "Incidente rutiere: © TomTom, © HERE"
+  "Пътни събития: © TomTom, © HERE, АПИ (datasheet.api.bg)",
+  "Road incidents: © TomTom, © HERE, Bulgarian Road Infrastructure Agency (datasheet.api.bg)",
+  "Yol olayları: © TomTom, © HERE, Bulgaristan Yol Altyapı Ajansı (datasheet.api.bg)",
+  "Incidente rutiere: © TomTom, © HERE, Agenția pentru Infrastructură Rutieră din Bulgaria (datasheet.api.bg)"
  ],
  "map.flowCredit": [
   "Интензивност на трафика: © TomTom",

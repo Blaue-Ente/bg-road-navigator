@@ -597,7 +597,7 @@ export const bgFeatures = {
     camerasUnavailable: "Камерите не се заредиха. Опитайте пак след малко.",
     dataSource: "Източник: {source}",
     flowCredit: "Интензивност на трафика: © TomTom",
-    incidentsCredit: "Пътни събития: © TomTom, © HERE",
+    incidentsCredit: "Пътни събития: © TomTom, © HERE, АПИ (datasheet.api.bg)",
     navigateTo: "Навигирай дотук:",
     sectionNote: "Данни: OpenStreetMap и публикуваният списък на участъците",
     speedCamera: "Камера за скорост",

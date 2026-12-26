@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/traffic/route";
 import { clearSharedCacheForTests } from "@/lib/cache/shared-cache";
+import { resetDatexForTests, setDatexTransportForTests } from "@/lib/hazards/datex";
 import { resetBudgetsForTests } from "@/lib/traffic/provider-budget";
 
 const ask = async () => {
@@ -37,6 +38,8 @@ describe("where road incidents come from", () => {
   beforeEach(() => {
     clearSharedCacheForTests();
     resetBudgetsForTests();
+    resetDatexForTests();
+    setDatexTransportForTests(async () => null);
     vi.stubEnv("HERE_API_KEY", "h");
     vi.stubEnv("TOMTOM_API_KEY", "t");
     vi.stubEnv("DATABASE_URL", "");

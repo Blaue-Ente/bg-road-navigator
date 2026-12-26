@@ -6,6 +6,8 @@ import {
   mergeIncidents,
 } from "@/lib/api-clients/here-traffic";
 import { getTomTomIncidents, tomtomKey } from "@/lib/api-clients/tomtom";
+import { loadOfficialIncidents, withOfficial } from "@/lib/hazards/on-map";
+import { runAfterResponse } from "@/lib/server/background";
 import { EuropeBboxSchema } from "@/lib/server/geo-schema";
 import { limitOr429 } from "@/lib/server/rate-limit";
 import { callsThisMonth, monthlyLimit, refreshBudget } from "@/lib/traffic/provider-budget";
@@ -75,15 +77,19 @@ export async function GET(request: NextRequest) {
     // drivers for a few minutes (see lib/traffic/tiles.ts), so this stays cheap.
     // HERE is the main source. TomTom has few free calls a month and is asked
     // only when HERE has no key or a tile of it failed.
-    const here = boundingBox
-      ? await getHereIncidents(boundingBox, { onError: (message) => (hereError = message) })
-      : [];
+    // Bulgaria's own Road Infrastructure Agency comes first: its notices are official.
+    const [official, here] = boundingBox
+      ? await Promise.all([
+          loadOfficialIncidents(boundingBox, (task) => runAfterResponse(task, "road notices")),
+          getHereIncidents(boundingBox, { onError: (message) => (hereError = message) }),
+        ])
+      : [[], []];
     const needsTomTom = boundingBox !== null && (hereKey() === null || hereError !== null);
     const tomtom =
       boundingBox && needsTomTom
         ? await getTomTomIncidents(boundingBox, { onError: (message) => (tomtomError = message) })
         : [];
-    const incidents = mergeIncidents(here, tomtom)
+    const incidents = withOfficial(official, mergeIncidents(here, tomtom))
       .sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity])
       .slice(0, MAX_INCIDENTS);
 
@@ -92,6 +98,7 @@ export async function GET(request: NextRequest) {
       incidents,
       ...(parsed.data.debug === "1"
         ? {
+            official_notices: official.length,
             tomtom_configured: Boolean(tomtomKey()),
             tomtom_error: tomtomError,
             here_configured: Boolean(hereKey()),

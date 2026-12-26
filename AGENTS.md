@@ -342,6 +342,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Valhalla finds the lorry lanes at Gradina-Kalotina only with a through point there; the direct search goes round by a small post. Do not "fix" that with `ignore_access`: it would ignore real lorry bans.
 - `truck_coords` (only Kapitan Andreevo): the car lanes there are `hgv=no` in OpenStreetMap, rightly, and the lorry lanes (`hgv=yes`) run 100 m north. A lorry is sent through that exact point, without a radius: Istanbul-Sofia is then 549 km instead of 908. No OpenStreetMap edit is needed. Known and left: from Bulgaria to Turkey over Lesovo a lorry is still led round (over Kapitan Andreevo).
 
+### Official road notices on the map (2026-12-26)
+
+- The notices of the Bulgarian Road Infrastructure Agency (АПИ, DATEX II files on `datasheet.api.bg`, `lib/hazards/datex.ts`, one shared copy for 15 minutes) used to reach only a trip plan. `/api/traffic` now adds those inside the view (`lib/hazards/on-map.ts`): official first, a HERE or TomTom report of the same type within 250 m is dropped. The incident carries `official` (the `RoadHazard`), and `TrafficLayer` shows road, kilometre, text and end date in the reader's language; notices the current plan already marks are skipped. A view outside Bulgaria asks nothing, and a slow first read (over 2.5 s) finishes after the answer. `debug=1` adds `official_notices`.
+
 ### Map popups and the tilt button (2026-12-24)
 
 - Every MapLibre popup goes through `keepPopupClear(map, popup)` (`lib/map/popup-clear.ts`): popups live under the buttons over the map, so the map moves just enough for the whole popup and its close button to be free (`[data-map-controls]` and the bottom column are measured). A new popup must use it too.

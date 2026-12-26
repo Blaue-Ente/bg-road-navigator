@@ -452,7 +452,7 @@
     "sectionNote": "Data: OpenStreetMap and the published list of sections",
     "dataSource": "Source: {source}",
     "flowCredit": "Traffic flow: © TomTom",
-    "incidentsCredit": "Road incidents: © TomTom, © HERE"
+    "incidentsCredit": "Road incidents: © TomTom, © HERE, Bulgarian Road Infrastructure Agency (datasheet.api.bg)"
   },
   "fuelPage": {
     "noneHere": "No stations in this area. Trip planning lists fuel stops along the route.",
