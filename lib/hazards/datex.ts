@@ -27,6 +27,7 @@ export const ROAD_STATUS_URL =
   "https://traffic.api.bg/EsriBg.RIA.DatexII.WebApi/api/ClosedRoads/json";
 const REFUSED_KEY = "datex:feed-refused";
 const REFUSED_PAUSE_MS = 24 * 60 * 60 * 1000;
+const FILE_TIMEOUT_MS = 10_000;
 const ROAD_STATUS_TIMEOUT_MS = 50_000;
 const ROAD_STATUS_MAX_BYTES = 60_000_000;
 
@@ -280,8 +281,10 @@ async function mayAsk(now: number): Promise<boolean> {
 
 async function fetchBodies(now: number): Promise<string[]> {
   const index = await ask(DATEX_INDEX_URL);
+  // Without a connection the seven files would only wait as well.
+  if (!index) return [];
   const discovered =
-    index && index.status >= 200 && index.status < 300
+    index.status >= 200 && index.status < 300
       ? discoverDatexFiles(index.body)
       : [];
   if (discovered.length > 0) {
@@ -370,6 +373,7 @@ function httpsDatexGet(url: string): Promise<DatexResponse | null> {
     const finish = (value: DatexResponse | null) => {
       if (settled) return;
       settled = true;
+      clearTimeout(deadline);
       resolve(value);
     };
     const req = https.get(
@@ -401,10 +405,12 @@ function httpsDatexGet(url: string): Promise<DatexResponse | null> {
         });
       }
     );
-    req.setTimeout(8_000, () => {
+    // Not req.setTimeout: that clock starts only once the connection stands, and
+    // this host sometimes never answers the connection attempt.
+    const deadline = setTimeout(() => {
       req.destroy();
       finish(null);
-    });
+    }, FILE_TIMEOUT_MS);
     req.on("error", () => finish(null));
   });
 }
