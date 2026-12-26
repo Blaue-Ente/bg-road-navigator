@@ -25,6 +25,8 @@ export const DATEX_CACHE_KEY = "datex:bg-notices-2";
  */
 export const ROAD_STATUS_URL =
   "https://traffic.api.bg/EsriBg.RIA.DatexII.WebApi/api/ClosedRoads/json";
+const REFUSED_KEY = "datex:feed-refused";
+const REFUSED_PAUSE_MS = 24 * 60 * 60 * 1000;
 const ROAD_STATUS_TIMEOUT_MS = 50_000;
 const ROAD_STATUS_MAX_BYTES = 60_000_000;
 
@@ -159,8 +161,7 @@ export async function loadRoadHazards(
 /**
  * Notices for the whole country. A copy under 15 minutes old is used as it is.
  * An older one (up to three hours) is still returned at once and renewed after
- * the answer. All servers together ask the agency once in 15 minutes, as its
- * integration guide wants; a failed read keeps the previous copy.
+ * the answer. A failed read keeps the previous copy.
  */
 export async function loadDatexSnapshot(
   now = Date.now()
@@ -192,16 +193,19 @@ export async function loadDatexSnapshot(
 
 async function renew(now: number): Promise<DatexSnapshot | null> {
   try {
-    if (!(await mayAsk(now))) return memory.lastGood;
-    const current = parseRoadStatus((await transport(ROAD_STATUS_URL))?.body ?? "", new Date(now));
+    const current = await readRoadStatus(now);
     let situations = current;
     if (!situations) {
-      // A copy of the full list is better than the short one of the old files.
-      if (memory.lastGood && now - Date.parse(memory.lastGood.fetchedAt) < DATEX_KEEP_MS) {
-        return memory.lastGood;
+      // A recent copy of the full list is better than the short one of the old files.
+      const kept = memory.lastGood;
+      if (kept?.source === "traffic" && now - Date.parse(kept.fetchedAt) < DATEX_KEEP_MS) {
+        return kept;
       }
       const bodies = await fetchBodies(now);
-      if (bodies.length === 0) return memory.lastGood;
+      if (bodies.length === 0) {
+        console.warn("[road notices] datasheet.api.bg gave no files");
+        return memory.lastGood;
+      }
       situations = parseBodies(bodies, now);
     }
     const snapshot: DatexSnapshot = {
@@ -218,9 +222,31 @@ async function renew(now: number): Promise<DatexSnapshot | null> {
       now: new Date(now),
     });
     return snapshot;
-  } catch {
+  } catch (error) {
+    console.warn("[road notices] read failed:", (error as Error).name);
     return memory.lastGood;
   }
+}
+
+/**
+ * The full list, asked by one server in 15 minutes. When the site refuses us
+ * (401 or 403) nobody asks again for a day.
+ */
+async function readRoadStatus(now: number): Promise<RoadHazard[] | null> {
+  if (await readOsmCache(REFUSED_KEY, now)) return null;
+  if (!(await mayAsk(now))) return null;
+  const response = await transport(ROAD_STATUS_URL);
+  if (response?.status === 401 || response?.status === 403) {
+    await writeOsmCache({
+      key: REFUSED_KEY,
+      kind: "datex",
+      payload: { status: response.status },
+      ttlMs: REFUSED_PAUSE_MS,
+      now: new Date(now),
+    });
+    return null;
+  }
+  return parseRoadStatus(response?.body ?? "", new Date(now));
 }
 
 /** One server at a time; without a database each server decides for itself. */
@@ -229,7 +255,7 @@ async function mayAsk(now: number): Promise<boolean> {
   try {
     return await claimNakordoniSlot("lock:road-notices", DATEX_TTL_MS - 30_000, new Date(now));
   } catch {
-    return true;
+    return false;
   }
 }
 

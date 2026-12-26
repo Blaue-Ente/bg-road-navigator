@@ -124,6 +124,23 @@ describe("the National Access Point feed", () => {
     expect(calls).toEqual([ROAD_STATUS_URL, ROAD_STATUS_URL, ROAD_STATUS_URL]);
   });
 
+  it("uses the old files when refused, and does not ask the feed again for a day", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    const calls: string[] = [];
+    setDatexTransportForTests(async (url) => {
+      calls.push(url);
+      if (url === ROAD_STATUS_URL) return { status: 403, body: "" };
+      return { status: 200, body: url === DATEX_INDEX_URL ? INDEX : xml };
+    });
+    const now = Date.parse("2026-11-15T12:00:00.000Z");
+    expect((await loadRoadHazards(now)).map((row) => row.id)).toContain("rw-trakia-1");
+    await loadRoadHazards(now + 20 * 60_000);
+    await vi.waitFor(() =>
+      expect(calls.filter((url) => url === DATEX_INDEX_URL)).toHaveLength(2)
+    );
+    expect(calls.filter((url) => url === ROAD_STATUS_URL)).toHaveLength(1);
+  });
+
   it("does not hold a plan for a slow answer", async () => {
     vi.stubEnv("DATABASE_URL", "");
     let release = () => {};
