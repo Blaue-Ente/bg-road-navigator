@@ -108,6 +108,17 @@ describe("Serbia–Hungary forcing", () => {
 });
 
 describe("selectCandidateBorders", () => {
+  it("knows the border on a short trip from Svilengrad to Edirne, and none on a short trip without one", () => {
+    const svilengrad = { lng: 26.2011, lat: 41.7667 };
+    const ends = { origin: svilengrad, destination: { lng: 26.5557, lat: 41.6771 } };
+    const ids = (originCountry: string | null, destinationCountry: string | null) =>
+      selectCandidateBorders({ ...ends, originCountry, destinationCountry }).map((row) => row.id);
+    expect(ids("BG", "TR")).toEqual(["kapitan-andreevo"]);
+    expect(ids("TR", "BG")).toEqual(["kapitan-andreevo"]);
+    expect(ids("BG", "GR")).toEqual([]);
+    expect(ids("BG", null)).toEqual([]);
+  });
+
   it("keeps Kalotina toward Munich and drops the Turkish crossings", () => {
     const ids = selectCandidateBorders({
       origin: sofia,

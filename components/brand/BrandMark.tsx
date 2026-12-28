@@ -21,6 +21,7 @@ export function BrandMark({
     <span className={`inline-flex min-w-0 items-center gap-2 ${className}`}>
       <Image
         src="/icons/icon-192x192.png"
+        unoptimized
         alt=""
         width={size}
         height={size}

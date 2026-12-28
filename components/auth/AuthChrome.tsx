@@ -14,6 +14,7 @@ export function AuthBrand() {
       <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-xl">
         <Image
           src="/icons/icon-192x192.png"
+          unoptimized
           alt=""
           width={40}
           height={40}

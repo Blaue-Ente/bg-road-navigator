@@ -9,7 +9,7 @@ const PAGES = ["/", "/offline", "/emergency"];
 export async function keepAppOffline(locale: string): Promise<void> {
   if (typeof caches === "undefined") return;
   const cache = await caches.open(SHELL_CACHE);
-  const files = new Set<string>([`/voice/${locale}.mp3`]);
+  const files = new Set<string>([`/voice/${locale}.mp3`, "/icons/icon-192x192.png"]);
   // Parts loaded only when needed: ask for them now, so they are listed below.
   await Promise.allSettled([
     import("@/components/map/MapExperience"),

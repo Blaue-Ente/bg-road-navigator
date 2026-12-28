@@ -200,13 +200,20 @@ export class PlaceIndex {
     const wanted = foldName(query);
     if (wanted.length < 2) return [];
     const words = wanted.split(" ");
+    // "Talatpasa" and "Talat Pasa" are the same street to the one who types.
+    const joined = wanted.replace(/ /g, "");
     const hits: Array<{ place: OfflinePlace; score: number }> = [];
     this.folded.forEach((names, i) => {
-      if (!words.every((word) => names.includes(word))) return;
+      if (
+        !words.every((word) => names.includes(word)) &&
+        !(joined.length >= 5 && names.replace(/ /g, "").includes(joined))
+      ) {
+        return;
+      }
       const place = toPlace(this.rows[i], near);
       const best = Math.min(
         ...names.split("|").map((name) =>
-          name === wanted ? 0 : name.startsWith(wanted) ? 1 : ` ${name}`.includes(` ${wanted}`) ? 2 : 3
+          name === wanted || name.replace(/ /g, "") === joined ? 0 : name.startsWith(wanted) ? 1 : ` ${name}`.includes(` ${wanted}`) ? 2 : 3
         )
       );
       hits.push({ place, score: best * 10 + (place.kind === "town" ? 0 : 2) });

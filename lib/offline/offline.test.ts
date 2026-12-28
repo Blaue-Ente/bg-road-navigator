@@ -200,6 +200,15 @@ describe("offline places", () => {
     expect(index.search("zzz", near)).toEqual([]);
   });
 
+  it("finds a street written in one word or in two", () => {
+    const index = new PlaceIndex([[15, "Talat Paşa Caddesi", "", 26.55, 41.67]]);
+    const near = { lng: 26.55, lat: 41.67 };
+    for (const typed of ["Talatpaşa Caddesi", "talat pasa", "talatpasa"]) {
+      expect(index.search(typed, near)[0]?.name, typed).toBe("Talat Paşa Caddesi");
+    }
+    expect(index.search("tala tpaz", near)).toEqual([]);
+  });
+
   it("finds a house on its own street", () => {
     expect(houseNumberOf("Çırağan Caddesi 12 a")).toBe("12A");
     expect(houseNumberOf("Çırağan Caddesi")).toBeNull();
