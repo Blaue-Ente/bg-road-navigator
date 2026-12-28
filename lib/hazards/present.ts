@@ -85,11 +85,7 @@ export function hazardWarnings(
 ): string[] {
   if (hazards.length === 0) return [];
   const h = catalog(locale).planner.hazards;
-  // A closed road is the one thing the driver must not miss.
-  const shown = [
-    ...hazards.filter((hazard) => hazard.kind === "closed"),
-    ...hazards.filter((hazard) => hazard.kind !== "closed"),
-  ].slice(0, 6);
+  const shown = hazards.slice(0, 6);
   const lines = shown.map((hazard) => hazardLine(hazard, locale));
   if (hazards.length > shown.length) {
     lines.push(

@@ -133,11 +133,7 @@ export function guideInputFromPlan(
   });
 
   const chosen = plan.border.chosen;
-  const notices = plan.road_hazards ?? [];
-  const hazards = [
-    ...notices.filter((hazard) => hazard.kind === "closed"),
-    ...notices.filter((hazard) => hazard.kind !== "closed"),
-  ]
+  const hazards = (plan.road_hazards ?? [])
     .slice(0, 3)
     .map((hazard) => `${hazard.label_bg}: ${hazard.text_bg}`.slice(0, 220));
 

@@ -1,4 +1,3 @@
-import type { RoadHazard } from "@/lib/hazards/types";
 import type { GeoPoint } from "@/types/route.types";
 
 export interface TrafficFlow {
@@ -27,8 +26,6 @@ export interface TrafficIncident {
   delay_min: number;
   published_at: string;
   updated_at: string;
-  /** Set when the Bulgarian Road Infrastructure Agency reported it. */
-  official?: RoadHazard;
 }
 
 export interface TrafficFlowResponse {

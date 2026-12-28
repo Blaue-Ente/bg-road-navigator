@@ -173,10 +173,9 @@ export function clearOsmMemoryCacheForTests() {
 
 export async function readOsmCache(
   key: string,
-  now = Date.now(),
-  options: { skipMemory?: boolean } = {}
+  now = Date.now()
 ): Promise<unknown | null> {
-  const memory = options.skipMemory ? undefined : memoryOsm.get(key);
+  const memory = memoryOsm.get(key);
   if (memory && memory.expiresAt > now) return memory.payload;
   if (!isDatabaseConfigured()) return null;
   try {
