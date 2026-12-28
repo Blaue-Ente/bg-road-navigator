@@ -14,6 +14,10 @@ export async function keepAppOffline(locale: string): Promise<void> {
   await Promise.allSettled([
     import("@/components/map/MapExperience"),
     import("@/lib/offline/find-road"),
+    import("@/lib/offline/nearby"),
+    import("@/lib/offline/open-trip"),
+    import("@/lib/offline/way-back"),
+    import("@/lib/data/offline-cities.json"),
     import("@/lib/geo/countries-along-route"),
     import("@/lib/data/speed-sections.json"),
   ]);

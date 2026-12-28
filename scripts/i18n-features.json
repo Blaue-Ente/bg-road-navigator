@@ -2766,16 +2766,16 @@
   "Nu păstrăm urma deplasărilor dvs. Poziția este folosită doar pe dispozitiv cât călătoriți; tot acolo rămâne și raportul călătoriei."
  ],
  "settings.historyRecording": [
-  "Записвай историята на маршрутите",
-  "Record route history",
-  "Rota geçmişini kaydet",
-  "Salvează istoricul rutelor"
+  "Помни търсенията и маршрутите",
+  "Remember searches and routes",
+  "Aramaları ve rotaları hatırla",
+  "Ține minte căutările și traseele"
  ],
  "settings.historyRecordingHint": [
-  "Само за влезли в профила: последните 30 плана за повторно пускане.",
-  "Signed-in drivers only: the last 30 plans to run again.",
-  "Yalnızca oturum açanlar için: tekrar çalıştırmak üzere son 30 plan.",
-  "Doar pentru conectați: ultimele 30 de planuri, de rulat din nou."
+  "На това устройство. Ако си влязъл в профила, и последните 30 плана в него.",
+  "On this device. When signed in, also the last 30 plans in your profile.",
+  "Bu cihazda. Oturum açtıysan son 30 plan profilinde de.",
+  "Pe acest dispozitiv. Dacă ești conectat, și ultimele 30 de planuri în profil."
  ],
  "settings.borderWatch": [
   "Измервай чакането на границата",
@@ -6162,10 +6162,10 @@
   "Hărți offline"
  ],
  "offline.subtitle": [
-  "Пътувания, запазени на това устройство. Работят и без интернет.",
-  "Trips saved on this device. They work without internet.",
-  "Bu cihaza kaydedilen yolculuklar. İnternet olmadan da çalışır.",
-  "Călătorii salvate pe acest dispozitiv. Merg și fără internet."
+  "Маршрути и градове на това устройство. Работят и без интернет.",
+  "Routes and towns on this device. They work without internet.",
+  "Bu cihazdaki rotalar ve şehirler. İnternet olmadan da çalışır.",
+  "Trasee și orașe pe acest dispozitiv. Merg și fără internet."
  ],
  "offline.saveTitle": [
   "Пътуване без интернет",
@@ -6174,10 +6174,10 @@
   "Călătorie fără internet"
  ],
  "offline.saveBody": [
-  "Запазва картата по пътя, указанията и местата, а около целта и всички улици. Около {mb} MB, най-добре на Wi-Fi.",
-  "Saves the map along the road, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
-  "Yol boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
-  "Salvează harta de pe traseu, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi."
+  "Запазва картата по пътя и обратно, указанията и местата, а около целта и всички улици. Около {mb} MB, най-добре на Wi-Fi.",
+  "Saves the map along the road there and back, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
+  "Gidiş ve dönüş yolu boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
+  "Salvează harta de pe traseu, dus și întors, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi."
  ],
  "offline.save": [
   "Запази за офлайн",
@@ -6252,10 +6252,10 @@
   "Descărcare neterminată. Deschide planul călătoriei pentru a continua."
  ],
  "offline.empty": [
-  "Още няма запазени пътувания. Направи план за пътуване и натисни „Запази за офлайн“ в него.",
-  "No saved trips yet. Plan a trip and press “Save for offline” in it.",
-  "Henüz kayıtlı yolculuk yok. Bir yolculuk planla ve içinde “Çevrimdışı kaydet”e bas.",
-  "Încă nu există călătorii salvate. Planifică o călătorie și apasă „Salvează offline”."
+  "Още няма нищо запазено за офлайн. Избери маршрут или град по-долу, или натисни „Запази за офлайн“ в някой план.",
+  "Nothing is saved for offline yet. Pick a route or a town below, or press “Save for offline” in a plan.",
+  "Henüz çevrimdışı kayıt yok. Aşağıdan bir rota veya şehir seç ya da bir planda “Çevrimdışı kaydet”e bas.",
+  "Încă nu e nimic salvat offline. Alege mai jos un traseu sau un oraș, sau apasă „Salvează offline” într-un plan."
  ],
  "offline.openTrip": [
   "Отвори пътуването",
@@ -6478,5 +6478,335 @@
   "Street",
   "Sokak",
   "Stradă"
+ ],
+ "recent.title": [
+  "Скорошни места",
+  "Recent places",
+  "Son yerler",
+  "Locuri recente"
+ ],
+ "recent.clear": [
+  "Изчисти",
+  "Clear",
+  "Temizle",
+  "Șterge"
+ ],
+ "recent.remove": [
+  "Махни {place} от списъка",
+  "Remove {place} from the list",
+  "{place} yerini listeden kaldır",
+  "Scoate {place} din listă"
+ ],
+ "keptRoutes.title": [
+  "Моите маршрути",
+  "My routes",
+  "Rotalarım",
+  "Traseele mele"
+ ],
+ "keptRoutes.body": [
+  "Всеки създаден маршрут остава на това устройство, последните 20. Може да го отвориш пак или да го запазиш за офлайн.",
+  "Every route you create stays on this device, the last 20. Open one again or save it for offline.",
+  "Oluşturduğun her rota bu cihazda kalır, son 20 tanesi. Yeniden aç veya çevrimdışı kaydet.",
+  "Fiecare traseu creat rămâne pe acest dispozitiv, ultimele 20. Îl poți redeschide sau salva offline."
+ ],
+ "keptRoutes.offline": [
+  "запазен офлайн",
+  "saved offline",
+  "çevrimdışı kayıtlı",
+  "salvat offline"
+ ],
+ "keptRoutes.open": [
+  "Отвори",
+  "Open",
+  "Aç",
+  "Deschide"
+ ],
+ "keptRoutes.save": [
+  "За офлайн",
+  "For offline",
+  "Çevrimdışı",
+  "Pentru offline"
+ ],
+ "keptRoutes.again": [
+  "Изчисли наново",
+  "Calculate again",
+  "Yeniden hesapla",
+  "Recalculează"
+ ],
+ "keptRoutes.remove": [
+  "Изтрий маршрута до {to}",
+  "Delete the route to {to}",
+  "{to} rotasını sil",
+  "Șterge traseul spre {to}"
+ ],
+ "keptRoutes.gone": [
+  "Този маршрут вече не е на устройството. Създай го наново.",
+  "This route is no longer on the device. Create it again.",
+  "Bu rota artık cihazda değil. Yeniden oluştur.",
+  "Acest traseu nu mai este pe dispozitiv. Creează-l din nou."
+ ],
+ "keptRoutes.all": [
+  "Всички маршрути ({count})",
+  "All routes ({count})",
+  "Tüm rotalar ({count})",
+  "Toate traseele ({count})"
+ ],
+ "offlineCities.title": [
+  "Градове за офлайн",
+  "Towns for offline",
+  "Çevrimdışı şehirler",
+  "Orașe pentru offline"
+ ],
+ "offlineCities.body": [
+  "Целият град с улици и места, и главните пътища до съседните градове и границата. Изтегли го преди пътуването, най-добре по Wi-Fi.",
+  "The whole town with streets and places, plus the main roads to the next towns and the border. Download it before the trip, best over Wi-Fi.",
+  "Sokakları ve yerleriyle tüm şehir, ayrıca komşu şehirlere ve sınıra giden ana yollar. Yolculuktan önce, en iyisi Wi-Fi ile indir.",
+  "Tot orașul, cu străzi și locuri, plus drumurile principale spre orașele vecine și graniță. Descarcă-l înainte de drum, ideal prin Wi-Fi."
+ ],
+ "offlineCities.size": [
+  "около {mb} MB",
+  "about {mb} MB",
+  "yaklaşık {mb} MB",
+  "circa {mb} MB"
+ ],
+ "offlineCities.have": [
+  "На устройството, {mb} MB",
+  "On the device, {mb} MB",
+  "Cihazda, {mb} MB",
+  "Pe dispozitiv, {mb} MB"
+ ],
+ "offlineCities.download": [
+  "Изтегли",
+  "Download",
+  "İndir",
+  "Descarcă"
+ ],
+ "offlineCities.open": [
+  "Виж на картата",
+  "Show on the map",
+  "Haritada göster",
+  "Arată pe hartă"
+ ],
+ "offlineCities.deleteConfirm": [
+  "Да изтрия ли офлайн картата на {to}?",
+  "Delete the offline map of {to}?",
+  "{to} çevrimdışı haritası silinsin mi?",
+  "Ștergi harta offline pentru {to}?"
+ ],
+ "offlineCities.next": [
+  "Към следващ град или границата",
+  "To the next town or the border",
+  "Sonraki şehre veya sınıra",
+  "Spre următorul oraș sau graniță"
+ ],
+ "offlineCities.nextHint": [
+  "Главните пътища дотам са в пакета. Тръгва от мястото, на което си.",
+  "The main roads there are in the package. It starts from where you are.",
+  "Oraya giden ana yollar pakette. Bulunduğun yerden başlar.",
+  "Drumurile principale până acolo sunt în pachet. Pornește de unde ești."
+ ],
+ "addStop.title": [
+  "Добави спирка по пътя",
+  "Add a stop on the way",
+  "Yola durak ekle",
+  "Adaugă o oprire pe drum"
+ ],
+ "addStop.body": [
+  "Пътят ще мине през мястото и после ще продължи по плана.",
+  "The road will go through the place and then carry on with the plan.",
+  "Yol bu yerden geçer, sonra plana göre devam eder.",
+  "Drumul trece prin acel loc, apoi continuă conform planului."
+ ],
+ "addStop.field": [
+  "Къде да спрем",
+  "Where to stop",
+  "Nerede duralım",
+  "Unde oprim"
+ ],
+ "addStop.placeholder": [
+  "Град, адрес или място",
+  "Town, address or place",
+  "Şehir, adres veya yer",
+  "Oraș, adresă sau loc"
+ ],
+ "addStop.ahead": [
+  "Напред по пътя, от офлайн картата",
+  "Ahead on the road, from the offline map",
+  "Yol üzerinde ileride, çevrimdışı haritadan",
+  "Mai departe pe drum, din harta offline"
+ ],
+ "addStop.noneAhead": [
+  "Няма такова място напред в офлайн картата.",
+  "There is no such place ahead in the offline map.",
+  "Çevrimdışı haritada ileride böyle bir yer yok.",
+  "Nu există un astfel de loc mai departe în harta offline."
+ ],
+ "addStop.inKm": [
+  "след {km} {unit}",
+  "in {km} {unit}",
+  "{km} {unit} sonra",
+  "peste {km} {unit}"
+ ],
+ "addStop.finding": [
+  "Търся път през {place}…",
+  "Finding a road through {place}…",
+  "{place} üzerinden yol aranıyor…",
+  "Caut un drum prin {place}…"
+ ],
+ "addStop.failed": [
+  "Не намерих път през това място. Планът ти остава същият. Опитай пак или избери друго място.",
+  "No road through this place was found. Your plan stays as it was. Try again or pick another place.",
+  "Bu yerden geçen bir yol bulunamadı. Planın aynı kaldı. Yeniden dene veya başka bir yer seç.",
+  "Nu am găsit un drum prin acest loc. Planul rămâne la fel. Încearcă din nou sau alege alt loc."
+ ],
+ "addStop.reason": [
+  "Добавена от теб по време на пътуването.",
+  "Added by you during the trip.",
+  "Yolculuk sırasında senin eklediğin durak.",
+  "Adăugată de tine în timpul călătoriei."
+ ],
+ "addStop.done": [
+  "{place} е добавена, +{km} {unit}",
+  "{place} added, +{km} {unit}",
+  "{place} eklendi, +{km} {unit}",
+  "{place} adăugat, +{km} {unit}"
+ ],
+ "addStop.undo": [
+  "Върни",
+  "Undo",
+  "Geri al",
+  "Anulează"
+ ],
+ "addStop.close": [
+  "Затвори",
+  "Close",
+  "Kapat",
+  "Închide"
+ ],
+ "running.title": [
+  "Имаш започнато пътуване",
+  "You have a trip under way",
+  "Devam eden bir yolculuğun var",
+  "Ai o călătorie în curs"
+ ],
+ "running.body": [
+  "До {to}, започнато в {time}.",
+  "To {to}, started at {time}.",
+  "{to} yönüne, başlangıç {time}.",
+  "Spre {to}, începută la {time}."
+ ],
+ "running.goOn": [
+  "Продължи",
+  "Go on",
+  "Devam et",
+  "Continuă"
+ ],
+ "running.end": [
+  "Приключи го",
+  "End it",
+  "Bitir",
+  "Încheie-o"
+ ],
+ "running.back": [
+  "Обратно към пътя до {to}",
+  "Back to the road to {to}",
+  "{to} yoluna dön",
+  "Înapoi la drumul spre {to}"
+ ],
+ "trip.beta": [
+  "бета",
+  "beta",
+  "beta",
+  "beta"
+ ],
+ "trip.speedAidsNotice": [
+  "Скоростта и ограниченията са в бета и може да са грешни или да липсват. Важат знаците на пътя.",
+  "Speed and limits are in beta and may be wrong or missing. The road signs apply.",
+  "Hız ve sınırlar betadır, yanlış veya eksik olabilir. Yoldaki işaretler geçerlidir.",
+  "Viteza și limitele sunt în beta și pot fi greșite sau pot lipsi. Se aplică semnele de pe drum."
+ ],
+ "trip.speedAidsOff": [
+  "Скрий скоростта",
+  "Hide speed",
+  "Hızı gizle",
+  "Ascunde viteza"
+ ],
+ "trip.speedAidsOn": [
+  "Покажи скоростта (бета)",
+  "Show speed (beta)",
+  "Hızı göster (beta)",
+  "Arată viteza (beta)"
+ ],
+ "settings.navigation": [
+  "Навигиране",
+  "Navigation",
+  "Navigasyon",
+  "Navigare"
+ ],
+ "settings.speedAids": [
+  "Скорост и ограничения (бета)",
+  "Speed and limits (beta)",
+  "Hız ve sınırlar (beta)",
+  "Viteză și limite (beta)"
+ ],
+ "settings.speedAidsHint": [
+  "Показва скоростта, известното ограничение и средната скорост по време на пътуване.",
+  "Shows your speed, the known limit and the average speed during a trip.",
+  "Yolculuk sırasında hızını, bilinen sınırı ve ortalama hızı gösterir.",
+  "Arată viteza, limita cunoscută și viteza medie în timpul călătoriei."
+ ],
+ "settings.speedAidsSigns": [
+  "Данните може да са грешни, стари или да липсват. Винаги спазвай актуалните пътни знаци и забрани.",
+  "The data may be wrong, old or missing. Always follow the actual road signs and bans.",
+  "Veriler yanlış, eski veya eksik olabilir. Her zaman yoldaki güncel işaret ve yasaklara uy.",
+  "Datele pot fi greșite, vechi sau pot lipsi. Respectă întotdeauna semnele și interdicțiile de pe drum."
+ ],
+ "settings.clearSearches": [
+  "Изчисти търсенията и маршрутите тук",
+  "Clear searches and routes here",
+  "Buradaki aramaları ve rotaları temizle",
+  "Șterge căutările și traseele de aici"
+ ],
+ "settings.searchesCleared": [
+  "Търсенията и маршрутите на това устройство са изчистени. Запазеното за офлайн остава.",
+  "Searches and routes on this device are cleared. What you saved for offline stays.",
+  "Bu cihazdaki aramalar ve rotalar temizlendi. Çevrimdışı kaydettiklerin duruyor.",
+  "Căutările și traseele de pe acest dispozitiv au fost șterse. Ce ai salvat offline rămâne."
+ ],
+ "settings.keepSearches": [
+  "Търсения и маршрути на устройството",
+  "Searches and routes on the device",
+  "Cihazdaki aramalar ve rotalar",
+  "Căutări și trasee pe dispozitiv"
+ ],
+ "settings.keepSearchesHow": [
+  "Последните 20 места и 20 маршрута, само на това устройство, докато не ги изчистиш. Започнато пътуване се пази до 12 часа.",
+  "The last 20 places and 20 routes, only on this device, until you clear them. A trip under way is kept for up to 12 hours.",
+  "Son 20 yer ve 20 rota, yalnızca bu cihazda, sen temizleyene kadar. Devam eden yolculuk en fazla 12 saat saklanır.",
+  "Ultimele 20 de locuri și 20 de trasee, doar pe acest dispozitiv, până le ștergi. O călătorie în curs se păstrează cel mult 12 ore."
+ ],
+ "wayBack.button": [
+  "Обратно до {to}",
+  "Back to {to}",
+  "{to} yönüne dön",
+  "Înapoi la {to}"
+ ],
+ "wayBack.gone": [
+  "Запазеното пътуване вече не е на устройството.",
+  "The saved trip is no longer on the device.",
+  "Kayıtlı yolculuk artık cihazda değil.",
+  "Călătoria salvată nu mai este pe dispozitiv."
+ ],
+ "wayBack.truck": [
+  "За камион пътят обратно се запазва само с интернет. Обнови запазеното пътуване, когато имаш връзка.",
+  "For a lorry the way back can only be saved with internet. Update the saved trip when you have a connection.",
+  "Tır için dönüş yolu yalnızca internetle kaydedilir. Bağlantın olduğunda kayıtlı yolculuğu güncelle.",
+  "Pentru camion, drumul înapoi se salvează doar cu internet. Actualizează călătoria salvată când ai conexiune."
+ ],
+ "wayBack.noRoad": [
+  "Не намерих път обратно в запазената карта. С интернет обнови запазеното пътуване или направи нов план.",
+  "No way back was found on the saved map. With internet, update the saved trip or make a new plan.",
+  "Kayıtlı haritada dönüş yolu bulunamadı. İnternet varken kayıtlı yolculuğu güncelle veya yeni bir plan yap.",
+  "Nu am găsit drumul înapoi pe harta salvată. Cu internet, actualizează călătoria salvată sau fă un plan nou."
  ]
 }

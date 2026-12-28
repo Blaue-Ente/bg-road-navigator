@@ -10,6 +10,7 @@ import {
   Coffee,
   Flag,
   Fuel,
+  MapPin,
   Navigation,
   RotateCw,
   Undo2,
@@ -35,6 +36,7 @@ function StopIcon({ stop, className }: { stop: PlanStop; className: string }) {
   if (stop.kinds.includes("overnight")) return <BedDouble className={className} aria-hidden />;
   if (stop.kinds.includes("charge")) return <Zap className={className} aria-hidden />;
   if (stop.kinds.includes("fuel")) return <Fuel className={className} aria-hidden />;
+  if (stop.id.startsWith("added-")) return <MapPin className={className} aria-hidden />;
   return <Coffee className={className} aria-hidden />;
 }
 

@@ -111,7 +111,7 @@ const BORDER_ON_ROAD_KM = 1;
 const borderKm = new WeakMap<object, number | null>();
 
 /** Road kilometre of the planned crossing; null when this road does not pass it. */
-function chosenBorderKm(plan: TripPlannerResult): number | null {
+export function borderKmOf(plan: TripPlannerResult): number | null {
   const known = borderKm.get(plan.route);
   if (known !== undefined) return known;
   const chosen = plan.border?.chosen;
@@ -142,7 +142,7 @@ export function etaAtKm(
     if (at <= alongKm + AT_STOP_KM || at >= toKm - 0.001) continue;
     minutes += (stop.dwell_min ?? 0) + (stop.sleep_min ?? 0);
   }
-  const border = chosenBorderKm(plan);
+  const border = borderKmOf(plan);
   if (border != null && border > alongKm && border < toKm) {
     minutes += plan.border.chosen?.wait?.minutes ?? 0;
   }

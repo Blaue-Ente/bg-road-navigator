@@ -3,14 +3,20 @@
 import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
+import { KeptRoutes } from "@/components/offline/KeptRoutes";
+import { OfflineCities } from "@/components/offline/OfflineCities";
 import { OfflineSearch } from "@/components/offline/OfflineSearch";
+import { WayBackButton } from "@/components/offline/WayBackButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WazeCard } from "@/components/ui/WazeCard";
 import { formatTemplate } from "@/lib/i18n/format-template";
-import { openOfflineTrip } from "@/lib/offline/open-trip";
+import { openOfflinePlace, openOfflineTrip } from "@/lib/offline/open-trip";
+import type { OfflinePack } from "@/lib/offline/db";
 import { useOfflineStore } from "@/lib/stores/offline.store";
 
-/** The trips kept on this device, and the search in their places. */
+const titleOf = (pack: OfflinePack) => (pack.center ? pack.to : `${pack.from} → ${pack.to}`);
+
+/** The trips and towns kept on this device, and the search in their places. */
 export function OfflinePageClient() {
   const m = useMessages();
   const locale = useLocale();
@@ -38,7 +44,7 @@ export function OfflinePageClient() {
         {packs?.map((pack) => (
           <WazeCard key={pack.id}>
             <h2 className="text-base font-semibold break-words text-[var(--waze-text)]">
-              {pack.from} → {pack.to}
+              {titleOf(pack)}
             </h2>
             <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
               {pack.state === "ready"
@@ -56,15 +62,22 @@ export function OfflinePageClient() {
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => openOfflineTrip(pack.id)}
+                onClick={() => (pack.center ? openOfflinePlace(pack.center) : openOfflineTrip(pack.id))}
                 className="waze-btn-primary min-h-11 px-4 text-sm"
               >
-                {m.offline.openTrip}
+                {pack.center ? m.offlineCities.open : m.offline.openTrip}
               </button>
+              {pack.center || pack.state !== "ready" ? null : (
+                <WayBackButton
+                  packId={pack.id}
+                  to={pack.from}
+                  className="waze-btn-secondary inline-flex min-h-11 max-w-full items-center gap-2 px-4 text-sm disabled:opacity-60"
+                />
+              )}
               <button
                 type="button"
                 onClick={() => {
-                  if (window.confirm(formatTemplate(m.offline.deleteConfirm, { to: pack.to }))) {
+                  if (window.confirm(formatTemplate(pack.center ? m.offlineCities.deleteConfirm : m.offline.deleteConfirm, { to: pack.to }))) {
                     void remove(pack.id);
                   }
                 }}
@@ -88,7 +101,7 @@ export function OfflinePageClient() {
                 >
                   {ready.map((pack) => (
                     <option key={pack.id} value={pack.id}>
-                      {pack.from} → {pack.to}
+                      {titleOf(pack)}
                     </option>
                   ))}
                 </select>
@@ -97,7 +110,9 @@ export function OfflinePageClient() {
             <OfflineSearch key={active.id} pack={active} />
           </WazeCard>
         ) : null}
-        {packs?.length ? (
+        <KeptRoutes />
+        <OfflineCities />
+        {packs ? (
           <p className="px-1 text-sm leading-relaxed text-[var(--waze-text-secondary)]">
             {m.offline.missing} {m.offline.signs}
           </p>

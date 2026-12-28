@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Navigation } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
+import { haversineKm } from "@/lib/geo/haversine";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { cityName, loadCities, neighboursOfCity, type CityNode } from "@/lib/offline/cities";
+import { useRecentPlacesStore } from "@/lib/stores/recent-places.store";
 import { getPlaces, getPlan, putPlan, type OfflinePack } from "@/lib/offline/db";
 import { findHouse, offlineRoad } from "@/lib/offline/find-road";
+import { readPosition, type Point } from "@/lib/offline/position";
 import { DRIVE_ID, openOfflineTrip } from "@/lib/offline/open-trip";
 import { drivePlan } from "@/lib/offline/pack-plan";
 import { houseNumberOf, PlaceIndex, type OfflinePlace, type PlaceKind } from "@/lib/offline/places";
@@ -25,28 +29,20 @@ const QUICK: PlaceKind[] = [
   "wc",
 ];
 
-interface Point {
-  lng: number;
-  lat: number;
-}
+type Target = Point & { id: string; name: string; kind?: PlaceKind };
 
-function readPosition(): Promise<Point | null> {
-  return new Promise((resolve) => {
-    if (!("geolocation" in navigator)) return resolve(null);
-    navigator.geolocation.getCurrentPosition(
-      (fix) => resolve({ lng: fix.coords.longitude, lat: fix.coords.latitude }),
-      () => resolve(null),
-      { enableHighAccuracy: true, timeout: 20_000, maximumAge: 30_000 }
-    );
-  });
-}
+/** Recent places are offered within this distance of where one searches. */
+const RECENT_KM = 40;
 
 /** Finds a place or address in one saved package and a road to it, all on the device. */
 export function OfflineSearch({ pack }: { pack: OfflinePack }) {
   const m = useMessages();
   const locale = useLocale();
   const [index, setIndex] = useState<PlaceIndex | null>(null);
-  const [end, setEnd] = useState<Point | null>(null);
+  const [end, setEnd] = useState<Point | null>(pack.center ?? null);
+  const [next, setNext] = useState<Array<{ node: CityNode; km: number }>>([]);
+  const recent = useRecentPlacesStore((state) => state.places);
+  const remember = useRecentPlacesStore((state) => state.add);
   const [here, setHere] = useState<Point | null>(null);
   const [byMe, setByMe] = useState(false);
   const [query, setQuery] = useState("");
@@ -71,6 +67,19 @@ export function OfflineSearch({ pack }: { pack: OfflinePack }) {
       off = true;
     };
   }, [pack.id]);
+
+  useEffect(() => {
+    if (pack.kind !== "city") return;
+    let off = false;
+    void loadCities()
+      .then((data) => {
+        if (!off) setNext(neighboursOfCity(data, pack.id));
+      })
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+  }, [pack.id, pack.kind]);
 
   const near = byMe && here ? here : end;
 
@@ -111,7 +120,7 @@ export function OfflineSearch({ pack }: { pack: OfflinePack }) {
     setByMe(true);
   };
 
-  const drive = async (place: OfflinePlace) => {
+  const drive = async (place: Target) => {
     setError(null);
     setDriving(place.id);
     try {
@@ -125,7 +134,13 @@ export function OfflineSearch({ pack }: { pack: OfflinePack }) {
         setError(m.offline.noRoad);
         return;
       }
-      const label = place.name || m.offline.kinds[place.kind];
+      const label = place.name || (place.kind ? m.offline.kinds[place.kind] : "");
+      remember({
+        id: `offline-${place.lng},${place.lat}`,
+        label,
+        coords: { lng: place.lng, lat: place.lat },
+        source: "user",
+      });
       const plan = drivePlan({
         from: { ...from, label: m.offline.myPosition },
         to: { lng: place.lng, lat: place.lat, label },
@@ -149,6 +164,33 @@ export function OfflineSearch({ pack }: { pack: OfflinePack }) {
         ? "border-[var(--waze-accent)] bg-[var(--waze-accent)] text-white"
         : "border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] text-[var(--waze-text)]"
     }`;
+
+  const idle = kind == null && query.trim().length < 2;
+  const lately = near ? recent.filter((place) => haversineKm(near, place.coords) < RECENT_KM).slice(0, 4) : [];
+  const kmText = (km: number) => `${km < 10 ? km.toFixed(1) : Math.round(km)} ${m.units.km}`;
+  const row = (place: Target, detail: string) => (
+    <li key={place.id} className="flex items-center gap-3 py-2.5">
+      <span className="min-w-0 flex-1">
+        <span className="block break-words text-sm font-medium text-[var(--waze-text)]">
+          {place.name || (place.kind ? m.offline.kinds[place.kind] : "")}
+        </span>
+        <span className="block text-xs tabular-nums text-[var(--waze-text-secondary)]">{detail}</span>
+      </span>
+      <button
+        type="button"
+        disabled={driving != null}
+        onClick={() => void drive(place)}
+        className="waze-btn-primary inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-sm disabled:opacity-60"
+      >
+        {driving === place.id ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+        ) : (
+          <Navigation className="h-4 w-4" aria-hidden />
+        )}
+        {driving === place.id ? m.offline.finding : m.offline.drive}
+      </button>
+    </li>
+  );
 
   return (
     <div data-offline-search>
@@ -198,35 +240,29 @@ export function OfflineSearch({ pack }: { pack: OfflinePack }) {
         <p className="mt-3 text-sm text-[var(--waze-text-secondary)]">{m.offline.noResults}</p>
       ) : null}
       <ul className="mt-2 divide-y divide-[var(--waze-border)]">
-        {results?.map((place) => (
-          <li key={place.id} className="flex items-center gap-3 py-2.5">
-            <span className="min-w-0 flex-1">
-              <span className="block break-words text-sm font-medium text-[var(--waze-text)]">
-                {place.name || m.offline.kinds[place.kind]}
-              </span>
-              <span className="block text-xs tabular-nums text-[var(--waze-text-secondary)]">
-                {m.offline.kinds[place.kind]}
-                {place.km != null
-                  ? ` · ${place.km < 10 ? place.km.toFixed(1) : Math.round(place.km)} ${m.units.km}`
-                  : ""}
-              </span>
-            </span>
-            <button
-              type="button"
-              disabled={driving != null}
-              onClick={() => void drive(place)}
-              className="waze-btn-primary inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-sm disabled:opacity-60"
-            >
-              {driving === place.id ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              ) : (
-                <Navigation className="h-4 w-4" aria-hidden />
-              )}
-              {driving === place.id ? m.offline.finding : m.offline.drive}
-            </button>
-          </li>
-        ))}
+        {results?.map((place) =>
+          row(place, `${m.offline.kinds[place.kind]}${place.km != null ? ` · ${kmText(place.km)}` : ""}`)
+        )}
       </ul>
+      {idle && lately.length ? (
+        <>
+          <h3 className="mt-4 text-sm font-semibold text-[var(--waze-text)]">{m.recent.title}</h3>
+          <ul className="mt-1 divide-y divide-[var(--waze-border)]">
+            {lately.map((place) => row({ id: `recent-${place.id}`, name: place.label, ...place.coords }, kmText(haversineKm(near!, place.coords))))}
+          </ul>
+        </>
+      ) : null}
+      {idle && next.length ? (
+        <>
+          <h3 className="mt-4 text-sm font-semibold text-[var(--waze-text)]">{m.offlineCities.next}</h3>
+          <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">{m.offlineCities.nextHint}</p>
+          <ul className="mt-1 divide-y divide-[var(--waze-border)]" data-next-towns>
+            {next.map(({ node, km }) =>
+              row({ id: `town-${node.id}`, name: cityName(node, locale), lng: node.lng, lat: node.lat }, kmText(km))
+            )}
+          </ul>
+        </>
+      ) : null}
     </div>
   );
 }

@@ -133,10 +133,16 @@ export class RerouteWatch {
   }
 }
 
-/** The road was made for a stop the driver has since refused. */
-export function targetRefused(plan: TripPlannerResult): boolean {
+/**
+ * The road ahead was made for a stop the driver has since refused: the one it
+ * leads to, or one they added, once that is the next on the road.
+ */
+export function targetRefused(plan: TripPlannerResult, alongKm = 0): boolean {
+  const kept = (id: string) => plan.stops.some((stop) => stop.id === id);
   const id = plan.route.leads_to;
-  return id != null && !plan.stops.some((stop) => stop.id === id);
+  if (id != null && !kept(id)) return true;
+  const gone = (plan.route.added_stops ?? []).find((row) => row.km > alongKm && !kept(row.id));
+  return gone != null && rerouteTarget(plan, alongKm).atKm > gone.km;
 }
 
 /** Where the new road leads: the next planned stop, or the destination. */
@@ -262,6 +268,10 @@ export function spliceDetour(input: {
       distance_from_start_km: round1(stop.distance_from_start_km + shift),
     }));
 
+  const addedStops = (route.added_stops ?? [])
+    .filter((row) => stops.some((stop) => stop.id === row.id))
+    .map((row) => ({ id: row.id, km: round1(row.km + shift) }));
+
   const weather = plan.weather
     ? {
         ...plan.weather,
@@ -287,7 +297,11 @@ export function spliceDetour(input: {
       distance_km: round1(detour.distance_km + tailKm),
       duration_min: Math.round(detour.duration_min + tailMin),
       geometry,
-      maneuvers: [...(detour.maneuvers ?? []), ...tailManeuvers],
+      maneuvers: [
+        // Back on the planned road nothing is reached: it simply goes on.
+        ...(detour.maneuvers ?? []).filter((turn) => !target.rejoin || turn.type !== "arrive"),
+        ...tailManeuvers,
+      ],
       rest_carry_km: round1(restCarry),
       day_carry_km: round1(dayCarry),
       rest_carry_min: Math.round(restCarryMin),
@@ -298,6 +312,7 @@ export function spliceDetour(input: {
       reroute_count: (route.reroute_count ?? 0) + 1,
       fuel_carry: fuelCarry,
       leads_to: target.stop?.id ?? null,
+      added_stops: addedStops,
     },
   };
 }

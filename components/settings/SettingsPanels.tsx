@@ -13,6 +13,8 @@ import { WazeCard } from "@/components/ui/WazeCard";
 import { signOut } from "@/lib/auth/sign-out";
 import { existingSubscription } from "@/lib/push/client";
 import { LOCAL_DATA_KEYS, useSettingsStore } from "@/lib/stores/settings.store";
+import { useKeptRoutesStore } from "@/lib/stores/kept-routes.store";
+import { useRecentPlacesStore } from "@/lib/stores/recent-places.store";
 import { useThemeStore } from "@/lib/stores/theme.store";
 import { voicePlayer } from "@/lib/voice/player";
 import { useUserStore } from "@/lib/stores/user.store";
@@ -225,14 +227,11 @@ export function VoiceCard() {
   const locale = useLocale();
   const on = useSettingsStore((state) => state.voiceGuidance);
   const setOn = useSettingsStore((state) => state.setVoiceGuidance);
-  const speedSound = useSettingsStore((state) => state.speedSound);
-  const setSpeedSound = useSettingsStore((state) => state.setSpeedSound);
   const status = useSyncExternalStore(voicePlayer.subscribe, voicePlayer.getStatus, () => "idle");
   return (
     <WazeCard>
       <Heading>{m.voice.title}</Heading>
       <Toggle checked={on} onChange={setOn} label={m.voice.setting} hint={m.voice.settingHint} />
-      <Toggle checked={speedSound} onChange={setSpeedSound} label={m.trip.overLimitSetting} hint={m.trip.overLimitSettingHint} />
       <Hint>{m.voice.limits}</Hint>
       <button
         type="button"
@@ -250,6 +249,26 @@ export function VoiceCard() {
           {m.voice.failed}
         </p>
       )}
+    </WazeCard>
+  );
+}
+
+export function NavigationCard() {
+  const m = useMessages();
+  const aids = useSettingsStore((state) => state.speedAids);
+  const setAids = useSettingsStore((state) => state.setSpeedAids);
+  const sound = useSettingsStore((state) => state.speedSound);
+  const setSound = useSettingsStore((state) => state.setSpeedSound);
+  return (
+    <WazeCard>
+      <Heading>{m.settings.navigation}</Heading>
+      <Toggle checked={aids} onChange={setAids} label={m.settings.speedAids} hint={m.settings.speedAidsHint} />
+      {aids ? (
+        <Toggle checked={sound} onChange={setSound} label={m.trip.overLimitSetting} hint={m.trip.overLimitSettingHint} />
+      ) : null}
+      <p className="mt-3 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-2 text-sm font-medium text-[var(--waze-text)]">
+        {m.settings.speedAidsSigns}
+      </p>
     </WazeCard>
   );
 }
@@ -275,6 +294,12 @@ export function PrivacyCard() {
     } catch {
       setMessage(m.settings.actionFailed);
     }
+  };
+
+  const clearSearches = async () => {
+    useRecentPlacesStore.getState().clear();
+    await useKeptRoutesStore.getState().clear();
+    setMessage(m.settings.searchesCleared);
   };
 
   const clearDevice = () => {
@@ -320,6 +345,9 @@ export function PrivacyCard() {
             {m.settings.clearHistory}
           </button>
         )}
+        <button type="button" className={buttonClass} onClick={() => void clearSearches()}>
+          {m.settings.clearSearches}
+        </button>
         <button type="button" className={buttonClass} onClick={clearDevice}>
           {m.settings.clearDevice}
         </button>
@@ -334,6 +362,7 @@ export function RetentionCard() {
   const rows = [
     [m.settings.keepProfile, m.settings.keepProfileHow],
     [m.settings.keepHistory, m.settings.keepHistoryHow],
+    [m.settings.keepSearches, m.settings.keepSearchesHow],
     [m.settings.keepSignals, m.settings.keepSignalsHow],
     [m.settings.keepBorder, m.settings.keepBorderHow],
     [m.settings.keepPush, m.settings.keepPushHow],

@@ -35,6 +35,8 @@ interface TripSessionState {
   recorder: TripRecorder | null;
   setRecorder: (recorder: TripRecorder) => void;
   start: () => void;
+  /** Goes on with a trip whose page was closed or reloaded. */
+  resume: (startedAtMs: number, recorder: TripRecorder | null) => void;
   /** Ends the trip and saves its report, when anything was driven. */
   stop: () => void;
   setArrival: (kind: Arrival | null, atMs: number) => void;
@@ -83,6 +85,10 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       overLimit: null,
       recorder: null,
     }),
+  resume: (startedAtMs, recorder) => {
+    get().start();
+    set({ startedAtMs, recorder });
+  },
   stop: () => {
     const { recorder, arrival } = get();
     if (recorder) {

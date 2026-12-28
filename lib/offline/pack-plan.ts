@@ -5,15 +5,16 @@ import { OSM_ATTRIBUTION } from "@/lib/planner/osm-attribution";
 import { DEFAULT_TRIP_PREFERENCES } from "@/lib/planner/preferences";
 import type { BorderChoice, TripPlannerResult, WaitEstimate } from "@/lib/planner/types";
 import { localTypicalMinutes } from "@/lib/planner/wait";
+import { borderKmOf, minutesBetween } from "@/lib/trip/pace";
 import type { DetourRoute } from "@/lib/trip/reroute";
 import type { Route } from "@/types/route.types";
 
 /** A wait from a provider becomes our own table's: theirs may not be kept. */
-function ownWait(border: BorderChoice, plan: TripPlannerResult): BorderChoice {
-  if (border.wait.source === "local_typical" && !border.wait.traffic_delay_min) return border;
+function ownWait(border: BorderChoice, plan: TripPlannerResult, at?: Date): BorderChoice {
+  if (!at && border.wait.source === "local_typical" && !border.wait.traffic_delay_min) return border;
   const words = catalog(plan.locale ?? "bg").planner.wait;
   const crossing = BORDER_CROSSINGS.find((row) => row.id === border.border_id);
-  const eta = border.wait.eta_iso ? new Date(border.wait.eta_iso) : new Date(plan.depart_at);
+  const eta = at ?? (border.wait.eta_iso ? new Date(border.wait.eta_iso) : new Date(plan.depart_at));
   const minutes = localTypicalMinutes(crossing?.typical_wait_minutes ?? null, eta, "Europe/Sofia");
   const wait: WaitEstimate = {
     source: minutes == null ? "unavailable" : "local_typical",
@@ -27,7 +28,7 @@ function ownWait(border: BorderChoice, plan: TripPlannerResult): BorderChoice {
     age_label: "",
     label_bg: minutes == null ? words.noWaitData : words.localTypical,
     attribution: null,
-    eta_iso: border.wait.eta_iso ?? null,
+    eta_iso: at?.toISOString() ?? border.wait.eta_iso ?? null,
   };
   return { ...border, reason: "", wait };
 }
@@ -155,5 +156,44 @@ export function drivePlan(input: {
     weather: { segments: [], warnings: [], attribution: "" },
     why_this_route: [],
     recommended_fuel: null,
+  };
+}
+
+/**
+ * The way back of a saved trip: its road the other way round, the same car and
+ * habits, and the border with our own usual wait for the new hour. The stops
+ * are not taken over: most lie on the other side of the road.
+ */
+export function wayBackPlan(input: {
+  plan: TripPlannerResult;
+  road: DetourRoute;
+  locale: Locale;
+  warning: string;
+  now: Date;
+}): TripPlannerResult {
+  const { plan, now } = input;
+  const back: TripPlannerResult = {
+    ...drivePlan({ ...input, from: plan.route.destination, to: plan.route.origin }),
+    vehicle: { ...plan.vehicle, level: 1 },
+    preferences: plan.preferences,
+    ...(plan.truck ? { truck: plan.truck } : {}),
+  };
+  back.route.routing_source = plan.truck ? plan.route.routing_source : "osrm";
+  const chosen = plan.border.chosen;
+  if (!chosen) return back;
+  back.border = { chosen, alternatives: [], note: "" };
+  const atKm = borderKmOf(back);
+  if (atKm == null) return { ...back, border: { chosen: null, alternatives: [], note: "" } };
+  const there = new Date(now.getTime() + minutesBetween(back.route, 0, atKm) * 60_000);
+  const border = ownWait(chosen, plan, there);
+  const total = back.route.duration_min + border.wait.minutes;
+  return {
+    ...back,
+    border: { chosen: border, alternatives: [], note: "" },
+    route: {
+      ...back.route,
+      total_min: total,
+      arrive_at: new Date(now.getTime() + total * 60_000).toISOString(),
+    },
   };
 }

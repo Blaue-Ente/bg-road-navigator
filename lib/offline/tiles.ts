@@ -35,12 +35,16 @@ export function unproject(x: number, y: number, z: number): [number, number] {
 export interface PackArea {
   /** The planned road. */
   line: readonly LngLat[];
+  /** Main roads out of a town, kept in a narrower strip. */
+  roads?: ReadonlyArray<readonly LngLat[]>;
   /** Places kept with more around them: the destination, stops, nights. */
   around: ReadonlyArray<{ lng: number; lat: number; km: number }>;
 }
 
 /** Kilometres kept on each side of the road, at the most detailed zoom. */
 export const CORRIDOR_KM = 2.5;
+/** The same along the main roads of a town package. */
+export const ROAD_CORRIDOR_KM = 1;
 
 function addCircle(out: Set<string>, z: number, lng: number, lat: number, km: number) {
   const [cx, cy] = project(lng, lat, z);
@@ -57,36 +61,45 @@ function addCircle(out: Set<string>, z: number, lng: number, lat: number, km: nu
   }
 }
 
+function addLine(out: Set<string>, z: number, line: readonly LngLat[], km: number) {
+  const step = Math.max(0.4, km / 3);
+  let last: LngLat | null = null;
+  for (const point of line) {
+    if (last) {
+      const dLat = (point[1] - last[1]) * 111.2;
+      const dLng = (point[0] - last[0]) * 111.2 * Math.cos((point[1] * Math.PI) / 180);
+      const gap = Math.hypot(dLat, dLng);
+      if (gap < step) continue;
+      const parts = Math.floor(gap / step);
+      for (let i = 1; i < parts; i++) {
+        const t = i / parts;
+        addCircle(out, z, last[0] + (point[0] - last[0]) * t, last[1] + (point[1] - last[1]) * t, km);
+      }
+    }
+    addCircle(out, z, point[0], point[1], km);
+    last = point;
+  }
+  const end = line.at(-1);
+  if (end) addCircle(out, z, end[0], end[1], km);
+}
+
 /**
  * Every tile the package needs, from the whole of Europe down to street level,
  * coarse zooms first. The road gets a strip, the given places a circle.
  */
 export function packTiles(area: PackArea, maxZoom = TILE_MAX_ZOOM): string[] {
   const out = new Set<string>();
+  const lines = [
+    { line: area.line, km: CORRIDOR_KM },
+    ...(area.roads ?? []).map((line) => ({ line, km: ROAD_CORRIDOR_KM })),
+  ];
   for (let z = 0; z <= maxZoom; z++) {
     const tileKm = (40075 * 0.72) / 2 ** z;
     // In the middle zooms a wider strip avoids blank edges; the far ones are
     // heavy (half a megabyte each) and one tile already fills the screen.
-    const km = z >= 13 || z <= 5 ? CORRIDOR_KM : Math.max(CORRIDOR_KM, tileKm * 0.5);
-    const step = Math.max(0.4, km / 3);
-    let last: LngLat | null = null;
-    for (const point of area.line) {
-      if (last) {
-        const dLat = (point[1] - last[1]) * 111.2;
-        const dLng = (point[0] - last[0]) * 111.2 * Math.cos((point[1] * Math.PI) / 180);
-        const gap = Math.hypot(dLat, dLng);
-        if (gap < step) continue;
-        const parts = Math.floor(gap / step);
-        for (let i = 1; i < parts; i++) {
-          const t = i / parts;
-          addCircle(out, z, last[0] + (point[0] - last[0]) * t, last[1] + (point[1] - last[1]) * t, km);
-        }
-      }
-      addCircle(out, z, point[0], point[1], km);
-      last = point;
-    }
-    const end = area.line.at(-1);
-    if (end) addCircle(out, z, end[0], end[1], km);
+    const width = (km: number) => (z >= 13 || z <= 5 ? km : Math.max(km, tileKm * 0.5));
+    for (const { line, km } of lines) addLine(out, z, line, width(km));
+    const km = width(CORRIDOR_KM);
     for (const place of area.around) addCircle(out, z, place.lng, place.lat, Math.max(place.km, z < 13 ? km : 0));
   }
   return [...out];

@@ -67,6 +67,16 @@ export function rescueRecording(nowMs: number, evenIfFresh = false): void {
   dropRecording();
 }
 
+/** The recording of the trip that began then, to go on with it. */
+export function readRecording(startedAtMs: number): TripRecording | null {
+  try {
+    const data = JSON.parse(localStorage.getItem(RECORDING_KEY) ?? "null") as TripRecording | null;
+    return data?.startedAtMs === startedAtMs ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 const busy = new Set<string>();
 
 /**

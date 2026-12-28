@@ -607,7 +607,11 @@
     "overLimit": "Hız sınırının üzerindesiniz. Yavaşlayın.",
     "overLimitSetting": "Sınır aşılınca ses",
     "overLimitSettingHint": "Birkaç saniye sınırın üzerinde kalırsanız kısa bir ses. Sınırın bilindiği yerlerde yazı ses olmadan da görünür.",
-    "sectionNotice": "Ortalama hız kontrolü bölümü"
+    "sectionNotice": "Ortalama hız kontrolü bölümü",
+    "beta": "beta",
+    "speedAidsNotice": "Hız ve sınırlar betadır, yanlış veya eksik olabilir. Yoldaki işaretler geçerlidir.",
+    "speedAidsOff": "Hızı gizle",
+    "speedAidsOn": "Hızı göster (beta)"
   },
   "ai": {
     "disclaimer": "Planın verilerinden YZ tarafından üretilen metin. Hata içerebilir — önemli noktaları kontrol edin.",
@@ -967,8 +971,8 @@
     "exportData": "Verilerimi indir (JSON)",
     "exportHint": "Sakladığımız her şey tek dosyada.",
     "historyCleared": "Geçmiş silindi.",
-    "historyRecording": "Rota geçmişini kaydet",
-    "historyRecordingHint": "Yalnızca oturum açanlar için: tekrar çalıştırmak üzere son 30 plan.",
+    "historyRecording": "Aramaları ve rotaları hatırla",
+    "historyRecordingHint": "Bu cihazda. Oturum açtıysan son 30 plan profilinde de.",
     "keepBorder": "Sürücülerden sınır süreleri",
     "keepBorderHow": "Yalnızca geçişi, dakikaları ve saatleri saklarız; rotayı asla. Son bir saatteki süreler gösterilir.",
     "keepHistory": "Rota geçmişi",
@@ -1009,7 +1013,15 @@
     "newsOn": "E-posta ile haber istiyorum",
     "newsSaved": "Kaydedildi.",
     "newsSignIn": "E-posta ile haber almak için giriş yapın.",
-    "newsTitle": "E-posta ile haberler"
+    "newsTitle": "E-posta ile haberler",
+    "clearSearches": "Buradaki aramaları ve rotaları temizle",
+    "keepSearches": "Cihazdaki aramalar ve rotalar",
+    "keepSearchesHow": "Son 20 yer ve 20 rota, yalnızca bu cihazda, sen temizleyene kadar. Devam eden yolculuk en fazla 12 saat saklanır.",
+    "navigation": "Navigasyon",
+    "searchesCleared": "Bu cihazdaki aramalar ve rotalar temizlendi. Çevrimdışı kaydettiklerin duruyor.",
+    "speedAids": "Hız ve sınırlar (beta)",
+    "speedAidsHint": "Yolculuk sırasında hızını, bilinen sınırı ve ortalama hızı gösterir.",
+    "speedAidsSigns": "Veriler yanlış, eski veya eksik olabilir. Her zaman yoldaki güncel işaret ve yasaklara uy."
   },
   "mapControls": {
     "onlyThis": "Sadece bu",
@@ -1495,7 +1507,7 @@
     "delete": "Sil",
     "deleteConfirm": "{to} için kayıtlı yolculuk silinsin mi?",
     "drive": "Oraya git",
-    "empty": "Henüz kayıtlı yolculuk yok. Bir yolculuk planla ve içinde “Çevrimdışı kaydet”e bas.",
+    "empty": "Henüz çevrimdışı kayıt yok. Aşağıdan bir rota veya şehir seç ya da bir planda “Çevrimdışı kaydet”e bas.",
     "failed": "İndirme kesildi. İndirilen kısım saklandı.",
     "finding": "Yol aranıyor…",
     "keepOpen": "Bitene kadar uygulamayı açık tut.",
@@ -1531,7 +1543,7 @@
     "planNeedsNet": "Yeni plan için internet gerekir. Kayıtlı yolculuklar “Çevrimdışı haritalar”da.",
     "resume": "İndirmeye devam et",
     "save": "Çevrimdışı kaydet",
-    "saveBody": "Yol boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
+    "saveBody": "Gidiş ve dönüş yolu boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
     "saveTitle": "İnternetsiz yolculuk",
     "saved": "Cihaza kaydedildi: {mb} MB, {places} yer",
     "savedOn": "İndirilme tarihi: {date}",
@@ -1542,9 +1554,64 @@
     "signs": "Bu yol internetsiz, kayıtlı haritadan bulundu. Dönüş yasaklarını ve kapalı yolları bilmez: levhalara uy.",
     "signsShort": "İnternet yok: levhalara uy",
     "streetOnly": "{number} numara haritada yok. Sokağa götürür.",
-    "subtitle": "Bu cihaza kaydedilen yolculuklar. İnternet olmadan da çalışır.",
+    "subtitle": "Bu cihazdaki rotalar ve şehirler. İnternet olmadan da çalışır.",
     "title": "Çevrimdışı haritalar",
     "truck": "Kamyon için: harita yükseklik ve ağırlıkları bilmediğinden internetsiz yeni yol aranmaz.",
     "update": "Güncelle"
+  },
+  "addStop": {
+    "ahead": "Yol üzerinde ileride, çevrimdışı haritadan",
+    "body": "Yol bu yerden geçer, sonra plana göre devam eder.",
+    "close": "Kapat",
+    "done": "{place} eklendi, +{km} {unit}",
+    "failed": "Bu yerden geçen bir yol bulunamadı. Planın aynı kaldı. Yeniden dene veya başka bir yer seç.",
+    "field": "Nerede duralım",
+    "finding": "{place} üzerinden yol aranıyor…",
+    "inKm": "{km} {unit} sonra",
+    "noneAhead": "Çevrimdışı haritada ileride böyle bir yer yok.",
+    "placeholder": "Şehir, adres veya yer",
+    "reason": "Yolculuk sırasında senin eklediğin durak.",
+    "title": "Yola durak ekle",
+    "undo": "Geri al"
+  },
+  "keptRoutes": {
+    "again": "Yeniden hesapla",
+    "all": "Tüm rotalar ({count})",
+    "body": "Oluşturduğun her rota bu cihazda kalır, son 20 tanesi. Yeniden aç veya çevrimdışı kaydet.",
+    "gone": "Bu rota artık cihazda değil. Yeniden oluştur.",
+    "offline": "çevrimdışı kayıtlı",
+    "open": "Aç",
+    "remove": "{to} rotasını sil",
+    "save": "Çevrimdışı",
+    "title": "Rotalarım"
+  },
+  "offlineCities": {
+    "body": "Sokakları ve yerleriyle tüm şehir, ayrıca komşu şehirlere ve sınıra giden ana yollar. Yolculuktan önce, en iyisi Wi-Fi ile indir.",
+    "deleteConfirm": "{to} çevrimdışı haritası silinsin mi?",
+    "download": "İndir",
+    "have": "Cihazda, {mb} MB",
+    "next": "Sonraki şehre veya sınıra",
+    "nextHint": "Oraya giden ana yollar pakette. Bulunduğun yerden başlar.",
+    "open": "Haritada göster",
+    "size": "yaklaşık {mb} MB",
+    "title": "Çevrimdışı şehirler"
+  },
+  "recent": {
+    "clear": "Temizle",
+    "remove": "{place} yerini listeden kaldır",
+    "title": "Son yerler"
+  },
+  "running": {
+    "back": "{to} yoluna dön",
+    "body": "{to} yönüne, başlangıç {time}.",
+    "end": "Bitir",
+    "goOn": "Devam et",
+    "title": "Devam eden bir yolculuğun var"
+  },
+  "wayBack": {
+    "button": "{to} yönüne dön",
+    "gone": "Kayıtlı yolculuk artık cihazda değil.",
+    "noRoad": "Kayıtlı haritada dönüş yolu bulunamadı. İnternet varken kayıtlı yolculuğu güncelle veya yeni bir plan yap.",
+    "truck": "Tır için dönüş yolu yalnızca internetle kaydedilir. Bağlantın olduğunda kayıtlı yolculuğu güncelle."
   }
 }

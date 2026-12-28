@@ -10,7 +10,7 @@ import { MenuProvider } from "@/components/layout/MenuContext";
 import { MapHost } from "@/components/map/MapHost";
 import { HistoryRecorder } from "@/components/profile/HistoryRecorder";
 import { OfflineKeeper } from "@/components/offline/OfflineKeeper";
-import { TripReportRescue } from "@/components/trip/TripReportRescue";
+import { TripKeeper } from "@/components/trip/TripKeeper";
 import { PlanDetailSheet } from "@/components/plan/PlanDetailSheet";
 import { isReadingRoute } from "@/lib/constants/reading-routes";
 import { useUserStore } from "@/lib/stores/user.store";
@@ -50,7 +50,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <BottomNav />
           <PlanDetailSheet />
           <HistoryRecorder />
-          <TripReportRescue />
+          <TripKeeper />
           <OfflineKeeper />
           <Sidebar />
           <OfflineBanner />
