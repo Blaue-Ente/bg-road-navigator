@@ -27,6 +27,9 @@ interface SettingsState {
   tripReports: boolean;
   /** A tone when the driver stays over the limit; the text is always shown. */
   speedSound: boolean;
+  /** The speed, the posted limit and average-speed control during a trip (beta). */
+  speedAids: boolean;
+  setSpeedAids: (value: boolean) => void;
   setSpeedSound: (value: boolean) => void;
   setTripReports: (value: boolean) => void;
   setVoiceGuidance: (value: boolean) => void;
@@ -54,6 +57,8 @@ export const useSettingsStore = create<SettingsState>()(
       voiceGuidance: true,
       tripReports: true,
       speedSound: false,
+      speedAids: true,
+      setSpeedAids: (speedAids) => set({ speedAids }),
       setSpeedSound: (speedSound) => set({ speedSound }),
       setTripReports: (tripReports) => set({ tripReports }),
       setVoiceGuidance: (voiceGuidance) => set({ voiceGuidance }),
@@ -86,4 +91,6 @@ export const LOCAL_DATA_KEYS = [
   "bg-road-trip-reports",
   "bg-road-trip-recording",
   "bg-road-offline",
+  "bg-road-recent-places",
+  "bg-road-trip-running",
 ] as const;

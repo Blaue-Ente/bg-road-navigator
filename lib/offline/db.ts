@@ -12,6 +12,10 @@ export const OFFLINE_DB = "priberi-offline";
 
 export interface OfflinePack {
   id: string;
+  /** Absent for a trip. A town has no plan, only its surroundings. */
+  kind?: "city";
+  /** The middle of the town. */
+  center?: { lng: number; lat: number };
   from: string;
   to: string;
   distance_km: number;
@@ -144,6 +148,50 @@ export const putPack = (pack: OfflinePack) => write("packs", (store) => store.pu
 export const putPlan = (id: string, record: OfflinePlanRecord) =>
   write("plans", (store) => store.put(record, id));
 export const getPlan = (id: string) => get<OfflinePlanRecord>("plans", id);
+
+/** A plan made on this device, kept so it can be opened again without a connection. */
+export interface KeptRoute {
+  id: string;
+  saved_at: number;
+  depart_at: string;
+  from: string;
+  to: string;
+  distance_km: number;
+  duration_min: number;
+}
+
+// In the plans' store under names of their own: another store would need a new
+// database version, which the app's older kept pages could then not open.
+const ROUTE_PREFIX = "route-";
+const ROUTE_RANGE = () => IDBKeyRange.bound(ROUTE_PREFIX, `${ROUTE_PREFIX}\uffff`);
+
+export async function putKeptRoute(route: KeptRoute, record: OfflinePlanRecord): Promise<void> {
+  const bytes = new TextEncoder().encode(JSON.stringify(record));
+  const row = await squeeze(bytes.buffer as ArrayBuffer);
+  await write("plans", (store) => store.put({ route, ...row }, ROUTE_PREFIX + route.id));
+}
+
+export async function listKeptRoutes(): Promise<KeptRoute[]> {
+  const db = await open();
+  const rows = await new Promise<Array<{ route: KeptRoute }>>((resolve, reject) => {
+    const request = db.transaction("plans").objectStore("plans").getAll(ROUTE_RANGE());
+    request.onsuccess = () => resolve(request.result as Array<{ route: KeptRoute }>);
+    request.onerror = () => reject(request.error);
+  });
+  return rows.map((row) => row.route).sort((a, b) => b.saved_at - a.saved_at);
+}
+
+export async function getKeptRoute(id: string): Promise<OfflinePlanRecord | undefined> {
+  const row = await get<Packed>("plans", ROUTE_PREFIX + id);
+  return row ? (JSON.parse(new TextDecoder().decode(await expand(row))) as OfflinePlanRecord) : undefined;
+}
+
+export const deleteKeptRoutes = (ids: readonly string[]) =>
+  write("plans", (store) => {
+    for (const id of ids) store.delete(ROUTE_PREFIX + id);
+  });
+
+export const deletePlan = (id: string) => write("plans", (store) => store.delete(id));
 
 export async function putPlaces(id: string, rows: PlaceRow[]): Promise<number> {
   const bytes = new TextEncoder().encode(JSON.stringify(rows));

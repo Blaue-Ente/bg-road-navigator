@@ -50,6 +50,11 @@ interface RouteState {
   /** Goes up with every refused or restored stop (the push schedule follows it). */
   skipRevision: number;
   skipStop: (id: string) => void;
+  /** The trip before the last added stop; gone with the next new road. */
+  addUndo: { stopId: string; before: TripPlannerResult; extraKm: number } | null;
+  /** A new road for the trip under way: the plan and the line on the map. */
+  followRoad: (plan: TripPlannerResult) => void;
+  addStop: (plan: TripPlannerResult, stopId: string, extraKm: number) => void;
   restoreStop: (id: string) => void;
   routeStatus: "idle" | "loading" | "success" | "error";
   routeError: string | null;
@@ -84,7 +89,19 @@ interface RouteState {
   clearRoute: () => void;
 }
 
-export const useRouteStore = create<RouteState>((set) => ({
+/** What the map line takes from a plan's road. */
+function lineOf(active: Route | null, plan: TripPlannerResult): Route | null {
+  if (!active) return null;
+  return {
+    ...active,
+    distance_km: plan.route.distance_km,
+    duration_min: plan.route.duration_min,
+    geometry: plan.route.geometry,
+    maneuvers: plan.route.maneuvers,
+  };
+}
+
+export const useRouteStore = create<RouteState>((set, get) => ({
   origin: null,
   destination: null,
   waypoints: [],
@@ -94,7 +111,24 @@ export const useRouteStore = create<RouteState>((set) => ({
   skipBase: null,
   skippedIds: [],
   skipRevision: 0,
-  skipStop: (id) =>
+  addUndo: null,
+  followRoad: (plan) => {
+    get().setTripPlan(plan);
+    // The old alternative started at the old origin; it no longer applies.
+    set((state) => ({ activeRoute: lineOf(state.activeRoute, plan), alternativeRoutes: [] }));
+  },
+  addStop: (plan, stopId, extraKm) => {
+    const before = get().tripPlan;
+    get().followRoad(plan);
+    if (before) set({ addUndo: { stopId, before, extraKm } });
+  },
+  skipStop: (id) => {
+    // The stop added last goes together with the road made for it.
+    const undo = get().addUndo;
+    if (undo?.stopId === id) {
+      get().followRoad(undo.before);
+      return;
+    }
     set((state) => {
       if (!state.tripPlan?.stops.some((stop) => stop.id === id)) return {};
       const base = state.skipBase ?? state.tripPlan;
@@ -106,7 +140,8 @@ export const useRouteStore = create<RouteState>((set) => ({
         tripPlan: planWithoutStops(base, skippedIds),
         focusedStopId: state.focusedStopId === id ? null : state.focusedStopId,
       };
-    }),
+    });
+  },
   restoreStop: (id) =>
     set((state) => {
       if (!state.skipBase || !state.skippedIds.includes(id)) return {};
@@ -163,6 +198,7 @@ export const useRouteStore = create<RouteState>((set) => ({
       // A new plan or a new road starts from its own stops.
       skipBase: null,
       skippedIds: [],
+      addUndo: null,
       focusedStopId: null,
       // A new plan has new places; what was chosen for the old one no longer fits.
       ...(plan?.generated_at === state.tripPlan?.generated_at ? {} : { foodChosen: [] }),
@@ -208,6 +244,7 @@ export const useRouteStore = create<RouteState>((set) => ({
       tripPlan: null,
       skipBase: null,
       skippedIds: [],
+      addUndo: null,
       routeStatus: "idle",
       routeError: null,
       planDetailOpen: false,

@@ -35,8 +35,9 @@ export function TripSpeed({
   position: SpeedFix | null;
 }) {
   const m = useMessages();
+  const shown = useSettingsStore((state) => state.speedAids);
   const danger = useTripSessionStore((state) => state.danger);
-  const limit = shownLimit(useSpeedLimit({ plan, alongKm, onRoad }), plan.truck != null);
+  const limit = shownLimit(useSpeedLimit({ plan, alongKm, onRoad, off: !shown }), plan.truck != null);
   const [fixes, setFixes] = useState<{ now: SpeedFix | null; before: SpeedFix | null }>({
     now: position,
     before: null,
@@ -68,7 +69,7 @@ export function TripSpeed({
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <div
+      {shown ? <div
         data-trip-speed
         role="img"
         aria-label={
@@ -86,7 +87,7 @@ export function TripSpeed({
       >
         <span className="text-2xl font-bold leading-none">{speed ?? "–"}</span>
         <span className="mt-0.5 text-xs leading-none">{m.units.kmSlashH}</span>
-      </div>
+      </div> : null}
       {limit != null ? (
         <div
           data-speed-limit={limit}
@@ -95,9 +96,12 @@ export function TripSpeed({
             speed: String(limit),
             unit: m.units.kmSlashH,
           })}
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-[6px] border-[#c8102e] bg-white text-xl font-bold leading-none text-black shadow-lg"
+          className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border-[6px] border-[#c8102e] bg-white text-xl font-bold leading-none text-black shadow-lg"
         >
           {limit}
+          <span className="absolute -bottom-3 rounded-full bg-[#1f2937] px-1.5 py-0.5 text-xs font-semibold leading-none text-white">
+            {m.trip.beta}
+          </span>
         </div>
       ) : null}
       {inDanger ? (

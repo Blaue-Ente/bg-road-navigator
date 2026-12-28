@@ -392,6 +392,8 @@ export interface TripPlannerResult {
     fuel_carry?: { km: number; level: number };
     /** The stop the last new road leads to; refusing it asks for another road. */
     leads_to?: string | null;
+    /** Stops added on the way; the road goes out of its way for them. */
+    added_stops?: Array<{ id: string; km: number }>;
   };
   border: {
     chosen: BorderChoice | null;

@@ -62,8 +62,9 @@ const TOWN_TILE = 45_000;
 const detailed = (key: string) => key.startsWith("14/");
 
 /** The size to expect, in MB, before anything is downloaded. */
-export function estimateMb(plan: TripPlannerResult): number {
-  const area = packAreaOf(plan);
+export const estimateMb = (plan: TripPlannerResult) => estimateAreaMb(packAreaOf(plan));
+
+export function estimateAreaMb(area: PackArea): number {
   const town = packTiles({ line: [], around: area.around }).length;
   const all = packTiles(area).length;
   return Math.max(1, Math.round((town * TOWN_TILE + (all - town) * ROAD_TILE) / 1e6));
@@ -173,10 +174,7 @@ async function saveLimits(plan: TripPlannerResult, signal: AbortSignal) {
 
 export class NoRoomError extends Error {}
 
-/**
- * Saves everything a trip needs without a connection. Started again after a
- * break it goes on where it stopped: tiles already on the device are kept.
- */
+/** Everything a trip needs without a connection. */
 export async function downloadPack(input: {
   plan: TripPlannerResult;
   via: PlanningVia[];
@@ -185,24 +183,50 @@ export async function downloadPack(input: {
   signal: AbortSignal;
   onProgress: (share: number) => void;
 }): Promise<OfflinePack> {
-  const { plan, signal, onProgress } = input;
-  const area = packAreaOf(plan);
+  const { plan, signal } = input;
+  const id = packIdOf(plan);
+  return fetchPack({
+    ...input,
+    area: packAreaOf(plan),
+    head: {
+      id,
+      from: plan.route.origin.label,
+      to: plan.route.destination.label,
+      distance_km: plan.route.distance_km,
+    },
+    before: () => putPlan(id, { plan: planForOffline(plan), via: input.via }),
+    limits: () => saveLimits(plan, signal),
+  });
+}
+
+/**
+ * Fetches a package. Started again after a break it goes on where it stopped:
+ * tiles already on the device are kept.
+ */
+export async function fetchPack(input: {
+  area: PackArea;
+  head: Pick<OfflinePack, "id" | "from" | "to" | "distance_km" | "kind" | "center">;
+  before?: () => Promise<void>;
+  limits?: () => Promise<Record<string, LimitRange[]>>;
+  styleChoice: MapStyleChoice;
+  locale: Locale;
+  signal: AbortSignal;
+  onProgress: (share: number) => void;
+}): Promise<OfflinePack> {
+  const { area, signal, onProgress } = input;
   const tiles = packTiles(area);
   const full = new Set(packTiles({ line: [], around: area.around }).filter(detailed));
   // Without this a phone may clear the package when it runs short of room.
   await navigator.storage?.persist?.().catch(() => false);
   const room = await navigator.storage?.estimate?.().catch(() => null);
-  if (room?.quota && room.quota - (room.usage ?? 0) < estimateMb(plan) * 1.2e6) throw new NoRoomError();
+  if (room?.quota && room.quota - (room.usage ?? 0) < estimateAreaMb(area) * 1.2e6) throw new NoRoomError();
 
-  const id = packIdOf(plan);
+  const id = input.head.id;
   const earlier = (await listPacks()).find((pack) => pack.id === id);
   // Updating an old package takes the map anew; otherwise only what is missing.
   const renew = earlier?.state === "ready" && Date.now() - earlier.created_at > RENEW_AFTER_MS;
   const pack: OfflinePack = {
-    id,
-    from: plan.route.origin.label,
-    to: plan.route.destination.label,
-    distance_km: plan.route.distance_km,
+    ...input.head,
     created_at: Date.now(),
     // An update that breaks off must not take the trip that was saved before.
     state: earlier?.state ?? "partial",
@@ -212,7 +236,7 @@ export async function downloadPack(input: {
     places: earlier?.places ?? 0,
     limits: earlier?.limits ?? {},
   };
-  await putPlan(id, { plan: planForOffline(plan), via: input.via });
+  await input.before?.();
   await putPack(pack);
 
   const listing = await fetchBytes(`${TILES}/planet`, signal);
@@ -224,7 +248,7 @@ export async function downloadPack(input: {
   const add = (bytes: number) => {
     pack.bytes += bytes;
   };
-  const limits = saveLimits(plan, signal);
+  const limits = input.limits?.() ?? Promise.resolve({});
   // Its failure is looked at below, after the map.
   limits.catch(() => undefined);
   const work = async () => {

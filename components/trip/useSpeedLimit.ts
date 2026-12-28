@@ -38,8 +38,10 @@ export function useSpeedLimit(input: {
   plan: TripPlannerResult;
   alongKm: number;
   onRoad: boolean;
+  /** Switched off in Settings: nothing is asked for either. */
+  off: boolean;
 }): number | null {
-  const { plan, alongKm, onRoad } = input;
+  const { plan, alongKm, onRoad, off } = input;
   const roadKm = Math.max(1, plan.route.distance_km);
   const line = plan.route.geometry.coordinates as unknown as Array<[number, number]>;
   // A new road has other limits.
@@ -48,7 +50,7 @@ export function useSpeedLimit(input: {
   const step = Math.floor(alongKm);
 
   useEffect(() => {
-    if (unavailable || line.length < 2) return;
+    if (off || unavailable || line.length < 2) return;
     const track = routeTrack(line, roadKm);
     const now = Date.now();
     for (const chunk of chunksFor(step, roadKm)) {
@@ -82,9 +84,9 @@ export function useSpeedLimit(input: {
           piece.busy = false;
         });
     }
-  }, [pieces, line, roadKm, step]);
+  }, [pieces, line, roadKm, step, off]);
 
-  if (!onRoad) return null;
+  if (!onRoad || off) return null;
   for (const piece of pieces.byChunk.values()) {
     const limit = piece.ranges ? limitAt(piece.ranges, alongKm - piece.startKm) : null;
     if (limit != null) return limit;

@@ -2,10 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { TripPlannerResult } from "@/lib/planner/types";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { OFF_ROUTE_KM, type TripProgress } from "@/lib/trip/progress";
 import { sectionAhead, sectionsOnRoad, type RoadSection, type SpeedSection } from "@/lib/trip/section-control";
 import { loadSections } from "@/lib/trip/speed-sections";
+
+const NONE: SpeedSection[] = [];
 
 /**
  * Measures the driver's average between the two cameras of every controlled
@@ -18,8 +21,11 @@ export function useSectionControl(input: {
   position: { at?: number } | null;
 }): RoadSection | null {
   const { plan, progress, position } = input;
-  const [all, setAll] = useState<SpeedSection[]>([]);
+  const on = useSettingsStore((state) => state.speedAids);
+  const [loaded, setAll] = useState<SpeedSection[]>([]);
+  const all = on ? loaded : NONE;
   useEffect(() => {
+    if (!on) return;
     let live = true;
     void loadSections().then((rows) => {
       if (live) setAll(rows);
@@ -27,7 +33,7 @@ export function useSectionControl(input: {
     return () => {
       live = false;
     };
-  }, []);
+  }, [on]);
 
   const line = plan.route.geometry.coordinates as unknown as Array<[number, number]>;
   const roadKm = Math.max(1, plan.route.distance_km);

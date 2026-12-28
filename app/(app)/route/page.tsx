@@ -40,6 +40,7 @@ import { MapsHandoffButtons } from "@/components/route/MapsHandoffButtons";
 import { RouteTollsCard } from "@/components/route/RouteTollsCard";
 import { formPreferencesFromTruck } from "@/lib/planner/truck";
 import { useTruckStore } from "@/lib/stores/truck.store";
+import { KeptRoutes } from "@/components/offline/KeptRoutes";
 import { PlanningForm, type PlanningSubmit } from "@/components/route/PlanningForm";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { committedPlace } from "@/lib/route/place-commit";
@@ -357,6 +358,10 @@ export default function RoutePage() {
           onDestinationQueryChange={setDestinationQuery}
           onViaQueryChange={setViaQuery}
         />
+
+        <div className="mb-6">
+          <KeptRoutes limit={3} />
+        </div>
 
         <details className="mb-6">
           <summary className="focus-ring inline-flex min-h-11 cursor-pointer list-none items-center rounded-md text-sm font-semibold text-[var(--waze-text)] marker:content-none [&::-webkit-details-marker]:hidden">

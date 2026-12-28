@@ -2,12 +2,17 @@
 
 import { useMessages } from "@/components/i18n/LocaleProvider";
 
+import { Clock, MapPin, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RoutePoint } from "@/types/route.types";
+import { formatTemplate } from "@/lib/i18n/format-template";
 import { searchCuratedCities } from "@/lib/constants/european-cities";
 import { useMapStore } from "@/lib/stores/map.store";
+import { matchingRecent, useRecentPlacesStore } from "@/lib/stores/recent-places.store";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { LocateIcon } from "@/components/icons/NavIcons";
+
+const RECENT_SHOWN = 6;
 
 interface LocationSearchInputProps {
   id: string;
@@ -18,6 +23,10 @@ interface LocationSearchInputProps {
   placeholder: string;
   /** Shows a button that fills the field with the device's position. */
   myLocation?: boolean;
+  /** Asked when the server cannot be reached: places kept on the device. */
+  offlineSearch?: (query: string) => Promise<RoutePoint[]>;
+  /** The list opens below the field and pushes on, for a sheet that scrolls. */
+  inline?: boolean;
 }
 
 interface PlacesResponse {
@@ -73,6 +82,8 @@ export function LocationSearchInput({
   onQueryChange,
   placeholder,
   myLocation = false,
+  offlineSearch,
+  inline = false,
 }: LocationSearchInputProps) {
   const m = useMessages();
   const [locating, setLocating] = useState(false);
@@ -112,10 +123,22 @@ export function LocationSearchInput({
     [showSuggestions, trimmedQuery]
   );
 
+  const recent = useRecentPlacesStore((state) => state.places);
+  const rememberPlace = useRecentPlacesStore((state) => state.add);
+  const forgetPlace = useRecentPlacesStore((state) => state.remove);
+  const forgetPlaces = useRecentPlacesStore((state) => state.clear);
+  /** An empty field offers the last places; typing puts the fitting ones first. */
+  const showRecent = trimmedQuery === "" && recent.length > 0;
   const results = useMemo(
-    () => mergePlaces(curated, remoteResults),
-    [curated, remoteResults]
+    () =>
+      showRecent
+        ? recent.slice(0, RECENT_SHOWN)
+        : showSuggestions
+          ? mergePlaces([...matchingRecent(recent, trimmedQuery, 2), ...curated], remoteResults)
+          : [],
+    [showRecent, showSuggestions, recent, trimmedQuery, curated, remoteResults]
   );
+  const recentIds = useMemo(() => new Set(recent.map((place) => place.id)), [recent]);
 
   useEffect(() => {
     if (!showSuggestions) {
@@ -156,7 +179,12 @@ export function LocationSearchInput({
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
           return;
-        if (version === requestVersion.current && curated.length === 0) {
+        const kept = offlineSearch ? await offlineSearch(trimmedQuery).catch(() => []) : [];
+        if (version !== requestVersion.current) return;
+        if (kept.length > 0) {
+          setRemoteResults(kept);
+          setOpen(true);
+        } else if (curated.length === 0) {
           setRemoteResults([]);
           setMessage(m.route.msg32a9fa2a05);
         }
@@ -176,6 +204,8 @@ export function LocationSearchInput({
     biasLat,
     biasLon,
     biasZoom,
+    offlineSearch,
+    m,
   ]);
 
   useEffect(() => {
@@ -192,6 +222,7 @@ export function LocationSearchInput({
   }, [open, results.length, message]);
 
   const choosePlace = (place: RoutePoint) => {
+    rememberPlace(place);
     onSelect(place);
     setQuery(place.label);
     onQueryChange(place.label);
@@ -284,7 +315,7 @@ export function LocationSearchInput({
             onQueryChange(next);
             setRemoteResults([]);
             setMessage(null);
-            setOpen(next.trim().length >= 1);
+            setOpen(next.trim().length >= 1 || recent.length > 0);
           }}
           onFocus={() => {
             cancelClose();
@@ -294,7 +325,7 @@ export function LocationSearchInput({
           placeholder={placeholder}
           autoComplete="off"
           role="combobox"
-          aria-expanded={open && showSuggestions}
+          aria-expanded={open && (showSuggestions || showRecent)}
           aria-controls={listId}
           aria-autocomplete="list"
           className={`focus-ring min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface-elevated)] py-3 ${myLocation && geoSupported ? "pr-12" : "pr-10"} text-sm text-[var(--waze-text)] placeholder:text-[var(--waze-text-muted)] focus:border-[var(--waze-accent)] ${
@@ -329,29 +360,45 @@ export function LocationSearchInput({
         <span className="absolute right-3 top-9 text-xs text-[var(--waze-accent-text)]">{m.emergencyPage.msg463a0f99c5}</span>
       )}
 
-      {open && (showSuggestions ? results.length > 0 || Boolean(message) : Boolean(message)) && (
+      {open && (results.length > 0 || Boolean(message)) && (
         <div
           id={listId}
           ref={listRef}
           role="listbox"
-          className={`absolute inset-x-0 z-30 overflow-hidden rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] shadow-2xl ${
-            openUpward ? "bottom-full mb-2" : "mt-2"
+          className={`overflow-hidden rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] ${
+            inline ? "mt-2" : `absolute inset-x-0 z-30 shadow-2xl ${openUpward ? "bottom-full mb-2" : "mt-2"}`
           }`}
         >
+          {showRecent ? (
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--waze-border)] pl-3">
+              <p className="text-xs font-semibold text-[var(--waze-text-secondary)]">{m.recent.title}</p>
+              <button
+                type="button"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={forgetPlaces}
+                className="min-h-11 px-3 text-xs font-medium text-[var(--waze-accent-text)]"
+              >
+                {m.recent.clear}
+              </button>
+            </div>
+          ) : null}
           {results.map((place) => (
+            <div key={place.id} className="flex items-stretch border-b border-[var(--waze-border)] last:border-b-0">
             <button
-              key={place.id}
               type="button"
               role="option"
               aria-selected={false}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choosePlace(place)}
-              className="flex min-h-11 w-full items-start gap-3 border-b border-[var(--waze-border)] px-3 py-3 text-left text-sm last:border-b-0 hover:bg-[var(--waze-surface-elevated)]"
+              className="flex min-h-11 min-w-0 flex-1 items-start gap-3 px-3 py-3 text-left text-sm hover:bg-[var(--waze-surface-elevated)]"
             >
-              <CountryFlag
-                code={place.countryCode}
-                className="mt-0.5 h-4 w-[1.35rem]"
-              />
+              {place.countryCode ? (
+                <CountryFlag code={place.countryCode} className="mt-0.5 h-4 w-[1.35rem]" />
+              ) : recentIds.has(place.id) ? (
+                <Clock className="mt-0.5 h-4 w-[1.35rem] shrink-0 text-[var(--waze-text-muted)]" aria-hidden />
+              ) : (
+                <MapPin className="mt-0.5 h-4 w-[1.35rem] shrink-0 text-[var(--waze-text-muted)]" aria-hidden />
+              )}
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-[var(--waze-text)]">
                   {place.label}
@@ -363,6 +410,18 @@ export function LocationSearchInput({
                 )}
               </span>
             </button>
+              {showRecent ? (
+                <button
+                  type="button"
+                  aria-label={formatTemplate(m.recent.remove, { place: place.label })}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => forgetPlace(place.id)}
+                  className="grid w-11 shrink-0 place-items-center text-[var(--waze-text-muted)]"
+                >
+                  <X className="h-4 w-4" aria-hidden />
+                </button>
+              ) : null}
+            </div>
           ))}
           {message && (
             <p className="px-3 py-3 text-sm text-[var(--waze-text-secondary)]">

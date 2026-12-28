@@ -11,6 +11,7 @@ import {
   NotificationsCard,
   PrivacyCard,
   RetentionCard,
+  NavigationCard,
   VoiceCard,
 } from "@/components/settings/SettingsPanels";
 
@@ -22,7 +23,8 @@ export default function SettingsPage() {
         <PageHeader title={m.settings.title} subtitle={m.settings.subtitle} />
         <AppearanceCard />
         <LocationCard />
-        <VoiceCard />
+        <NavigationCard />
+          <VoiceCard />
         <NotificationsCard />
         <NewsCard />
         <PrivacyCard />

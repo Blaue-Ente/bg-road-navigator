@@ -1,5 +1,6 @@
-import { getPlan } from "@/lib/offline/db";
+import { getKeptRoute, getPlan, type OfflinePlanRecord } from "@/lib/offline/db";
 import { routeOfPlan } from "@/lib/offline/pack-plan";
+import { useMapStore } from "@/lib/stores/map.store";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { tripSessionStorage, writeRouteTripSession } from "@/lib/stores/route-trip-session";
 
@@ -17,20 +18,36 @@ export function openOfflineTrip(id: string) {
   window.location.assign("/");
 }
 
+const PLACE = "place:";
+
+/** Opens the map at a downloaded town. */
+export function openOfflinePlace(at: { lng: number; lat: number }) {
+  openOfflineTrip(`${PLACE}${at.lng},${at.lat}`);
+}
+
 /** On the map page: takes over the plan asked for, once. */
 export async function takeOfflineTrip(): Promise<void> {
   const id = sessionStorage.getItem(KEY);
   if (!id) return;
   sessionStorage.removeItem(KEY);
-  const record = await getPlan(id);
-  if (!record) return;
+  if (id.startsWith(PLACE)) {
+    const [lng, lat] = id.slice(PLACE.length).split(",").map(Number);
+    useMapStore.getState().requestFly({ lng: lng!, lat: lat!, zoom: 13 });
+    return;
+  }
+  const record = (await getPlan(id)) ?? (await getKeptRoute(id));
+  if (record) showPlan(record, true);
+}
+
+/** Puts a kept plan on the map as the trip of this page. */
+export function showPlan(record: OfflinePlanRecord, planDetailOpen: boolean): void {
   const route = routeOfPlan(record.plan);
   const store = useRouteStore.getState();
   store.setPlanningVia(record.via);
   store.setTripPlan(record.plan);
   store.setActiveRoute(route);
   store.setAlternativeRoutes([]);
-  store.setPlanDetailOpen(true);
+  store.setPlanDetailOpen(planDetailOpen);
   const storage = tripSessionStorage();
   if (storage) {
     writeRouteTripSession(storage, {
@@ -38,7 +55,7 @@ export async function takeOfflineTrip(): Promise<void> {
       activeRoute: route,
       alternativeRoutes: [],
       planningVia: record.via,
-      planDetailOpen: true,
+      planDetailOpen,
     });
   }
 }

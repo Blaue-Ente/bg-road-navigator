@@ -610,7 +610,11 @@
     "overLimit": "Depășești limita. Redu viteza.",
     "overLimitSetting": "Sunet la depășirea limitei",
     "overLimitSettingHint": "Un semnal scurt dacă rămâi câteva secunde peste limită. Textul apare și fără sunet, unde limita este cunoscută.",
-    "sectionNotice": "Sector cu control al vitezei medii"
+    "sectionNotice": "Sector cu control al vitezei medii",
+    "beta": "beta",
+    "speedAidsNotice": "Viteza și limitele sunt în beta și pot fi greșite sau pot lipsi. Se aplică semnele de pe drum.",
+    "speedAidsOff": "Ascunde viteza",
+    "speedAidsOn": "Arată viteza (beta)"
   },
   "ai": {
     "disclaimer": "Text generat de AI din datele planului. Poate conține greșeli — verifică lucrurile importante.",
@@ -970,8 +974,8 @@
     "exportData": "Descarcă datele mele (JSON)",
     "exportHint": "Tot ce păstrăm despre dvs., într-un singur fișier.",
     "historyCleared": "Istoricul a fost șters.",
-    "historyRecording": "Salvează istoricul rutelor",
-    "historyRecordingHint": "Doar pentru conectați: ultimele 30 de planuri, de rulat din nou.",
+    "historyRecording": "Ține minte căutările și traseele",
+    "historyRecordingHint": "Pe acest dispozitiv. Dacă ești conectat, și ultimele 30 de planuri în profil.",
     "keepBorder": "Timpi de frontieră de la șoferi",
     "keepBorderHow": "Păstrăm doar punctul, minutele și orele, niciodată ruta. Se afișează cele din ultima oră.",
     "keepHistory": "Istoricul rutelor",
@@ -1012,7 +1016,15 @@
     "newsOn": "Vreau noutăți prin e-mail",
     "newsSaved": "Salvat.",
     "newsSignIn": "Autentificați-vă pentru a primi noutăți prin e-mail.",
-    "newsTitle": "Noutăți prin e-mail"
+    "newsTitle": "Noutăți prin e-mail",
+    "clearSearches": "Șterge căutările și traseele de aici",
+    "keepSearches": "Căutări și trasee pe dispozitiv",
+    "keepSearchesHow": "Ultimele 20 de locuri și 20 de trasee, doar pe acest dispozitiv, până le ștergi. O călătorie în curs se păstrează cel mult 12 ore.",
+    "navigation": "Navigare",
+    "searchesCleared": "Căutările și traseele de pe acest dispozitiv au fost șterse. Ce ai salvat offline rămâne.",
+    "speedAids": "Viteză și limite (beta)",
+    "speedAidsHint": "Arată viteza, limita cunoscută și viteza medie în timpul călătoriei.",
+    "speedAidsSigns": "Datele pot fi greșite, vechi sau pot lipsi. Respectă întotdeauna semnele și interdicțiile de pe drum."
   },
   "mapControls": {
     "onlyThis": "Doar asta",
@@ -1498,7 +1510,7 @@
     "delete": "Șterge",
     "deleteConfirm": "Ștergi călătoria salvată spre {to}?",
     "drive": "Condu acolo",
-    "empty": "Încă nu există călătorii salvate. Planifică o călătorie și apasă „Salvează offline”.",
+    "empty": "Încă nu e nimic salvat offline. Alege mai jos un traseu sau un oraș, sau apasă „Salvează offline” într-un plan.",
     "failed": "Descărcarea s-a întrerupt. Partea descărcată este păstrată.",
     "finding": "Caut un drum…",
     "keepOpen": "Ține aplicația deschisă până se termină.",
@@ -1545,9 +1557,58 @@
     "signs": "Drumul a fost găsit fără internet, pe harta salvată. Ea nu știe interdicțiile de viraj și drumurile închise: urmează indicatoarele.",
     "signsShort": "Fără internet: urmează indicatoarele",
     "streetOnly": "Numărul {number} nu este pe hartă. Duce la stradă.",
-    "subtitle": "Călătorii salvate pe acest dispozitiv. Merg și fără internet.",
+    "subtitle": "Trasee și orașe pe acest dispozitiv. Merg și fără internet.",
     "title": "Hărți offline",
     "truck": "Pentru camion: fără internet nu se caută alt drum, pentru că harta nu știe înălțimi și greutăți.",
     "update": "Actualizează"
+  },
+  "addStop": {
+    "ahead": "Mai departe pe drum, din harta offline",
+    "body": "Drumul trece prin acel loc, apoi continuă conform planului.",
+    "close": "Închide",
+    "done": "{place} adăugat, +{km} {unit}",
+    "failed": "Nu am găsit un drum prin acest loc. Planul rămâne la fel. Încearcă din nou sau alege alt loc.",
+    "field": "Unde oprim",
+    "finding": "Caut un drum prin {place}…",
+    "inKm": "peste {km} {unit}",
+    "noneAhead": "Nu există un astfel de loc mai departe în harta offline.",
+    "placeholder": "Oraș, adresă sau loc",
+    "reason": "Adăugată de tine în timpul călătoriei.",
+    "title": "Adaugă o oprire pe drum",
+    "undo": "Anulează"
+  },
+  "keptRoutes": {
+    "again": "Recalculează",
+    "all": "Toate traseele ({count})",
+    "body": "Fiecare traseu creat rămâne pe acest dispozitiv, ultimele 20. Îl poți redeschide sau salva offline.",
+    "gone": "Acest traseu nu mai este pe dispozitiv. Creează-l din nou.",
+    "offline": "salvat offline",
+    "open": "Deschide",
+    "remove": "Șterge traseul spre {to}",
+    "save": "Pentru offline",
+    "title": "Traseele mele"
+  },
+  "offlineCities": {
+    "body": "Tot orașul, cu străzi și locuri, plus drumurile principale spre orașele vecine și graniță. Descarcă-l înainte de drum, ideal prin Wi-Fi.",
+    "deleteConfirm": "Ștergi harta offline pentru {to}?",
+    "download": "Descarcă",
+    "have": "Pe dispozitiv, {mb} MB",
+    "next": "Spre următorul oraș sau graniță",
+    "nextHint": "Drumurile principale până acolo sunt în pachet. Pornește de unde ești.",
+    "open": "Arată pe hartă",
+    "size": "circa {mb} MB",
+    "title": "Orașe pentru offline"
+  },
+  "recent": {
+    "clear": "Șterge",
+    "remove": "Scoate {place} din listă",
+    "title": "Locuri recente"
+  },
+  "running": {
+    "back": "Înapoi la drumul spre {to}",
+    "body": "Spre {to}, începută la {time}.",
+    "end": "Încheie-o",
+    "goOn": "Continuă",
+    "title": "Ai o călătorie în curs"
   }
 }

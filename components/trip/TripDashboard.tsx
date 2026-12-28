@@ -57,6 +57,7 @@ import { TripSection } from "@/components/trip/TripSection";
 import { TripReportButton } from "@/components/trip/TripReportButton";
 import { TripSpeed } from "@/components/trip/TripSpeed";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
+import { AddStopButton } from "@/components/trip/AddStopButton";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
 import { useSectionControl } from "@/components/trip/useSectionControl";
@@ -166,6 +167,9 @@ function navigateUrl(point: { lng: number; lat: number }): string {
     : `https://www.google.com/maps/dir/?api=1&destination=${target}&travelmode=driving`;
 }
 
+
+/** Once per trip: the signs on the road count, not the ones on the screen. */
+const LIMITS_NOTICE = "limits-beta";
 
 /** A notice closes by itself: the driver has no hand free for it. */
 const NOTICE_MS = 10_000;
@@ -353,6 +357,16 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     const timer = window.setTimeout(() => setUndoClosed(skipRevision), UNDO_MS);
     return () => window.clearTimeout(timer);
   }, [undoClosed, skipRevision]);
+  const addUndo = useRouteStore((state) => state.addUndo);
+  const skipStop = useRouteStore((state) => state.skipStop);
+  const [addedClosed, setAddedClosed] = useState<string | null>(null);
+  const addedId = addUndo?.stopId ?? null;
+  const addedOpen = addedId != null && addedClosed !== addedId;
+  useEffect(() => {
+    if (!addedId) return;
+    const timer = window.setTimeout(() => setAddedClosed(addedId), UNDO_MS);
+    return () => window.clearTimeout(timer);
+  }, [addedId]);
   const undoStop = undoClosed !== skipRevision ? lastSkipped : null;
 
   // Already allowed on this phone: schedule this trip's notices right away.
@@ -509,6 +523,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const drivingMps = speedMps ?? (plannedKmh * 1000) / 3600;
   const voiceOn = useSettingsStore((state) => state.voiceGuidance);
   const setVoiceOn = useSettingsStore((state) => state.setVoiceGuidance);
+  const speedAids = useSettingsStore((state) => state.speedAids);
+  const setSpeedAids = useSettingsStore((state) => state.setSpeedAids);
   const voiceStatus = useTripVoice({
     plan,
     progress,
@@ -664,7 +680,10 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
         onRoad={progress.offRouteKm != null && !offRoute}
         position={position}
       />
-      <TripReportButton position={position} />
+      <div className="flex shrink-0 gap-2">
+        <AddStopButton plan={plan} alongKm={progress.alongKm} position={position} />
+        <TripReportButton position={position} />
+      </div>
     </div>
     </div>
     <section
@@ -680,6 +699,10 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           onClose={closeNotice}
         />
       ))}
+
+      {speedAids && !closedNotices.includes(LIMITS_NOTICE) ? (
+        <NoticeRow id={LIMITS_NOTICE} text={m.trip.speedAidsNotice} onClose={closeNotice} />
+      ) : null}
 
       {reroute.kind === "rerouting" ? (
         <p
@@ -722,6 +745,30 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
             {reroute.kind === "failed" ? ` · ${m.trip.rerouteFailed}` : ""}
           </span>
         </p>
+      ) : null}
+
+      {addedOpen && addUndo ? (
+        <div
+          className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--waze-surface-elevated)] px-3 py-0.5 text-sm text-[var(--waze-text)]"
+          role="status"
+          data-add-undo
+        >
+          <p className="min-w-0 flex-1 truncate">
+            {formatTemplate(m.addStop.done, {
+              place: plan.stops.find((stop) => stop.id === addUndo.stopId)?.title ?? "",
+              km: String(Math.max(0, Math.round(addUndo.extraKm))),
+              unit: m.units.km,
+            })}
+          </p>
+          <button
+            type="button"
+            onClick={() => skipStop(addUndo.stopId)}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[var(--waze-accent-text)]"
+          >
+            <Undo2 className="h-4 w-4" aria-hidden />
+            {m.addStop.undo}
+          </button>
+        </div>
       ) : null}
 
       {undoStop ? (
@@ -988,6 +1035,14 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
             >
               Waze
             </a>
+            <button
+              type="button"
+              aria-pressed={speedAids}
+              onClick={() => setSpeedAids(!speedAids)}
+              className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-[var(--waze-border)] px-3 text-sm font-semibold text-[var(--waze-text)]"
+            >
+              {speedAids ? m.trip.speedAidsOff : m.trip.speedAidsOn}
+            </button>
             <button
               type="button"
               onClick={() => setPlanDetailOpen(true)}
