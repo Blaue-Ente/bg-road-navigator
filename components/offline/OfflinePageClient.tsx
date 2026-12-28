@@ -6,6 +6,7 @@ import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { KeptRoutes } from "@/components/offline/KeptRoutes";
 import { OfflineCities } from "@/components/offline/OfflineCities";
 import { OfflineSearch } from "@/components/offline/OfflineSearch";
+import { WayBackButton } from "@/components/offline/WayBackButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WazeCard } from "@/components/ui/WazeCard";
 import { formatTemplate } from "@/lib/i18n/format-template";
@@ -66,6 +67,13 @@ export function OfflinePageClient() {
               >
                 {pack.center ? m.offlineCities.open : m.offline.openTrip}
               </button>
+              {pack.center || pack.state !== "ready" ? null : (
+                <WayBackButton
+                  packId={pack.id}
+                  to={pack.from}
+                  className="waze-btn-secondary inline-flex min-h-11 max-w-full items-center gap-2 px-4 text-sm disabled:opacity-60"
+                />
+              )}
               <button
                 type="button"
                 onClick={() => {

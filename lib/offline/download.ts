@@ -8,6 +8,7 @@ import type { TripPlannerResult } from "@/lib/planner/types";
 import type { PlanningVia } from "@/lib/stores/route.store";
 import {
   getAsset,
+  getPlan,
   getTile,
   listPacks,
   putAsset,
@@ -21,6 +22,7 @@ import {
 import { setHasOfflineMap } from "@/lib/offline/flag";
 import { planForOffline } from "@/lib/offline/pack-plan";
 import { placesOfTile, type PlaceRow } from "@/lib/offline/places";
+import { fetchWayBack } from "@/lib/offline/way-back";
 import { keepAppOffline } from "@/lib/offline/shell";
 import { packTiles, type LngLat, type PackArea } from "@/lib/offline/tiles";
 import { chunkLine, LIMIT_CHUNK_KM, type LimitRange } from "@/lib/trip/speed-limits";
@@ -185,16 +187,21 @@ export async function downloadPack(input: {
 }): Promise<OfflinePack> {
   const { plan, signal } = input;
   const id = packIdOf(plan);
+  // Without an answer the road back is looked for on the kept map when needed.
+  const back =
+    (await fetchWayBack(plan, input.locale)) ?? (await getPlan(id).catch(() => undefined))?.back ?? null;
+  signal.throwIfAborted();
+  const area = packAreaOf(plan);
   return fetchPack({
     ...input,
-    area: packAreaOf(plan),
+    area: back ? { ...area, roads: [back.geometry.coordinates as unknown as Array<[number, number]>] } : area,
     head: {
       id,
       from: plan.route.origin.label,
       to: plan.route.destination.label,
       distance_km: plan.route.distance_km,
     },
-    before: () => putPlan(id, { plan: planForOffline(plan), via: input.via }),
+    before: () => putPlan(id, { plan: planForOffline(plan), via: input.via, back }),
     limits: () => saveLimits(plan, signal),
   });
 }

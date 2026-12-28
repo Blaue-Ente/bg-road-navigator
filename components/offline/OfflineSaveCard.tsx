@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import { Check, Download } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { OfflineProgress } from "@/components/offline/OfflineProgress";
+import { WayBackButton } from "@/components/offline/WayBackButton";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { estimateMb, packIdOf } from "@/lib/offline/download";
 import type { TripPlannerResult } from "@/lib/planner/types";
@@ -64,6 +65,11 @@ export function OfflineSaveCard({ plan }: { plan: TripPlannerResult }) {
           <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">{m.offline.missing}</p>
           {problem}
           <div className="mt-3 flex flex-wrap gap-2">
+            <WayBackButton
+              packId={id}
+              to={plan.route.origin.label}
+              className="waze-btn-secondary inline-flex min-h-11 max-w-full items-center gap-2 px-4 text-sm disabled:opacity-60"
+            />
             <Link href="/offline" className="waze-btn-secondary inline-flex min-h-11 items-center px-4 text-sm">
               {m.offline.manage}
             </Link>

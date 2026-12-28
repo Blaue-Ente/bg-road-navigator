@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Flag } from "lucide-react";
 import { useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
@@ -16,6 +17,7 @@ export function ArrivalCard({
   report,
   onEnd,
   onContinue,
+  wayBack,
 }: {
   kind: Arrival;
   destination: string;
@@ -25,6 +27,8 @@ export function ArrivalCard({
   report: TripReport | null;
   onEnd: () => void;
   onContinue: () => void;
+  /** Leads back to the start, when the trip is saved for offline. */
+  wayBack?: ReactNode;
 }) {
   const m = useMessages();
   const units = unitsFrom(m);
@@ -71,6 +75,7 @@ export function ArrivalCard({
           {m.arrival.continue}
         </button>
       </div>
+      {wayBack}
     </div>
   );
 }

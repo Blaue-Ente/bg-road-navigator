@@ -7,7 +7,7 @@ const SERVER_WAIT_MS = 15_000;
 
 /** A road from our server through the given points, or null when there is none to follow. */
 export async function fetchRoad(input: {
-  points: ReadonlyArray<{ lng: number; lat: number; label?: string }>;
+  points: ReadonlyArray<{ lng: number; lat: number; label?: string; radius_m?: number }>;
   heading: number | null;
   locale: Locale;
   plan: TripPlannerResult;
@@ -27,7 +27,11 @@ export async function fetchRoad(input: {
       points: points.map((point, i) => ({
         id: `p${i}`,
         label: (point.label || "point").slice(0, 160),
-        coords: { lng: point.lng, lat: point.lat },
+        coords: {
+          lng: point.lng,
+          lat: point.lat,
+          ...(point.radius_m != null ? { radius_m: point.radius_m } : {}),
+        },
         source: "user",
       })),
     }),

@@ -19,6 +19,8 @@ const EuropePointSchema = z.object({
   coords: z.object({
     lng: z.number().finite().min(-25).max(45),
     lat: z.number().finite().min(34).max(72),
+    /** A border post: any road within this many metres will do. */
+    radius_m: z.number().finite().min(0).max(500).optional(),
   }),
   source: z.enum(["curated", "geocoder", "user"]),
 });

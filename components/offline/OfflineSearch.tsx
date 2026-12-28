@@ -9,6 +9,7 @@ import { cityName, loadCities, neighboursOfCity, type CityNode } from "@/lib/off
 import { useRecentPlacesStore } from "@/lib/stores/recent-places.store";
 import { getPlaces, getPlan, putPlan, type OfflinePack } from "@/lib/offline/db";
 import { findHouse, offlineRoad } from "@/lib/offline/find-road";
+import { readPosition, type Point } from "@/lib/offline/position";
 import { DRIVE_ID, openOfflineTrip } from "@/lib/offline/open-trip";
 import { drivePlan } from "@/lib/offline/pack-plan";
 import { houseNumberOf, PlaceIndex, type OfflinePlace, type PlaceKind } from "@/lib/offline/places";
@@ -27,22 +28,6 @@ const QUICK: PlaceKind[] = [
   "police",
   "wc",
 ];
-
-interface Point {
-  lng: number;
-  lat: number;
-}
-
-function readPosition(): Promise<Point | null> {
-  return new Promise((resolve) => {
-    if (!("geolocation" in navigator)) return resolve(null);
-    navigator.geolocation.getCurrentPosition(
-      (fix) => resolve({ lng: fix.coords.longitude, lat: fix.coords.latitude }),
-      () => resolve(null),
-      { enableHighAccuracy: true, timeout: 20_000, maximumAge: 30_000 }
-    );
-  });
-}
 
 type Target = Point & { id: string; name: string; kind?: PlaceKind };
 

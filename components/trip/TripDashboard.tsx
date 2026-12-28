@@ -58,12 +58,16 @@ import { TripReportButton } from "@/components/trip/TripReportButton";
 import { TripSpeed } from "@/components/trip/TripSpeed";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { AddStopButton } from "@/components/trip/AddStopButton";
+import { WayBackButton } from "@/components/offline/WayBackButton";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
 import { useSectionControl } from "@/components/trip/useSectionControl";
 import { useTripRecorder } from "@/components/trip/useTripRecorder";
 import { useTripVoice } from "@/components/trip/useTripVoice";
 import { useSettingsStore } from "@/lib/stores/settings.store";
+import { useOfflineStore } from "@/lib/stores/offline.store";
+import { forgetRunning } from "@/lib/trip/running-trip";
+import { checklistPlanKey } from "@/lib/pdf/plan-pdf";
 import { voicePlayer } from "@/lib/voice/player";
 import { TruckHandoffNote } from "@/components/truck/TruckHandoffNote";
 import { wazeNavigateUrl } from "@/lib/utils/maps-handoff";
@@ -525,6 +529,14 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const setVoiceOn = useSettingsStore((state) => state.setVoiceGuidance);
   const speedAids = useSettingsStore((state) => state.speedAids);
   const setSpeedAids = useSettingsStore((state) => state.setSpeedAids);
+  const packs = useOfflineStore((state) => state.packs);
+  const refreshPacks = useOfflineStore((state) => state.refresh);
+  useEffect(() => {
+    void refreshPacks();
+  }, [refreshPacks]);
+  const savedPack = plan
+    ? packs?.find((pack) => pack.state === "ready" && !pack.center && pack.id === checklistPlanKey(plan))
+    : undefined;
   const voiceStatus = useTripVoice({
     plan,
     progress,
@@ -659,6 +671,22 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
               .arrivalWatch.dismiss(position ? { lng: position.lng, lat: position.lat } : null);
             setArrival(null, effectiveNow);
           }}
+          wayBack={
+            savedPack ? (
+              <div className="mt-2">
+                <WayBackButton
+                  packId={savedPack.id}
+                  to={savedPack.from}
+                  onReady={async () => {
+                    endTrip();
+                    // The page changes at once: it must not ask to go on with this trip.
+                    await forgetRunning();
+                  }}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[var(--waze-border)] px-3 py-1.5 text-sm font-semibold text-[var(--waze-text)] disabled:opacity-60"
+                />
+              </div>
+            ) : null
+          }
         />
       </section>
       </div>

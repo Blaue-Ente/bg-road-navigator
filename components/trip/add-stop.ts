@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n/locale";
-import { fetchRoad } from "@/components/trip/fetch-road";
+import { fetchRoad } from "@/lib/trip/fetch-road";
 import { hasOfflineMap } from "@/lib/offline/flag";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useMapStore } from "@/lib/stores/map.store";

@@ -1543,7 +1543,7 @@
     "planNeedsNet": "Yeni plan için internet gerekir. Kayıtlı yolculuklar “Çevrimdışı haritalar”da.",
     "resume": "İndirmeye devam et",
     "save": "Çevrimdışı kaydet",
-    "saveBody": "Yol boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
+    "saveBody": "Gidiş ve dönüş yolu boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
     "saveTitle": "İnternetsiz yolculuk",
     "saved": "Cihaza kaydedildi: {mb} MB, {places} yer",
     "savedOn": "İndirilme tarihi: {date}",
@@ -1607,5 +1607,11 @@
     "end": "Bitir",
     "goOn": "Devam et",
     "title": "Devam eden bir yolculuğun var"
+  },
+  "wayBack": {
+    "button": "{to} yönüne dön",
+    "gone": "Kayıtlı yolculuk artık cihazda değil.",
+    "noRoad": "Kayıtlı haritada dönüş yolu bulunamadı. İnternet varken kayıtlı yolculuğu güncelle veya yeni bir plan yap.",
+    "truck": "Tır için dönüş yolu yalnızca internetle kaydedilir. Bağlantın olduğunda kayıtlı yolculuğu güncelle."
   }
 }

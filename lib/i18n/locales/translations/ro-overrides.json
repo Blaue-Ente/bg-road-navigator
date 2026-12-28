@@ -1546,7 +1546,7 @@
     "planNeedsNet": "Pentru un plan nou este nevoie de internet. Călătoriile salvate sunt în „Hărți offline”.",
     "resume": "Continuă descărcarea",
     "save": "Salvează offline",
-    "saveBody": "Salvează harta de pe traseu, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi.",
+    "saveBody": "Salvează harta de pe traseu, dus și întors, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi.",
     "saveTitle": "Călătorie fără internet",
     "saved": "Salvat pe dispozitiv: {mb} MB, {places} locuri",
     "savedOn": "Descărcat pe {date}",
@@ -1610,5 +1610,11 @@
     "end": "Încheie-o",
     "goOn": "Continuă",
     "title": "Ai o călătorie în curs"
+  },
+  "wayBack": {
+    "button": "Înapoi la {to}",
+    "gone": "Călătoria salvată nu mai este pe dispozitiv.",
+    "noRoad": "Nu am găsit drumul înapoi pe harta salvată. Cu internet, actualizează călătoria salvată sau fă un plan nou.",
+    "truck": "Pentru camion, drumul înapoi se salvează doar cu internet. Actualizează călătoria salvată când ai conexiune."
   }
 }

@@ -6174,10 +6174,10 @@
   "Călătorie fără internet"
  ],
  "offline.saveBody": [
-  "Запазва картата по пътя, указанията и местата, а около целта и всички улици. Около {mb} MB, най-добре на Wi-Fi.",
-  "Saves the map along the road, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
-  "Yol boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
-  "Salvează harta de pe traseu, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi."
+  "Запазва картата по пътя и обратно, указанията и местата, а около целта и всички улици. Около {mb} MB, най-добре на Wi-Fi.",
+  "Saves the map along the road there and back, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
+  "Gidiş ve dönüş yolu boyunca haritayı, yol tarifini ve yerleri, varış noktasının çevresinde tüm sokakları kaydeder. Yaklaşık {mb} MB, en iyisi Wi-Fi ile.",
+  "Salvează harta de pe traseu, dus și întors, indicațiile și locurile, iar în jurul destinației toate străzile. Aproximativ {mb} MB, cel mai bine pe Wi-Fi."
  ],
  "offline.save": [
   "Запази за офлайн",
@@ -6784,5 +6784,29 @@
   "The last 20 places and 20 routes, only on this device, until you clear them. A trip under way is kept for up to 12 hours.",
   "Son 20 yer ve 20 rota, yalnızca bu cihazda, sen temizleyene kadar. Devam eden yolculuk en fazla 12 saat saklanır.",
   "Ultimele 20 de locuri și 20 de trasee, doar pe acest dispozitiv, până le ștergi. O călătorie în curs se păstrează cel mult 12 ore."
+ ],
+ "wayBack.button": [
+  "Обратно до {to}",
+  "Back to {to}",
+  "{to} yönüne dön",
+  "Înapoi la {to}"
+ ],
+ "wayBack.gone": [
+  "Запазеното пътуване вече не е на устройството.",
+  "The saved trip is no longer on the device.",
+  "Kayıtlı yolculuk artık cihazda değil.",
+  "Călătoria salvată nu mai este pe dispozitiv."
+ ],
+ "wayBack.truck": [
+  "За камион пътят обратно се запазва само с интернет. Обнови запазеното пътуване, когато имаш връзка.",
+  "For a lorry the way back can only be saved with internet. Update the saved trip when you have a connection.",
+  "Tır için dönüş yolu yalnızca internetle kaydedilir. Bağlantın olduğunda kayıtlı yolculuğu güncelle.",
+  "Pentru camion, drumul înapoi se salvează doar cu internet. Actualizează călătoria salvată când ai conexiune."
+ ],
+ "wayBack.noRoad": [
+  "Не намерих път обратно в запазената карта. С интернет обнови запазеното пътуване или направи нов план.",
+  "No way back was found on the saved map. With internet, update the saved trip or make a new plan.",
+  "Kayıtlı haritada dönüş yolu bulunamadı. İnternet varken kayıtlı yolculuğu güncelle veya yeni bir plan yap.",
+  "Nu am găsit drumul înapoi pe harta salvată. Cu internet, actualizează călătoria salvată sau fă un plan nou."
  ]
 }

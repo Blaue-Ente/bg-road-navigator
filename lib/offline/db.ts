@@ -1,5 +1,6 @@
 import type { LimitRange } from "@/lib/trip/speed-limits";
 import type { PlaceRow } from "@/lib/offline/places";
+import type { DetourRoute } from "@/lib/trip/reroute";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import type { PlanningVia } from "@/lib/stores/route.store";
 
@@ -31,6 +32,8 @@ export interface OfflinePack {
 export interface OfflinePlanRecord {
   plan: TripPlannerResult;
   via: PlanningVia[];
+  /** The road back, as saved with the trip or found on the kept map. */
+  back?: DetourRoute | null;
 }
 
 interface Packed {

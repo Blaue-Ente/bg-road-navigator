@@ -297,7 +297,11 @@ export function spliceDetour(input: {
       distance_km: round1(detour.distance_km + tailKm),
       duration_min: Math.round(detour.duration_min + tailMin),
       geometry,
-      maneuvers: [...(detour.maneuvers ?? []), ...tailManeuvers],
+      maneuvers: [
+        // Back on the planned road nothing is reached: it simply goes on.
+        ...(detour.maneuvers ?? []).filter((turn) => !target.rejoin || turn.type !== "arrive"),
+        ...tailManeuvers,
+      ],
       rest_carry_km: round1(restCarry),
       day_carry_km: round1(dayCarry),
       rest_carry_min: Math.round(restCarryMin),

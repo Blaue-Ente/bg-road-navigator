@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fetchRoad } from "@/components/trip/fetch-road";
+import { fetchRoad } from "@/lib/trip/fetch-road";
 import type { Locale } from "@/lib/i18n/locale";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useRouteStore } from "@/lib/stores/route.store";

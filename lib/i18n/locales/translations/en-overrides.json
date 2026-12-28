@@ -1541,7 +1541,7 @@
     "planNeedsNet": "A new plan needs internet. Saved trips are in “Offline maps”.",
     "resume": "Continue download",
     "save": "Save for offline",
-    "saveBody": "Saves the map along the road, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
+    "saveBody": "Saves the map along the road there and back, the directions and the places, and every street around the destination. About {mb} MB, best on Wi-Fi.",
     "saveTitle": "Travel without internet",
     "saved": "Saved on the device: {mb} MB, {places} places",
     "savedOn": "Downloaded on {date}",
@@ -1605,5 +1605,11 @@
     "end": "End it",
     "goOn": "Go on",
     "title": "You have a trip under way"
+  },
+  "wayBack": {
+    "button": "Back to {to}",
+    "gone": "The saved trip is no longer on the device.",
+    "noRoad": "No way back was found on the saved map. With internet, update the saved trip or make a new plan.",
+    "truck": "For a lorry the way back can only be saved with internet. Update the saved trip when you have a connection."
   }
 }
