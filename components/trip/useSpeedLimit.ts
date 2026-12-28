@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { hasOfflineMap } from "@/lib/offline/flag";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { routeTrack } from "@/lib/trip/route-track";
 import { chunkLine, chunksFor, limitAt, type LimitRange } from "@/lib/trip/speed-limits";
+
+async function keptLimits(line: string): Promise<LimitRange[] | null> {
+  if (!hasOfflineMap()) return null;
+  try {
+    const { listPacks } = await import("@/lib/offline/db");
+    return (await listPacks()).find((pack) => pack.limits[line])?.limits[line] ?? null;
+  } catch {
+    return null;
+  }
+}
 
 const RETRY_MS = 60_000;
 const MAX_TRIES = 3;
@@ -60,7 +71,13 @@ export function useSpeedLimit(input: {
           piece.ranges = body.ranges;
           setLoaded((count) => count + 1);
         })
-        .catch(() => undefined)
+        .catch(async () => {
+          // No connection: the limits kept with the offline package, if any.
+          const kept = await keptLimits(part.line);
+          if (!kept) return;
+          piece.ranges = kept;
+          setLoaded((count) => count + 1);
+        })
         .finally(() => {
           piece.busy = false;
         });

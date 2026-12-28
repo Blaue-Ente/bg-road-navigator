@@ -1,5 +1,5 @@
 const CACHE = "priberi-shell-v2";
-const SHELL = ["/", "/emergency", "/manifest.json"];
+const SHELL = ["/", "/offline", "/emergency", "/manifest.json"];
 
 // iOS refuses a page that a service worker serves from a redirected response
 // (for example a copy cached while an old address redirected here), so only

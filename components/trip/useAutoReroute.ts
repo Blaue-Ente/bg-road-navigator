@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n/locale";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useRouteStore } from "@/lib/stores/route.store";
+import { hasOfflineMap } from "@/lib/offline/flag";
 import { haversineKm } from "@/lib/geo/haversine";
 import { angleBetween } from "@/lib/trip/camera";
 import type { TripProgress } from "@/lib/trip/progress";
@@ -20,11 +21,12 @@ import type { Route } from "@/types/route.types";
 export type RerouteStatus =
   | { kind: "idle" }
   | { kind: "rerouting" }
-  | { kind: "done"; target: string }
+  | { kind: "done"; target: string; offline: boolean }
   | { kind: "failed" };
 
 /** How long the "new route" and "failed" lines stay up. */
 const MESSAGE_MS = 8_000;
+const SERVER_WAIT_MS = 15_000;
 
 interface Fix {
   lng: number;
@@ -71,6 +73,8 @@ async function fetchDetour(
   const heading = travelHeading(from);
   const response = await fetch("/api/route", {
     method: "POST",
+    // A phone can show a connection that carries nothing: do not wait on it.
+    signal: AbortSignal.timeout(SERVER_WAIT_MS),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       locale,
@@ -105,6 +109,14 @@ async function fetchDetour(
     duration_min: route.duration_min,
     maneuvers: route.maneuvers,
   };
+}
+
+/** Without a connection: a road found on the offline map, when one is saved. */
+async function fetchOfflineDetour(from: Fix, plan: TripPlannerResult, alongKm: number, locale: Locale) {
+  // The offline map knows no height or weight limits: no such road for a lorry.
+  if (plan.truck || !hasOfflineMap()) return null;
+  const { offlineRejoin } = await import("@/lib/offline/find-road");
+  return offlineRejoin({ plan, position: from, alongKm, heading: travelHeading(from), locale });
 }
 
 /**
@@ -160,6 +172,16 @@ export function useAutoReroute(input: {
       } catch {
         detour = null;
       }
+      let joinAt: Parameters<typeof spliceDetour>[0]["target"] = target;
+      let offline = false;
+      if (!detour) {
+        const own = await fetchOfflineDetour(position, startPlan, alongKm, locale).catch(() => null);
+        if (own) {
+          detour = own.detour;
+          joinAt = own.target;
+          offline = true;
+        }
+      }
       const store = useRouteStore.getState();
       // The trip ended or another plan was opened meanwhile: drop the answer.
       if (store.tripPlan !== startPlan) {
@@ -172,7 +194,7 @@ export function useAutoReroute(input: {
         setStatus({ kind: "failed" });
         return;
       }
-      const next = spliceDetour({ plan: startPlan, alongKm, detour, target });
+      const next = spliceDetour({ plan: startPlan, alongKm, detour, target: joinAt });
       store.setTripPlan(next);
       const active = store.activeRoute;
       if (active) {
@@ -187,7 +209,7 @@ export function useAutoReroute(input: {
       // The old alternative started at the old origin; it no longer applies.
       store.setAlternativeRoutes([]);
       watch.current.settle(true, Date.now());
-      setStatus({ kind: "done", target: target.label });
+      setStatus({ kind: "done", target: target.label, offline });
     })();
     // Only a new fix triggers a check; plan and progress are read with it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
