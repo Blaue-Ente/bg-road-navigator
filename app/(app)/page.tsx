@@ -66,6 +66,7 @@ export default function MapPage() {
           >
             <Image
               src="/icons/icon-192x192.png"
+              unoptimized
               alt=""
               width={28}
               height={28}

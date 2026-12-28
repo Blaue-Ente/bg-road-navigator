@@ -50,6 +50,9 @@ export interface ScoredBorder extends BorderScoreInput {
 }
 
 const MAX_LATERAL_KM = 170;
+/** A trip this short has a border only when one lies practically on it. */
+const SHORT_TRIP_KM = 40;
+const SHORT_TRIP_LATERAL_KM = 10;
 const MAX_CANDIDATES = 4;
 export const HUNGARY_SERBIA_ON_ROUTE_KM = 12;
 export const ON_PATH_BORDER_KM = 12;
@@ -149,6 +152,12 @@ export function onPathBulgarianCrossing(
   return best;
 }
 
+/** True when the crossing leads straight from one country to the other. */
+function crossingJoins(pair: string, a: string, b: string): boolean {
+  const sides = pair.toUpperCase().split(/[^A-Z]+/);
+  return sides.includes(a) && sides.includes(b);
+}
+
 export function selectCandidateBorders(input: {
   origin: GeoPoint;
   destination: GeoPoint;
@@ -162,19 +171,22 @@ export function selectCandidateBorders(input: {
   ) {
     return [];
   }
-  if (haversineKm(input.origin, input.destination) < 40) return [];
+  const short = haversineKm(input.origin, input.destination) < SHORT_TRIP_KM;
+  if (short && (!input.originCountry || !input.destinationCountry)) return [];
 
   const ranked: Array<BorderCandidate & { minor: boolean }> = [];
   for (const crossing of BORDER_CROSSINGS) {
-    if (haversineKm(input.origin, crossing.coords) < 8) continue;
-    if (haversineKm(input.destination, crossing.coords) < 8) continue;
+    const nearEnd = short ? 2 : 8;
+    if (haversineKm(input.origin, crossing.coords) < nearEnd) continue;
+    if (haversineKm(input.destination, crossing.coords) < nearEnd) continue;
+    if (short && !crossingJoins(crossing.country_pair, input.originCountry!, input.destinationCountry!)) continue;
     const approach = distanceToSegmentKm(
       input.origin,
       input.destination,
       crossing.coords
     );
     if (approach.t < 0.03 || approach.t > 0.97) continue;
-    if (approach.distanceKm > MAX_LATERAL_KM) continue;
+    if (approach.distanceKm > (short ? SHORT_TRIP_LATERAL_KM : MAX_LATERAL_KM)) continue;
     ranked.push({
       minor: crossing.minor === true,
       id: crossing.id,
