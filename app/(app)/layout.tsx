@@ -9,6 +9,7 @@ import { AuthGuard } from "@/components/auth/AuthGuard";
 import { MenuProvider } from "@/components/layout/MenuContext";
 import { MapHost } from "@/components/map/MapHost";
 import { HistoryRecorder } from "@/components/profile/HistoryRecorder";
+import { OfflineKeeper } from "@/components/offline/OfflineKeeper";
 import { TripReportRescue } from "@/components/trip/TripReportRescue";
 import { PlanDetailSheet } from "@/components/plan/PlanDetailSheet";
 import { isReadingRoute } from "@/lib/constants/reading-routes";
@@ -50,6 +51,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <PlanDetailSheet />
           <HistoryRecorder />
           <TripReportRescue />
+          <OfflineKeeper />
           <Sidebar />
           <OfflineBanner />
         </div>

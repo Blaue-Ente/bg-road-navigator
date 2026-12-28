@@ -188,14 +188,15 @@ export function spliceDetour(input: {
   plan: TripPlannerResult;
   alongKm: number;
   detour: DetourRoute;
-  target: { stop: PlanStop | null; atKm: number };
+  /** `rejoin`: the new road comes back to the planned one at `atKm`, between stops. */
+  target: { stop: PlanStop | null; atKm: number; rejoin?: boolean };
 }): TripPlannerResult {
   const { plan, alongKm, detour, target } = input;
   const route = plan.route;
   const totalKm = Math.max(1, route.distance_km);
   const coords = route.geometry.coordinates as unknown as Array<[number, number]>;
   const track = routeTrack(coords, totalKm);
-  const toTarget = target.stop != null;
+  const toTarget = target.stop != null || target.rejoin === true;
   const targetKm = Math.min(totalKm, target.atKm);
   const shift = detour.distance_km - targetKm;
 

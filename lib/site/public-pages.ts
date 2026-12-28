@@ -33,6 +33,7 @@ export const PRIVATE_PATHS = [
   "/profile",
   "/settings",
   "/trips",
+  "/offline",
   "/setup",
   "/admin",
   "/plan/",

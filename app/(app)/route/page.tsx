@@ -243,6 +243,10 @@ export default function RoutePage() {
   const runCalculation = async (corridorId: string | null, submitted: PlanningSubmit) => {
     const sessionStorage = tripSessionStorage();
 
+    if (!navigator.onLine) {
+      setRouteError(m.offline.planNeedsNet);
+      return;
+    }
     setCalculating(true);
     setRouteError(null);
 

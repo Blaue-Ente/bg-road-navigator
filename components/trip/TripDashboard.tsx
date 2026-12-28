@@ -700,6 +700,9 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           />
           <span className="min-w-0 truncate">
             {formatTemplate(m.trip.rerouted, { target: reroute.target })}
+            {reroute.offline ? (
+              <span className="block truncate text-xs font-normal">{m.offline.signsShort}</span>
+            ) : null}
           </span>
         </p>
       ) : offRoute ? (

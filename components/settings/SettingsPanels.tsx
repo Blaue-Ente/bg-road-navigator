@@ -285,7 +285,11 @@ export function PrivacyCard() {
     } catch {
       /* storage may be blocked */
     }
-    window.location.replace(window.location.origin);
+    // The saved offline trips are data on this device too.
+    void import("@/lib/offline/db")
+      .then((part) => part.wipeOffline())
+      .catch(() => undefined)
+      .finally(() => window.location.replace(window.location.origin));
   };
 
   return (

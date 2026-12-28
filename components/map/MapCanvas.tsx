@@ -7,6 +7,7 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { getMapStyleUrl } from "@/lib/constants/map-style";
 import { useMapStyleStore } from "@/lib/stores/map-style.store";
+import { installOfflineProtocol, offlineRequest } from "@/lib/offline/map-protocol";
 import { isFatalMapError } from "@/lib/map/map-error";
 import { visibleBounds } from "@/lib/map/visible-bounds";
 import { useThemeStore } from "@/lib/stores/theme.store";
@@ -74,6 +75,7 @@ export function MapCanvas({
 
     const container = mapContainer.current;
     let map: maplibregl.Map;
+    installOfflineProtocol();
     try {
       map = new maplibregl.Map({
         container,
@@ -81,6 +83,8 @@ export function MapCanvas({
         center: initialCenterRef.current,
         zoom: initialZoomRef.current,
         attributionControl: false,
+        // With an offline package saved, the map reads it before the network.
+        transformRequest: offlineRequest,
       });
     } catch {
       setMapError(

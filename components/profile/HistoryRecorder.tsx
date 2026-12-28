@@ -20,7 +20,8 @@ export function HistoryRecorder() {
   const sent = useRef(new Set<string>());
 
   useEffect(() => {
-    if (!plan || !signedIn || !recording) return;
+    // A saved trip was recorded when it was planned; a road found offline is no plan.
+    if (!plan || plan.offline || !signedIn || !recording) return;
     const key = historyPlanKey(plan);
     if (sent.current.has(key)) return;
     sent.current.add(key);

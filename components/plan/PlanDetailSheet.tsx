@@ -15,6 +15,7 @@ import { formatWhen, StopTimeline } from "@/components/plan/StopTimeline";
 import { CostsSection } from "@/components/plan/CostsSection";
 import { DriverPlanView } from "@/components/plan/DriverPlanView";
 import { TruckPlanInfo } from "@/components/truck/TruckPlanInfo";
+import { OfflineSaveCard } from "@/components/offline/OfflineSaveCard";
 import { PlanSights } from "@/components/plan/PlanSights";
 import { TripGuide } from "@/components/plan/TripGuide";
 import { checklistPlanKey } from "@/lib/pdf/plan-pdf";
@@ -408,6 +409,14 @@ function DetailBody({
         onToggle={onToggleStop}
         focusedStopId={focusedStopId}
       />
+
+      {plan.offline === "road" ? (
+        <p className="rounded-2xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 text-sm leading-relaxed text-[var(--waze-text)]">
+          {m.offline.signs}
+        </p>
+      ) : (
+        <OfflineSaveCard plan={plan} />
+      )}
 
       <TruckPlanInfo plan={plan} />
       {plan.costs ? <CostsSection costs={plan.costs} /> : null}
