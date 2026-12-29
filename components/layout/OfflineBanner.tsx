@@ -32,6 +32,8 @@ export function OfflineBanner() {
   const onMap = pathname === "/";
   // With a saved trip that is where to go;
   const saved = hasOfflineMap();
+  // The guide works without a connection and says so itself.
+  if (pathname === "/guide") return null;
   if (saved && (pathname === "/offline" || planShown)) return null;
 
   return (

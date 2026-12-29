@@ -226,6 +226,18 @@ export function WeatherNavIcon({ className, size = 24 }: IconProps) {
   );
 }
 
+export function GuideIcon({ className, size = 24 }: IconProps) {
+  return (
+    <SvgIcon className={className} size={size}>
+      <path
+        d="M4 5.5A1.5 1.5 0 015.5 4h13A1.5 1.5 0 0120 5.5v9a1.5 1.5 0 01-1.5 1.5H11l-4.5 4v-4h-1A1.5 1.5 0 014 14.5v-9zM8 8.5h8M8 12h5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </SvgIcon>
+  );
+}
+
 export function TipsIcon({ className, size = 24 }: IconProps) {
   return (
     <SvgIcon className={className} size={size}>

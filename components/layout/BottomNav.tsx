@@ -19,6 +19,7 @@ const MORE_HREFS = new Set([
   "/weather",
   "/hotels",
   "/tips",
+  "/guide",
   "/profile",
   "/settings",
   "/trips",

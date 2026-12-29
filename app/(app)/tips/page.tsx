@@ -23,6 +23,8 @@ import { WINTER_RULES, winterRuleSummary } from "@/lib/constants/winter-rules";
 import { getVignetteByCountryCode } from "@/lib/constants/vignettes";
 import { countryName } from "@/lib/geo/country-name";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { GUIDE_COUNTRIES } from "@/lib/guide/guide";
+import { useGuideStore } from "@/lib/stores/guide.store";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WazeCard } from "@/components/ui/WazeCard";
 
@@ -152,6 +154,15 @@ export default function TipsPage() {
               <Link href="/emergency" className="text-[var(--waze-accent-text)] hover:underline">
                 {m.tipsPage.factOpenEmergency}
               </Link>
+              {GUIDE_COUNTRIES.includes(country) && (
+                <Link
+                  href="/guide"
+                  onClick={() => useGuideStore.getState().setCountry(country)}
+                  className="text-[var(--waze-accent-text)] hover:underline"
+                >
+                  {m.countryGuide.title}
+                </Link>
+              )}
             </div>
           </WazeCard>
         )}

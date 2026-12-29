@@ -6814,5 +6814,329 @@
   "measured over the last {distance}",
   "son {distance} için ölçüldü",
   "măsurat pe ultimii {distance}"
+ ],
+ "countryGuide.title": [
+  "Наръчник за страната",
+  "Country guide",
+  "Ülke rehberi",
+  "Ghidul țării"
+ ],
+ "countryGuide.subtitle": [
+  "Важни изрази, сметка в евро, ястия и полезни неща. Работи и без интернет.",
+  "Useful phrases, prices in euro, food and good things to know. Works without internet.",
+  "Gerekli ifadeler, euro hesabı, yemekler ve faydalı bilgiler. İnternetsiz de çalışır.",
+  "Expresii utile, prețuri în euro, mâncare și lucruri de știut. Merge și fără internet."
+ ],
+ "countryGuide.country": [
+  "Държава",
+  "Country",
+  "Ülke",
+  "Țara"
+ ],
+ "countryGuide.whereAmI": [
+  "Къде съм?",
+  "Where am I?",
+  "Neredeyim?",
+  "Unde sunt?"
+ ],
+ "countryGuide.locating": [
+  "Търся…",
+  "Looking…",
+  "Aranıyor…",
+  "Caut…"
+ ],
+ "countryGuide.youAreIn": [
+  "В момента сте тук: {country}.",
+  "You are here now: {country}.",
+  "Şu anda buradasınız: {country}.",
+  "Sunteți acum aici: {country}."
+ ],
+ "countryGuide.notInGuide": [
+  "За {country} още няма наръчник.",
+  "There is no guide for {country} yet.",
+  "{country} için henüz rehber yok.",
+  "Încă nu există ghid pentru {country}."
+ ],
+ "countryGuide.noPosition": [
+  "Местоположението не е известно. Изберете държавата от списъка.",
+  "Your position is not known. Choose the country from the list.",
+  "Konumunuz bilinmiyor. Ülkeyi listeden seçin.",
+  "Poziția nu este cunoscută. Alegeți țara din listă."
+ ],
+ "countryGuide.tabMoney": [
+  "Пари",
+  "Money",
+  "Para",
+  "Bani"
+ ],
+ "countryGuide.tabPhrases": [
+  "Изрази",
+  "Phrases",
+  "İfadeler",
+  "Expresii"
+ ],
+ "countryGuide.tabFood": [
+  "Храна",
+  "Food",
+  "Yemek",
+  "Mâncare"
+ ],
+ "countryGuide.tabTips": [
+  "Полезно",
+  "Good to know",
+  "Faydalı",
+  "Util"
+ ],
+ "countryGuide.inCurrency": [
+  "Цена в {currency}",
+  "Price in {currency}",
+  "{currency} fiyat",
+  "Preț în {currency}"
+ ],
+ "countryGuide.inEuro": [
+  "В евро",
+  "In euro",
+  "Euro karşılığı",
+  "În euro"
+ ],
+ "countryGuide.badAmount": [
+  "Въведете число, например 1250 или 12,50.",
+  "Enter a number, for example 1250 or 12.50.",
+  "Bir sayı girin, örneğin 1250 veya 12,50.",
+  "Introduceți un număr, de exemplu 1250 sau 12,50."
+ ],
+ "countryGuide.rateLine": [
+  "1 € = {rate} {currency}, курс от {date}",
+  "€1 = {rate} {currency}, rate of {date}",
+  "1 € = {rate} {currency}, {date} kuru",
+  "1 € = {rate} {currency}, curs din {date}"
+ ],
+ "countryGuide.rateFixed": [
+  "1 € = {rate} {currency}, твърд курс",
+  "€1 = {rate} {currency}, fixed rate",
+  "1 € = {rate} {currency}, sabit kur",
+  "1 € = {rate} {currency}, curs fix"
+ ],
+ "countryGuide.rateOwn": [
+  "1 € = {rate} {currency}, ваш курс",
+  "€1 = {rate} {currency}, your rate",
+  "1 € = {rate} {currency}, sizin kurunuz",
+  "1 € = {rate} {currency}, cursul dvs."
+ ],
+ "countryGuide.rateOld": [
+  "Курсът е на повече от седмица. Обновява се сам, щом има интернет.",
+  "This rate is over a week old. It updates by itself once there is internet.",
+  "Bu kur bir haftadan eski. İnternet olunca kendiliğinden yenilenir.",
+  "Cursul are peste o săptămână. Se actualizează singur când există internet."
+ ],
+ "countryGuide.rateNote": [
+  "Ориентировъчен курс. Банката или обменното бюро дават свой.",
+  "A guide rate. Banks and exchange offices use their own.",
+  "Yaklaşık kurdur. Banka ve döviz büroları kendi kurunu uygular.",
+  "Curs orientativ. Banca și casa de schimb au cursul lor."
+ ],
+ "countryGuide.ownRate": [
+  "Курс от обменното бюро: колко {currency} за 1 €",
+  "Exchange office rate: how many {currency} for €1",
+  "Döviz bürosu kuru: 1 € kaç {currency}",
+  "Cursul de la casa de schimb: câți {currency} pentru 1 €"
+ ],
+ "countryGuide.ownClear": [
+  "Върни пазарния курс",
+  "Back to the market rate",
+  "Piyasa kuruna dön",
+  "Înapoi la cursul pieței"
+ ],
+ "countryGuide.usual": [
+  "Бърза справка",
+  "Quick table",
+  "Hızlı tablo",
+  "Tabel rapid"
+ ],
+ "countryGuide.euroCountry": [
+  "Тук се плаща в евро, няма нужда от преизчисляване.",
+  "The euro is used here, so there is nothing to convert.",
+  "Burada euro kullanılır, çevirmeye gerek yok.",
+  "Aici se plătește în euro, nu e nevoie de conversie."
+ ],
+ "countryGuide.search": [
+  "Търсене в изразите",
+  "Search the phrases",
+  "İfadelerde ara",
+  "Caută în expresii"
+ ],
+ "countryGuide.nothing": [
+  "Няма такъв израз.",
+  "No such phrase.",
+  "Böyle bir ifade yok.",
+  "Nu există această expresie."
+ ],
+ "countryGuide.sameLanguage": [
+  "Тук се говори на вашия език, затова изрази няма.",
+  "Your own language is spoken here, so there are no phrases.",
+  "Burada sizin diliniz konuşuluyor, bu yüzden ifade yok.",
+  "Aici se vorbește limba dvs., deci nu sunt expresii."
+ ],
+ "countryGuide.showHint": [
+  "Докоснете израз, за да го покажете с едри букви.",
+  "Tap a phrase to show it in large letters.",
+  "İfadeyi büyük harflerle göstermek için dokunun.",
+  "Atingeți o expresie ca să o arătați cu litere mari."
+ ],
+ "countryGuide.listen": [
+  "Прочети на глас",
+  "Read aloud",
+  "Sesli oku",
+  "Citește cu voce tare"
+ ],
+ "countryGuide.machine": [
+  "Преводите не са проверени от носители на езика. При здравен проблем се обадете на 112.",
+  "The translations were not checked by native speakers. For a health problem call 112.",
+  "Çeviriler ana dili konuşanlarca kontrol edilmedi. Sağlık sorununda 112'yi arayın.",
+  "Traducerile nu au fost verificate de vorbitori nativi. Pentru o problemă de sănătate sunați la 112."
+ ],
+ "countryGuide.secBasics": [
+  "Основни",
+  "Basics",
+  "Temel",
+  "De bază"
+ ],
+ "countryGuide.secRoad": [
+  "На пътя",
+  "On the road",
+  "Yolda",
+  "Pe drum"
+ ],
+ "countryGuide.secFood": [
+  "В ресторанта",
+  "At the restaurant",
+  "Restoranda",
+  "La restaurant"
+ ],
+ "countryGuide.secShop": [
+  "Пазаруване",
+  "Shopping",
+  "Alışveriş",
+  "Cumpărături"
+ ],
+ "countryGuide.secStay": [
+  "Нощувка",
+  "Staying overnight",
+  "Konaklama",
+  "Cazare"
+ ],
+ "countryGuide.secHelp": [
+  "Помощ",
+  "Help",
+  "Yardım",
+  "Ajutor"
+ ],
+ "countryGuide.secNumbers": [
+  "Числа",
+  "Numbers",
+  "Sayılar",
+  "Numere"
+ ],
+ "countryGuide.secSigns": [
+  "Надписи и табели",
+  "Signs",
+  "Levhalar",
+  "Indicatoare"
+ ],
+ "countryGuide.dishes": [
+  "За опитване",
+  "Dishes to try",
+  "Denenecek yemekler",
+  "De încercat"
+ ],
+ "countryGuide.drinks": [
+  "Напитки",
+  "Drinks",
+  "İçecekler",
+  "Băuturi"
+ ],
+ "countryGuide.tagPork": [
+  "свинско",
+  "pork",
+  "domuz eti",
+  "porc"
+ ],
+ "countryGuide.tagMeatless": [
+  "без месо",
+  "meatless",
+  "etsiz",
+  "fără carne"
+ ],
+ "countryGuide.tagAlcohol": [
+  "алкохол",
+  "alcohol",
+  "alkol",
+  "alcool"
+ ],
+ "countryGuide.foodNote": [
+  "Рецептите се различават. При алергия или храна, която не ядете, винаги питайте.",
+  "Recipes differ. With an allergy or food you avoid, always ask.",
+  "Tarifler değişir. Alerjiniz veya yemediğiniz bir şey varsa mutlaka sorun.",
+  "Rețetele diferă. Dacă aveți alergii sau evitați ceva, întrebați mereu."
+ ],
+ "countryGuide.emergency": [
+  "Спешен номер: 112",
+  "Emergency number: 112",
+  "Acil numara: 112",
+  "Număr de urgență: 112"
+ ],
+ "countryGuide.emergencyMore": [
+  "Всички спешни номера",
+  "All emergency numbers",
+  "Tüm acil numaralar",
+  "Toate numerele de urgență"
+ ],
+ "countryGuide.timeNow": [
+  "Час там сега: {time}",
+  "Time there now: {time}",
+  "Oradaki saat: {time}",
+  "Ora acolo acum: {time}"
+ ],
+ "countryGuide.roamingEu": [
+  "Роумингът е като у дома за номера от ЕС, в рамките на плана ви.",
+  "Roaming works as at home for EU numbers, within your plan.",
+  "AB numaraları için dolaşım, tarifeniz dahilinde evdeki gibidir.",
+  "Roamingul e ca acasă pentru numere din UE, în limita planului."
+ ],
+ "countryGuide.roamingOther": [
+  "Извън ЕС: проверете цената на роуминга при оператора си, преди да влезете.",
+  "Outside the EU: check the roaming price with your operator before you enter.",
+  "AB dışı: girmeden önce dolaşım ücretini operatörünüze sorun.",
+  "În afara UE: verificați prețul roamingului la operator înainte de intrare."
+ ],
+ "countryGuide.offlineReady": [
+  "Запазено на устройството. Отваря се и без интернет.",
+  "Saved on this device. Opens without internet.",
+  "Bu cihaza kaydedildi. İnternetsiz açılır.",
+  "Salvat pe acest dispozitiv. Se deschide și fără internet."
+ ],
+ "countryGuide.offlineWait": [
+  "Запазвам за работа без интернет…",
+  "Saving for use without internet…",
+  "İnternetsiz kullanım için kaydediliyor…",
+  "Se salvează pentru folosire fără internet…"
+ ],
+ "countryGuide.seoTitle": [
+  "Наръчник за страната: изрази, валута и храна",
+  "Country guide: phrases, money and food",
+  "Ülke rehberi: ifadeler, para ve yemek",
+  "Ghidul țării: expresii, bani și mâncare"
+ ],
+ "countryGuide.seoDescription": [
+  "Основни изрази с произношение, цени в евро, ястия за опитване и полезни съвети за Турция, Гърция, Румъния, Сърбия и още държави. Работи и офлайн.",
+  "Useful phrases with pronunciation, prices in euro, dishes to try and tips for Turkey, Greece, Romania, Serbia and more. Works offline too.",
+  "Türkiye, Yunanistan, Romanya, Sırbistan ve diğer ülkeler için okunuşlu ifadeler, euro hesabı, yemekler ve ipuçları. Çevrimdışı da çalışır.",
+  "Expresii utile cu pronunție, prețuri în euro, mâncăruri de încercat și sfaturi pentru Turcia, Grecia, România, Serbia și altele. Merge și offline."
+ ],
+ "countryGuide.short": [
+  "Наръчник",
+  "Guide",
+  "Rehber",
+  "Ghid"
  ]
 }

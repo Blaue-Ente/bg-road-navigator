@@ -93,4 +93,5 @@ export const LOCAL_DATA_KEYS = [
   "bg-road-offline",
   "bg-road-recent-places",
   "bg-road-trip-running",
+  "bg-road-guide",
 ] as const;
