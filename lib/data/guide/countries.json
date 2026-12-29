@@ -1,0 +1,1390 @@
+{
+ "TR": {
+  "food": [
+   {
+    "name": "İskender kebap",
+    "said": "искенде́р кеба́п",
+    "tags": [],
+    "bg": "Дюнер върху хляб с доматен сос, масло и кисело мляко",
+    "en": "Döner on bread with tomato sauce, butter and yoghurt",
+    "tr": "Ekmek üstünde döner, domates sosu, tereyağı ve yoğurt",
+    "ro": "Döner pe pâine cu sos de roșii, unt și iaurt"
+   },
+   {
+    "name": "Lahmacun",
+    "said": "лахмаджу́н",
+    "tags": [],
+    "bg": "Тънка питка с кайма и подправки, навива се с магданоз и лимон",
+    "en": "Thin flatbread with spiced mince, rolled with parsley and lemon",
+    "tr": "Kıymalı ince hamur, maydanoz ve limonla",
+    "ro": "Lipie subțire cu carne tocată, rulată cu pătrunjel și lămâie"
+   },
+   {
+    "name": "Pide",
+    "said": "пиде́",
+    "tags": [],
+    "bg": "Лодка от тесто със сирене, кайма или суджук",
+    "en": "Boat-shaped bread with cheese, mince or sucuk",
+    "tr": "Peynirli, kıymalı veya sucuklu hamur",
+    "ro": "Pâine în formă de barcă cu brânză, carne sau sucuk"
+   },
+   {
+    "name": "Menemen",
+    "said": "менеме́н",
+    "tags": ["meatless"],
+    "bg": "Яйца с домати и чушки, за закуска",
+    "en": "Eggs with tomatoes and peppers, for breakfast",
+    "tr": "Domatesli, biberli yumurta",
+    "ro": "Ouă cu roșii și ardei, la micul dejun"
+   },
+   {
+    "name": "Balık ekmek",
+    "said": "балъ́к екме́к",
+    "tags": [],
+    "bg": "Риба на скара в хляб, от Босфора",
+    "en": "Grilled fish in bread, from the Bosphorus",
+    "tr": "Ekmek arası ızgara balık",
+    "ro": "Pește la grătar în pâine, de pe Bosfor"
+   },
+   {
+    "name": "Baklava",
+    "said": "баклава́",
+    "tags": ["meatless"],
+    "bg": "Тънки кори с шамфъстък или орехи и сироп",
+    "en": "Thin pastry with pistachio or walnuts and syrup",
+    "tr": "Fıstıklı veya cevizli şerbetli tatlı",
+    "ro": "Foi subțiri cu fistic sau nuci și sirop"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Ayran",
+    "said": "айра́н",
+    "tags": ["meatless"],
+    "bg": "Студена напитка от кисело мляко, вода и сол",
+    "en": "Cold drink of yoghurt, water and salt",
+    "tr": "Yoğurt, su ve tuz",
+    "ro": "Băutură rece din iaurt, apă și sare"
+   },
+   {
+    "name": "Çay",
+    "said": "чай",
+    "tags": ["meatless"],
+    "bg": "Черен чай в малка чашка, пие се навсякъде",
+    "en": "Black tea in a small glass, drunk everywhere",
+    "tr": "İnce belli bardakta siyah çay",
+    "ro": "Ceai negru în pahar mic, se bea peste tot"
+   },
+   {
+    "name": "Rakı",
+    "said": "ракъ́",
+    "tags": ["alcohol"],
+    "bg": "Анасонова ракия, разрежда се с вода",
+    "en": "Anise spirit, mixed with water",
+    "tr": "Anasonlu içki, suyla içilir",
+    "ro": "Băutură cu anason, se amestecă cu apă"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: около 5–10% в ресторант, освен ако вече е в сметката (servis).",
+    "en": "Tip: about 5–10% in restaurants, unless service is on the bill (servis).",
+    "tr": "Bahşiş: restoranda %5–10, hesapta servis yoksa.",
+    "ro": "Bacșiș: circa 5–10% la restaurant, dacă nu e inclus (servis)."
+   },
+   {
+    "bg": "На пазара се пазарят, в супермаркета – не.",
+    "en": "Bargaining is normal at the bazaar, not in supermarkets.",
+    "tr": "Pazarda pazarlık olur, markette olmaz.",
+    "ro": "La bazar se negociază, în supermarket nu."
+   },
+   {
+    "bg": "В джамия: без обувки, с покрити рамене и колене; жените покриват и косата.",
+    "en": "In a mosque: shoes off, shoulders and knees covered; women cover their hair too.",
+    "tr": "Camide ayakkabı çıkarılır, omuz ve diz kapatılır; kadınlar başını örter.",
+    "ro": "În moschee: fără pantofi, umerii și genunchii acoperiți; femeile își acoperă și părul."
+   }
+  ]
+ },
+ "GR": {
+  "food": [
+   {
+    "name": "Σουβλάκι",
+    "said": "сувла́ки",
+    "tags": ["pork"],
+    "bg": "Месо на шиш, често в питка със салата и дзадзики",
+    "en": "Meat on a skewer, often in pita with salad and tzatziki",
+    "tr": "Şişte et, çoğu kez pide içinde",
+    "ro": "Carne la frigare, deseori în pita cu salată și tzatziki"
+   },
+   {
+    "name": "Μουσακάς",
+    "said": "мусака́с",
+    "tags": [],
+    "bg": "Патладжан, кайма и сос бешамел на фурна",
+    "en": "Baked aubergine, mince and béchamel",
+    "tr": "Fırında patlıcan, kıyma ve beşamel",
+    "ro": "Vinete, carne tocată și sos bechamel la cuptor"
+   },
+   {
+    "name": "Χωριάτικη",
+    "said": "хориа́тики",
+    "tags": ["meatless"],
+    "bg": "Гръцка салата с цяло парче фета",
+    "en": "Greek salad with a whole slice of feta",
+    "tr": "Beyaz peynirli Yunan salatası",
+    "ro": "Salată grecească cu o felie întreagă de feta"
+   },
+   {
+    "name": "Χταπόδι",
+    "said": "хтапо́ди",
+    "tags": [],
+    "bg": "Октопод на скара",
+    "en": "Grilled octopus",
+    "tr": "Izgara ahtapot",
+    "ro": "Caracatiță la grătar"
+   },
+   {
+    "name": "Σπανακόπιτα",
+    "said": "спанако́пита",
+    "tags": ["meatless"],
+    "bg": "Баница със спанак и сирене",
+    "en": "Spinach and cheese pie",
+    "tr": "Ispanaklı, peynirli börek",
+    "ro": "Plăcintă cu spanac și brânză"
+   },
+   {
+    "name": "Λουκουμάδες",
+    "said": "лукума́дес",
+    "tags": ["meatless"],
+    "bg": "Топчета от пържено тесто с мед и канела",
+    "en": "Fried dough balls with honey and cinnamon",
+    "tr": "Ballı ve tarçınlı lokma",
+    "ro": "Gogoșele cu miere și scorțișoară"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Φραπέ",
+    "said": "фрапе́",
+    "tags": ["meatless"],
+    "bg": "Студено разбито кафе с лед",
+    "en": "Iced shaken coffee",
+    "tr": "Buzlu köpüklü kahve",
+    "ro": "Cafea rece cu gheață"
+   },
+   {
+    "name": "Ούζο",
+    "said": "у́зо",
+    "tags": ["alcohol"],
+    "bg": "Анасонова напитка към мезета",
+    "en": "Anise spirit with small dishes",
+    "tr": "Meze yanında anasonlu içki",
+    "ro": "Băutură cu anason, la aperitive"
+   },
+   {
+    "name": "Ρετσίνα",
+    "said": "реци́на",
+    "tags": ["alcohol"],
+    "bg": "Бяло вино с аромат на смола",
+    "en": "White wine with a resin aroma",
+    "tr": "Reçine aromalı beyaz şarap",
+    "ro": "Vin alb cu aromă de rășină"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: закръглете сметката или оставете до 10%.",
+    "en": "Tip: round up or leave up to 10%.",
+    "tr": "Bahşiş: hesabı yuvarlayın veya %10'a kadar bırakın.",
+    "ro": "Bacșiș: rotunjiți sau lăsați până la 10%."
+   },
+   {
+    "bg": "Следобед малките магазини често затварят, а вечерята започва късно.",
+    "en": "Small shops often close in the afternoon; dinner starts late.",
+    "tr": "Küçük dükkânlar öğleden sonra kapanabilir, akşam yemeği geç başlar.",
+    "ro": "Magazinele mici se închid adesea după-amiaza; cina începe târziu."
+   },
+   {
+    "bg": "„Не“ на гръцки значи „да“, а „охи“ е „не“.",
+    "en": "Greek “ne” means yes; “ohi” means no.",
+    "tr": "Yunanca “ne” evet, “ohi” hayır demektir.",
+    "ro": "În greacă „ne” înseamnă da, iar „ohi” înseamnă nu."
+   }
+  ]
+ },
+ "RO": {
+  "food": [
+   {
+    "name": "Sarmale",
+    "said": "сарма́ле",
+    "tags": ["pork"],
+    "bg": "Сарми от кисело зеле с кайма и мамалига",
+    "en": "Cabbage rolls with mince and polenta",
+    "tr": "Kıymalı lahana sarması, mısır lapasıyla",
+    "ro": "Varză murată umplută cu carne, cu mămăligă"
+   },
+   {
+    "name": "Mici",
+    "said": "мич",
+    "tags": ["pork"],
+    "bg": "Кебапчета без черво с горчица",
+    "en": "Skinless grilled sausages with mustard",
+    "tr": "Hardallı ızgara köfte",
+    "ro": "Rulouri din carne la grătar, cu muștar"
+   },
+   {
+    "name": "Ciorbă de burtă",
+    "said": "чо́рбъ де бу́ртъ",
+    "tags": [],
+    "bg": "Шкембе чорба със сметана и оцет",
+    "en": "Tripe soup with sour cream and vinegar",
+    "tr": "Kremalı, sirkeli işkembe çorbası",
+    "ro": "Supă de burtă cu smântână și oțet"
+   },
+   {
+    "name": "Mămăligă cu brânză",
+    "said": "мъмъли́гъ ку бръ́нзъ",
+    "tags": ["meatless"],
+    "bg": "Качамак със сирене и сметана",
+    "en": "Polenta with cheese and sour cream",
+    "tr": "Peynirli, kremalı mısır lapası",
+    "ro": "Mămăligă cu brânză și smântână"
+   },
+   {
+    "name": "Papanași",
+    "said": "папана́ш",
+    "tags": ["meatless"],
+    "bg": "Понички от извара със сметана и сладко",
+    "en": "Curd doughnuts with sour cream and jam",
+    "tr": "Kremalı, reçelli lor tatlısı",
+    "ro": "Gogoși din brânză de vaci cu smântână și dulceață"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Țuică",
+    "said": "цу́йкъ",
+    "tags": ["alcohol"],
+    "bg": "Сливова ракия",
+    "en": "Plum brandy",
+    "tr": "Erik rakısı",
+    "ro": "Rachiu de prune"
+   },
+   {
+    "name": "Socată",
+    "said": "сока́тъ",
+    "tags": ["meatless"],
+    "bg": "Газирана напитка от бъз",
+    "en": "Fizzy elderflower drink",
+    "tr": "Mürver çiçeği içeceği",
+    "ro": "Băutură acidulată din flori de soc"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: около 10%; касата може да попита за него преди плащане с карта.",
+    "en": "Tip: about 10%; you may be asked for it before paying by card.",
+    "tr": "Bahşiş: yaklaşık %10; kartla ödemeden önce sorulabilir.",
+    "ro": "Bacșiș: circa 10%; puteți fi întrebat înainte de plata cu cardul."
+   },
+   {
+    "bg": "Обменяйте пари в банка или обменно бюро с ясно обявен курс.",
+    "en": "Change money at a bank or an office with clearly shown rates.",
+    "tr": "Parayı bankada veya kuru açıkça yazan yerde bozdurun.",
+    "ro": "Schimbați bani la bancă sau la o casă cu cursul afișat clar."
+   }
+  ]
+ },
+ "RS": {
+  "food": [
+   {
+    "name": "Ćevapi",
+    "said": "чева́пи",
+    "tags": [],
+    "bg": "Малки кебапчета в лепинка с лук и кашкавал или каймак",
+    "en": "Small grilled rolls in flatbread with onion and kajmak",
+    "tr": "Pidede küçük köfteler, soğan ve kaymakla",
+    "ro": "Mititei mici în lipie, cu ceapă și kaimak"
+   },
+   {
+    "name": "Pljeskavica",
+    "said": "плескави́ца",
+    "tags": [],
+    "bg": "Голяма плескавица на скара",
+    "en": "Large grilled meat patty",
+    "tr": "Büyük ızgara köfte",
+    "ro": "Chiftea mare la grătar"
+   },
+   {
+    "name": "Karađorđeva šnicla",
+    "said": "караджо́рджева шни́цла",
+    "tags": ["pork"],
+    "bg": "Панирано руло от месо с каймак",
+    "en": "Breaded meat roll with kajmak",
+    "tr": "Kaymaklı pane et rulosu",
+    "ro": "Rulou de carne pané cu kaimak"
+   },
+   {
+    "name": "Gibanica",
+    "said": "ги́баница",
+    "tags": ["meatless"],
+    "bg": "Баница със сирене и яйца",
+    "en": "Cheese and egg pie",
+    "tr": "Peynirli, yumurtalı börek",
+    "ro": "Plăcintă cu brânză și ouă"
+   },
+   {
+    "name": "Prebranac",
+    "said": "пре́бранац",
+    "tags": ["meatless"],
+    "bg": "Запечен боб с лук",
+    "en": "Baked beans with onion",
+    "tr": "Fırında soğanlı kuru fasulye",
+    "ro": "Fasole la cuptor cu ceapă"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Šljivovica",
+    "said": "шли́вовица",
+    "tags": ["alcohol"],
+    "bg": "Сливова ракия",
+    "en": "Plum brandy",
+    "tr": "Erik rakısı",
+    "ro": "Rachiu de prune"
+   },
+   {
+    "name": "Domaća kafa",
+    "said": "до́мача ка́фа",
+    "tags": ["meatless"],
+    "bg": "Кафе в джезве",
+    "en": "Coffee boiled in a small pot",
+    "tr": "Cezvede kahve",
+    "ro": "Cafea la ibric"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: закръглете или оставете около 10%.",
+    "en": "Tip: round up or leave about 10%.",
+    "tr": "Bahşiş: yuvarlayın veya %10 bırakın.",
+    "ro": "Bacșiș: rotunjiți sau lăsați circa 10%."
+   },
+   {
+    "bg": "По-малките заведения и пазарите често искат динари в брой.",
+    "en": "Smaller places and markets often want dinars in cash.",
+    "tr": "Küçük yerler ve pazarlar çoğu kez nakit dinar ister.",
+    "ro": "Localurile mici și piețele cer deseori dinari numerar."
+   }
+  ]
+ },
+ "MK": {
+  "food": [
+   {
+    "name": "Тавче гравче",
+    "said": "та́вче гра́вче",
+    "tags": ["meatless"],
+    "bg": "Боб на фурна в глинен съд",
+    "en": "Baked beans in a clay dish",
+    "tr": "Toprak kapta fırın fasulye",
+    "ro": "Fasole la cuptor în vas de lut"
+   },
+   {
+    "name": "Ајвар",
+    "said": "а́йвар",
+    "tags": ["meatless"],
+    "bg": "Лютеница от печени чушки",
+    "en": "Roasted pepper spread",
+    "tr": "Közlenmiş biber ezmesi",
+    "ro": "Zacuscă de ardei copți"
+   },
+   {
+    "name": "Кебапи",
+    "said": "кеба́пи",
+    "tags": [],
+    "bg": "Кебапчета с лук и хляб",
+    "en": "Grilled rolls with onion and bread",
+    "tr": "Soğanlı, ekmekli köfte",
+    "ro": "Mititei cu ceapă și pâine"
+   },
+   {
+    "name": "Селско месо",
+    "said": "се́лско ме́со",
+    "tags": ["pork"],
+    "bg": "Месо с гъби и сос в глинен съд",
+    "en": "Meat with mushrooms in a clay pot",
+    "tr": "Güveçte mantarlı et",
+    "ro": "Carne cu ciuperci în vas de lut"
+   },
+   {
+    "name": "Охридска пастрмка",
+    "said": "о́хридска па́стръмка",
+    "tags": [],
+    "bg": "Охридска пъстърва",
+    "en": "Trout from Lake Ohrid",
+    "tr": "Ohri alabalığı",
+    "ro": "Păstrăv din lacul Ohrid"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Тиквеш вино",
+    "said": "ти́квеш ви́но",
+    "tags": ["alcohol"],
+    "bg": "Вино от района Тиквеш, най-често Вранец",
+    "en": "Wine from the Tikveš region, often Vranec",
+    "tr": "Tikveş bölgesinin şarabı",
+    "ro": "Vin din regiunea Tikveš, adesea Vranec"
+   },
+   {
+    "name": "Боза",
+    "said": "бо́за",
+    "tags": ["meatless"],
+    "bg": "Гъста сладка напитка от зърно",
+    "en": "Thick sweet grain drink",
+    "tr": "Koyu tatlı tahıl içeceği",
+    "ro": "Băutură dulce și groasă din cereale"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: закръглете или оставете до 10%.",
+    "en": "Tip: round up or leave up to 10%.",
+    "tr": "Bahşiş: yuvarlayın veya %10'a kadar.",
+    "ro": "Bacșiș: rotunjiți sau până la 10%."
+   },
+   {
+    "bg": "Носете денари в брой за малки магазини и пътни такси.",
+    "en": "Carry denars in cash for small shops and tolls.",
+    "tr": "Küçük dükkânlar ve yol ücretleri için nakit denar taşıyın.",
+    "ro": "Aveți denari numerar pentru magazine mici și taxe de drum."
+   }
+  ]
+ },
+ "AL": {
+  "food": [
+   {
+    "name": "Byrek",
+    "said": "бюре́к",
+    "tags": [],
+    "bg": "Баница със сирене, спанак или месо",
+    "en": "Pie with cheese, spinach or meat",
+    "tr": "Peynirli, ıspanaklı veya etli börek",
+    "ro": "Plăcintă cu brânză, spanac sau carne"
+   },
+   {
+    "name": "Tavë kosi",
+    "said": "та́въ ко́си",
+    "tags": [],
+    "bg": "Агнешко, запечено с кисело мляко",
+    "en": "Lamb baked with yoghurt",
+    "tr": "Yoğurtlu fırın kuzu",
+    "ro": "Miel la cuptor cu iaurt"
+   },
+   {
+    "name": "Fërgesë",
+    "said": "фърге́съ",
+    "tags": ["meatless"],
+    "bg": "Чушки, домати и извара на тиган",
+    "en": "Peppers, tomatoes and curd cheese",
+    "tr": "Biber, domates ve lor",
+    "ro": "Ardei, roșii și brânză la tigaie"
+   },
+   {
+    "name": "Qofte",
+    "said": "кьо́фте",
+    "tags": [],
+    "bg": "Кюфтета на скара",
+    "en": "Grilled meatballs",
+    "tr": "Izgara köfte",
+    "ro": "Chiftele la grătar"
+   },
+   {
+    "name": "Trileçe",
+    "said": "триле́че",
+    "tags": ["meatless"],
+    "bg": "Кекс с три вида мляко и карамел",
+    "en": "Three-milk cake with caramel",
+    "tr": "Karamelli trileçe",
+    "ro": "Prăjitură cu trei feluri de lapte și caramel"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Raki",
+    "said": "раки́",
+    "tags": ["alcohol"],
+    "bg": "Гроздова ракия",
+    "en": "Grape brandy",
+    "tr": "Üzüm rakısı",
+    "ro": "Rachiu de struguri"
+   },
+   {
+    "name": "Kafe turke",
+    "said": "ка́фе ту́рке",
+    "tags": ["meatless"],
+    "bg": "Турско кафе",
+    "en": "Turkish coffee",
+    "tr": "Türk kahvesi",
+    "ro": "Cafea turcească"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Навсякъде често вземат и евро, но рестото е в леки. Попитайте за курса.",
+    "en": "Euros are often taken, but change comes in lek. Ask for the rate.",
+    "tr": "Euro sık alınır ama para üstü lek verilir. Kuru sorun.",
+    "ro": "Se acceptă des euro, dar restul e în leke. Întrebați de curs."
+   },
+   {
+    "bg": "Понякога цената се казва в „стари леки“, с една нула повече. Уточнете.",
+    "en": "Prices are sometimes said in “old lek”, with one zero more. Ask to be sure.",
+    "tr": "Fiyat bazen “eski lek” söylenir, bir sıfır fazladır. Sorun.",
+    "ro": "Prețul e uneori spus în „leke vechi”, cu un zero în plus. Întrebați."
+   }
+  ]
+ },
+ "XK": {
+  "food": [
+   {
+    "name": "Flija",
+    "said": "фли́я",
+    "tags": ["meatless"],
+    "bg": "Много тънки пластове тесто, печени под капак",
+    "en": "Many thin layers of batter baked under a lid",
+    "tr": "Kapak altında pişen kat kat hamur",
+    "ro": "Straturi subțiri de aluat, coapte sub capac"
+   },
+   {
+    "name": "Burek",
+    "said": "бу́рек",
+    "tags": [],
+    "bg": "Баница с месо, сирене или спанак",
+    "en": "Pie with meat, cheese or spinach",
+    "tr": "Etli, peynirli veya ıspanaklı börek",
+    "ro": "Plăcintă cu carne, brânză sau spanac"
+   },
+   {
+    "name": "Qebapa",
+    "said": "кьеба́па",
+    "tags": [],
+    "bg": "Кебапчета в питка",
+    "en": "Grilled rolls in flatbread",
+    "tr": "Pidede köfte",
+    "ro": "Mititei în lipie"
+   },
+   {
+    "name": "Suxhuk",
+    "said": "суджу́к",
+    "tags": [],
+    "bg": "Пикантна сушена наденица",
+    "en": "Spicy dried sausage",
+    "tr": "Baharatlı sucuk",
+    "ro": "Cârnat uscat picant"
+   },
+   {
+    "name": "Pasul",
+    "said": "пасу́л",
+    "tags": ["meatless"],
+    "bg": "Гъста боб чорба, понякога с месо – попитайте",
+    "en": "Thick bean soup, sometimes with meat: ask",
+    "tr": "Koyu fasulye çorbası, bazen etli: sorun",
+    "ro": "Ciorbă groasă de fasole, uneori cu carne: întrebați"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Makiato",
+    "said": "макиа́то",
+    "tags": ["meatless"],
+    "bg": "Кафе с мляко, гордостта на Прищина",
+    "en": "Coffee with milk, the pride of Prishtina",
+    "tr": "Priştine'nin gururu sütlü kahve",
+    "ro": "Cafea cu lapte, mândria Prishtinei"
+   },
+   {
+    "name": "Rakia",
+    "said": "раки́я",
+    "tags": ["alcohol"],
+    "bg": "Плодова ракия",
+    "en": "Fruit brandy",
+    "tr": "Meyve rakısı",
+    "ro": "Rachiu de fructe"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Плаща се в евро. В северната част се ползва и сръбски.",
+    "en": "The euro is used. Serbian is also spoken in the north.",
+    "tr": "Euro kullanılır. Kuzeyde Sırpça da konuşulur.",
+    "ro": "Se plătește în euro. În nord se vorbește și sârba."
+   },
+   {
+    "bg": "Бакшиш: закръглете сметката.",
+    "en": "Tip: round up the bill.",
+    "tr": "Bahşiş: hesabı yuvarlayın.",
+    "ro": "Bacșiș: rotunjiți nota."
+   }
+  ]
+ },
+ "BA": {
+  "food": [
+   {
+    "name": "Ćevapi",
+    "said": "чева́пи",
+    "tags": [],
+    "bg": "Кебапчета в сомун с лук, известни от Сараево и Баня Лука",
+    "en": "Grilled rolls in somun bread, famous in Sarajevo and Banja Luka",
+    "tr": "Somun içinde köfte, Saraybosna usulü",
+    "ro": "Mititei în pâine somun, celebri în Sarajevo și Banja Luka"
+   },
+   {
+    "name": "Burek",
+    "said": "бу́рек",
+    "tags": [],
+    "bg": "Навита баница с месо; със сирене се казва sirnica",
+    "en": "Rolled meat pie; with cheese it is called sirnica",
+    "tr": "Etli börek; peynirlisi sirnica",
+    "ro": "Plăcintă cu carne; cea cu brânză se numește sirnica"
+   },
+   {
+    "name": "Begova čorba",
+    "said": "бе́гова чо́рба",
+    "tags": [],
+    "bg": "Гъста пилешка супа с бамя",
+    "en": "Thick chicken soup with okra",
+    "tr": "Bamyalı koyu tavuk çorbası",
+    "ro": "Supă groasă de pui cu bame"
+   },
+   {
+    "name": "Japrak",
+    "said": "я́прак",
+    "tags": [],
+    "bg": "Лозови сарми с месо и ориз",
+    "en": "Vine leaves with meat and rice",
+    "tr": "Etli yaprak sarması",
+    "ro": "Sarmale în foi de viță"
+   },
+   {
+    "name": "Tufahija",
+    "said": "туфа́хия",
+    "tags": ["meatless"],
+    "bg": "Варена ябълка с орехи и сметана",
+    "en": "Poached apple with walnuts and cream",
+    "tr": "Cevizli, kremalı elma tatlısı",
+    "ro": "Măr fiert cu nuci și frișcă"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Bosanska kahva",
+    "said": "бо́санска ка́хва",
+    "tags": ["meatless"],
+    "bg": "Кафе в джезве, сервира се с локум",
+    "en": "Coffee in a copper pot with Turkish delight",
+    "tr": "Lokumla cezvede kahve",
+    "ro": "Cafea la ibric, cu rahat"
+   },
+   {
+    "name": "Žilavka",
+    "said": "жи́лавка",
+    "tags": ["alcohol"],
+    "bg": "Бяло вино от Херцеговина",
+    "en": "White wine from Herzegovina",
+    "tr": "Hersek beyaz şarabı",
+    "ro": "Vin alb din Herțegovina"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Марката е с твърд курс: 1 € = 1,95583 KM. Често вземат и евро в брой.",
+    "en": "The mark has a fixed rate: €1 = 1.95583 KM. Euro cash is often taken.",
+    "tr": "Markın kuru sabittir: 1 € = 1,95583 KM. Nakit euro da sık alınır.",
+    "ro": "Marca are curs fix: 1 € = 1,95583 KM. Se acceptă des și euro numerar."
+   },
+   {
+    "bg": "Извън пътищата и пътеките може да има мини. Не излизайте от утъпканото.",
+    "en": "Mines may remain away from roads and paths. Stay on used tracks.",
+    "tr": "Yol ve patikaların dışında mayın olabilir. Ayrılmayın.",
+    "ro": "În afara drumurilor și potecilor pot exista mine. Nu le părăsiți."
+   }
+  ]
+ },
+ "ME": {
+  "food": [
+   {
+    "name": "Njeguški pršut",
+    "said": "не́гушки пъ́ршут",
+    "tags": ["pork"],
+    "bg": "Сушен и опушен свински бут",
+    "en": "Dry-cured smoked ham",
+    "tr": "Tütsülenmiş domuz jambonu",
+    "ro": "Jambon crud afumat"
+   },
+   {
+    "name": "Njeguški sir",
+    "said": "не́гушки сир",
+    "tags": ["meatless"],
+    "bg": "Твърдо планинско сирене",
+    "en": "Hard mountain cheese",
+    "tr": "Sert dağ peyniri",
+    "ro": "Brânză tare de munte"
+   },
+   {
+    "name": "Kačamak",
+    "said": "ка́чамак",
+    "tags": ["meatless"],
+    "bg": "Качамак с картофи, каймак и сирене",
+    "en": "Polenta with potato, kajmak and cheese",
+    "tr": "Patatesli, kaymaklı mısır lapası",
+    "ro": "Mămăligă cu cartofi, kaimak și brânză"
+   },
+   {
+    "name": "Crni rižot",
+    "said": "цъ́рни ри́жот",
+    "tags": [],
+    "bg": "Черно ризото със сепия",
+    "en": "Black risotto with cuttlefish",
+    "tr": "Mürekkep balıklı siyah risotto",
+    "ro": "Risotto negru cu sepie"
+   },
+   {
+    "name": "Jagnjetina ispod sača",
+    "said": "ягне́тина и́спод са́ча",
+    "tags": [],
+    "bg": "Агнешко под вършник",
+    "en": "Lamb baked under a metal lid",
+    "tr": "Saç altında kuzu",
+    "ro": "Miel copt sub capac"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Vranac",
+    "said": "вра́нац",
+    "tags": ["alcohol"],
+    "bg": "Местно червено вино",
+    "en": "Local red wine",
+    "tr": "Yerel kırmızı şarap",
+    "ro": "Vin roșu local"
+   },
+   {
+    "name": "Nikšićko pivo",
+    "said": "ни́кшичко пи́во",
+    "tags": ["alcohol"],
+    "bg": "Местна бира от Никшич",
+    "en": "Local beer from Nikšić",
+    "tr": "Nikšić birası",
+    "ro": "Bere locală din Nikšić"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Плаща се в евро, макар страната да не е в ЕС.",
+    "en": "The euro is used although the country is not in the EU.",
+    "tr": "AB üyesi olmasa da euro kullanılır.",
+    "ro": "Se plătește în euro, deși țara nu e în UE."
+   },
+   {
+    "bg": "Бакшиш: закръглете или оставете около 10%.",
+    "en": "Tip: round up or leave about 10%.",
+    "tr": "Bahşiş: yuvarlayın veya %10 bırakın.",
+    "ro": "Bacșiș: rotunjiți sau lăsați circa 10%."
+   }
+  ]
+ },
+ "HR": {
+  "food": [
+   {
+    "name": "Crni rižot",
+    "said": "цъ́рни ри́жот",
+    "tags": [],
+    "bg": "Черно ризото със сепия",
+    "en": "Black risotto with cuttlefish",
+    "tr": "Mürekkep balıklı siyah risotto",
+    "ro": "Risotto negru cu sepie"
+   },
+   {
+    "name": "Peka",
+    "said": "пе́ка",
+    "tags": [],
+    "bg": "Месо или октопод с картофи под жар",
+    "en": "Meat or octopus with potatoes under embers",
+    "tr": "Köz altında et veya ahtapot",
+    "ro": "Carne sau caracatiță cu cartofi sub jar"
+   },
+   {
+    "name": "Pašticada",
+    "said": "па́штицада",
+    "tags": [],
+    "bg": "Далматинско задушено говеждо с ньоки",
+    "en": "Dalmatian beef stew with gnocchi",
+    "tr": "Gnocchi ile Dalmaçya usulü dana",
+    "ro": "Vită dalmată înăbușită cu gnocchi"
+   },
+   {
+    "name": "Štrukli",
+    "said": "щру́кли",
+    "tags": ["meatless"],
+    "bg": "Тесто с извара, варено или печено",
+    "en": "Curd cheese pastry, boiled or baked",
+    "tr": "Lorlu hamur, haşlama veya fırın",
+    "ro": "Aluat cu brânză de vaci, fiert sau copt"
+   },
+   {
+    "name": "Paški sir",
+    "said": "па́шки сир",
+    "tags": ["meatless"],
+    "bg": "Овче сирене от остров Паг",
+    "en": "Sheep cheese from Pag island",
+    "tr": "Pag adasının koyun peyniri",
+    "ro": "Brânză de oaie de pe insula Pag"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Plavac mali",
+    "said": "пла́вац ма́ли",
+    "tags": ["alcohol"],
+    "bg": "Плътно червено вино от Далмация",
+    "en": "Full red wine from Dalmatia",
+    "tr": "Dalmaçya kırmızı şarabı",
+    "ro": "Vin roșu intens din Dalmația"
+   },
+   {
+    "name": "Cedevita",
+    "said": "цедеви́та",
+    "tags": ["meatless"],
+    "bg": "Плодова витаминова напитка",
+    "en": "Fruit vitamin drink",
+    "tr": "Meyveli vitamin içeceği",
+    "ro": "Băutură cu vitamine și fructe"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: до 10% или закръглете.",
+    "en": "Tip: up to 10% or round up.",
+    "tr": "Bahşiş: %10'a kadar veya yuvarlayın.",
+    "ro": "Bacșiș: până la 10% sau rotunjiți."
+   },
+   {
+    "bg": "В неделя повечето магазини са затворени.",
+    "en": "Most shops are closed on Sundays.",
+    "tr": "Pazar günü dükkânların çoğu kapalıdır.",
+    "ro": "Duminica majoritatea magazinelor sunt închise."
+   }
+  ]
+ },
+ "SI": {
+  "food": [
+   {
+    "name": "Kranjska klobasa",
+    "said": "кра́нска клоба́са",
+    "tags": ["pork"],
+    "bg": "Краинска наденица с горчица и хрян",
+    "en": "Carniolan sausage with mustard and horseradish",
+    "tr": "Hardallı Kranj sosisi",
+    "ro": "Cârnat de Carniola cu muștar și hrean"
+   },
+   {
+    "name": "Idrijski žlikrofi",
+    "said": "и́дрийски жли́крофи",
+    "tags": [],
+    "bg": "Малки кнедли с картофена плънка, често с месен сос",
+    "en": "Small potato dumplings, often with meat sauce",
+    "tr": "Patatesli mantı, çoğu kez et soslu",
+    "ro": "Colțunași cu cartofi, adesea cu sos de carne"
+   },
+   {
+    "name": "Jota",
+    "said": "йо́та",
+    "tags": ["pork"],
+    "bg": "Гъста супа с кисело зеле и боб",
+    "en": "Thick soup with sauerkraut and beans",
+    "tr": "Lahana turşulu fasulye çorbası",
+    "ro": "Supă groasă cu varză murată și fasole"
+   },
+   {
+    "name": "Prekmurska gibanica",
+    "said": "пре́кмурска ги́баница",
+    "tags": ["meatless"],
+    "bg": "Сладкиш на пластове с мак, извара, орехи и ябълки",
+    "en": "Layer cake with poppy seed, curd, walnuts and apples",
+    "tr": "Haşhaşlı, lorlu, cevizli, elmalı kat pasta",
+    "ro": "Prăjitură cu mac, brânză, nuci și mere"
+   },
+   {
+    "name": "Kremšnita",
+    "said": "кре́мшнита",
+    "tags": ["meatless"],
+    "bg": "Кремов сладкиш от Блед",
+    "en": "Cream slice from Bled",
+    "tr": "Bled'in kremalı pastası",
+    "ro": "Prăjitură cu cremă din Bled"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Union / Laško",
+    "said": "у́нион / ла́шко",
+    "tags": ["alcohol"],
+    "bg": "Двете местни бири",
+    "en": "The two local beers",
+    "tr": "İki yerel bira",
+    "ro": "Cele două beri locale"
+   },
+   {
+    "name": "Cockta",
+    "said": "ко́кта",
+    "tags": ["meatless"],
+    "bg": "Местна безалкохолна газирана напитка",
+    "en": "Local soft drink",
+    "tr": "Yerel gazlı içecek",
+    "ro": "Băutură răcoritoare locală"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш не е задължителен, прието е закръгляне.",
+    "en": "Tips are not required; rounding up is common.",
+    "tr": "Bahşiş zorunlu değil, yuvarlamak yaygındır.",
+    "ro": "Bacșișul nu e obligatoriu, se rotunjește."
+   },
+   {
+    "bg": "В неделя повечето магазини са затворени.",
+    "en": "Most shops are closed on Sundays.",
+    "tr": "Pazar günü dükkânların çoğu kapalıdır.",
+    "ro": "Duminica majoritatea magazinelor sunt închise."
+   }
+  ]
+ },
+ "HU": {
+  "food": [
+   {
+    "name": "Gulyás",
+    "said": "гу́яш",
+    "tags": [],
+    "bg": "Гъста супа с говеждо, картофи и червен пипер",
+    "en": "Beef soup with potatoes and paprika",
+    "tr": "Patatesli, biberli dana çorbası",
+    "ro": "Supă de vită cu cartofi și boia"
+   },
+   {
+    "name": "Lángos",
+    "said": "ла́нгош",
+    "tags": ["meatless"],
+    "bg": "Пържено тесто с чесън, сметана и кашкавал",
+    "en": "Fried dough with garlic, sour cream and cheese",
+    "tr": "Sarımsaklı, kremalı, peynirli pişi",
+    "ro": "Aluat prăjit cu usturoi, smântână și cașcaval"
+   },
+   {
+    "name": "Halászlé",
+    "said": "ха́ласле",
+    "tags": [],
+    "bg": "Люта рибена чорба",
+    "en": "Spicy fish soup",
+    "tr": "Acılı balık çorbası",
+    "ro": "Ciorbă picantă de pește"
+   },
+   {
+    "name": "Csirkepaprikás",
+    "said": "чи́ркепаприкаш",
+    "tags": [],
+    "bg": "Пиле в сос от червен пипер и сметана",
+    "en": "Chicken in paprika cream sauce",
+    "tr": "Biberli, kremalı tavuk",
+    "ro": "Pui în sos de boia cu smântână"
+   },
+   {
+    "name": "Kürtőskalács",
+    "said": "кю́ртьошкалач",
+    "tags": ["meatless"],
+    "bg": "Кух сладкиш, печен на шиш",
+    "en": "Sweet spit-baked pastry",
+    "tr": "Şişte pişen tatlı hamur",
+    "ro": "Cozonac secuiesc copt pe țepușă"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Tokaji",
+    "said": "то́каи",
+    "tags": ["alcohol"],
+    "bg": "Сладко бяло вино от Токай",
+    "en": "Sweet white wine from Tokaj",
+    "tr": "Tokaj'ın tatlı beyaz şarabı",
+    "ro": "Vin alb dulce din Tokaj"
+   },
+   {
+    "name": "Pálinka",
+    "said": "па́линка",
+    "tags": ["alcohol"],
+    "bg": "Плодова ракия",
+    "en": "Fruit brandy",
+    "tr": "Meyve rakısı",
+    "ro": "Pălincă de fructe"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: около 10%, освен ако в сметката има „szervizdíj“.",
+    "en": "Tip: about 10%, unless “szervizdíj” is on the bill.",
+    "tr": "Bahşiş: hesapta “szervizdíj” yoksa %10.",
+    "ro": "Bacșiș: circa 10%, dacă nu apare „szervizdíj” pe notă."
+   },
+   {
+    "bg": "На терминала избирайте плащане във форинти, не в евро: курсът е по-добър.",
+    "en": "On the card terminal choose forints, not euro: the rate is better.",
+    "tr": "Kart terminalinde euro değil forint seçin: kur daha iyidir.",
+    "ro": "La terminal alegeți forinți, nu euro: cursul e mai bun."
+   }
+  ]
+ },
+ "AT": {
+  "food": [
+   {
+    "name": "Wiener Schnitzel",
+    "said": "ви́нер шни́цел",
+    "tags": [],
+    "bg": "Паниран шницел; истинският е от телешко",
+    "en": "Breaded cutlet; the real one is veal",
+    "tr": "Pane şnitzel; gerçeği danadandır",
+    "ro": "Șnițel pané; cel adevărat e din vițel"
+   },
+   {
+    "name": "Tafelspitz",
+    "said": "та́фелшпиц",
+    "tags": [],
+    "bg": "Варено говеждо с хрян",
+    "en": "Boiled beef with horseradish",
+    "tr": "Yabanturplu haşlama dana",
+    "ro": "Vită fiartă cu hrean"
+   },
+   {
+    "name": "Käsespätzle",
+    "said": "ке́зешпецле",
+    "tags": ["meatless"],
+    "bg": "Домашни юфки с разтопено сирене и лук",
+    "en": "Egg noodles with melted cheese and onion",
+    "tr": "Peynirli, soğanlı erişte",
+    "ro": "Găluște cu brânză topită și ceapă"
+   },
+   {
+    "name": "Kaiserschmarrn",
+    "said": "ка́йзершмарн",
+    "tags": ["meatless"],
+    "bg": "Накъсана пухкава палачинка с пудра захар",
+    "en": "Shredded fluffy pancake with sugar",
+    "tr": "Parçalanmış kabarık pankek",
+    "ro": "Clătită pufoasă ruptă în bucăți, cu zahăr"
+   },
+   {
+    "name": "Apfelstrudel",
+    "said": "а́пфелщрудел",
+    "tags": ["meatless"],
+    "bg": "Щрудел с ябълки",
+    "en": "Apple strudel",
+    "tr": "Elmalı ştrudel",
+    "ro": "Ștrudel cu mere"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Melange",
+    "said": "мела́нж",
+    "tags": ["meatless"],
+    "bg": "Виенско кафе с мляко",
+    "en": "Viennese milk coffee",
+    "tr": "Viyana usulü sütlü kahve",
+    "ro": "Cafea vieneză cu lapte"
+   },
+   {
+    "name": "Almdudler",
+    "said": "а́лмдудлер",
+    "tags": ["meatless"],
+    "bg": "Билкова газирана напитка",
+    "en": "Herbal soft drink",
+    "tr": "Otlu gazoz",
+    "ro": "Băutură răcoritoare cu ierburi"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: 5–10%, казва се сумата при плащането.",
+    "en": "Tip: 5–10%, say the total when paying.",
+    "tr": "Bahşiş: %5–10, öderken toplamı söyleyin.",
+    "ro": "Bacșiș: 5–10%, spuneți suma la plată."
+   },
+   {
+    "bg": "В неделя магазините са затворени; работят тези на гари и бензиностанции.",
+    "en": "Shops close on Sundays; those at stations and petrol stations are open.",
+    "tr": "Pazar dükkânlar kapalı; istasyon ve benzinlikler açık.",
+    "ro": "Duminica magazinele sunt închise; deschise sunt cele din gări și benzinării."
+   }
+  ]
+ },
+ "DE": {
+  "food": [
+   {
+    "name": "Currywurst",
+    "said": "къ́ривурст",
+    "tags": ["pork"],
+    "bg": "Наденица с кетчуп и къри",
+    "en": "Sausage with ketchup and curry",
+    "tr": "Körili, ketçaplı sosis",
+    "ro": "Cârnat cu ketchup și curry"
+   },
+   {
+    "name": "Schweinshaxe",
+    "said": "шва́йнсхаксе",
+    "tags": ["pork"],
+    "bg": "Печен свински джолан",
+    "en": "Roast pork knuckle",
+    "tr": "Fırın domuz incik",
+    "ro": "Ciolan de porc la cuptor"
+   },
+   {
+    "name": "Sauerbraten",
+    "said": "за́уербратен",
+    "tags": [],
+    "bg": "Мариновано печено говеждо",
+    "en": "Marinated pot roast beef",
+    "tr": "Marine edilmiş dana rosto",
+    "ro": "Friptură de vită marinată"
+   },
+   {
+    "name": "Brezel",
+    "said": "бре́цел",
+    "tags": ["meatless"],
+    "bg": "Солен геврек, вкусен с масло",
+    "en": "Salted pretzel, good with butter",
+    "tr": "Tuzlu simit, tereyağıyla",
+    "ro": "Covrig sărat, bun cu unt"
+   },
+   {
+    "name": "Schwarzwälder Kirschtorte",
+    "said": "шва́рцвелдер ки́ршторте",
+    "tags": [
+     "meatless",
+     "alcohol"
+    ],
+    "bg": "Торта Шварцвалд с вишни и малко алкохол",
+    "en": "Black Forest cake with cherries and a little alcohol",
+    "tr": "Az alkollü vişneli Kara Orman pastası",
+    "ro": "Tort Pădurea Neagră cu vișine și puțin alcool"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Weizenbier",
+    "said": "ва́йценбир",
+    "tags": ["alcohol"],
+    "bg": "Пшенична бира",
+    "en": "Wheat beer",
+    "tr": "Buğday birası",
+    "ro": "Bere de grâu"
+   },
+   {
+    "name": "Apfelschorle",
+    "said": "а́пфелшорле",
+    "tags": ["meatless"],
+    "bg": "Ябълков сок с газирана вода",
+    "en": "Apple juice with sparkling water",
+    "tr": "Sodalı elma suyu",
+    "ro": "Suc de mere cu apă minerală"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: 5–10%, казва се сумата при плащането.",
+    "en": "Tip: 5–10%, say the total when paying.",
+    "tr": "Bahşiş: %5–10, öderken toplamı söyleyin.",
+    "ro": "Bacșiș: 5–10%, spuneți suma la plată."
+   },
+   {
+    "bg": "За бутилки има депозит (Pfand), връща се в супермаркета.",
+    "en": "Bottles carry a deposit (Pfand), returned at the supermarket.",
+    "tr": "Şişelerde depozito (Pfand) vardır, markette iade edilir.",
+    "ro": "Sticlele au garanție (Pfand), returnată la supermarket."
+   },
+   {
+    "bg": "В неделя магазините са затворени. Носете и пари в брой.",
+    "en": "Shops close on Sundays. Carry some cash.",
+    "tr": "Pazar dükkânlar kapalı. Yanınızda nakit bulundurun.",
+    "ro": "Duminica magazinele sunt închise. Aveți și numerar."
+   }
+  ]
+ },
+ "IT": {
+  "food": [
+   {
+    "name": "Pizza Margherita",
+    "said": "пи́ца марге́рита",
+    "tags": ["meatless"],
+    "bg": "Пица с домати, моцарела и босилек",
+    "en": "Pizza with tomato, mozzarella and basil",
+    "tr": "Domatesli, mozzarellalı, fesleğenli pizza",
+    "ro": "Pizza cu roșii, mozzarella și busuioc"
+   },
+   {
+    "name": "Carbonara",
+    "said": "карбона́ра",
+    "tags": ["pork"],
+    "bg": "Паста с яйце, пекорино и гуанчале",
+    "en": "Pasta with egg, pecorino and guanciale",
+    "tr": "Yumurtalı, peynirli, domuz etli makarna",
+    "ro": "Paste cu ou, pecorino și guanciale"
+   },
+   {
+    "name": "Lasagne",
+    "said": "лаза́нье",
+    "tags": [],
+    "bg": "Кори с месен сос и бешамел",
+    "en": "Pasta sheets with meat sauce and béchamel",
+    "tr": "Kıymalı, beşamelli lazanya",
+    "ro": "Foi de paste cu sos de carne și bechamel"
+   },
+   {
+    "name": "Risotto alla milanese",
+    "said": "ризо́то ала милане́зе",
+    "tags": [],
+    "bg": "Ризото с шафран",
+    "en": "Saffron risotto",
+    "tr": "Safranlı risotto",
+    "ro": "Risotto cu șofran"
+   },
+   {
+    "name": "Tiramisù",
+    "said": "тирамису́",
+    "tags": [
+     "meatless",
+     "alcohol"
+    ],
+    "bg": "Десерт с кафе и маскарпоне, понякога с алкохол",
+    "en": "Coffee and mascarpone dessert, sometimes with alcohol",
+    "tr": "Kahveli, mascarponeli tatlı, bazen alkollü",
+    "ro": "Desert cu cafea și mascarpone, uneori cu alcool"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Espresso (un caffè)",
+    "said": "ун кафе́",
+    "tags": ["meatless"],
+    "bg": "Късо кафе, пие се на бара",
+    "en": "Short coffee, drunk at the bar",
+    "tr": "Barda içilen kısa kahve",
+    "ro": "Cafea scurtă, băută la bar"
+   },
+   {
+    "name": "Spritz",
+    "said": "шприц",
+    "tags": ["alcohol"],
+    "bg": "Аперитив с просеко и битер",
+    "en": "Aperitif with prosecco and bitters",
+    "tr": "Proseccolu aperatif",
+    "ro": "Aperitiv cu prosecco și bitter"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "„Coperto“ в сметката е такса за куверт, не бакшиш.",
+    "en": "“Coperto” on the bill is a cover charge, not a tip.",
+    "tr": "Hesaptaki “coperto” servis ücretidir, bahşiş değil.",
+    "ro": "„Coperto” pe notă e taxă de tacâm, nu bacșiș."
+   },
+   {
+    "bg": "В старите градове внимавайте за знак ZTL: влизането с кола се глобява.",
+    "en": "In old towns watch for ZTL signs: driving in is fined.",
+    "tr": "Eski şehirlerde ZTL levhasına dikkat: girişe ceza yazılır.",
+    "ro": "În centrele vechi atenție la semnul ZTL: intrarea se amendează."
+   }
+  ]
+ },
+ "BG": {
+  "food": [
+   {
+    "name": "Шопска салата",
+    "said": "шо́пска сала́та",
+    "tags": ["meatless"],
+    "bg": "Домати, краставици, чушки и настъргано сирене",
+    "en": "Tomatoes, cucumbers, peppers and grated white cheese",
+    "tr": "Domates, salatalık, biber ve rendelenmiş beyaz peynir",
+    "ro": "Roșii, castraveți, ardei și brânză rasă"
+   },
+   {
+    "name": "Баница",
+    "said": "ба́ница",
+    "tags": ["meatless"],
+    "bg": "Тънки кори със сирене и яйца",
+    "en": "Thin pastry with cheese and eggs",
+    "tr": "Peynirli, yumurtalı börek",
+    "ro": "Plăcintă din foi cu brânză și ouă"
+   },
+   {
+    "name": "Кебапче",
+    "said": "кеба́пче",
+    "tags": ["pork"],
+    "bg": "Кайма на скара с кимион",
+    "en": "Grilled minced meat with cumin",
+    "tr": "Kimyonlu ızgara köfte",
+    "ro": "Carne tocată la grătar cu chimion"
+   },
+   {
+    "name": "Таратор",
+    "said": "тарато́р",
+    "tags": ["meatless"],
+    "bg": "Студена супа с кисело мляко, краставица и орехи",
+    "en": "Cold soup with yoghurt, cucumber and walnuts",
+    "tr": "Yoğurtlu, salatalıklı, cevizli soğuk çorba",
+    "ro": "Supă rece cu iaurt, castraveți și nuci"
+   },
+   {
+    "name": "Кавърма",
+    "said": "кавърма́",
+    "tags": ["pork"],
+    "bg": "Месо със зеленчуци в гювеч",
+    "en": "Meat with vegetables in a clay pot",
+    "tr": "Güveçte sebzeli et",
+    "ro": "Carne cu legume în vas de lut"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Ракия",
+    "said": "раки́я",
+    "tags": ["alcohol"],
+    "bg": "Гроздова или сливова, пие се със салата",
+    "en": "Grape or plum brandy, drunk with salad",
+    "tr": "Salatayla içilen üzüm veya erik rakısı",
+    "ro": "Rachiu de struguri sau prune, la salată"
+   },
+   {
+    "name": "Айран",
+    "said": "айря́н",
+    "tags": ["meatless"],
+    "bg": "Кисело мляко с вода",
+    "en": "Yoghurt with water",
+    "tr": "Yoğurt ve su",
+    "ro": "Iaurt cu apă"
+   }
+  ],
+  "tips": [
+   {
+    "bg": "Бакшиш: около 10%.",
+    "en": "Tip: about 10%.",
+    "tr": "Bahşiş: yaklaşık %10.",
+    "ro": "Bacșiș: circa 10%."
+   },
+   {
+    "bg": "Клатенето на глава понякога значи „да“, а кимането – „не“.",
+    "en": "Shaking the head can mean yes, and nodding no.",
+    "tr": "Başı sallamak “evet”, öne eğmek “hayır” anlamına gelebilir.",
+    "ro": "Clătinatul din cap poate însemna da, iar datul din cap nu."
+   }
+  ]
+ }
+}

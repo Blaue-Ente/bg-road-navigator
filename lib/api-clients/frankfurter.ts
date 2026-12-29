@@ -2,6 +2,8 @@ export interface FxQuote {
   base: "EUR";
   date: string;
   rates: Record<string, number>;
+  /** Days of the rates that come from another source than the rest. */
+  dates?: Record<string, string>;
   source: "frankfurter";
   disclaimer_bg: string;
 }

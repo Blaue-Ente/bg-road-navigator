@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const DIRS = ["components/trip", "components/offline", "components/map", "lib/trip", "lib/offline"];
+const DIRS = ["components/trip", "components/offline", "components/guide", "components/map", "lib/trip", "lib/offline"];
 
 describe("parts kept for offline", () => {
   it("names every part these screens load only when needed", () => {

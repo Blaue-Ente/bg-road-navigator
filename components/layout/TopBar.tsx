@@ -34,6 +34,7 @@ export function TopBar({ user }: TopBarProps) {
     "/community": m.nav.community,
     "/hotels": m.nav.hotels,
     "/tips": m.nav.tips,
+    "/guide": m.countryGuide.short,
     "/profile": m.nav.profilePage,
     "/settings": m.nav.settings,
     "/trips": m.tripReport.title,

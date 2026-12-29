@@ -21,6 +21,7 @@ export type PageKey =
   | "weather"
   | "hotels"
   | "tips"
+  | "guide"
   | "privacy"
   | "terms"
   | "impressum"
@@ -87,6 +88,13 @@ export const PAGE_SPECS: Record<PageKey, PageSpec> = {
   tips: {
     path: "/tips",
     text: (m) => ({ title: m.seo.tipsTitle, description: m.seo.tipsDescription }),
+  },
+  guide: {
+    path: "/guide",
+    text: (m) => ({
+      title: m.countryGuide.seoTitle,
+      description: m.countryGuide.seoDescription,
+    }),
   },
   privacy: {
     path: "/privacy",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { KeptRoutes } from "@/components/offline/KeptRoutes";
@@ -111,6 +112,16 @@ export function OfflinePageClient() {
           </WazeCard>
         ) : null}
         <KeptRoutes />
+        <WazeCard>
+          <Link href="/guide" className="flex min-h-11 flex-col justify-center">
+            <span className="text-base font-semibold text-[var(--waze-accent-text)]">
+              {m.countryGuide.title}
+            </span>
+            <span className="mt-1 text-sm text-[var(--waze-text-secondary)]">
+              {m.countryGuide.subtitle}
+            </span>
+          </Link>
+        </WazeCard>
         <OfflineCities />
         {packs ? (
           <p className="px-1 text-sm leading-relaxed text-[var(--waze-text-secondary)]">

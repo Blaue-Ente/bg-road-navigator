@@ -31,6 +31,7 @@ export function buildLlmsTxt(input: {
     page("/weather", en.weatherPage.msg74a4274aa2, en.seo.weatherDescription),
     page("/emergency", en.seo.emergencyTitle, en.seo.emergencyDescription),
     page("/tips", en.seo.tipsTitle, en.seo.tipsDescription),
+    page("/guide", en.countryGuide.seoTitle, en.countryGuide.seoDescription),
     page("/hotels", en.seo.hotelsTitle, en.seo.hotelsDescription),
     page("/community", en.seo.communityTitle, en.seo.communityDescription),
     page("/about", en.about.title, en.about.description),
