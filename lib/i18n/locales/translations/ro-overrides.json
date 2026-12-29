@@ -614,7 +614,8 @@
     "beta": "beta",
     "speedAidsNotice": "Viteza și limitele sunt în beta și pot fi greșite sau pot lipsi. Se aplică semnele de pe drum.",
     "speedAidsOff": "Ascunde viteza",
-    "speedAidsOn": "Arată viteza (beta)"
+    "speedAidsOn": "Arată viteza (beta)",
+    "sectionPart": "măsurat pe ultimii {distance}"
   },
   "ai": {
     "disclaimer": "Text generat de AI din datele planului. Poate conține greșeli — verifică lucrurile importante.",

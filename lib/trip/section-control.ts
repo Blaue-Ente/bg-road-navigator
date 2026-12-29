@@ -28,6 +28,8 @@ export interface RoadSection {
   fromKm: number;
   toKm: number;
   notice?: boolean;
+  /** Where the second camera stands, to find it again on a new road. */
+  to?: readonly [number, number];
 }
 
 /** A camera stands over or beside the road; mapping and lines are a little off. */
@@ -104,7 +106,7 @@ export function sectionsOnRoad(line: Line, roadKm: number, sections: readonly Sp
         ? Math.abs(km - section.km) <= section.km * LENGTH_SHARE + LENGTH_SLACK_KM
         : km <= flight * DETOUR + LENGTH_SLACK_KM;
       if (km < MIN_KM || !same) continue;
-      found.push({ id: section.id, name: section.name, limit: section.limit, fromKm, toKm, notice: section.notice });
+      found.push({ id: section.id, name: section.name, limit: section.limit, fromKm, toKm, notice: section.notice, to: section.to });
     }
   }
   found.sort((a, b) => a.fromKm - b.fromKm || a.toKm - b.toKm);
@@ -117,6 +119,20 @@ export function sectionsOnRoad(line: Line, roadKm: number, sections: readonly Sp
   );
 }
 
+/**
+ * The section being driven, on a road made anew inside it (a petrol station
+ * beside the motorway is enough for one): what is behind stays behind. Null
+ * when the new road does not lead past its second camera.
+ */
+export function sectionOnNewRoad(section: RoadSection, line: Line, roadKm: number): RoadSection | null {
+  if (!section.to || line.length < 2) return null;
+  const track = routeTrack(line, roadKm);
+  const toKm = passes(line, track.cumKm, track.scale, section.to)[0];
+  const km = section.toKm - section.fromKm;
+  if (toKm == null || toKm > km * (1 + LENGTH_SHARE) + LENGTH_SLACK_KM) return null;
+  return { ...section, fromKm: toKm - km, toKm };
+}
+
 export interface SectionResult {
   id: string;
   name: string | null;
@@ -124,14 +140,18 @@ export interface SectionResult {
   km: number;
   avgKmh: number;
   endedAtMs: number;
+  /** Only this last part of the section was measured, `km` long. */
+  partial?: boolean;
 }
 
 export interface SectionNow {
   id: string;
   name: string | null;
   limit: number | null;
-  /** Null until enough is driven, or when the first camera was not seen. */
+  /** Null until enough is driven. */
   avgKmh: number | null;
+  /** The first camera was passed unseen: the average since then, over this distance. */
+  partKm: number | null;
   leftKm: number;
   notice?: boolean;
 }
@@ -149,33 +169,52 @@ export interface SectionFix {
 const PASS_GAP_MS = 12_000;
 /** The first seconds after a camera give no meaningful average. */
 const FIRST_MS = 8_000;
+/** Off the road for longer than this: nothing is shown, but the time runs on, as it does at the cameras. */
+const HIDE_MS = 60_000;
 /** Off the road for longer than this: the section was left. */
-const AWAY_MS = 60_000;
+const AWAY_MS = 20 * 60_000;
 /** A jump back on the road by more than this is another road, not GPS noise. */
 const BACK_KM = 0.3;
 
+interface Entry {
+  section: RoadSection;
+  /** Measured from this kilometre and moment; the first camera when it was seen. */
+  km: number;
+  atMs: number;
+  whole: boolean;
+}
+
 /**
  * Follows one trip through its sections. The entry time stays valid through a
- * hole in the positions, a passing seen across a long hole does not count.
+ * hole in the positions. When the first camera was passed in a long hole, the
+ * average is that of the part seen since, and is named so.
  */
 export class SectionMeter {
-  private entry: { section: RoadSection; atMs: number | null } | null = null;
+  private entry: Entry | null = null;
   private last: SectionFix | null = null;
   private awaySinceMs: number | null = null;
   now: SectionNow | null = null;
 
   /** `sections` of the current road. Returns a section just finished. */
-  observe(fix: SectionFix, sections: readonly RoadSection[]): SectionResult | null {
+  observe(
+    fix: SectionFix,
+    sections: readonly RoadSection[],
+    onNewRoad: (section: RoadSection) => RoadSection | null = () => null
+  ): SectionResult | null {
     if (this.last && fix.atMs <= this.last.atMs) return null;
     if (!fix.onRoad) {
       this.awaySinceMs ??= fix.atMs;
       if (fix.atMs - this.awaySinceMs > AWAY_MS) this.clear();
+      else if (fix.atMs - this.awaySinceMs > HIDE_MS) this.now = null;
       return null;
     }
     this.awaySinceMs = null;
-    // A new road is only made after leaving the old one, and its section with it.
     if (this.last && this.last.road !== fix.road) {
-      this.clear();
+      const moved = this.entry && onNewRoad(this.entry.section);
+      if (this.entry && moved) {
+        const shift = moved.toKm - this.entry.section.toKm;
+        this.entry = { ...this.entry, section: moved, km: this.entry.km + shift };
+      } else this.clear();
       this.last = null;
     }
     const before = this.last;
@@ -183,10 +222,10 @@ export class SectionMeter {
 
     let done: SectionResult | null = null;
     if (this.entry && fix.alongKm >= this.entry.section.toKm) {
-      const { section, atMs } = this.entry;
+      const { section, atMs, whole } = this.entry;
       const endedAtMs = passedAt(before, fix, section.toKm);
-      if (!section.notice && atMs != null && endedAtMs != null && endedAtMs > atMs) {
-        const km = section.toKm - section.fromKm;
+      const km = section.toKm - this.entry.km;
+      if (!section.notice && endedAtMs != null && endedAtMs - atMs >= FIRST_MS && km >= MIN_KM) {
         done = {
           id: section.id,
           name: section.name,
@@ -194,6 +233,7 @@ export class SectionMeter {
           km: Math.round(km * 10) / 10,
           avgKmh: Math.round((km / (endedAtMs - atMs)) * 3_600_000),
           endedAtMs,
+          ...(whole ? null : { partial: true }),
         };
       }
       this.entry = null;
@@ -203,14 +243,20 @@ export class SectionMeter {
 
     if (!this.entry) {
       const inside = sections.find((row) => row.fromKm <= fix.alongKm && fix.alongKm < row.toKm);
-      if (inside) this.entry = { section: inside, atMs: passedAt(before, fix, inside.fromKm) };
+      if (inside) {
+        const passed = passedAt(before, fix, inside.fromKm);
+        this.entry =
+          passed != null
+            ? { section: inside, km: inside.fromKm, atMs: passed, whole: true }
+            : { section: inside, km: fix.alongKm, atMs: fix.atMs, whole: false };
+      }
     }
 
     this.now = this.entry ? nowIn(this.entry, fix) : null;
     return done;
   }
 
-  private clear(): void {
+  clear(): void {
     this.entry = null;
     this.now = null;
   }
@@ -225,24 +271,26 @@ function passedAt(before: SectionFix | null, after: SectionFix, km: number): num
   return before.atMs + (after.atMs - before.atMs) * share;
 }
 
-function nowIn(entry: { section: RoadSection; atMs: number | null }, fix: SectionFix): SectionNow {
-  const { section, atMs } = entry;
-  const elapsed = atMs == null ? 0 : fix.atMs - atMs;
+function nowIn(entry: Entry, fix: SectionFix): SectionNow {
+  const { section } = entry;
+  const elapsed = fix.atMs - entry.atMs;
+  const drivenKm = Math.max(0, fix.alongKm - entry.km);
   return {
     id: section.id,
     name: section.name,
     limit: section.limit,
     avgKmh:
       !section.notice && elapsed >= FIRST_MS
-        ? Math.round((Math.max(0, fix.alongKm - section.fromKm) / elapsed) * 3_600_000)
+        ? Math.round((drivenKm / elapsed) * 3_600_000)
         : null,
+    partKm: entry.whole ? null : drivenKm,
     leftKm: Math.max(0, section.toKm - fix.alongKm),
     notice: section.notice,
   };
 }
 
-/** A section that begins within this distance is told ahead. */
-export const SECTION_AHEAD_KM = 1;
+/** A section that begins within this distance is told ahead: under a minute on a motorway. */
+export const SECTION_AHEAD_KM = 2;
 
 export function sectionAhead(sections: readonly RoadSection[], alongKm: number): RoadSection | null {
   return (

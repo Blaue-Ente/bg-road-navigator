@@ -6808,5 +6808,11 @@
   "No way back was found on the saved map. With internet, update the saved trip or make a new plan.",
   "Kayıtlı haritada dönüş yolu bulunamadı. İnternet varken kayıtlı yolculuğu güncelle veya yeni bir plan yap.",
   "Nu am găsit drumul înapoi pe harta salvată. Cu internet, actualizează călătoria salvată sau fă un plan nou."
+ ],
+ "trip.sectionPart": [
+  "измерено за последните {distance}",
+  "measured over the last {distance}",
+  "son {distance} için ölçüldü",
+  "măsurat pe ultimii {distance}"
  ]
 }

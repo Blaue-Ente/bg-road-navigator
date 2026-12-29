@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Gauge, Timer } from "lucide-react";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { formatTemplate } from "@/lib/i18n/format-template";
@@ -10,13 +11,15 @@ import type { RoadSection } from "@/lib/trip/section-control";
 import { shownLimit } from "@/lib/trip/speed-limits";
 
 /** How long the average stays on screen after the last camera. */
-export const SECTION_RESULT_MS = 12_000;
+export const SECTION_RESULT_MS = 20_000;
 
 /**
  * Average-speed control: "ahead", the average so far while between the two
  * cameras, and the result after the second one. Red: above the limit. Where
  * only a notice is given there is no average. With no section, the same place
  * reminds a driver who stays over the limit; that never depends on cameras.
+ * Between the cameras the edge of the screen is lit: blue, red while the
+ * average is above the limit.
  */
 export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | null; aheadKm: number; truck: boolean }) {
   const m = useMessages();
@@ -45,13 +48,15 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
   let title: string;
   let detail: Array<string | null>;
   let average: number | null = null;
+  let part: number | null = null;
   let limit: number | null = null;
   if (result) {
     state = "result";
     title = m.trip.sectionResult;
     average = result.avgKmh;
+    if (result.partial) part = result.km;
     limit = shownLimit(result.limit, truck);
-    detail = [limitText(result.limit), km(result.km)];
+    detail = [limitText(result.limit), result.partial ? null : km(result.km)];
   } else if (now?.notice) {
     state = "notice";
     title = m.trip.sectionNotice;
@@ -60,6 +65,7 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
     state = "now";
     title = m.trip.sectionNow;
     average = now.avgKmh;
+    part = now.partKm;
     limit = shownLimit(now.limit, truck);
     detail = [limitText(now.limit), formatTemplate(m.trip.sectionLeft, { distance: km(now.leftKm) })];
   } else if (ahead) {
@@ -79,7 +85,26 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
   }
   const over = state === "over" || (state === "notice" && overLimit != null) || (average != null && limit != null && average > limit);
 
+  const inside = now != null;
+  const nowLimit = now ? shownLimit(now.limit, truck) : null;
+  const tooFast = now?.notice ? overLimit != null : now?.avgKmh != null && nowLimit != null && now.avgKmh > nowLimit;
+
   return (
+    <>
+    {inside
+      ? createPortal(
+          <div
+            aria-hidden
+            data-section-frame={tooFast ? "over" : "ok"}
+            className={`pointer-events-none fixed inset-0 z-[24] border-[6px] ${
+              tooFast
+                ? "border-[#dc2626] shadow-[inset_0_0_36px_rgba(220,38,38,0.55)]"
+                : "border-[#2563eb] shadow-[inset_0_0_36px_rgba(37,99,235,0.55)]"
+            }`}
+          />,
+          document.body
+        )
+      : null}
     <div
       role="status"
       aria-live={state === "now" ? "off" : "polite"}
@@ -96,14 +121,18 @@ export function TripSection({ ahead, aheadKm, truck }: { ahead: RoadSection | nu
         <Timer className="h-6 w-6 shrink-0" aria-hidden />
       ) : (
         <p className="shrink-0 text-center leading-none">
-          <span className="block text-2xl font-bold">{average ?? "–"}</span>
+          <span className="block text-4xl font-bold">{average ?? "–"}</span>
           <span className="mt-0.5 block text-xs">{m.units.kmSlashH}</span>
         </p>
       )}
       <p className="min-w-0 flex-1 text-sm leading-snug">
         <span className="block font-bold">{title}</span>
         <span className="block">{detail.filter(Boolean).join(" · ")}</span>
+        {part != null && average != null ? (
+          <span className="block">{formatTemplate(m.trip.sectionPart, { distance: km(Math.max(0.1, part)) })}</span>
+        ) : null}
       </p>
     </div>
+    </>
   );
 }

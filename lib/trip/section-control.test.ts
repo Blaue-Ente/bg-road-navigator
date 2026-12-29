@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   SectionMeter,
   sectionAhead,
+  sectionOnNewRoad,
   sectionsOnRoad,
   type SectionResult,
   type SpeedSection,
@@ -39,10 +40,10 @@ describe("sections on the planned road", () => {
     expect(sectionsOnRoad(line, 500 * KM, [section(100, 200), section(101, 201)])).toHaveLength(1);
   });
 
-  it("tells a section one kilometre ahead", () => {
+  it("tells a section two kilometres ahead", () => {
     const rows = sectionsOnRoad(line, 500 * KM, [section(100, 200)]);
-    expect(sectionAhead(rows, rows[0]!.fromKm - 0.9)?.id).toBe("s100-200");
-    expect(sectionAhead(rows, rows[0]!.fromKm - 1.1)).toBeNull();
+    expect(sectionAhead(rows, rows[0]!.fromKm - 1.9)?.id).toBe("s100-200");
+    expect(sectionAhead(rows, rows[0]!.fromKm - 2.1)).toBeNull();
     expect(sectionAhead(rows, rows[0]!.fromKm + 0.1)).toBeNull();
   });
 });
@@ -87,15 +88,18 @@ describe("average speed in a section", () => {
     ]);
   });
 
-  it("measures nothing when a camera was passed unseen", () => {
+  it("measures the part it saw when the first camera was passed unseen", () => {
     const meter = new SectionMeter();
     const clock = { ms: 0 };
-    expect(drive(meter, clock, 12, 20.1, 120)).toEqual([]);
+    const seen = drive(meter, clock, 12, 20.1, 120);
+    expect(seen).toMatchObject([{ id: "a", avgKmh: 120, partial: true }]);
+    expect(seen[0]!.km).toBeCloseTo(8, 0);
     const late = new SectionMeter();
     drive(late, clock, 9, 19, 120);
     clock.ms += 90_000;
     expect(drive(late, clock, 22, 23, 120)).toEqual([]);
-    expect(late.now).toMatchObject({ id: "b", avgKmh: null });
+    expect(late.now).toMatchObject({ id: "b", avgKmh: 120 });
+    expect(late.now!.partKm).toBeCloseTo(1, 0);
   });
 
   it("only announces a section where no average may be shown", () => {
@@ -110,7 +114,7 @@ describe("average speed in a section", () => {
     expect(done).toEqual([]);
   });
 
-  it("forgets the section when the driver leaves the road or gets a new one", () => {
+  it("keeps the time through a stop beside the road, and forgets the section after a long one", () => {
     const meter = new SectionMeter();
     const clock = { ms: 0 };
     drive(meter, clock, 9, 14, 120);
@@ -118,9 +122,40 @@ describe("average speed in a section", () => {
     expect(meter.now).not.toBeNull();
     meter.observe({ alongKm: 14, onRoad: false, atMs: clock.ms + 61_000, road: "r" }, rows);
     expect(meter.now).toBeNull();
+    // Back after five minutes: the cameras counted them too.
+    clock.ms += 300_000;
+    const [done] = drive(meter, clock, 14, 20.1, 120);
+    expect(done).toMatchObject({ id: "a" });
+    expect(done!.partial).toBeUndefined();
+    expect(done!.avgKmh).toBeLessThan(65);
+    const gone = new SectionMeter();
+    drive(gone, { ms: 0 }, 9, 14, 120);
+    gone.observe({ alongKm: 14, onRoad: false, atMs: 1e7, road: "r" }, rows);
+    gone.observe({ alongKm: 14, onRoad: false, atMs: 1e7 + 21 * 60_000, road: "r" }, rows);
+    gone.observe({ alongKm: 14, onRoad: true, atMs: 1e7 + 21 * 60_000 + 1000, road: "r" }, rows);
+    expect(gone.now).toMatchObject({ partKm: 0 });
+  });
+
+  it("goes on with the section on a new road that still passes the second camera", () => {
     const other = new SectionMeter();
     drive(other, { ms: 0 }, 9, 14, 120);
-    other.observe({ alongKm: 1, onRoad: true, atMs: 1e7, road: "new" }, rows);
+    other.observe({ alongKm: 1, onRoad: true, atMs: 160_000, road: "new" }, [], (section) => ({
+      ...section,
+      fromKm: -3,
+      toKm: 7,
+    }));
+    expect(other.now).toMatchObject({ id: "a", partKm: null, leftKm: 6 });
+    other.observe({ alongKm: 1, onRoad: true, atMs: 170_000, road: "newer" }, []);
     expect(other.now).toBeNull();
+  });
+
+  it("finds the second camera on the new road", () => {
+    const line: Array<[number, number]> = [[24, 42], [24.1, 42]];
+    const km = 0.1 * 111.32 * Math.cos((42 * Math.PI) / 180);
+    const section = { id: "a", name: null, limit: 140, fromKm: 10, toKm: 20, to: [24.05, 42] as const };
+    const moved = sectionOnNewRoad(section, line, km)!;
+    expect(moved.toKm).toBeCloseTo(km / 2, 1);
+    expect(moved.toKm - moved.fromKm).toBeCloseTo(10, 5);
+    expect(sectionOnNewRoad({ ...section, to: [24.05, 42.1] as const }, line, km)).toBeNull();
   });
 });
