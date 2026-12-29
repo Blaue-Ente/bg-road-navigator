@@ -111,7 +111,8 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
     set({ danger });
   },
   setSection: (section, done) => {
-    if (done) get().recorder?.section(done);
+    // The report lists only sections measured from camera to camera.
+    if (done && !done.partial) get().recorder?.section(done);
     if (!done && !section && !get().section) return;
     set(done ? { section, sectionResult: done } : { section });
   },

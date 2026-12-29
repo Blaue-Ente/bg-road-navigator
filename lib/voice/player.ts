@@ -1,5 +1,6 @@
 import clipTable from "@/lib/voice/clips.json";
 import type { Locale } from "@/lib/i18n/locale";
+import { beep } from "@/lib/voice/beep";
 import type { VoiceClip, VoiceMessage } from "@/lib/voice/guide";
 
 /** idle: not used yet. blocked: the browser waits for a tap. failed: no recording. */
@@ -88,6 +89,12 @@ class VoicePlayer {
     // Silenced meanwhile, or the recording came too late for this place.
     if (turn !== this.turn || performance.now() - asked > MAX_WAIT_S * 1000) return;
 
+    // An older file kept on the device does not hold a phrase added since.
+    const inFile = (clip: VoiceClip) => (CLIPS[locale][clip]?.[0] ?? Infinity) < buffer.duration;
+    if (!message.clips.some(inFile)) {
+      beep();
+      return;
+    }
     if (message.urgent) this.cut();
     const now = context.currentTime;
     if (this.freeAt - now > MAX_WAIT_S) return;

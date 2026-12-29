@@ -611,7 +611,8 @@
     "beta": "beta",
     "speedAidsNotice": "Hız ve sınırlar betadır, yanlış veya eksik olabilir. Yoldaki işaretler geçerlidir.",
     "speedAidsOff": "Hızı gizle",
-    "speedAidsOn": "Hızı göster (beta)"
+    "speedAidsOn": "Hızı göster (beta)",
+    "sectionPart": "son {distance} için ölçüldü"
   },
   "ai": {
     "disclaimer": "Planın verilerinden YZ tarafından üretilen metin. Hata içerebilir — önemli noktaları kontrol edin.",

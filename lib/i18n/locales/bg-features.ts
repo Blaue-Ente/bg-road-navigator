@@ -1148,6 +1148,7 @@ export const bgFeatures = {
     sectionLeft: "още {distance}",
     sectionNotice: "Участък с контрол на средна скорост",
     sectionNow: "Средна скорост в участъка",
+    sectionPart: "измерено за последните {distance}",
     sectionResult: "Участъкът свърши: средна скорост",
     speedAidsNotice: "Скоростта и ограниченията са в бета и може да са грешни или да липсват. Важат знаците на пътя.",
     speedAidsOff: "Скрий скоростта",

@@ -1,6 +1,5 @@
 "use client";
 
-import { beep } from "@/lib/voice/beep";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
@@ -17,10 +16,9 @@ import {
 import { shouldWatchLocation } from "@/lib/location/preference";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { useRouteStore } from "@/lib/stores/route.store";
-import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
 import { locateOnTrack, routeTrack } from "@/lib/trip/route-track";
-import { voicePlayer } from "@/lib/voice/player";
+import { signalClip } from "@/lib/voice/signal";
 
 /** The warning goes away by itself; the colours stay while it is true. */
 export const BANNER_MS = 8_000;
@@ -165,16 +163,7 @@ function signal(
   notifications: boolean,
   locale: Locale
 ): void {
-  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-    navigator.vibrate([180, 80, 180]);
-  }
-  const clip = kind === "hazard" ? "hazard" : "danger";
-  const spoken =
-    useTripSessionStore.getState().active &&
-    useSettingsStore.getState().voiceGuidance &&
-    voicePlayer.canSay(clip, locale);
-  if (spoken) void voicePlayer.say({ clips: [clip], urgent: false }, locale);
-  else beep();
+  signalClip(kind === "hazard" ? "hazard" : "danger", locale);
   if (!notifications || typeof Notification === "undefined") return;
   if (Notification.permission !== "granted") return;
   const title = proximityAlertTitle(locale);
