@@ -25,6 +25,8 @@ import {
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
+const MAX_AVAILABLE = 40;
+
 const QuerySchema = z.object({
   place: z.string().trim().max(120).optional(),
   checkin: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -141,7 +143,9 @@ export async function GET(request: NextRequest) {
         (b.rating ?? 0) - (a.rating ?? 0) ||
         (a.price ?? Infinity) - (b.price ?? Infinity)
     )
-    .slice(0, 4);
+    // The page shows a few of these, and picks by the driver's budget itself:
+    // another budget must not spend another (paid) Tripadvisor lookup.
+    .slice(0, MAX_AVAILABLE);
   const traveler = [
     q.children > 0 ? "children" : "",
     q.pet === "1" ? "pet" : "",

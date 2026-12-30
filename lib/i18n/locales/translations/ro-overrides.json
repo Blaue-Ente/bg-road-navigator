@@ -640,7 +640,14 @@
     "breakfast": "Mic dejun",
     "freeCancellation": "Anulare gratuită",
     "payAtHotel": "Plată la hotel",
-    "distanceKm": "{km} km"
+    "distanceKm": "{km} km",
+    "budget": "Buget pentru o noapte",
+    "budgetHint": "Suma maximă în euro pentru o noapte, pentru toți împreună. Lasă gol pentru fără limită.",
+    "budgetLinks": "Booking.com și Airbnb se deschid cu filtru până la {budget} €. Pe Tripadvisor și Google Maps setează prețul acolo.",
+    "budgetNone": "fără limită",
+    "budgetOver": "Nu am găsit niciun hotel până la {budget} €. Acestea sunt cele mai ieftine pe care le-am văzut.",
+    "budgetTight": "Pe acest traseu o noapte pentru grupul vostru costă de obicei circa {usual} €. Cu acest buget s-ar putea să fie puține opțiuni.",
+    "budgetWithin": "Hoteluri de cel mult {budget} € pentru acea noapte"
   },
   "borderTime": {
     "drivers": "Șoferii raportează aproximativ {minutes} min ({count})",
@@ -824,7 +831,8 @@
     "tollsBoth": "Taxă de drum {country}: circa {km} km de autostradă cu taxă pe sens, {each} € pe sens × 2 (dus-întors)",
     "vignetteStay": "Rovinietă {country}: {count} × {days} zile ({each} € fiecare), pentru tot sejurul",
     "truckTimeCharge": "{country}: camioanele plătesc o taxă pe perioadă (după greutate); suma nu este inclusă",
-    "truckTolls": "Taxă de drum camion, {country}: circa {km} km × {rate} €/km (estimare aproximativă)"
+    "truckTolls": "Taxă de drum camion, {country}: circa {km} km × {rate} €/km (estimare aproximativă)",
+    "lodgingBudget": "Cazare: {nights} nopți, după bugetul tău de cel mult {budget} € pe noapte"
   },
   "ledger": {
     "add": "Adaugă o cheltuială",

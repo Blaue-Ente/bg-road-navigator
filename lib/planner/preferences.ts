@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BORDER_CROSSINGS } from "@/lib/constants/border-crossings";
+import { STAY_BUDGET_MAX_EUR, STAY_BUDGET_MIN_EUR } from "@/lib/stays/budget";
 
 export const TripPreferencePatchSchema = z.object({
   fuel_stop: z.enum(["on_route", "detour"]).optional(),
@@ -29,6 +30,14 @@ export const TripPreferencePatchSchema = z.object({
   /** Tuning: how much a scenic road avoids highways (0.1 most, 1 not at all). */
   scenic_strength: z.number().min(0.1).max(1).optional(),
   adults: z.number().int().min(1).max(8).optional(),
+  /** The most one night may cost for everybody, in euro. */
+  stay_budget_eur: z
+    .number()
+    .int()
+    .min(STAY_BUDGET_MIN_EUR)
+    .max(STAY_BUDGET_MAX_EUR)
+    .nullable()
+    .optional(),
   depart_at: z.string().datetime().nullable().optional(),
   avoid_borders: z.array(z.string().trim().min(1).max(64)).max(12).optional(),
   preferred_border: z.string().trim().min(1).max(64).nullable().optional(),
@@ -63,6 +72,8 @@ export interface TripPreferences {
   scenic_strength: number;
   /** Adults in the car, used for the hotel search. Drivers are among them. */
   adults: number;
+  /** The most one night may cost for everybody together, in euro; null is no limit. */
+  stay_budget_eur: number | null;
   depart_at: string | null;
   avoid_borders: string[];
   preferred_border: string | null;
@@ -93,6 +104,7 @@ export const DEFAULT_TRIP_PREFERENCES: TripPreferences = {
   night_mode: "sleep",
   scenic_strength: 0.3,
   adults: 1,
+  stay_budget_eur: null,
   depart_at: null,
   avoid_borders: [],
   preferred_border: null,

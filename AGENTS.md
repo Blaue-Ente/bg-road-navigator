@@ -378,3 +378,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Reading aloud uses the device's own voice and only when it has one for that language (`lib/guide/speak.ts`); trip voice stays recorded.
 - The country is worked out on the device, by itself only when location is already allowed and never when the reader's own language is spoken there (a driver at home is preparing a trip).
 - Offline: opening the page keeps `/guide` and `/` with their files (`keepGuideOffline`), also without a saved map. Do not link to it with a query: the service worker would not find it; set `useGuideStore.setCountry` first.
+
+### Budget for a night (2026-12-30)
+
+- Preference `stay_budget_eur` (null or 10 to 1000): the most one night may cost for everybody together. Set in the form (with overnight on) and at every overnight stop (`StayBudgetField`, `useRouteStore.setStayBudget`), one value for the whole trip. A lorry has none.
+- It is applied on the device (`lib/stays/budget.ts`). `/api/stays` returns up to 40 hotels and knows nothing of the budget: a changed budget must not call it again, because every Tripadvisor place is billed. Only prices in euro are compared; with nothing in the budget the cheapest are shown and the page says so.
+- Booking.com (`nflt=price=EUR-min-<n>-1`) and Airbnb (`price_max`) open with the limit. Both are read from their public addresses, not documented and not checked live from here. Tripadvisor and Google Maps take none, and the page says so.
+- The estimate (`lib/costs/lodging.ts`) is lowered to the budget, never raised to it. `planWithStayBudget` changes that line and the totals without planning again.
+- Austria: only the 2-month and annual vignettes bought online by a private person wait until the 18th day; the 1-day and 10-day ones do not. Stickers are gone.

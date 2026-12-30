@@ -83,10 +83,10 @@ const VIGNETTE_ROWS: Omit<
     official_url: "https://shop.asfinag.at/",
     link_role: "shop",
     notes: {
-      bg: "Дигитална или стикер винетка + GO-Box за тежък трафик. Дигиталната, купена онлайн от частно лице, важи от 18-ия ден след покупката (право на отказ); стикерът от бензиностанция важи веднага.",
-      en: "Digital or sticker vignette plus GO-Box for heavy traffic. A digital one bought online by a private person is valid from the 18th day after purchase (right of withdrawal); a sticker from a filling station is valid at once.",
-      tr: "Dijital veya yapışkan vinyet; ağır trafik için GO-Box. Bireysel olarak internetten alınan dijital vinyet satın alımdan sonraki 18. günden itibaren geçerlidir (cayma hakkı); benzin istasyonundan alınan etiket hemen geçerlidir.",
-      ro: "Vignetă digitală sau autocolant plus GO-Box pentru trafic greu. Cea digitală cumpărată online de o persoană fizică este valabilă din a 18-a zi după cumpărare (drept de retragere); autocolantul de la benzinărie este valabil imediat.",
+      bg: "Само дигитална винетка (стикери вече не се продават) + GO-Box за тежък трафик. Еднодневната и 10-дневната, купени онлайн, може да важат веднага. Двумесечната и годишната, купени онлайн от частно лице, важат най-рано от 18-ия ден (право на отказ); купени на място, например на бензиностанция, важат веднага.",
+      en: "Digital vignette only (stickers are no longer sold) plus GO-Box for heavy traffic. The 1-day and 10-day ones bought online can be valid at once. The 2-month and annual ones bought online by a private person are valid from the 18th day at the earliest (right of withdrawal); bought in person, for example at a filling station, they are valid at once.",
+      tr: "Yalnızca dijital vinyet (etiket artık satılmıyor); ağır trafik için GO-Box. İnternetten alınan 1 günlük ve 10 günlük vinyetler hemen geçerli olabilir. Bireysel olarak internetten alınan 2 aylık ve yıllık vinyetler en erken 18. günden itibaren geçerlidir (cayma hakkı); yerinde, örneğin benzin istasyonunda alınanlar hemen geçerlidir.",
+      ro: "Doar vignetă digitală (autocolantele nu se mai vând) plus GO-Box pentru trafic greu. Cele de 1 zi și de 10 zile cumpărate online pot fi valabile imediat. Cele de 2 luni și anuale cumpărate online de o persoană fizică sunt valabile cel mai devreme din a 18-a zi (drept de retragere); cumpărate la fața locului, de exemplu la benzinărie, sunt valabile imediat.",
     },
   },
   {

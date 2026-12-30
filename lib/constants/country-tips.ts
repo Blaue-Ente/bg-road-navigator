@@ -228,10 +228,10 @@ export const COUNTRY_TIPS: CountryTip[] = [
       ro: "Rovinietă și taxe de tunel",
     },
     {
-      bg: "В Австрия е нужна винетка (цифровата е свързана с номера). Купена онлайн от частно лице, цифровата важи от 18-ия ден след покупката, затова я купете поне 3 седмици преди пътуването или вземете стикер на бензиностанция. Някои тунели и планински участъци се плащат отделно.",
-      en: "Austria needs a vignette (the digital one is tied to your plate). Bought online by a private person, the digital one is valid only from the 18th day after purchase, so buy it at least 3 weeks ahead or get a sticker at a filling station. Some tunnels and mountain sections are paid separately.",
-      tr: "Avusturya'da vinyet gerekir (dijital olan plakaya bağlıdır). Bireysel olarak internetten alınan dijital vinyet satın alımdan sonraki 18. günden itibaren geçerlidir; en az 3 hafta önce alın veya benzin istasyonundan etiket alın. Bazı tüneller ve dağ kesimleri ayrıca ücretlidir.",
-      ro: "Austria cere rovinietă (cea digitală este legată de număr). Cumpărată online de o persoană fizică, cea digitală este valabilă abia din a 18-a zi după cumpărare, deci cumpărați-o cu cel puțin 3 săptămâni înainte sau luați un autocolant de la benzinărie. Unele tuneluri și sectoare montane se plătesc separat.",
+      bg: "В Австрия е нужна дигитална винетка, свързана с номера на колата; стикери вече не се продават. Еднодневната и 10-дневната, купени онлайн, може да важат веднага. Двумесечната и годишната, купени онлайн от частно лице, важат най-рано от 18-ия ден, затова ги купете поне 3 седмици по-рано или на място, например на бензиностанция. Някои тунели и планински участъци се плащат отделно.",
+      en: "Austria needs a digital vignette tied to your plate; stickers are no longer sold. The 1-day and 10-day ones bought online can be valid at once. The 2-month and annual ones bought online by a private person are valid from the 18th day at the earliest, so buy them at least 3 weeks ahead or in person, for example at a filling station. Some tunnels and mountain sections are paid separately.",
+      tr: "Avusturya'da plakaya bağlı dijital vinyet gerekir; etiket artık satılmıyor. İnternetten alınan 1 günlük ve 10 günlük vinyetler hemen geçerli olabilir. Bireysel olarak internetten alınan 2 aylık ve yıllık vinyetler en erken 18. günden itibaren geçerlidir; en az 3 hafta önce veya yerinde, örneğin benzin istasyonundan alın. Bazı tüneller ve dağ kesimleri ayrıca ücretlidir.",
+      ro: "Austria cere vignetă digitală legată de număr; autocolantele nu se mai vând. Cele de 1 zi și de 10 zile cumpărate online pot fi valabile imediat. Cele de 2 luni și anuale cumpărate online de o persoană fizică sunt valabile cel mai devreme din a 18-a zi, deci cumpărați-le cu cel puțin 3 săptămâni înainte sau la fața locului, de exemplu la benzinărie. Unele tuneluri și sectoare montane se plătesc separat.",
     },
   ),
   tip(

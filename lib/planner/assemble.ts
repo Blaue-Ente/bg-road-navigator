@@ -351,6 +351,7 @@ function planCosts(
     },
     averagePerL,
     adults: Math.max(1, prefs.adults ?? 1, prefs.drivers),
+    stayBudgetEur: prefs.stay_budget_eur ?? null,
     childrenAges: prefs.with_children
       ? prefs.children_ages.length > 0
         ? prefs.children_ages

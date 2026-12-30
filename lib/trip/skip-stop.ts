@@ -1,5 +1,6 @@
 import { minutesSince } from "@/lib/trip/pace";
 import type { PlanCosts } from "@/lib/costs/estimate";
+import { withTotals } from "@/lib/costs/lodging";
 import { wakeAt } from "@/lib/planner/breaks";
 import { buildDriverPlan } from "@/lib/planner/driver-plan";
 import { effectiveBreakEveryMin } from "@/lib/planner/preferences";
@@ -245,16 +246,5 @@ export function costsWithout(costs: PlanCosts, refused: PlanStop[]): PlanCosts {
       },
     ];
   });
-  const sum = (pick: (line: (typeof lines)[number]) => number | null) =>
-    Math.round(lines.reduce((total, line) => total + (line.eur == null ? 0 : (pick(line) ?? line.eur)), 0));
-  const total = sum((line) => line.eur);
-  const people = Math.max(1, costs.travelers.adults + costs.travelers.children);
-  return {
-    ...costs,
-    lines,
-    total_eur: total,
-    total_low: sum((line) => line.low),
-    total_high: sum((line) => line.high),
-    per_person_eur: Math.round(total / people),
-  };
+  return withTotals(costs, lines);
 }

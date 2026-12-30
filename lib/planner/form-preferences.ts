@@ -1,4 +1,5 @@
 import type { TripPreferences } from "@/lib/planner/preferences";
+import { cleanStayBudget } from "@/lib/stays/budget";
 
 function clamp(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
@@ -25,6 +26,7 @@ export function normalizePlannerPreferences(
     max_driving_hours: Math.round(clamp(prefs.max_driving_hours, 4, 14) * 2) / 2,
     drivers: Math.round(clamp(prefs.drivers, 1, 4)),
     adults: Math.round(clamp(prefs.adults ?? 1, 1, 8)),
+    stay_budget_eur: cleanStayBudget(prefs.stay_budget_eur),
     night_mode: prefs.night_mode === "swap" && prefs.drivers >= 2 ? "swap" : "sleep",
     car_comfort:
       prefs.car_comfort === "roomy" || prefs.car_comfort === "compact"

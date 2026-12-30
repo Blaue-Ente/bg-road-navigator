@@ -637,7 +637,14 @@
     "breakfast": "Kahvaltı",
     "freeCancellation": "Ücretsiz iptal",
     "payAtHotel": "Otelde ödeme",
-    "distanceKm": "{km} km"
+    "distanceKm": "{km} km",
+    "budget": "Bir gece için bütçe",
+    "budgetHint": "Bir gece için herkes dahil en fazla tutar (euro). Sınır yoksa boş bırakın.",
+    "budgetLinks": "Booking.com ve Airbnb en fazla {budget} € filtresiyle açılır. Tripadvisor ve Google Maps'te fiyatı orada ayarlayın.",
+    "budgetNone": "sınırsız",
+    "budgetOver": "{budget} € altında otel bulamadık. Gördüğümüz en ucuzları bunlar.",
+    "budgetTight": "Bu güzergâhta grubunuz için bir gece genellikle yaklaşık {usual} € tutar. Bu bütçeyle seçenek az olabilir.",
+    "budgetWithin": "O gece için en fazla {budget} € olan oteller"
   },
   "borderTime": {
     "drivers": "Sürücüler yaklaşık {minutes} dk bildiriyor ({count})",
@@ -821,7 +828,8 @@
     "tollsBoth": "{country} yol ücreti: her yönde yaklaşık {km} km ücretli otoyol, yön başına {each} € × 2 (gidiş-dönüş)",
     "vignetteStay": "{country} vinyeti: {count} × {days} gün (her biri {each} €), tüm kalış için",
     "truckTimeCharge": "{country}: tırlar süreye göre ücret öder (ağırlığa göre); tutar dahil değil",
-    "truckTolls": "Tır geçiş ücreti, {country}: yaklaşık {km} km × {rate} €/km (kaba tahmin)"
+    "truckTolls": "Tır geçiş ücreti, {country}: yaklaşık {km} km × {rate} €/km (kaba tahmin)",
+    "lodgingBudget": "Konaklama: {nights} gece, gecelik en fazla {budget} € bütçenizle"
   },
   "ledger": {
     "add": "Harcama ekle",

@@ -635,7 +635,14 @@
     "breakfast": "Breakfast",
     "freeCancellation": "Free cancellation",
     "payAtHotel": "Pay at the hotel",
-    "distanceKm": "{km} km"
+    "distanceKm": "{km} km",
+    "budget": "Budget for one night",
+    "budgetHint": "The most in euro for one night, for everybody together. Leave it empty for no limit.",
+    "budgetLinks": "Booking.com and Airbnb open with a filter up to {budget} €. On Tripadvisor and Google Maps, set the price there.",
+    "budgetNone": "no limit",
+    "budgetOver": "We found no hotel up to {budget} €. These are the cheapest we saw.",
+    "budgetTight": "On this route a night usually costs about {usual} € for your group. With this budget there may be little choice.",
+    "budgetWithin": "Hotels up to {budget} € for that night"
   },
   "borderTime": {
     "drivers": "Drivers report about {minutes} min ({count})",
@@ -819,7 +826,8 @@
     "tollsBoth": "{country} road toll: about {km} km of tolled motorway each way, {each} € each way × 2 (there and back)",
     "vignetteStay": "{country} vignette: {count} × {days} days ({each} € each), for the whole stay",
     "truckTimeCharge": "{country}: lorries pay a time-based charge (by weight); the amount is not included",
-    "truckTolls": "Lorry toll, {country}: about {km} km × {rate} €/km (rough guide)"
+    "truckTolls": "Lorry toll, {country}: about {km} km × {rate} €/km (rough guide)",
+    "lodgingBudget": "Overnight stays: {nights} night(s), at your budget of up to {budget} € a night"
   },
   "ledger": {
     "add": "Add an expense",
