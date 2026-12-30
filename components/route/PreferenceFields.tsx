@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n/locale";
 import type { BorderCrossing } from "@/lib/constants/border-crossings";
 import { childBreakCapMin, detourLimitKm, type TripPreferences } from "@/lib/planner/preferences";
 import { formatTemplate } from "@/lib/i18n/format-template";
+import { StayBudgetField } from "@/components/plan/StayBudgetField";
 import { countryName } from "@/lib/geo/country-name";
 
 export function PreferenceFields({
@@ -274,6 +275,14 @@ export function SchedulePreferenceFields({
             unit={m.prefs.hours}
             onChange={(next) => patch({ max_driving_hours: next })}
           />
+        )}
+        {value.overnight && (
+          <div className="mt-3">
+            <StayBudgetField
+              value={value.stay_budget_eur ?? null}
+              onChange={(next) => patch({ stay_budget_eur: next })}
+            />
+          </div>
         )}
       </fieldset>
 

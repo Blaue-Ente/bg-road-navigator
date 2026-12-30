@@ -6,6 +6,7 @@ import type { PlaceFlagSummary, TripPlannerResult } from "@/lib/planner/types";
 import type { GeoPoint, Route, RoutePoint } from "@/types/route.types";
 import type { TruckProfile } from "@/lib/planner/truck";
 import { planWithoutStops } from "@/lib/trip/skip-stop";
+import { planWithStayBudget } from "@/lib/costs/lodging";
 
 export interface ReplanDraft {
   token: number;
@@ -56,6 +57,8 @@ interface RouteState {
   followRoad: (plan: TripPlannerResult) => void;
   addStop: (plan: TripPlannerResult, stopId: string, extraKm: number) => void;
   restoreStop: (id: string) => void;
+  /** Another budget per night: the hotel searches and the cost estimate follow it. */
+  setStayBudget: (budget: number | null) => void;
   routeStatus: "idle" | "loading" | "success" | "error";
   routeError: string | null;
   planDetailOpen: boolean;
@@ -153,6 +156,18 @@ export const useRouteStore = create<RouteState>((set, get) => ({
         tripPlan: planWithoutStops(state.skipBase, skippedIds),
       };
     }),
+  setStayBudget: (budget) =>
+    set((state) =>
+      state.tripPlan
+        ? {
+            tripPlan: planWithStayBudget(state.tripPlan, budget),
+            skipBase: state.skipBase ? planWithStayBudget(state.skipBase, budget) : null,
+            addUndo: state.addUndo
+              ? { ...state.addUndo, before: planWithStayBudget(state.addUndo.before, budget) }
+              : null,
+          }
+        : {}
+    ),
   routeStatus: "idle",
   routeError: null,
   planDetailOpen: false,

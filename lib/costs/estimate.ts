@@ -19,6 +19,7 @@ import {
   TRUCK_TOLL_EUR_PER_KM,
   TRUCK_TOLLED_SHARE,
 } from "@/lib/costs/price-tables";
+import { lodgingLine, roomsFor } from "@/lib/costs/lodging";
 
 export type CostLineId =
   | "fuel"
@@ -58,6 +59,8 @@ export interface PlanCosts {
 }
 
 export interface CostInput {
+  /** The most a night may cost for everybody, when the driver set a budget. */
+  stayBudgetEur?: number | null;
   /** One way. */
   distanceKm: number;
   driveMin: number;
@@ -257,20 +260,18 @@ export function estimatePlanCosts(input: CostInput): PlanCosts {
   const nightsOneWay = input.stops.filter((stop) => stop.kinds.includes("overnight")).length;
   // A lorry driver sleeps in the cab: no room is counted.
   if (nightsOneWay > 0 && !input.truck) {
-    const rooms = Math.max(1, Math.ceil(input.adults / 2));
     const stopRoom = input.stops
       .filter((stop) => stop.kinds.includes("overnight"))
       .map((stop) => ROOM_EUR[stop.country ?? ""] ?? ROOM_DEFAULT_EUR);
     const avgRoom = stopRoom.reduce((sum, price) => sum + price, 0) / stopRoom.length;
-    const nights = nightsOneWay * ways;
-    const eurTotal = nights * rooms * avgRoom;
-    lines.push({
-      id: "lodging",
-      eur: round(eurTotal),
-      low: round(eurTotal * 0.75),
-      high: round(eurTotal * 1.3),
-      detail: { nights, rooms, eur_per_room: round(avgRoom) },
-    });
+    lines.push(
+      lodgingLine({
+        nights: nightsOneWay * ways,
+        rooms: roomsFor(input.adults),
+        usualRoomEur: avgRoom,
+        budget: input.stayBudgetEur ?? null,
+      })
+    );
   }
 
   // Meals: one every five waking hours on the road, children eating less.

@@ -7,6 +7,8 @@ import type { RouteStackHotel } from "@/lib/api-clients/routestack";
 import type { TripadvisorStay } from "@/lib/api-clients/tripadvisor";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import type { PlanStop } from "@/lib/planner/types";
+import { StayBudgetField } from "@/components/plan/StayBudgetField";
+import { budgetIsTight, hotelsForBudget, withStayBudget } from "@/lib/stays/budget";
 import { useRouteStore } from "@/lib/stores/route.store";
 import {
   airbnbSearchUrl,
@@ -83,7 +85,12 @@ export function StayOptions({
   }, [autoLoad]);
 
   if (autoLoad && state.status === "failed") {
-    return <StayPlatforms stop={stop} prefs={prefs} data={null} offline />;
+    return (
+      <>
+        <StayBudget />
+        <StayPlatforms stop={stop} prefs={prefs} data={null} offline />
+      </>
+    );
   }
 
   if (state.status !== "done") {
@@ -106,16 +113,26 @@ export function StayOptions({
   }
 
   const { data } = state;
+  const budget = prefs?.stay_budget_eur ?? null;
+  const hotels = hotelsForBudget(data.available_hotels?.items ?? [], budget);
   return (
     <div className="plan-no-print mt-2 space-y-2">
+      <StayBudget />
       <p className="text-sm font-medium text-[var(--waze-text)]">
         {formatTemplate(m.stay.near, { place: data.place })}
       </p>
-      {data.available_hotels && data.available_hotels.items.length > 0 && (
+      {hotels.items.length > 0 && (
         <div>
-          <p className="text-sm font-medium text-[var(--waze-text)]">{m.stay.available}</p>
+          <p className="text-sm font-medium text-[var(--waze-text)]">
+            {hotels.fit === "all"
+              ? m.stay.available
+              : formatTemplate(
+                  hotels.fit === "within" ? m.stay.budgetWithin : m.stay.budgetOver,
+                  { budget: String(budget) }
+                )}
+          </p>
           <ul className="mt-1 space-y-1">
-            {data.available_hotels.items.map((hotel) => (
+            {hotels.items.map((hotel) => (
               <li key={hotel.id} className="flex gap-3 text-sm text-[var(--waze-text)]">
                 {hotel.image && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -233,6 +250,27 @@ export function StayOptions({
   );
 }
 
+/** The budget for the nights of this trip; every overnight stop shows the same one. */
+function StayBudget() {
+  const m = useMessages();
+  const plan = useRouteStore((state) => state.tripPlan);
+  const setStayBudget = useRouteStore((state) => state.setStayBudget);
+  if (!plan) return null;
+  const budget = plan.preferences.stay_budget_eur ?? null;
+  const nights = plan.costs?.lines.find((line) => line.id === "lodging")?.detail;
+  const usual = Number(nights?.rooms) * Number(nights?.eur_per_room);
+  return (
+    <div className="plan-no-print mt-2">
+      <StayBudgetField value={budget} onChange={setStayBudget} />
+      {Number.isFinite(usual) && budgetIsTight(budget, usual) && (
+        <p className="mt-1 text-xs text-[var(--waze-text-secondary)]">
+          {formatTemplate(m.stay.budgetTight, { usual: String(Math.round(usual)) })}
+        </p>
+      )}
+    </div>
+  );
+}
+
 type Prefs = NonNullable<ReturnType<typeof useRouteStore.getState>["tripPlan"]>["preferences"];
 
 function fallbackLinks(stop: PlanStop, prefs: Prefs | undefined) {
@@ -271,9 +309,15 @@ function StayPlatforms({
 }) {
   const m = useMessages();
   const fallback = fallbackLinks(stop, prefs);
+  const budget = prefs?.stay_budget_eur ?? null;
   const links = {
-    booking: data?.links.booking ?? fallback.booking,
-    airbnb: data?.links.airbnb ?? fallback.airbnb,
+    ...withStayBudget(
+      {
+        booking: data?.links.booking ?? fallback.booking,
+        airbnb: data?.links.airbnb ?? fallback.airbnb,
+      },
+      budget
+    ),
     tripadvisor: data?.links.tripadvisor ?? fallback.tripadvisor,
     google_maps: data?.links.google_maps ?? fallback.google_maps,
     partner: data?.links.booking_partner ?? false,
@@ -307,6 +351,11 @@ function StayPlatforms({
           </a>
         ))}
       </div>
+      {budget != null && (
+        <p className="text-xs text-[var(--waze-text-muted)]">
+          {formatTemplate(m.stay.budgetLinks, { budget: String(budget) })}
+        </p>
+      )}
       {prefs?.with_pet && (
         <p className="text-xs text-[var(--waze-text-muted)]">{m.aiPlan.petNote}</p>
       )}

@@ -56,6 +56,12 @@ export function costLineText(
               }),
       });
     case "lodging":
+      if (d.budget_eur != null) {
+        return formatTemplate(m.costs.lodgingBudget, {
+          nights: text("nights"),
+          budget: text("budget_eur"),
+        });
+      }
       return formatTemplate(m.costs.lodging, {
         nights: text("nights"),
         rooms: text("rooms"),

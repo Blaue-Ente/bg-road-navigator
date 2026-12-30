@@ -81,6 +81,7 @@ export function truckPreferences(prefs: TripPreferences): TripPreferences {
     night_mode: "sleep",
     pace: "fast",
     with_pet: false,
+    stay_budget_eur: null,
   };
 }
 
@@ -121,6 +122,7 @@ const REPLACED = [
   "night_mode",
   "pace",
   "with_pet",
+  "stay_budget_eur",
 ] as const satisfies ReadonlyArray<keyof TripPreferences>;
 
 /**

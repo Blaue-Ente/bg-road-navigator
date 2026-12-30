@@ -7138,5 +7138,53 @@
   "Guide",
   "Rehber",
   "Ghid"
+ ],
+ "costs.lodgingBudget": [
+  "Нощувки: {nights} нощ, по твоя бюджет до {budget} € на вечер",
+  "Overnight stays: {nights} night(s), at your budget of up to {budget} € a night",
+  "Konaklama: {nights} gece, gecelik en fazla {budget} € bütçenizle",
+  "Cazare: {nights} nopți, după bugetul tău de cel mult {budget} € pe noapte"
+ ],
+ "stay.budget": [
+  "Бюджет за една нощувка",
+  "Budget for one night",
+  "Bir gece için bütçe",
+  "Buget pentru o noapte"
+ ],
+ "stay.budgetNone": [
+  "без лимит",
+  "no limit",
+  "sınırsız",
+  "fără limită"
+ ],
+ "stay.budgetHint": [
+  "Най-много в евро за една вечер, общо за всички. Празно поле значи без лимит.",
+  "The most in euro for one night, for everybody together. Leave it empty for no limit.",
+  "Bir gece için herkes dahil en fazla tutar (euro). Sınır yoksa boş bırakın.",
+  "Suma maximă în euro pentru o noapte, pentru toți împreună. Lasă gol pentru fără limită."
+ ],
+ "stay.budgetTight": [
+  "По този маршрут нощувката за вас обикновено струва около {usual} €. С този бюджет изборът може да е малък.",
+  "On this route a night usually costs about {usual} € for your group. With this budget there may be little choice.",
+  "Bu güzergâhta grubunuz için bir gece genellikle yaklaşık {usual} € tutar. Bu bütçeyle seçenek az olabilir.",
+  "Pe acest traseu o noapte pentru grupul vostru costă de obicei circa {usual} €. Cu acest buget s-ar putea să fie puține opțiuni."
+ ],
+ "stay.budgetWithin": [
+  "Хотели до {budget} € за тази вечер",
+  "Hotels up to {budget} € for that night",
+  "O gece için en fazla {budget} € olan oteller",
+  "Hoteluri de cel mult {budget} € pentru acea noapte"
+ ],
+ "stay.budgetOver": [
+  "Не намерихме хотел до {budget} €. Това са най-евтините, които видяхме.",
+  "We found no hotel up to {budget} €. These are the cheapest we saw.",
+  "{budget} € altında otel bulamadık. Gördüğümüz en ucuzları bunlar.",
+  "Nu am găsit niciun hotel până la {budget} €. Acestea sunt cele mai ieftine pe care le-am văzut."
+ ],
+ "stay.budgetLinks": [
+  "Booking.com и Airbnb се отварят с филтър до {budget} €. В Tripadvisor и Google Maps задайте цената там.",
+  "Booking.com and Airbnb open with a filter up to {budget} €. On Tripadvisor and Google Maps, set the price there.",
+  "Booking.com ve Airbnb en fazla {budget} € filtresiyle açılır. Tripadvisor ve Google Maps'te fiyatı orada ayarlayın.",
+  "Booking.com și Airbnb se deschid cu filtru până la {budget} €. Pe Tripadvisor și Google Maps setează prețul acolo."
  ]
 }
