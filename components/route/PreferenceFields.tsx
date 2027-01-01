@@ -10,7 +10,11 @@ import { preferenceBorderCrossings } from "@/lib/constants/preference-borders";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/locale";
 import type { BorderCrossing } from "@/lib/constants/border-crossings";
-import { childBreakCapMin, detourLimitKm, type TripPreferences } from "@/lib/planner/preferences";
+import {
+  childBreakCapMin,
+  detourLimitKm,
+  type TripPreferences,
+} from "@/lib/planner/preferences";
 import { formatTemplate } from "@/lib/i18n/format-template";
 import { StayBudgetField } from "@/components/plan/StayBudgetField";
 import { countryName } from "@/lib/geo/country-name";
@@ -23,11 +27,11 @@ export function PreferenceFields({
   onChange: (next: TripPreferences) => void;
 }) {
   return (
-  <div className="space-y-4">
-    <TravelerPreferenceFields value={value} onChange={onChange} />
-    <SchedulePreferenceFields value={value} onChange={onChange} />
-    <RouteStylePreferenceFields value={value} onChange={onChange} />
-  </div>
+    <div className="space-y-4">
+      <TravelerPreferenceFields value={value} onChange={onChange} />
+      <SchedulePreferenceFields value={value} onChange={onChange} />
+      <RouteStylePreferenceFields value={value} onChange={onChange} />
+    </div>
   );
 }
 
@@ -71,9 +75,12 @@ function AgeInput({
 export function TravelerPreferenceFields({
   value,
   onChange,
+  oneDay = false,
 }: {
   value: TripPreferences;
   onChange: (next: TripPreferences) => void;
+  /** A short domestic trip: nothing about hotels, shifts at the wheel or long days. */
+  oneDay?: boolean;
 }) {
   const m = useMessages();
   const patch = (partial: Partial<TripPreferences>) =>
@@ -97,7 +104,10 @@ export function TravelerPreferenceFields({
         {value.with_children && (
           <div className="mt-2 space-y-2 pl-1">
             {value.children_ages.map((age, index) => (
-              <div key={`child-${index}-of-${value.children_ages.length}`} className="flex items-end gap-2">
+              <div
+                key={`child-${index}-of-${value.children_ages.length}`}
+                className="flex items-end gap-2"
+              >
                 <label className="block flex-1 text-sm text-[var(--waze-text)]">
                   {m.prefs.childAge} {index + 1}
                   <AgeInput
@@ -169,12 +179,33 @@ export function TravelerPreferenceFields({
             </option>
           ))}
         </select>
-        <span className="mt-1 block text-xs text-[var(--waze-text-muted)]">
-          {m.prefs.adultsHint}
-        </span>
+        {oneDay ? null : (
+          <span className="mt-1 block text-xs text-[var(--waze-text-muted)]">
+            {m.prefs.adultsHint}
+          </span>
+        )}
       </label>
 
-      <label className="block text-sm text-[var(--waze-text)]" htmlFor="drivers">
+      {oneDay ? null : <LongTripFields value={value} patch={patch} />}
+    </>
+  );
+}
+
+/** Who drives and how tiring the car is: it matters on a long way. */
+function LongTripFields({
+  value,
+  patch,
+}: {
+  value: TripPreferences;
+  patch: (partial: Partial<TripPreferences>) => void;
+}) {
+  const m = useMessages();
+  return (
+    <>
+      <label
+        className="block text-sm text-[var(--waze-text)]"
+        htmlFor="drivers"
+      >
         {m.prefs.drivers}
         <select
           id="drivers"
@@ -191,13 +222,18 @@ export function TravelerPreferenceFields({
       </label>
 
       {value.drivers >= 2 ? (
-        <label className="block text-sm text-[var(--waze-text)]" htmlFor="night-mode">
+        <label
+          className="block text-sm text-[var(--waze-text)]"
+          htmlFor="night-mode"
+        >
           {m.prefs.nightMode}
           <select
             id="night-mode"
             value={value.night_mode}
             onChange={(event) =>
-              patch({ night_mode: event.target.value as TripPreferences["night_mode"] })
+              patch({
+                night_mode: event.target.value as TripPreferences["night_mode"],
+              })
             }
             className="focus-ring mt-1 min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] px-3 py-2"
           >
@@ -210,13 +246,18 @@ export function TravelerPreferenceFields({
         </label>
       ) : null}
 
-      <label className="block text-sm text-[var(--waze-text)]" htmlFor="car-comfort">
+      <label
+        className="block text-sm text-[var(--waze-text)]"
+        htmlFor="car-comfort"
+      >
         {m.prefs.carComfort}
         <select
           id="car-comfort"
           value={value.car_comfort}
           onChange={(event) =>
-            patch({ car_comfort: event.target.value as TripPreferences["car_comfort"] })
+            patch({
+              car_comfort: event.target.value as TripPreferences["car_comfort"],
+            })
           }
           className="focus-ring mt-1 min-h-11 w-full rounded-xl border border-[var(--waze-border)] bg-[var(--waze-surface)] px-3 py-2"
         >
@@ -235,9 +276,12 @@ export function TravelerPreferenceFields({
 export function SchedulePreferenceFields({
   value,
   onChange,
+  oneDay = false,
 }: {
   value: TripPreferences;
   onChange: (next: TripPreferences) => void;
+  /** A short domestic trip has no night. */
+  oneDay?: boolean;
 }) {
   const m = useMessages();
   const cap = childBreakCapMin(value);
@@ -246,45 +290,47 @@ export function SchedulePreferenceFields({
 
   return (
     <>
-      <fieldset>
-        <legend className="text-sm font-medium text-[var(--waze-text)]">
-          {m.prefs.overnight}
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Choice
-            name="overnight"
-            checked={value.overnight}
-            label={m.prefs.overnightYes}
-            onChange={() => patch({ overnight: true })}
-          />
-          <Choice
-            name="overnight"
-            checked={!value.overnight}
-            label={m.prefs.overnightNo}
-            onChange={() => patch({ overnight: false })}
-          />
-        </div>
-        {value.overnight && (
-          <RangeField
-            id="max-hours"
-            label={m.prefs.maxHours}
-            min={4}
-            max={14}
-            step={0.5}
-            value={value.max_driving_hours}
-            unit={m.prefs.hours}
-            onChange={(next) => patch({ max_driving_hours: next })}
-          />
-        )}
-        {value.overnight && (
-          <div className="mt-3">
-            <StayBudgetField
-              value={value.stay_budget_eur ?? null}
-              onChange={(next) => patch({ stay_budget_eur: next })}
+      {oneDay ? null : (
+        <fieldset>
+          <legend className="text-sm font-medium text-[var(--waze-text)]">
+            {m.prefs.overnight}
+          </legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Choice
+              name="overnight"
+              checked={value.overnight}
+              label={m.prefs.overnightYes}
+              onChange={() => patch({ overnight: true })}
+            />
+            <Choice
+              name="overnight"
+              checked={!value.overnight}
+              label={m.prefs.overnightNo}
+              onChange={() => patch({ overnight: false })}
             />
           </div>
-        )}
-      </fieldset>
+          {value.overnight && (
+            <RangeField
+              id="max-hours"
+              label={m.prefs.maxHours}
+              min={4}
+              max={14}
+              step={0.5}
+              value={value.max_driving_hours}
+              unit={m.prefs.hours}
+              onChange={(next) => patch({ max_driving_hours: next })}
+            />
+          )}
+          {value.overnight && (
+            <div className="mt-3">
+              <StayBudgetField
+                value={value.stay_budget_eur ?? null}
+                onChange={(next) => patch({ stay_budget_eur: next })}
+              />
+            </div>
+          )}
+        </fieldset>
+      )}
 
       <RangeField
         id="break-every"
@@ -320,9 +366,11 @@ export function SchedulePreferenceFields({
 export function RouteStylePreferenceFields({
   value,
   onChange,
+  domestic = false,
 }: {
   value: TripPreferences;
   onChange: (next: TripPreferences) => void;
+  domestic?: boolean;
 }) {
   const m = useMessages();
   const patch = (partial: Partial<TripPreferences>) =>
@@ -354,7 +402,9 @@ export function RouteStylePreferenceFields({
         checked={value.avoid_unpaved}
         onChange={(checked) => patch({ avoid_unpaved: checked })}
       />
-      <AvoidCountriesField value={value} onChange={onChange} />
+      {domestic ? null : (
+        <AvoidCountriesField value={value} onChange={onChange} />
+      )}
 
       <fieldset>
         <legend className="text-sm font-medium text-[var(--waze-text)]">
@@ -420,8 +470,22 @@ export function RouteStylePreferenceFields({
 
 /** Transit countries drivers to and from Bulgaria most often want to skip. */
 export const AVOIDABLE_COUNTRIES = [
-  "RS", "RO", "HU", "HR", "SI", "AT", "SK", "CZ",
-  "MK", "GR", "TR", "BA", "ME", "AL", "XK", "IT",
+  "RS",
+  "RO",
+  "HU",
+  "HR",
+  "SI",
+  "AT",
+  "SK",
+  "CZ",
+  "MK",
+  "GR",
+  "TR",
+  "BA",
+  "ME",
+  "AL",
+  "XK",
+  "IT",
 ] as const;
 
 function AvoidCountriesField({
@@ -541,7 +605,12 @@ export function BorderPreferenceFields({
             <Checkbox
               key={border.id}
               id={`avoid-${border.id}`}
-              label={borderOptionLabel(locale, border, noWaitBorderIds, m.prefs)}
+              label={borderOptionLabel(
+                locale,
+                border,
+                noWaitBorderIds,
+                m.prefs
+              )}
               checked={value.avoid_borders.includes(border.id)}
               onChange={() => toggleAvoid(border.id)}
             />

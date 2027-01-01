@@ -44,6 +44,8 @@ import { KeptRoutes } from "@/components/offline/KeptRoutes";
 import { PlanningForm, type PlanningSubmit } from "@/components/route/PlanningForm";
 import { useLocale, useMessages } from "@/components/i18n/LocaleProvider";
 import { committedPlace } from "@/lib/route/place-commit";
+import { formPreferencesFromDomestic, tripScope, type TripScope } from "@/lib/route/trip-scope";
+import { useSettingsStore } from "@/lib/stores/settings.store";
 import { applyPlanRouteOptions } from "@/components/plan/RouteChoiceCards";
 import type { TripPlannerResult } from "@/lib/planner/types";
 import { ManeuverList } from "@/components/route/ManeuverList";
@@ -140,6 +142,32 @@ export default function RoutePage() {
   const draft = storedDraft ?? blank;
   const { origin, destination, via } = draft;
   const selectedCorridor = draft.corridorId;
+  const scopeChoice = useSettingsStore((state) => state.tripScope);
+  const setScopeChoice = useSettingsStore((state) => state.setTripScope);
+  const [scopeOverride, setScopeOverride] = useState<{ key: string; scope: TripScope } | null>(
+    null
+  );
+  const scope = useMemo(
+    () => tripScope({ origin, destination, via, choice: scopeChoice, override: scopeOverride }),
+    [origin, destination, via, scopeChoice, scopeOverride]
+  );
+  const changeScope = (next: TripScope) => {
+    setScopeChoice(next);
+    setScopeOverride({ key: scope.key, scope: next });
+  };
+  // The cards under the form belong to the calculated route, not to the draft.
+  const activeDomestic = useMemo(
+    () =>
+      activeRoute != null &&
+      tripScope({
+        origin: activeRoute.origin,
+        destination: activeRoute.destination,
+        via: activeRoute.waypoints,
+        choice: "abroad",
+        override: null,
+      }).scope === "domestic",
+    [activeRoute]
+  );
 
   useEffect(() => {
     hydratePlannerDraft();
@@ -152,18 +180,19 @@ export default function RoutePage() {
     }
     appliedReplan.current = replanDraft.token;
     const saved = resolveTripPreferences(replanDraft.preferences);
+    const own = resolveTripPreferences(undefined, profilePrefs);
+    const known = formPreferencesFromDomestic(
+      saved,
+      own,
+      tripScope({ ...replanDraft, choice: "abroad", override: null })
+    );
     useTruckStore.getState().applySaved(replanDraft.truck ?? null);
     setStoredDraft(
       createPlannerDraft({
         origin: replanDraft.origin,
         destination: replanDraft.destination,
         via: replanDraft.via,
-        preferences: replanDraft.truck
-          ? formPreferencesFromTruck(
-              saved,
-              resolveTripPreferences(undefined, profilePrefs)
-            )
-          : saved,
+        preferences: replanDraft.truck ? formPreferencesFromTruck(known, own) : known,
         departLocal: toDatetimeLocalValue(replanDraft.departAt),
         fuelPercent: Math.round(replanDraft.fuelLevel * 100),
         favoriteId: replanDraft.favoriteId ?? null,
@@ -357,31 +386,35 @@ export default function RoutePage() {
           onOriginQueryChange={setOriginQuery}
           onDestinationQueryChange={setDestinationQuery}
           onViaQueryChange={setViaQuery}
+          scope={scope}
+          onScopeChange={changeScope}
         />
 
         <div className="mb-6">
           <KeptRoutes limit={3} />
         </div>
 
-        <details className="mb-6">
-          <summary className="focus-ring inline-flex min-h-11 cursor-pointer list-none items-center rounded-md text-sm font-semibold text-[var(--waze-text)] marker:content-none [&::-webkit-details-marker]:hidden">
-            {m.planning.corridors} ({TRAVEL_CORRIDORS.length})
-          </summary>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {TRAVEL_CORRIDORS.map((corridor) => (
-              <button
-                key={corridor.id}
-                type="button"
-                onClick={() => handleCorridorSelect(corridor.id)}
-                className={`waze-chip min-h-11 text-sm ${
-                  selectedCorridor === corridor.id ? "waze-chip-active" : ""
-                }`}
-              >
-                {corridorLabel(corridor.id, locale)}
-              </button>
-            ))}
-          </div>
-        </details>
+        {scope.scope === "domestic" ? null : (
+          <details className="mb-6">
+            <summary className="focus-ring inline-flex min-h-11 cursor-pointer list-none items-center rounded-md text-sm font-semibold text-[var(--waze-text)] marker:content-none [&::-webkit-details-marker]:hidden">
+              {m.planning.corridors} ({TRAVEL_CORRIDORS.length})
+            </summary>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {TRAVEL_CORRIDORS.map((corridor) => (
+                <button
+                  key={corridor.id}
+                  type="button"
+                  onClick={() => handleCorridorSelect(corridor.id)}
+                  className={`waze-chip min-h-11 text-sm ${
+                    selectedCorridor === corridor.id ? "waze-chip-active" : ""
+                  }`}
+                >
+                  {corridorLabel(corridor.id, locale)}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
 
         {activeRoute && (
           <div className="mt-6 space-y-4">
@@ -436,14 +469,16 @@ export default function RoutePage() {
                   </button>
                 )}
                 <Link href="/" className="waze-btn-secondary px-4 py-2 text-sm">{m.routePage.msg36cce9dd24}</Link>
-                <Link
-                  href={`/borders?route=1${routeBorders.length ? `&border_ids=${routeBorders.join(",")}` : ""}`}
-                  className="waze-btn-secondary px-4 py-2 text-sm"
-                >
-                  {formatTemplate(m.routePage.bordersNav, {
-                    count: routeBorders.length || m.routePage.msg5957d3869f,
-                  })}
-                </Link>
+                {activeDomestic ? null : (
+                  <Link
+                    href={`/borders?route=1${routeBorders.length ? `&border_ids=${routeBorders.join(",")}` : ""}`}
+                    className="waze-btn-secondary px-4 py-2 text-sm"
+                  >
+                    {formatTemplate(m.routePage.bordersNav, {
+                      count: routeBorders.length || m.routePage.msg5957d3869f,
+                    })}
+                  </Link>
+                )}
                 <Link
                   href="/weather"
                   className="waze-btn-secondary px-4 py-2 text-sm"
@@ -508,9 +543,11 @@ export default function RoutePage() {
               <ManeuverList maneuvers={activeRoute.maneuvers ?? []} />
             </WazeCard>
 
-            <WazeCard>
-              <FxRatesCard />
-            </WazeCard>
+            {activeDomestic ? null : (
+              <WazeCard>
+                <FxRatesCard />
+              </WazeCard>
+            )}
 
             <WazeCard>
               <WinterRulesList />

@@ -1676,5 +1676,15 @@
     "whereAmI": "Where am I?",
     "youAreIn": "You are here now: {country}.",
     "short": "Guide"
+  },
+  "scope": {
+    "abroad": "Between countries",
+    "conflict": "The places are in different countries, so all options are shown.",
+    "domestic": "Domestic route",
+    "domesticHint": "For a trip inside one country: no borders and no needless fields.",
+    "domesticIn": "A trip inside one country: {country}. Borders and needless fields are hidden.",
+    "label": "Kind of route",
+    "place": "Town, address or place",
+    "returnHint": "With it the costs also cover the way back on the same road."
   }
 }

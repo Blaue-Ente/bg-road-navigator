@@ -1678,5 +1678,15 @@
     "whereAmI": "Neredeyim?",
     "youAreIn": "Şu anda buradasınız: {country}.",
     "short": "Rehber"
+  },
+  "scope": {
+    "abroad": "Ülkeler arası",
+    "conflict": "Yerler farklı ülkelerde, bu yüzden tüm seçenekler gösteriliyor.",
+    "domestic": "Yurt içi rota",
+    "domesticHint": "Tek ülke içinde yolculuk için: sınır yok, gereksiz alan yok.",
+    "domesticIn": "Tek ülke içinde yolculuk: {country}. Sınırlar ve gereksiz alanlar gizlendi.",
+    "label": "Rota türü",
+    "place": "Şehir, adres veya yer",
+    "returnHint": "Bununla masraflara aynı yoldan dönüş de eklenir."
   }
 }

@@ -386,3 +386,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Booking.com (`nflt=price=EUR-min-<n>-1`) and Airbnb (`price_max`) open with the limit. Both are read from their public addresses, not documented and not checked live from here. Tripadvisor and Google Maps take none, and the page says so.
 - The estimate (`lib/costs/lodging.ts`) is lowered to the budget, never raised to it. `planWithStayBudget` changes that line and the totals without planning again.
 - Austria: only the 2-month and annual vignettes bought online by a private person wait until the 18th day; the 1-day and 10-day ones do not. Stickers are gone.
+
+### Domestic route (2027-01-01)
+
+- The route form has two kinds of trip (`TripScopeSwitch`, rules in `lib/route/trip-scope.ts`, pure, tested). Once both places are known their countries decide: one country is "Вътрешен маршрут", and a stop abroad makes it a trip between countries again. Tapping the other side on a domestic pair gives the full form until the places change. The last choice stays on the device (`useSettingsStore.tripScope`) and only counts while a place is missing. An unknown country is never treated as "the same".
+- Hidden for a domestic trip: borders, countries to avoid, the international corridors, exchange rates and the borders link; the return date moves under "more options". When the ends are less than 400 km apart in a straight line (`ONE_DAY_LINE_KM`) also the night, its budget, drivers and car comfort.
+- A hidden wish must not act: the request goes out through `domesticPreferences`. The form's draft, the saved profile settings and favourites keep the driver's own values, and a reopened trip gets them back (`formPreferencesFromDomestic`). Drivers and car comfort are still sent, because they are facts. A new preference that only makes sense abroad or overnight must be added there too.
+- The search in both fields leans to the other end's country (`near` in `LocationSearchInput`). The plan leaves its border section out only when the calculated road itself stays in one country.

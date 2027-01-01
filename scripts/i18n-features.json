@@ -7186,5 +7186,53 @@
   "Booking.com and Airbnb open with a filter up to {budget} €. On Tripadvisor and Google Maps, set the price there.",
   "Booking.com ve Airbnb en fazla {budget} € filtresiyle açılır. Tripadvisor ve Google Maps'te fiyatı orada ayarlayın.",
   "Booking.com și Airbnb se deschid cu filtru până la {budget} €. Pe Tripadvisor și Google Maps setează prețul acolo."
+ ],
+ "scope.label": [
+  "Вид маршрут",
+  "Kind of route",
+  "Rota türü",
+  "Tipul traseului"
+ ],
+ "scope.abroad": [
+  "Между държави",
+  "Between countries",
+  "Ülkeler arası",
+  "Între țări"
+ ],
+ "scope.domestic": [
+  "Вътрешен маршрут",
+  "Domestic route",
+  "Yurt içi rota",
+  "Traseu intern"
+ ],
+ "scope.domesticHint": [
+  "За пътуване в една държава: без граници и излишни полета.",
+  "For a trip inside one country: no borders and no needless fields.",
+  "Tek ülke içinde yolculuk için: sınır yok, gereksiz alan yok.",
+  "Pentru o călătorie într-o singură țară: fără granițe și câmpuri inutile."
+ ],
+ "scope.domesticIn": [
+  "Пътуване в една държава: {country}. Границите и излишните полета са скрити.",
+  "A trip inside one country: {country}. Borders and needless fields are hidden.",
+  "Tek ülke içinde yolculuk: {country}. Sınırlar ve gereksiz alanlar gizlendi.",
+  "Călătorie într-o singură țară: {country}. Granițele și câmpurile inutile sunt ascunse."
+ ],
+ "scope.conflict": [
+  "Местата са в различни държави, затова показваме всички опции.",
+  "The places are in different countries, so all options are shown.",
+  "Yerler farklı ülkelerde, bu yüzden tüm seçenekler gösteriliyor.",
+  "Locurile sunt în țări diferite, de aceea arătăm toate opțiunile."
+ ],
+ "scope.place": [
+  "Град, адрес или обект",
+  "Town, address or place",
+  "Şehir, adres veya yer",
+  "Oraș, adresă sau loc"
+ ],
+ "scope.returnHint": [
+  "С нея пресмятаме разходите и за връщането по същия път.",
+  "With it the costs also cover the way back on the same road.",
+  "Bununla masraflara aynı yoldan dönüş de eklenir.",
+  "Cu ea calculăm și costurile întoarcerii pe același drum."
  ]
 }

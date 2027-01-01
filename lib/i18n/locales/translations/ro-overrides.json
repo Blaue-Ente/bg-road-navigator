@@ -1681,5 +1681,15 @@
     "whereAmI": "Unde sunt?",
     "youAreIn": "Sunteți acum aici: {country}.",
     "short": "Ghid"
+  },
+  "scope": {
+    "abroad": "Între țări",
+    "conflict": "Locurile sunt în țări diferite, de aceea arătăm toate opțiunile.",
+    "domestic": "Traseu intern",
+    "domesticHint": "Pentru o călătorie într-o singură țară: fără granițe și câmpuri inutile.",
+    "domesticIn": "Călătorie într-o singură țară: {country}. Granițele și câmpurile inutile sunt ascunse.",
+    "label": "Tipul traseului",
+    "place": "Oraș, adresă sau loc",
+    "returnHint": "Cu ea calculăm și costurile întoarcerii pe același drum."
   }
 }
