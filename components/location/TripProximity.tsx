@@ -57,7 +57,8 @@ export function TripProximity() {
   const pref = raw
     ? currentLocationPreference()
     : { location_opt_in: false, notifications_opt_in: false, alert_radius_m: 1000 };
-  const active = useTripSessionStore((state) => state.active);
+  // A paused trip warns of nothing and needs no position.
+  const active = useTripSessionStore((state) => state.active && state.pause == null);
   const banner = useTripSessionStore((state) => state.banner);
   const dismiss = useTripSessionStore((state) => state.dismiss);
   const danger = useTripSessionStore((state) => state.danger);

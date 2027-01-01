@@ -1,6 +1,7 @@
 import { deletePlan, getPlan, putPlan, type OfflinePlanRecord } from "@/lib/offline/db";
 import { planForOffline } from "@/lib/offline/pack-plan";
 import type { TripPlannerResult } from "@/lib/planner/types";
+import { parsePause, type TripPause } from "@/lib/trip/pause";
 import type { PlanningVia } from "@/lib/stores/route.store";
 
 /**
@@ -12,11 +13,17 @@ export const RUNNING_KEY = "bg-road-trip-running";
 const PLAN_ID = "running";
 /** Later than this the trip is over, whatever was pressed. */
 export const RESUME_MAX_MS = 12 * 3_600_000;
+/** A paused trip waits longer: a night, or a day in a town on the way. */
+export const PAUSED_MAX_MS = 48 * 3_600_000;
 
 export interface RunningTrip {
   startedAtMs: number;
   seenMs: number;
   to: string;
+  /** Set while the trip stands still on purpose. */
+  pause?: TripPause | null;
+  /** Milliseconds of the pauses already over. */
+  pausedMs?: number;
 }
 
 /** The marker as stored, when it is one and not too old. */
@@ -25,8 +32,16 @@ export function parseRunning(raw: string | null, nowMs: number): RunningTrip | n
   try {
     const row = JSON.parse(raw) as Partial<RunningTrip> | null;
     if (!row || typeof row.startedAtMs !== "number" || typeof row.seenMs !== "number") return null;
-    if (typeof row.to !== "string" || nowMs - row.seenMs > RESUME_MAX_MS) return null;
-    return { startedAtMs: row.startedAtMs, seenMs: row.seenMs, to: row.to };
+    const pause = parsePause(row.pause);
+    const keepMs = pause ? PAUSED_MAX_MS : RESUME_MAX_MS;
+    if (typeof row.to !== "string" || nowMs - row.seenMs > keepMs) return null;
+    return {
+      startedAtMs: row.startedAtMs,
+      seenMs: row.seenMs,
+      to: row.to,
+      pause,
+      pausedMs: typeof row.pausedMs === "number" ? row.pausedMs : 0,
+    };
   } catch {
     return null;
   }

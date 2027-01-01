@@ -9,6 +9,7 @@ import { showPlan } from "@/lib/offline/open-trip";
 import { useRouteStore } from "@/lib/stores/route.store";
 import { useSettingsStore } from "@/lib/stores/settings.store";
 import { useTripSessionStore } from "@/lib/stores/trip-session.store";
+import { endPause } from "@/components/trip/pause-trip";
 import { TripRecorder } from "@/lib/trip/recorder";
 import {
   forgetRunning,
@@ -37,6 +38,7 @@ export function TripKeeper() {
   const router = useRouter();
   const onMap = usePathname() === "/";
   const active = useTripSessionStore((state) => state.active);
+  const pause = useTripSessionStore((state) => state.pause);
   const plan = useRouteStore((state) => state.tripPlan);
   const via = useRouteStore((state) => state.planningVia);
   const [waiting, setWaiting] = useState<RunningTrip | null>(null);
@@ -50,7 +52,8 @@ export function TripKeeper() {
     else window.location.assign("/");
   };
 
-  const goOn = async (trip: RunningTrip) => {
+  /** `asked`: the driver tapped "go on", which also ends a pause. */
+  const goOn = async (trip: RunningTrip, asked: boolean) => {
     setWaiting(null);
     if (window.location.pathname !== "/" && !navigator.onLine) {
       toMap();
@@ -67,7 +70,8 @@ export function TripKeeper() {
     if (!shown || roadKeyOf(shown) !== roadKeyOf(kept.plan)) showPlan(kept, false);
     else useRouteStore.getState().setPlanDetailOpen(false);
     const recording = readRecording(trip.startedAtMs);
-    useTripSessionStore.getState().resume(trip.startedAtMs, recording ? new TripRecorder(recording) : null);
+    useTripSessionStore.getState().resume(trip.startedAtMs, recording ? new TripRecorder(recording) : null, trip);
+    if (asked && trip.pause) endPause();
     if (window.location.pathname !== "/") toMap();
   };
 
@@ -83,7 +87,7 @@ export function TripKeeper() {
     const straight = sessionStorage.getItem(GO_ON_KEY) != null;
     sessionStorage.removeItem(GO_ON_KEY);
     queueMicrotask(() => {
-      if (straight) void goOn(trip);
+      if (straight) void goOn(trip, false);
       else setWaiting(trip);
     });
     // Once per page load.
@@ -97,8 +101,10 @@ export function TripKeeper() {
   const to = plan?.route.destination.label ?? "";
   useEffect(() => {
     if (!active) return;
-    const mark = () =>
-      markRunning({ startedAtMs: useTripSessionStore.getState().startedAtMs, seenMs: Date.now(), to });
+    const mark = () => {
+      const { startedAtMs, pausedMs, pause: now } = useTripSessionStore.getState();
+      markRunning({ startedAtMs, seenMs: Date.now(), to, pause: now, pausedMs });
+    };
     mark();
     const timer = window.setInterval(mark, SEEN_EVERY_MS);
     window.addEventListener("pagehide", mark);
@@ -108,7 +114,8 @@ export function TripKeeper() {
       // Ended, not merely another destination.
       if (!useTripSessionStore.getState().active) void forgetRunning();
     };
-  }, [active, to]);
+    // A pause is written down at once, before the phone goes into a pocket.
+  }, [active, to, pause]);
 
   useEffect(() => {
     if (active && plan) void keepRunningPlan(plan, via).catch(() => undefined);
@@ -131,25 +138,26 @@ export function TripKeeper() {
           className="waze-btn-primary pointer-events-auto flex min-h-12 w-full items-center justify-center gap-2 px-4 text-base font-semibold shadow-xl"
         >
           <Navigation className="h-5 w-5 shrink-0" aria-hidden />
-          <span className="min-w-0 truncate">{formatTemplate(m.running.back, { to })}</span>
+          <span className="min-w-0 truncate">{formatTemplate(pause ? m.pause.back : m.running.back, { to })}</span>
         </button>
       </div>
     );
   }
 
   if (!waiting) return null;
+  const title = waiting.pause ? m.pause.waiting : m.running.title;
   return (
     <div className={frame}>
       <section
         data-trip-resume
-        aria-label={m.running.title}
+        aria-label={title}
         className="pointer-events-auto rounded-3xl border border-[var(--waze-border)] bg-[var(--waze-surface)] p-4 shadow-2xl"
       >
-        <h2 className="text-base font-bold text-[var(--waze-text)]">{m.running.title}</h2>
+        <h2 className="text-base font-bold text-[var(--waze-text)]">{title}</h2>
         <p className="mt-1 break-words text-sm text-[var(--waze-text-secondary)]">
-          {formatTemplate(m.running.body, {
+          {formatTemplate(waiting.pause ? m.pause.waitingBody : m.running.body, {
             to: waiting.to,
-            time: new Date(waiting.startedAtMs).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
+            time: new Date(waiting.pause?.sinceMs ?? waiting.startedAtMs).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
           })}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
@@ -158,7 +166,7 @@ export function TripKeeper() {
             onClick={() => {
               // Browsers allow sound only from a tap: this one.
               if (useSettingsStore.getState().voiceGuidance) voicePlayer.unlock(locale);
-              void goOn(waiting);
+              void goOn(waiting, true);
             }}
             className="waze-btn-primary min-h-12 px-3 text-sm font-semibold"
           >

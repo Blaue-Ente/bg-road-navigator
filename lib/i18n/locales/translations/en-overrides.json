@@ -1686,5 +1686,18 @@
     "label": "Kind of route",
     "place": "Town, address or place",
     "returnHint": "With it the costs also cover the way back on the same road."
+  },
+  "pause": {
+    "arrive": "If you go on now: {time}, {km} {unit} left",
+    "auto": "You are driving again, so the pause has ended.",
+    "back": "Paused · to {to}",
+    "button": "Pause",
+    "goOn": "Go on with the trip",
+    "hint": "The voice, the warnings and the notifications rest, and the screen may turn off.",
+    "since": "Since {time}",
+    "sinceFor": "Since {time} · {duration}",
+    "title": "Paused",
+    "waiting": "Your trip is paused",
+    "waitingBody": "To {to}, paused since {time}."
   }
 }

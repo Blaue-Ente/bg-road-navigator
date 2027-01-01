@@ -1688,5 +1688,18 @@
     "label": "Rota türü",
     "place": "Şehir, adres veya yer",
     "returnHint": "Bununla masraflara aynı yoldan dönüş de eklenir."
+  },
+  "pause": {
+    "arrive": "Şimdi devam ederseniz: {time}, kalan {km} {unit}",
+    "auto": "Yeniden sürüyorsunuz, mola sona erdi.",
+    "back": "Molada · {to}",
+    "button": "Mola ver",
+    "goOn": "Yolculuğa devam et",
+    "hint": "Ses, uyarılar ve bildirimler susar, ekran kapanabilir.",
+    "since": "{time} itibarıyla",
+    "sinceFor": "{time} itibarıyla · {duration}",
+    "title": "Mola",
+    "waiting": "Yolculuğun molada",
+    "waitingBody": "{to} yönüne, mola başlangıcı {time}."
   }
 }

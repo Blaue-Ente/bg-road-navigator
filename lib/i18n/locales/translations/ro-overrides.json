@@ -1691,5 +1691,18 @@
     "label": "Tipul traseului",
     "place": "Oraș, adresă sau loc",
     "returnHint": "Cu ea calculăm și costurile întoarcerii pe același drum."
+  },
+  "pause": {
+    "arrive": "Dacă porniți acum: {time}, mai sunt {km} {unit}",
+    "auto": "Conduceți din nou, așa că pauza s-a încheiat.",
+    "back": "În pauză · spre {to}",
+    "button": "Pauză",
+    "goOn": "Continuă călătoria",
+    "hint": "Vocea, avertizările și notificările fac pauză, iar ecranul se poate stinge.",
+    "since": "De la {time}",
+    "sinceFor": "De la {time} · {duration}",
+    "title": "În pauză",
+    "waiting": "Călătoria ta este în pauză",
+    "waitingBody": "Spre {to}, în pauză de la {time}."
   }
 }

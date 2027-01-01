@@ -30,7 +30,8 @@ export function useTripVoice(input: {
   locale: Locale;
 }): VoiceStatus {
   const { plan, progress, position, speedMps, turns, reroute, notices, locale } = input;
-  const on = useSettingsStore((state) => state.voiceGuidance);
+  const paused = useTripSessionStore((state) => state.pause != null);
+  const on = useSettingsStore((state) => state.voiceGuidance) && !paused;
   const arrival = useTripSessionStore((state) => state.arrival?.kind ?? null);
   const status = useSyncExternalStore(
     voicePlayer.subscribe,
@@ -75,11 +76,11 @@ export function useTripVoice(input: {
   const restId = notices.find((notice) => notice.kind === "rest")?.id ?? null;
   const saidRest = useRef<string | null>(null);
   useEffect(() => {
-    if (!restId || saidRest.current === restId || arrival) return;
+    if (!restId || saidRest.current === restId || arrival || paused) return;
     saidRest.current = restId;
     say(["rest"]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [restId]);
+  }, [restId, paused]);
 
   useEffect(() => {
     if (!on || !position || arrival || progress.offRouteKm == null) return;

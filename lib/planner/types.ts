@@ -394,6 +394,8 @@ export interface TripPlannerResult {
     leads_to?: string | null;
     /** Stops added on the way; the road goes out of its way for them. */
     added_stops?: Array<{ id: string; km: number }>;
+    /** Pauses on this road long enough to be a rest (`lib/trip/pause.ts`). */
+    pauses?: Array<{ id: string; km: number; min: number }>;
   };
   border: {
     chosen: BorderChoice | null;

@@ -5,6 +5,7 @@ import type { TripPreferences } from "@/lib/planner/preferences";
 import type { PlaceFlagSummary, TripPlannerResult } from "@/lib/planner/types";
 import type { GeoPoint, Route, RoutePoint } from "@/types/route.types";
 import type { TruckProfile } from "@/lib/planner/truck";
+import { planAfterPause, type TripPause } from "@/lib/trip/pause";
 import { planWithoutStops } from "@/lib/trip/skip-stop";
 import { planWithStayBudget } from "@/lib/costs/lodging";
 
@@ -55,6 +56,8 @@ interface RouteState {
   addUndo: { stopId: string; before: TripPlannerResult; extraKm: number } | null;
   /** A new road for the trip under way: the plan and the line on the map. */
   followRoad: (plan: TripPlannerResult) => void;
+  /** The driver goes on after a pause; a long one counts as a rest. */
+  endPause: (pause: TripPause, nowMs: number) => void;
   addStop: (plan: TripPlannerResult, stopId: string, extraKm: number) => void;
   restoreStop: (id: string) => void;
   /** Another budget per night: the hotel searches and the cost estimate follow it. */
@@ -120,6 +123,12 @@ export const useRouteStore = create<RouteState>((set, get) => ({
     // The old alternative started at the old origin; it no longer applies.
     set((state) => ({ activeRoute: lineOf(state.activeRoute, plan), alternativeRoutes: [] }));
   },
+  endPause: (pause, nowMs) =>
+    set((state) => ({
+      tripPlan: state.tripPlan ? planAfterPause(state.tripPlan, pause, nowMs) : null,
+      // A refused stop that is taken back rebuilds the plan from this one.
+      skipBase: state.skipBase ? planAfterPause(state.skipBase, pause, nowMs) : null,
+    })),
   addStop: (plan, stopId, extraKm) => {
     const before = get().tripPlan;
     get().followRoad(plan);

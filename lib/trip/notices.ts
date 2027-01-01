@@ -2,6 +2,7 @@ import { restTailMin } from "@/lib/planner/breaks";
 import { effectiveBreakEveryMin, healthDayLimitH, noRestUnderMin } from "@/lib/planner/preferences";
 import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
 import { minutesBetween, minutesSince } from "@/lib/trip/pace";
+import { lastBreak } from "@/lib/trip/pause";
 import type { TripProgress } from "@/lib/trip/progress";
 
 export type TripNoticeKind =
@@ -72,13 +73,18 @@ export function tripNotices(input: {
   );
 
   // Rest: minutes of driving since the last stop passed.
-  const lastStop = latest(real.filter((stop) => stop.distance_from_start_km <= along));
+  const lastStop = lastBreak(
+    plan,
+    latest(real.filter((stop) => stop.distance_from_start_km <= along)),
+    along,
+    "rest"
+  );
   const restKey = lastStop?.id ?? plan.route.rest_anchor ?? "start";
   const sinceMin = Math.min(
     elapsedMin,
     minutesSince(
       plan.route,
-      lastStop?.distance_from_start_km ?? null,
+      lastStop?.km ?? null,
       along,
       plan.route.rest_carry_min,
       plan.route.rest_carry_km
@@ -123,15 +129,20 @@ export function tripNotices(input: {
   }
 
   // A long day: hours on the road since the last night's sleep or the start.
-  const lastNight = latest(
-    real.filter((stop) => stop.kinds.includes("overnight") && stop.distance_from_start_km <= along)
+  const lastNight = lastBreak(
+    plan,
+    latest(
+      real.filter((stop) => stop.kinds.includes("overnight") && stop.distance_from_start_km <= along)
+    ),
+    along,
+    "night"
   );
   const dayHours =
     Math.min(
       elapsedMin,
       minutesSince(
         plan.route,
-        lastNight?.distance_from_start_km ?? null,
+        lastNight?.km ?? null,
         along,
         plan.route.day_carry_min,
         plan.route.day_carry_km
