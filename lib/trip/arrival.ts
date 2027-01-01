@@ -101,6 +101,11 @@ export class ArrivalWatch {
     return this.arrived?.kind ?? null;
   }
 
+  /** After a pause the time stood still does not mean the trip has ended. */
+  rested(): void {
+    this.still = null;
+  }
+
   /** The driver says the trip goes on. */
   dismiss(position: GeoPoint | null): void {
     this.arrived = null;

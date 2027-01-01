@@ -7186,5 +7186,119 @@
   "Booking.com and Airbnb open with a filter up to {budget} €. On Tripadvisor and Google Maps, set the price there.",
   "Booking.com ve Airbnb en fazla {budget} € filtresiyle açılır. Tripadvisor ve Google Maps'te fiyatı orada ayarlayın.",
   "Booking.com și Airbnb se deschid cu filtru până la {budget} €. Pe Tripadvisor și Google Maps setează prețul acolo."
+ ],
+ "scope.label": [
+  "Вид маршрут",
+  "Kind of route",
+  "Rota türü",
+  "Tipul traseului"
+ ],
+ "scope.abroad": [
+  "Между държави",
+  "Between countries",
+  "Ülkeler arası",
+  "Între țări"
+ ],
+ "scope.domestic": [
+  "Вътрешен маршрут",
+  "Domestic route",
+  "Yurt içi rota",
+  "Traseu intern"
+ ],
+ "scope.domesticHint": [
+  "За пътуване в една държава: без граници и излишни полета.",
+  "For a trip inside one country: no borders and no needless fields.",
+  "Tek ülke içinde yolculuk için: sınır yok, gereksiz alan yok.",
+  "Pentru o călătorie într-o singură țară: fără granițe și câmpuri inutile."
+ ],
+ "scope.domesticIn": [
+  "Пътуване в една държава: {country}. Границите и излишните полета са скрити.",
+  "A trip inside one country: {country}. Borders and needless fields are hidden.",
+  "Tek ülke içinde yolculuk: {country}. Sınırlar ve gereksiz alanlar gizlendi.",
+  "Călătorie într-o singură țară: {country}. Granițele și câmpurile inutile sunt ascunse."
+ ],
+ "scope.conflict": [
+  "Местата са в различни държави, затова показваме всички опции.",
+  "The places are in different countries, so all options are shown.",
+  "Yerler farklı ülkelerde, bu yüzden tüm seçenekler gösteriliyor.",
+  "Locurile sunt în țări diferite, de aceea arătăm toate opțiunile."
+ ],
+ "scope.place": [
+  "Град, адрес или обект",
+  "Town, address or place",
+  "Şehir, adres veya yer",
+  "Oraș, adresă sau loc"
+ ],
+ "scope.returnHint": [
+  "С нея пресмятаме разходите и за връщането по същия път.",
+  "With it the costs also cover the way back on the same road.",
+  "Bununla masraflara aynı yoldan dönüş de eklenir.",
+  "Cu ea calculăm și costurile întoarcerii pe același drum."
+ ],
+ "pause.button": [
+  "Пауза",
+  "Pause",
+  "Mola ver",
+  "Pauză"
+ ],
+ "pause.title": [
+  "На пауза",
+  "Paused",
+  "Mola",
+  "În pauză"
+ ],
+ "pause.since": [
+  "От {time}",
+  "Since {time}",
+  "{time} itibarıyla",
+  "De la {time}"
+ ],
+ "pause.sinceFor": [
+  "От {time} · {duration}",
+  "Since {time} · {duration}",
+  "{time} itibarıyla · {duration}",
+  "De la {time} · {duration}"
+ ],
+ "pause.arrive": [
+  "Ако тръгнете сега: {time}, остават {km} {unit}",
+  "If you go on now: {time}, {km} {unit} left",
+  "Şimdi devam ederseniz: {time}, kalan {km} {unit}",
+  "Dacă porniți acum: {time}, mai sunt {km} {unit}"
+ ],
+ "pause.hint": [
+  "Гласът, предупрежденията и известията почиват, а екранът може да угасне.",
+  "The voice, the warnings and the notifications rest, and the screen may turn off.",
+  "Ses, uyarılar ve bildirimler susar, ekran kapanabilir.",
+  "Vocea, avertizările și notificările fac pauză, iar ecranul se poate stinge."
+ ],
+ "pause.goOn": [
+  "Продължи пътуването",
+  "Go on with the trip",
+  "Yolculuğa devam et",
+  "Continuă călătoria"
+ ],
+ "pause.auto": [
+  "Отново карате, затова паузата свърши.",
+  "You are driving again, so the pause has ended.",
+  "Yeniden sürüyorsunuz, mola sona erdi.",
+  "Conduceți din nou, așa că pauza s-a încheiat."
+ ],
+ "pause.waiting": [
+  "Пътуването е на пауза",
+  "Your trip is paused",
+  "Yolculuğun molada",
+  "Călătoria ta este în pauză"
+ ],
+ "pause.waitingBody": [
+  "До {to}, на пауза от {time}.",
+  "To {to}, paused since {time}.",
+  "{to} yönüne, mola başlangıcı {time}.",
+  "Spre {to}, în pauză de la {time}."
+ ],
+ "pause.back": [
+  "На пауза · до {to}",
+  "Paused · to {to}",
+  "Molada · {to}",
+  "În pauză · spre {to}"
  ]
 }

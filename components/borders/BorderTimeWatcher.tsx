@@ -25,7 +25,7 @@ export function BorderTimeWatcher() {
     locationPreferenceServerSnapshot
   );
   const locationOptIn = raw ? currentLocationPreference().location_opt_in : false;
-  const tripActive = useTripSessionStore((state) => state.active);
+  const tripActive = useTripSessionStore((state) => state.active && state.pause == null);
   const hydrate = useBorderTimeStore((state) => state.hydrate);
 
   useEffect(() => {

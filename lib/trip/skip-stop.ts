@@ -1,3 +1,4 @@
+import { lastBreak } from "@/lib/trip/pause";
 import { minutesSince } from "@/lib/trip/pace";
 import type { PlanCosts } from "@/lib/costs/estimate";
 import { withTotals } from "@/lib/costs/lodging";
@@ -50,12 +51,19 @@ export function skipRisks(
   const after = (test: (item: PlanStop) => boolean) =>
     others.find((item) => item.distance_from_start_km > at && test(item)) ?? null;
   const since = (
+    kind: "rest" | "night",
     stopBefore: PlanStop | null,
     toKm: number,
     carry: { min?: number; km?: number }
   ) =>
     Math.round(
-      minutesSince(route, stopBefore?.distance_from_start_km ?? null, toKm, carry.min, carry.km)
+      minutesSince(
+        route,
+        lastBreak(plan, stopBefore, at, kind)?.km ?? null,
+        toKm,
+        carry.min,
+        carry.km
+      )
     );
   const risks: SkipRisk[] = [];
 
@@ -82,7 +90,7 @@ export function skipRisks(
 
   const overnight = (item: PlanStop) => item.kinds.includes("overnight");
   const nextAnyKm = after(() => true)?.distance_from_start_km ?? route.distance_km;
-  const stretchMin = since(before(() => true), nextAnyKm, {
+  const stretchMin = since("rest", before(() => true), nextAnyKm, {
     min: route.rest_carry_min,
     km: route.rest_carry_km,
   });
@@ -91,7 +99,7 @@ export function skipRisks(
     const toKm = after(overnight)?.distance_from_start_km ?? route.distance_km;
     risks.push({
       kind: "night",
-      stretchMin: since(before(overnight), toKm, {
+      stretchMin: since("night", before(overnight), toKm, {
         min: route.day_carry_min,
         km: route.day_carry_km,
       }),

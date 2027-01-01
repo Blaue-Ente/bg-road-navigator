@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { FuelSortBy, SortFuel } from "@/lib/fuel/sort";
 import type { TripView } from "@/lib/trip/camera";
+import type { TripScope } from "@/lib/route/trip-scope";
 
 /** Switches kept on this device only. */
 interface SettingsState {
@@ -29,6 +30,9 @@ interface SettingsState {
   speedSound: boolean;
   /** The speed, the posted limit and average-speed control during a trip (beta). */
   speedAids: boolean;
+  /** The route form's last kind of trip; the places decide once both are chosen. */
+  tripScope: TripScope;
+  setTripScope: (value: TripScope) => void;
   setSpeedAids: (value: boolean) => void;
   setSpeedSound: (value: boolean) => void;
   setTripReports: (value: boolean) => void;
@@ -58,6 +62,8 @@ export const useSettingsStore = create<SettingsState>()(
       tripReports: true,
       speedSound: false,
       speedAids: true,
+      tripScope: "abroad",
+      setTripScope: (tripScope) => set({ tripScope }),
       setSpeedAids: (speedAids) => set({ speedAids }),
       setSpeedSound: (speedSound) => set({ speedSound }),
       setTripReports: (tripReports) => set({ tripReports }),

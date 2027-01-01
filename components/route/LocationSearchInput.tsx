@@ -13,6 +13,8 @@ import { CountryFlag } from "@/components/ui/CountryFlag";
 import { LocateIcon } from "@/components/icons/NavIcons";
 
 const RECENT_SHOWN = 6;
+/** About the size of a country, for the search around the other end. */
+const NEAR_ZOOM = 7;
 
 interface LocationSearchInputProps {
   id: string;
@@ -27,6 +29,8 @@ interface LocationSearchInputProps {
   offlineSearch?: (query: string) => Promise<RoutePoint[]>;
   /** The list opens below the field and pushes on, for a sheet that scrolls. */
   inline?: boolean;
+  /** The other end of a domestic trip: search around it, its country first. */
+  near?: RoutePoint | null;
 }
 
 interface PlacesResponse {
@@ -56,9 +60,17 @@ function cityToPoint(
   };
 }
 
+/** For a trip inside one country its own places lead; the order is kept otherwise. */
+function inCountryFirst(places: RoutePoint[], country?: string | null): RoutePoint[] {
+  if (!country) return places;
+  const home = (place: RoutePoint) => place.countryCode?.toUpperCase() === country;
+  return [...places.filter(home), ...places.filter((place) => !home(place))];
+}
+
 function mergePlaces(
   curated: RoutePoint[],
-  remote: RoutePoint[]
+  remote: RoutePoint[],
+  country?: string | null
 ): RoutePoint[] {
   const seenCoord = new Set<string>();
   const seenLabel = new Set<string>();
@@ -71,7 +83,7 @@ function mergePlaces(
     seenLabel.add(labelKey);
     merged.push(place);
   }
-  return merged.slice(0, 8);
+  return inCountryFirst(merged, country).slice(0, 8);
 }
 
 export function LocationSearchInput({
@@ -84,6 +96,7 @@ export function LocationSearchInput({
   myLocation = false,
   offlineSearch,
   inline = false,
+  near = null,
 }: LocationSearchInputProps) {
   const m = useMessages();
   const [locating, setLocating] = useState(false);
@@ -111,9 +124,10 @@ export function LocationSearchInput({
 
   const trimmedQuery = query.trim();
   const mapView = useMapStore((state) => state.view);
-  const biasLat = mapView.center[1];
-  const biasLon = mapView.center[0];
-  const biasZoom = mapView.zoom;
+  const biasLat = near?.coords.lat ?? mapView.center[1];
+  const biasLon = near?.coords.lng ?? mapView.center[0];
+  const biasZoom = near ? NEAR_ZOOM : mapView.zoom;
+  const nearCountry = near?.countryCode?.toUpperCase() ?? null;
   const showSuggestions =
     trimmedQuery.length >= 1 && trimmedQuery !== value?.label;
 
@@ -132,11 +146,15 @@ export function LocationSearchInput({
   const results = useMemo(
     () =>
       showRecent
-        ? recent.slice(0, RECENT_SHOWN)
+        ? inCountryFirst(recent, nearCountry).slice(0, RECENT_SHOWN)
         : showSuggestions
-          ? mergePlaces([...matchingRecent(recent, trimmedQuery, 2), ...curated], remoteResults)
+          ? mergePlaces(
+              [...matchingRecent(recent, trimmedQuery, 2), ...curated],
+              remoteResults,
+              nearCountry
+            )
           : [],
-    [showRecent, showSuggestions, recent, trimmedQuery, curated, remoteResults]
+    [showRecent, showSuggestions, recent, trimmedQuery, curated, remoteResults, nearCountry]
   );
   const recentIds = useMemo(() => new Set(recent.map((place) => place.id)), [recent]);
 

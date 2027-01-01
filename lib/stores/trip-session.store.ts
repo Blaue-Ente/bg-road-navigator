@@ -3,6 +3,7 @@ import type { DangerNow } from "@/lib/hotspots/danger-zones";
 import { ArrivalWatch, type Arrival } from "@/lib/trip/arrival";
 import type { TripRecorder } from "@/lib/trip/recorder";
 import { dropRecording, saveReport } from "@/lib/trip/save-report";
+import type { TripPause } from "@/lib/trip/pause";
 import { SectionMeter, type SectionNow, type SectionResult } from "@/lib/trip/section-control";
 import { VoiceGuide } from "@/lib/voice/guide";
 
@@ -36,7 +37,17 @@ interface TripSessionState {
   setRecorder: (recorder: TripRecorder) => void;
   start: () => void;
   /** Goes on with a trip whose page was closed or reloaded. */
-  resume: (startedAtMs: number, recorder: TripRecorder | null) => void;
+  resume: (
+    startedAtMs: number,
+    recorder: TripRecorder | null,
+    paused?: { pause?: TripPause | null; pausedMs?: number }
+  ) => void;
+  /** Set while the driver has a break: no position, voice or notices. */
+  pause: TripPause | null;
+  /** Milliseconds of the pauses already over. */
+  pausedMs: number;
+  startPause: (pause: TripPause) => void;
+  endPause: (nowMs: number) => void;
   /** Ends the trip and saves its report, when anything was driven. */
   stop: () => void;
   setArrival: (kind: Arrival | null, atMs: number) => void;
@@ -84,10 +95,29 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       sectionResult: null,
       overLimit: null,
       recorder: null,
+      pause: null,
+      pausedMs: 0,
     }),
-  resume: (startedAtMs, recorder) => {
+  resume: (startedAtMs, recorder, paused) => {
     get().start();
-    set({ startedAtMs, recorder });
+    set({
+      startedAtMs,
+      recorder,
+      pause: paused?.pause ?? null,
+      pausedMs: paused?.pausedMs ?? 0,
+    });
+  },
+  pause: null,
+  pausedMs: 0,
+  startPause: (pause) => {
+    if (!get().active || get().pause || get().arrival) return;
+    set({ pause, banner: null, danger: null, overLimit: null });
+  },
+  endPause: (nowMs) => {
+    const { pause, pausedMs, arrivalWatch } = get();
+    if (!pause) return;
+    arrivalWatch.rested();
+    set({ pause: null, pausedMs: pausedMs + Math.max(0, nowMs - pause.sinceMs) });
   },
   stop: () => {
     const { recorder, arrival } = get();
@@ -95,7 +125,7 @@ export const useTripSessionStore = create<TripSessionState>((set, get) => ({
       saveReport(recorder.data, arrival?.atMs ?? recorder.data.lastFixMs, arrival != null);
       dropRecording();
     }
-    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null, section: null, sectionResult: null, overLimit: null });
+    set({ active: false, told: {}, banner: null, danger: null, closedNotices: [], arrival: null, recorder: null, section: null, sectionResult: null, overLimit: null, pause: null, pausedMs: 0 });
   },
   setArrival: (kind, atMs) => {
     if ((get().arrival?.kind ?? null) === kind) return;

@@ -386,6 +386,11 @@ function DetailBody({
 }) {
   const m = useMessages();
   const chosen = plan.border.chosen;
+  // A road that stays in one country has no border to tell about.
+  const noBorder =
+    !chosen &&
+    plan.border.alternatives.length === 0 &&
+    plan.route_options?.primary.countries.length === 1;
   return (
     <>
       <RouteChoiceCards plan={plan} />
@@ -427,30 +432,32 @@ function DetailBody({
 
       <TripGuide plan={plan} checks={checks} />
 
-      <section aria-labelledby="plan-border">
-        <h3
-          id="plan-border"
-          className="text-base font-semibold text-[var(--waze-text)]"
-        >
-          {m.sheet.border}
-        </h3>
-        <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
-          {plan.border.note}
-        </p>
-        {chosen ? (
-          <BorderWaitBlock chosen={chosen} />
-        ) : (
-          <p className="mt-2 text-sm text-[var(--waze-text)]">
-            {m.sheet.borderDirect}
+      {noBorder ? null : (
+        <section aria-labelledby="plan-border">
+          <h3
+            id="plan-border"
+            className="text-base font-semibold text-[var(--waze-text)]"
+          >
+            {m.sheet.border}
+          </h3>
+          <p className="mt-1 text-sm text-[var(--waze-text-secondary)]">
+            {plan.border.note}
           </p>
-        )}
-        {serbiaHungaryChoices(
-          plan.border.alternatives,
-          chosen?.border_id ?? null
-        ).map((border) => (
-          <BorderWaitBlock key={border.border_id} chosen={border} />
-        ))}
-      </section>
+          {chosen ? (
+            <BorderWaitBlock chosen={chosen} />
+          ) : (
+            <p className="mt-2 text-sm text-[var(--waze-text)]">
+              {m.sheet.borderDirect}
+            </p>
+          )}
+          {serbiaHungaryChoices(
+            plan.border.alternatives,
+            chosen?.border_id ?? null
+          ).map((border) => (
+            <BorderWaitBlock key={border.border_id} chosen={border} />
+          ))}
+        </section>
+      )}
 
       <PlanChecklist
         checklist={plan.checklist}

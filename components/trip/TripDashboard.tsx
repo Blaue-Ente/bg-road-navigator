@@ -19,6 +19,7 @@ import {
   Loader2,
   MapPinOff,
   Navigation,
+  Pause,
   Route as RouteIcon,
   Undo2,
   Volume2,
@@ -59,6 +60,9 @@ import { TripSpeed } from "@/components/trip/TripSpeed";
 import { TripDeck, type DeckFormat } from "@/components/trip/TripDeck";
 import { AddStopButton } from "@/components/trip/AddStopButton";
 import { WayBackButton } from "@/components/offline/WayBackButton";
+import { PauseCard } from "@/components/trip/PauseCard";
+import { endPause } from "@/components/trip/pause-trip";
+import { PauseWatch, roadOf, startForSchedule } from "@/lib/trip/pause";
 import { ArrivalCard } from "@/components/trip/ArrivalCard";
 import { useAutoReroute } from "@/components/trip/useAutoReroute";
 import { useSectionControl } from "@/components/trip/useSectionControl";
@@ -257,7 +261,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   >("off");
   const [pushFailure, setPushFailure] = useState<PushFailure | null>(null);
   const pushEndpoint = useRef<string | null>(null);
-  const tripStartedAt = useRef(new Date());
+  /** One request after the other: a cancelled schedule must not outlive the next. */
+  const pushQueue = useRef<Promise<unknown>>(Promise.resolve());
   const pushPlan = useRef(plan);
   const pushBorder = useRef<TripPushPlan["border"]>(null);
   useEffect(() => {
@@ -267,13 +272,16 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const arrival = useTripSessionStore((state) => state.arrival);
   const setArrival = useTripSessionStore((state) => state.setArrival);
   const tripStartMs = useTripSessionStore((state) => state.startedAtMs);
+  const pause = useTripSessionStore((state) => state.pause);
+  const pausedMs = useTripSessionStore((state) => state.pausedMs);
+  const paused = pause != null;
   // Parked for a while: no need to keep the screen and the GPS busy.
   const parked = arrival != null && nowMs - arrival.atMs > PARKED_MS[arrival.kind];
-  const awake = useWakeLock(!parked);
+  const awake = useWakeLock(!parked && !paused);
 
   // Starting the trip is the opt-in: follow the position until it ends.
   useEffect(() => {
-    if (!geoSupported || parked) return;
+    if (!geoSupported || parked || paused) return;
     const watch = navigator.geolocation.watchPosition(
       (fix) => {
         setGpsDenied(false);
@@ -291,11 +299,40 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       { enableHighAccuracy: true, maximumAge: 1_000, timeout: 20_000 }
     );
     return () => navigator.geolocation.clearWatch(watch);
-  }, [geoSupported, parked, setUserLocation]);
+  }, [geoSupported, parked, paused, setUserLocation]);
+
+  // A break needs no exact position, but a driver who forgot to tap "go on"
+  // must not be left without guidance. Only with the page on the screen.
+  useEffect(() => {
+    if (!geoSupported || !paused) return;
+    const moving = new PauseWatch();
+    const watch = navigator.geolocation.watchPosition(
+      (fix) => {
+        const driving = moving.observe({
+          lng: fix.coords.longitude,
+          lat: fix.coords.latitude,
+          accuracyM: fix.coords.accuracy,
+          atMs: fix.timestamp || Date.now(),
+        });
+        if (!driving) return;
+        endPause();
+        useTripSessionStore.getState().warn(m.pause.auto);
+      },
+      () => undefined,
+      { enableHighAccuracy: false, maximumAge: 5_000, timeout: 60_000 }
+    );
+    return () => navigator.geolocation.clearWatch(watch);
+  }, [geoSupported, paused, m]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNowMs(Date.now()), 30_000);
-    return () => window.clearInterval(timer);
+    const tick = () => setNowMs(Date.now());
+    const timer = window.setInterval(tick, 30_000);
+    // The timer stands still while the phone sleeps.
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, []);
 
   // A fix is newer than the half-minute clock; use whichever is later.
@@ -314,7 +351,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     progress,
     position,
     locale,
-    arrived: arrival != null,
+    arrived: arrival != null || paused,
   });
 
   // Before the arrival is worked out, so the last position is in the report.
@@ -322,7 +359,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   const sectionNext = useSectionControl({ plan, progress, position });
 
   useEffect(() => {
-    if (!position || parked) return;
+    if (!position || parked || paused) return;
     const end = plan.route.geometry.coordinates.at(-1);
     const { destination: to } = plan.route;
     const kind = useTripSessionStore.getState().arrivalWatch.observe({
@@ -336,7 +373,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       totalKm: plan.route.distance_km,
     });
     setArrival(kind, effectiveNow);
-  }, [position, effectiveNow, parked, plan, progress.remainingKm, setArrival]);
+  }, [position, effectiveNow, parked, paused, plan, progress.remainingKm, setArrival]);
 
   const clock = (ms: number, timeZone?: string | null) =>
     new Intl.DateTimeFormat(localeTag(locale), {
@@ -387,32 +424,55 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     pushPlan.current = plan;
   }, [plan, tripKey, locale]);
   const arrived = arrival != null;
+  // No notices after the arrival, nor during a pause: their times are off then.
+  const quiet = arrived || paused;
+  const cancelPush = (endpoint: string) => {
+    const old = pushPlan.current;
+    pushQueue.current = pushQueue.current.then(() => stopTripPush(endpoint, old));
+  };
+  /** The start the notices are timed from: where the trip really is by now. */
+  const scheduleStart = () =>
+    (position && progress.alongKm >= 1
+      ? startForSchedule(plan, progress.alongKm, Date.now())
+      : null) ?? new Date((tripStartMs || Date.now()) + pausedMs);
   useEffect(() => {
-    if (!arrived || !pushEndpoint.current) return;
-    void stopTripPush(pushEndpoint.current, pushPlan.current);
+    if (!quiet || !pushEndpoint.current) return;
+    cancelPush(pushEndpoint.current);
     pushEndpoint.current = null;
-  }, [arrived]);
+  }, [quiet]);
   useEffect(() => {
-    if (arrived) return;
+    if (quiet) return;
     let cancelled = false;
     void existingSubscription().then(async (subscription) => {
       if (cancelled || !subscription) return;
-      const failure = await startTripPush({
+      await pushQueue.current;
+      if (cancelled) return;
+      const sending = startTripPush({
         endpoint: subscription.endpoint,
         plan: pushPlan.current,
         // Kilometres count from another point after a new road, the border's do not.
         border: pushPlan.current.route.reroute_count ? pushBorder.current : undefined,
-        startedAt: tripStartedAt.current,
+        startedAt: scheduleStart(),
         locale,
       });
-      if (cancelled || failure) return;
+      pushQueue.current = sending;
+      const failure = await sending;
+      if (failure) return;
+      if (cancelled) {
+        // Paused while it was on its way: nobody else would take it back.
+        const session = useTripSessionStore.getState();
+        if (!session.active || session.pause) cancelPush(subscription.endpoint);
+        return;
+      }
       pushEndpoint.current = subscription.endpoint;
       setPushState("on");
     });
     return () => {
       cancelled = true;
     };
-  }, [tripKey, locale, arrived]);
+    // The position is read once, when the schedule is sent.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tripKey, locale, quiet]);
 
   const turnPushOn = async () => {
     // Push keys not set up on the server: fall back to notices while the page is open.
@@ -437,7 +497,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
       const failure = await startTripPush({
         endpoint: result.subscription.endpoint,
         plan,
-        startedAt: tripStartedAt.current,
+        startedAt: scheduleStart(),
         locale,
       });
       pushEndpoint.current = failure ? null : result.subscription.endpoint;
@@ -457,7 +517,8 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
   };
 
   const elapsedMin = tripStartMs
-    ? (effectiveNow - Math.min(tripStartMs, Date.parse(plan.depart_at) || tripStartMs)) / 60_000
+    ? (effectiveNow - Math.min(tripStartMs, Date.parse(plan.depart_at) || tripStartMs) - pausedMs) /
+      60_000
     : undefined;
   const notices = useMemo(
     () => tripNotices({ plan, progress, elapsedMin }),
@@ -481,7 +542,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
 
   // Tell the driver once per notice, also when the app is in the background.
   useEffect(() => {
-    if (arrived) return;
+    if (quiet) return;
     for (const notice of notices) {
       if (announced.current.has(notice.id)) continue;
       announced.current.add(notice.id);
@@ -494,7 +555,7 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
     }
     // noticeText only reads m and notice.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [notices, m, locale, arrived]);
+  }, [notices, m, locale, quiet]);
 
   const line = useMemo(
     () =>
@@ -689,6 +750,35 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
           }
         />
       </section>
+      </div>
+    );
+  }
+
+  if (pause) {
+    const minutes = Math.max(0, effectiveNow - pause.sinceMs) / 60_000;
+    return (
+      <div className={frameClass}>
+        <section aria-label={m.trip.title} data-trip-dashboard className={panelClass}>
+          <PauseCard
+            since={formatTemplate(minutes >= 1 ? m.pause.sinceFor : m.pause.since, {
+              time: clock(pause.sinceMs),
+              duration: formatClockDuration(minutes, units),
+            })}
+            arrival={formatTemplate(m.pause.arrive, {
+              time: clock(progress.arriveMs, arrivalZone),
+              km: String(Math.round(progress.remainingKm)),
+              unit: m.units.km,
+            })}
+            onGoOn={() => {
+              setNowMs(Date.now());
+              // Browsers allow sound only from a tap: this one.
+              if (voiceOn) voicePlayer.unlock(locale);
+              endPause();
+            }}
+            onOpenPlan={() => setPlanDetailOpen(true)}
+            onEnd={endTrip}
+          />
+        </section>
       </div>
     );
   }
@@ -920,6 +1010,24 @@ export function TripDashboard({ plan }: { plan: TripPlannerResult }) {
                 : m.trip.waitingGps}
           </p>
         </div>
+        <button
+          type="button"
+          data-tap="trip-pause"
+          onClick={() => {
+            voicePlayer.silence();
+            setNowMs(Date.now());
+            useTripSessionStore.getState().startPause({
+              sinceMs: Date.now(),
+              km: position ? progress.alongKm : null,
+              road: roadOf(plan),
+            });
+          }}
+          aria-label={m.pause.button}
+          title={m.pause.button}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--waze-border)] text-[var(--waze-text)]"
+        >
+          <Pause className="h-5 w-5" aria-hidden />
+        </button>
         <button
           type="button"
           data-tap="trip-voice"

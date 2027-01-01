@@ -1,3 +1,4 @@
+import { lastBreak } from "@/lib/trip/pause";
 import { indexAtKm, locateOnTrack, routeTrack } from "@/lib/trip/route-track";
 import { buildPace, minutesBetween, minutesSince, paceOf, paceTail } from "@/lib/trip/pace";
 import type { PlanStop, TripPlannerResult } from "@/lib/planner/types";
@@ -178,9 +179,6 @@ export interface DetourRoute {
   maneuvers?: RouteManeuver[];
 }
 
-const anchor = (stops: PlanStop[], km: number | null): string | null =>
-  km == null ? null : (stops.find((stop) => stop.distance_from_start_km === km)?.id ?? null);
-
 const round1 = (km: number) => Math.round(km * 10) / 10;
 
 /**
@@ -234,13 +232,13 @@ export function spliceDetour(input: {
   const behind = plan.stops.filter(
     (stop) => real(stop) && stop.distance_from_start_km <= alongKm
   );
-  const lastRest = behind.length
-    ? Math.max(...behind.map((stop) => stop.distance_from_start_km))
-    : null;
+  const furthest = (stops: PlanStop[]) =>
+    [...stops].sort((a, b) => a.distance_from_start_km - b.distance_from_start_km).at(-1) ?? null;
+  const restPoint = lastBreak(plan, furthest(behind), alongKm, "rest");
+  const lastRest = restPoint?.km ?? null;
   const nights = behind.filter((stop) => stop.kinds.includes("overnight"));
-  const lastNight = nights.length
-    ? Math.max(...nights.map((stop) => stop.distance_from_start_km))
-    : null;
+  const nightPoint = lastBreak(plan, furthest(nights), alongKm, "night");
+  const lastNight = nightPoint?.km ?? null;
   const restCarry =
     lastRest != null ? alongKm - lastRest : alongKm + (route.rest_carry_km ?? 0);
   const dayCarry =
@@ -306,13 +304,15 @@ export function spliceDetour(input: {
       day_carry_km: round1(dayCarry),
       rest_carry_min: Math.round(restCarryMin),
       day_carry_min: Math.round(dayCarryMin),
-      rest_anchor: anchor(behind, lastRest) ?? route.rest_anchor ?? null,
-      day_anchor: anchor(nights, lastNight) ?? route.day_anchor ?? null,
+      rest_anchor: restPoint?.id ?? route.rest_anchor ?? null,
+      day_anchor: nightPoint?.id ?? route.day_anchor ?? null,
       pace,
       reroute_count: (route.reroute_count ?? 0) + 1,
       fuel_carry: fuelCarry,
       leads_to: target.stop?.id ?? null,
       added_stops: addedStops,
+      // Their kilometres were on the old road; what they ended is in the carry.
+      pauses: undefined,
     },
   };
 }

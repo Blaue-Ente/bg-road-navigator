@@ -1681,5 +1681,28 @@
     "whereAmI": "Unde sunt?",
     "youAreIn": "Sunteți acum aici: {country}.",
     "short": "Ghid"
+  },
+  "scope": {
+    "abroad": "Între țări",
+    "conflict": "Locurile sunt în țări diferite, de aceea arătăm toate opțiunile.",
+    "domestic": "Traseu intern",
+    "domesticHint": "Pentru o călătorie într-o singură țară: fără granițe și câmpuri inutile.",
+    "domesticIn": "Călătorie într-o singură țară: {country}. Granițele și câmpurile inutile sunt ascunse.",
+    "label": "Tipul traseului",
+    "place": "Oraș, adresă sau loc",
+    "returnHint": "Cu ea calculăm și costurile întoarcerii pe același drum."
+  },
+  "pause": {
+    "arrive": "Dacă porniți acum: {time}, mai sunt {km} {unit}",
+    "auto": "Conduceți din nou, așa că pauza s-a încheiat.",
+    "back": "În pauză · spre {to}",
+    "button": "Pauză",
+    "goOn": "Continuă călătoria",
+    "hint": "Vocea, avertizările și notificările fac pauză, iar ecranul se poate stinge.",
+    "since": "De la {time}",
+    "sinceFor": "De la {time} · {duration}",
+    "title": "În pauză",
+    "waiting": "Călătoria ta este în pauză",
+    "waitingBody": "Spre {to}, în pauză de la {time}."
   }
 }
